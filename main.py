@@ -1072,21 +1072,21 @@ def check_file_size(file_stream):
 
 @app.before_request
 def before_request():
-    """Clean up old files and set security headers"""
+    """Clean up old files"""
     cleanup_old_files()
+
+@app.after_request
+def after_request(response):
+    """Set security headers"""
+    response.headers['X-Content-Type-Options'] = 'nosniff'
+    response.headers['X-Frame-Options'] = 'DENY'
+    response.headers['X-XSS-Protection'] = '1; mode=block'
     
-    # Set security headers
-    @app.after_request
-    def after_request(response):
-        response.headers['X-Content-Type-Options'] = 'nosniff'
-        response.headers['X-Frame-Options'] = 'DENY'
-        response.headers['X-XSS-Protection'] = '1; mode=block'
-        
-        # Set secure cookie flags for admin sessions
-        if 'user_id' in session:
-            response.set_cookie('session', httponly=True, secure=True, samesite='Lax')
-        
-        return response
+    # Set secure cookie flags for admin sessions
+    if 'user_id' in session:
+        response.set_cookie('session', httponly=True, secure=True, samesite='Lax')
+    
+    return response
 
 @app.route('/api/translations')
 def get_translations():
