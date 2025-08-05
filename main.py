@@ -1,4 +1,3 @@
-
 from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify, session
 from PIL import Image
 import os
@@ -307,7 +306,7 @@ FAQ_DATA = {
         },
         {
             'question': '¿Cuánto tiempo tarda la conversión de JPG a PNG?',
-            'answer': 'La conversión de JPG a PNG generalmente toma entre 1-5 segundos. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet. Gracias a nuestros servidores rápidos, incluso los archivos grandes se procesan rápidamente.'
+            'answer': 'La conversión de JPG a PNG generalmente toma entre 1-5 segundos. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet. Gracias a nuestros servidores rápidos, even los archivos grandes se procesan rápidamente.'
         },
         {
             'question': '¿Cuáles son las ventajas del formato PNG sobre el formato JPG?',
@@ -787,7 +786,7 @@ def detect_language():
     """Detect user language from browser or session"""
     if 'language' in session:
         return session['language']
-    
+
     # Get browser language
     accept_language = request.headers.get('Accept-Language', 'en')
     if 'tr' in accept_language.lower():
@@ -818,7 +817,7 @@ def get_meta_description(lang=None, conversion_type='jpg_to_png'):
     """Get dynamic meta description based on language and conversion type"""
     if lang is None:
         lang = detect_language()
-    
+
     if conversion_type == 'png_to_jpg':
         if lang == 'en':
             return 'Convert your PNG files to JPG format quickly and securely. Completely free with optimized quality.'
@@ -868,7 +867,7 @@ def allowed_file(filename, conversion_type='jpg_to_png'):
         allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
     else:  # png_to_jpg
         allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
-    
+
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in allowed_exts
 
@@ -897,35 +896,11 @@ def get_translations():
         'language_names': LANGUAGE_NAMES
     })
 
-@app.route('/login', methods=['GET', 'POST'])
-def login():
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
-
-        user = check_user_credentials(username, password)
-        if user:
-            session['user_id'] = user['id']
-            session['username'] = user['username']
-            session['role'] = user['role']
-            flash('Başarıyla giriş yaptınız!', 'success')
-            return redirect(url_for('admin_panel'))
-        else:
-            flash('Kullanıcı adı veya şifre hatalı!', 'error')
-
-    return render_template('login.html', settings=load_settings())
-
-@app.route('/logout')
-def logout():
-    session.clear()
-    flash('Başarıyla çıkış yaptınız!', 'success')
-    return redirect(url_for('login'))
-
 @app.route('/')
 def index():
     config = load_config()
     settings = load_settings()
-    
+
     # Handle language selection
     lang = request.args.get('lang', detect_language())
     if lang in LANGUAGES:
@@ -952,17 +927,17 @@ def index():
 
     # Get language-specific meta description
     meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'jpg_to_png')
-    
+
     # Parse structured data from settings
     structured_data_software = ""
     structured_data_faq = ""
-    
+
     if settings.get('structured_data_software'):
         try:
             structured_data_software = json.loads(settings['structured_data_software'])
         except:
             structured_data_software = ""
-    
+
     if settings.get('structured_data_faq'):
         try:
             structured_data_faq = json.loads(settings['structured_data_faq'])
@@ -994,7 +969,7 @@ def upload_file():
     try:
         # Check if it's batch upload
         batch_mode = request.form.get('batch_mode') == 'true'
-        
+
         if batch_mode:
             return handle_batch_upload(config, settings, ip_address)
         else:
@@ -1082,97 +1057,97 @@ def handle_batch_upload(config, settings, ip_address):
     try:
         files = request.files.getlist('files')
         max_batch_files = settings.get('max_batch_files', 20)
-        
+
         if not files or len(files) == 0:
             flash('Lütfen en az bir dosya seçin', 'error')
             return redirect(url_for('index'))
-            
+
         if len(files) > max_batch_files:
             flash(f'Maksimum {max_batch_files} dosya yükleyebilirsiniz', 'error')
             return redirect(url_for('index'))
 
         converted_files = []
         total_size_mb = 0
-        
+
         # Create a unique batch folder
         batch_id = int(time.time())
         batch_folder = os.path.join(CONVERTED_FOLDER, f'batch_{batch_id}')
         os.makedirs(batch_folder, exist_ok=True)
-        
+
         for file in files:
             if file.filename == '':
                 continue
-                
+
             # Sanitize Turkish characters in filename
             sanitized_filename = sanitize_turkish_filename(file.filename)
-            
+
             if not allowed_file(sanitized_filename, 'jpg_to_png'):
                 flash(f'{sanitized_filename}: Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
                 continue
-                
+
             # Check file size
             size_ok, file_size, max_size = check_file_size(file.stream)
             if not size_ok:
                 flash(f'{sanitized_filename}: Dosya boyutu çok büyük (Max: {max_size} MB)', 'error')
                 continue
-                
+
             try:
                 # Open and convert the image
                 img = Image.open(file.stream)
-                
+
                 # Convert to RGB if necessary
                 if img.mode not in ('RGB', 'RGBA'):
                     img = img.convert('RGB')
-                
+
                 # Generate SEO-friendly output filename
                 original_name = secure_filename(sanitized_filename)
                 conversion_number = get_next_conversion_number()
                 output_filename = f"converted-{conversion_number}.png"
                 output_path = os.path.join(batch_folder, output_filename)
-                
+
                 # Save as PNG
                 img.save(output_path, 'PNG', optimize=True)
-                
+
                 # Calculate file size in MB
                 file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
                 total_size_mb += file_size_mb
-                
+
                 converted_files.append({
                     'original': original_name,
                     'converted': output_filename,
                     'size_mb': file_size_mb
                 })
-                
+
                 # Update statistics for each file
                 update_stats(original_name, output_filename, file_size_mb)
-                
+
             except Exception as e:
                 flash(f'{sanitized_filename}: Dönüştürme hatası - {str(e)}', 'error')
                 continue
-        
+
         if not converted_files:
             flash('Hiçbir dosya dönüştürülemedi', 'error')
             # Clean up empty batch folder
             if os.path.exists(batch_folder):
                 shutil.rmtree(batch_folder)
             return redirect(url_for('index'))
-        
+
         # Create ZIP file
         zip_filename = f'converted_images_{batch_id}.zip'
         zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
-        
+
         with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
             for converted_file in converted_files:
                 file_path = os.path.join(batch_folder, converted_file['converted'])
                 zipf.write(file_path, converted_file['converted'])
-        
+
         # Clean up individual files
         shutil.rmtree(batch_folder)
-        
+
         lang = session.get('language', 'en')
         success_message = f'🎉 {len(converted_files)} dosya başarıyla PNG formatına dönüştürüldü! ZIP dosyasını indirebilirsiniz.'
         flash(success_message, 'success')
-        
+
         return render_template('index.html', 
                              converted_zip=zip_filename,
                              batch_info={
@@ -1187,7 +1162,7 @@ def handle_batch_upload(config, settings, ip_address):
                              language_names=LANGUAGE_NAMES,
                              all_languages=LANGUAGES,
                              faq_data=FAQ_DATA)
-                             
+
     except Exception as e:
         error_msg = f'Toplu dönüştürme sırasında hata oluştu: {str(e)}'
         log_error('batch_conversion_error', str(e), None, ip_address)
@@ -1198,7 +1173,7 @@ def handle_batch_upload(config, settings, ip_address):
 def png_to_jpg_page():
     config = load_config()
     settings = load_settings()
-    
+
     # Handle language selection
     lang = request.args.get('lang', detect_language())
     if lang in LANGUAGES:
@@ -1351,27 +1326,27 @@ def sitemap():
     """Generate dynamic sitemap.xml"""
     # Get the base URL
     base_url = request.url_root
-    
+
     # Define all routes with their priorities and change frequencies
     routes = [
         {'url': '', 'priority': '1.0', 'changefreq': 'daily'},  # Homepage
         {'url': 'png-to-jpg', 'priority': '0.8', 'changefreq': 'weekly'},  # PNG to JPG
     ]
-    
+
     # Add language variants
     languages = list(LANGUAGES.keys())
-    
+
     sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">'''
-    
+
     for route in routes:
         for lang in languages:
             if route['url']:
                 url = urljoin(base_url, f"{route['url']}?lang={lang}")
             else:
                 url = f"{base_url}?lang={lang}"
-            
+
             sitemap_xml += f'''
     <url>
         <loc>{url}</loc>
@@ -1379,10 +1354,10 @@ def sitemap():
         <changefreq>{route['changefreq']}</changefreq>
         <priority>{route['priority']}</priority>
     </url>'''
-    
+
     sitemap_xml += '''
 </urlset>'''
-    
+
     return Response(sitemap_xml, mimetype='application/xml')
 
 @app.route('/robots.txt')
@@ -1390,7 +1365,7 @@ def robots():
     """Generate dynamic robots.txt"""
     base_url = request.url_root
     sitemap_url = urljoin(base_url, 'sitemap.xml')
-    
+
     robots_txt = f'''User-agent: *
 Allow: /
 Allow: /png-to-jpg
@@ -1402,7 +1377,7 @@ Disallow: /uploads/
 Disallow: /converted/
 
 Sitemap: {sitemap_url}'''
-    
+
     return Response(robots_txt, mimetype='text/plain')
 
 @app.route('/feedback', methods=['POST'])
@@ -1413,19 +1388,19 @@ def submit_feedback():
         email = request.form.get('email', '').strip()
         message = request.form.get('message', '').strip()
         language = request.form.get('language', 'en')
-        
+
         if not name or not email or not message:
             flash('Tüm alanları doldurun' if language == 'tr' else 'Please fill all fields', 'error')
-            return redirect(url_for('index', lang=language))
-        
+            return redirect(url_for('index', lang=language, FAQ_DATA=FAQ_DATA))
+
         # Save feedback to file
         feedback_file = os.path.join(DATA_FOLDER, 'feedback.json')
         feedback_data = []
-        
+
         if os.path.exists(feedback_file):
             with open(feedback_file, 'r', encoding='utf-8') as f:
                 feedback_data = json.load(f)
-        
+
         feedback_entry = {
             'timestamp': datetime.now().isoformat(),
             'name': name,
@@ -1434,24 +1409,24 @@ def submit_feedback():
             'language': language,
             'ip_address': request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
         }
-        
+
         feedback_data.append(feedback_entry)
-        
+
         # Keep only last 100 feedback entries
         if len(feedback_data) > 100:
             feedback_data = feedback_data[-100:]
-        
+
         with open(feedback_file, 'w', encoding='utf-8') as f:
             json.dump(feedback_data, f, ensure_ascii=False, indent=2)
-        
+
         success_message = 'Geri bildiriminiz başarıyla gönderildi!' if language == 'tr' else 'Your feedback has been sent successfully!'
         flash(success_message, 'success')
-        
+
     except Exception as e:
         error_message = 'Geri bildirim gönderilirken hata oluştu' if language == 'tr' else 'Error sending feedback'
         flash(error_message, 'error')
-    
-    return redirect(url_for('index', lang=language))
+
+    return redirect(url_for('index', lang=language, FAQ_DATA=FAQ_DATA))
 
 @app.route('/download/<filename>')
 def download_file(filename):
@@ -1537,7 +1512,7 @@ def save_admin_config():
 def save_admin_settings():
     try:
         settings = load_settings()
-        
+
         # Basic settings
         settings.update({
             'theme': request.form.get('theme', 'dark'),
@@ -1560,7 +1535,7 @@ def save_admin_settings():
 def save_seo_settings():
     try:
         settings = load_settings()
-        
+
         # SEO settings
         settings.update({
             'google_analytics_id': request.form.get('google_analytics_id', ''),
@@ -1578,7 +1553,7 @@ def save_seo_settings():
             desc_key = f'meta_description_{lang}'
             if request.form.get(desc_key):
                 language_meta_descriptions[lang] = request.form.get(desc_key)
-        
+
         if language_meta_descriptions:
             settings['language_meta_descriptions'] = language_meta_descriptions
 

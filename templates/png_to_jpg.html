@@ -600,6 +600,7 @@
         // Store all translations for client-side use
         const translations = {{ all_languages|tojson }};
         const languageNames = {{ language_names|tojson }};
+        const faqData = {{ (FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
 
         // Translation function

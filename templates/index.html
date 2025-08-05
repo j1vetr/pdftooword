@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="{{ lang }}" class="scroll-smooth">
 <head>
@@ -9,32 +8,32 @@
     <meta name="keywords" content="jpg png converter, jpeg png converter, online image converter, free format converter, image conversion tool">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ request.url }}">
-    
+
     <!-- Hreflang Tags -->
     {% if hreflang_tags %}
     {% for hreflang in hreflang_tags %}
     <link rel="alternate" hreflang="{{ hreflang.lang }}" href="{{ hreflang.url }}">
     {% endfor %}
     {% endif %}
-    
+
     <!-- Preload Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-    
+
     <!-- Open Graph -->
     <meta property="og:title" content="{{ texts.title }}">
     <meta property="og:description" content="{{ meta_description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
     <meta property="og:image" content="{{ request.url_root }}static/og-image.jpg">
-    
+
     <!-- Twitter Card -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ texts.title }}">
     <meta name="twitter:description" content="{{ meta_description }}">
     <meta name="twitter:image" content="{{ request.url_root }}static/twitter-image.jpg">
-    
+
     <!-- Google Analytics 4 -->
     {% if settings.google_analytics_id %}
     <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.google_analytics_id }}"></script>
@@ -45,12 +44,12 @@
       gtag('config', '{{ settings.google_analytics_id }}');
     </script>
     {% endif %}
-    
+
     <!-- Google Search Console -->
     {% if settings.google_search_console_id %}
     <meta name="google-site-verification" content="{{ settings.google_search_console_id }}">
     {% endif %}
-    
+
     <!-- Custom Structured Data for Software Application -->
     {% if structured_data_software %}
     <script type="application/ld+json">
@@ -76,7 +75,7 @@
     }
     </script>
     {% endif %}
-    
+
     <!-- Custom Structured Data for FAQ -->
     {% if structured_data_faq %}
     <script type="application/ld+json">
@@ -102,7 +101,7 @@
     }
     </script>
     {% endif %}
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -112,7 +111,7 @@
             overflow-x: hidden;
             position: relative;
         }
-        
+
         /* Animated Background */
         .animated-bg {
             position: fixed;
@@ -127,13 +126,13 @@
                 radial-gradient(circle at 50% 50%, #0d1421 0%, #000000 100%);
             animation: backgroundShift 20s ease-in-out infinite;
         }
-        
+
         @keyframes backgroundShift {
             0%, 100% { transform: translate(0, 0) scale(1); }
             33% { transform: translate(-10px, -15px) scale(1.02); }
             66% { transform: translate(15px, -10px) scale(0.98); }
         }
-        
+
         /* Geometric Pattern Overlay */
         .geometric-overlay {
             position: fixed;
@@ -150,7 +149,7 @@
             background-size: 30px 30px, 30px 30px, 60px 60px, 60px 60px;
             animation: geometricFloat 15s linear infinite;
         }
-        
+
         @keyframes geometricFloat {
             0% { transform: translateX(0) translateY(0); }
             25% { transform: translateX(-5px) translateY(-10px); }
@@ -158,11 +157,11 @@
             75% { transform: translateX(-3px) translateY(-15px); }
             100% { transform: translateX(0) translateY(0); }
         }
-        
+
         .orbitron {
             font-family: 'Orbitron', monospace;
         }
-        
+
         /* Glassmorphism Effects */
         .glass-card {
             background: rgba(10, 10, 25, 0.9);
@@ -172,73 +171,73 @@
                 0 4px 20px rgba(0, 0, 0, 0.6),
                 inset 0 1px 0 rgba(255, 255, 255, 0.08);
         }
-        
+
         .glass-nav {
             background: rgba(0, 0, 0, 0.95);
             backdrop-filter: blur(30px);
             border-bottom: 1px solid rgba(0, 255, 255, 0.2);
         }
-        
+
         /* Compact Layout Styles */
         .compact-container {
             max-width: 900px;
             padding: 1rem;
         }
-        
+
         .compact-header {
             margin-bottom: 2rem;
         }
-        
+
         .compact-section {
             margin-bottom: 2rem;
         }
-        
+
         .compact-form {
             padding: 1.5rem;
         }
-        
+
         .compact-input {
             padding: 0.75rem 1rem;
             font-size: 0.9rem;
         }
-        
+
         .compact-button {
             padding: 0.875rem 1.5rem;
             font-size: 1rem;
         }
-        
+
         .compact-text {
             font-size: 0.9rem;
             line-height: 1.5;
         }
-        
+
         /* Neon Glow Effects */
         .neon-blue {
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
             border: 1px solid rgba(0, 255, 255, 0.5);
         }
-        
+
         .neon-green {
             box-shadow: 0 0 20px rgba(0, 255, 128, 0.3);
             border: 1px solid rgba(0, 255, 128, 0.5);
         }
-        
+
         .neon-purple {
             box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
             border: 1px solid rgba(147, 51, 234, 0.6);
         }
-        
+
         /* Hover Effects */
         .hover-glow:hover {
             transform: translateY(-2px);
             box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
             border-color: rgba(0, 255, 255, 0.8);
         }
-        
+
         .hover-lift:hover {
             transform: translateY(-4px);
         }
-        
+
         /* Button Styles */
         .btn-primary {
             background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
@@ -247,13 +246,13 @@
             transition: all 0.3s ease;
             border-radius: 0.75rem;
         }
-        
+
         .btn-primary:hover {
             background: linear-gradient(135deg, #00cccc 0%, #0066cc 100%);
             transform: translateY(-1px);
             box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
         }
-        
+
         .btn-secondary {
             background: rgba(10, 10, 25, 0.9);
             border: 1px solid rgba(0, 255, 255, 0.4);
@@ -261,12 +260,12 @@
             transition: all 0.3s ease;
             border-radius: 0.75rem;
         }
-        
+
         .btn-secondary:hover {
             background: rgba(0, 255, 255, 0.15);
             border-color: rgba(0, 255, 255, 0.7);
         }
-        
+
         /* Dropdown Styles */
         .dropdown {
             position: relative;
@@ -317,7 +316,7 @@
             margin-right: 12px;
             font-size: 16px;
         }
-        
+
         /* Drag and Drop Styles */
         .drag-zone {
             border: 2px dashed rgba(0, 255, 255, 0.4);
@@ -326,28 +325,28 @@
             padding: 2rem !important;
             border-radius: 1rem;
         }
-        
+
         .drag-zone:hover,
         .drag-over {
             border-color: #00ffff;
             background: rgba(0, 255, 255, 0.08);
             box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
         }
-        
+
         /* Animation Classes */
         .animate-fadeIn {
             animation: fadeIn 0.8s ease-out;
         }
-        
+
         .animate-slideUp {
             animation: slideUp 0.6s ease-out;
         }
-        
+
         @keyframes fadeIn {
             from { opacity: 0; }
             to { opacity: 1; }
         }
-        
+
         @keyframes slideUp {
             from {
                 opacity: 0;
@@ -358,7 +357,7 @@
                 transform: translateY(0);
             }
         }
-        
+
         /* Mode Toggle */
         .mode-toggle {
             background: rgba(15, 15, 35, 0.8);
@@ -366,7 +365,7 @@
             border-radius: 16px;
             padding: 4px;
         }
-        
+
         .mode-btn {
             padding: 12px 24px;
             border-radius: 12px;
@@ -374,13 +373,13 @@
             transition: all 0.3s ease;
             color: rgba(255, 255, 255, 0.7);
         }
-        
+
         .mode-btn.active {
             background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
             color: #000;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
         }
-        
+
         /* RTL support for Arabic */
         [dir="rtl"] {
             text-align: right;
@@ -390,21 +389,21 @@
             left: 0;
             right: auto;
         }
-        
+
         /* Scrollbar Styling */
         ::-webkit-scrollbar {
             width: 8px;
         }
-        
+
         ::-webkit-scrollbar-track {
             background: rgba(15, 15, 35, 0.5);
         }
-        
+
         ::-webkit-scrollbar-thumb {
             background: rgba(0, 255, 255, 0.3);
             border-radius: 4px;
         }
-        
+
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(0, 255, 255, 0.5);
         }
@@ -534,7 +533,7 @@
 
                     <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
                         <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
-                        
+
                         <div class="space-y-6">
                             <div class="text-center">
                                 <div class="relative group">
@@ -548,7 +547,7 @@
                                         class="hidden"
                                         onchange="handleFileSelect(this)"
                                     >
-                                    
+
                                     <!-- Multiple Files Input -->
                                     <input 
                                         type="file" 
@@ -559,7 +558,7 @@
                                         class="hidden"
                                         onchange="handleBatchFileSelect(this)"
                                     >
-                                    
+
                                     <label 
                                         for="fileInput" 
                                         class="cursor-pointer block w-full drag-zone transition-all duration-300"
@@ -579,7 +578,7 @@
                                         </div>
                                     </label>
                                 </div>
-                                
+
                                 <div id="fileInfo" class="mt-4 hidden">
                                     <div class="glass-card rounded-xl p-3">
                                         <p class="text-gray-300 compact-text">
@@ -588,7 +587,7 @@
                                         </p>
                                     </div>
                                 </div>
-                                
+
                                 <div id="batchFileInfo" class="mt-4 hidden">
                                     <div class="glass-card rounded-xl p-3">
                                         <p class="text-gray-300 mb-2 compact-text">
@@ -623,7 +622,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                         </div>
-                        
+
                         <div>
                             <h3 class="text-2xl font-bold text-white mb-3 orbitron">Dönüştürme Tamamlandı! 🎉</h3>
                             <p class="text-gray-300 compact-text">
@@ -641,7 +640,7 @@
                                 </svg>
                                 <span data-translate="download_button">{{ texts.download_button }}</span>
                             </a>
-                            
+
                             <a 
                                 href="/" 
                                 class="inline-flex items-center justify-center btn-secondary compact-button rounded-xl font-medium"
@@ -661,7 +660,7 @@
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                         </div>
-                        
+
                         <div>
                             <h3 class="text-3xl font-bold text-white mb-4 orbitron">Toplu Dönüştürme Tamamlandı! 🎉</h3>
                             <p class="text-gray-300 text-lg">
@@ -680,7 +679,7 @@
                                 </svg>
                                 ZIP Dosyasını İndir
                             </a>
-                            
+
                             <a 
                                 href="/" 
                                 class="inline-flex items-center justify-center btn-secondary py-4 px-8 rounded-2xl text-lg font-medium"
@@ -715,13 +714,13 @@
                     <h3 class="text-lg font-bold text-white mb-3 orbitron" data-translate="feature1_title">{{ texts.feature1_title.split(' ', 1)[1] }}</h3>
                     <p class="text-gray-400 compact-text" data-translate="feature1_desc">{{ texts.feature1_desc }}</p>
                 </div>
-                
+
                 <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-green-400" style="animation-delay: 0.1s;">
                     <div class="text-4xl mb-4">🔒</div>
                     <h3 class="text-lg font-bold text-white mb-3 orbitron" data-translate="feature2_title">{{ texts.feature2_title.split(' ', 1)[1] }}</h3>
                     <p class="text-gray-400 compact-text" data-translate="feature2_desc">{{ texts.feature2_desc }}</p>
                 </div>
-                
+
                 <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-purple-400" style="animation-delay: 0.2s;">
                     <div class="text-4xl mb-4">💎</div>
                     <h3 class="text-lg font-bold text-white mb-3 orbitron" data-translate="feature3_title">{{ texts.feature3_title.split(' ', 1)[1] }}</h3>
@@ -809,10 +808,10 @@
                         ) }}
                     </p>
                 </div>
-                
+
                 <form action="/feedback" method="post" class="space-y-5">
                     <input type="hidden" name="language" value="{{ lang }}">
-                    
+
                     <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
                         <div>
                             <label class="block text-white font-medium mb-2 compact-text" id="name-label">
@@ -846,7 +845,7 @@
                                 ) }}"
                             >
                         </div>
-                        
+
                         <div>
                             <label class="block text-white font-medium mb-2 compact-text" id="email-label">
                                 {{ texts.email_label if texts.email_label else (
@@ -880,7 +879,7 @@
                             >
                         </div>
                     </div>
-                    
+
                     <div>
                         <label class="block text-white font-medium mb-2 compact-text" id="message-label">
                             {{ texts.message_label if texts.message_label else (
@@ -913,7 +912,7 @@
                             ) }}"
                         ></textarea>
                     </div>
-                    
+
                     <button 
                         type="submit" 
                         class="w-full btn-primary compact-button rounded-xl font-semibold"
@@ -955,7 +954,7 @@
                         'جميع الحقوق محفوظة.' if lang == 'ar' else
                         'Все права защищены.' if lang == 'ru' else
                         '版权所有。' if lang == 'zh' else
-                        'सभी अधिकार सुरक्षित।'
+                        ' सभी अधिकार सुरक्षित।'
                     ) }} | 
                     <a href="mailto:info@dijita.com" class="text-cyan-400 hover:text-cyan-300 transition-colors">
                         {{ texts.powered_by if texts.powered_by else (
@@ -977,10 +976,10 @@
 
     <!-- Translations Data -->
     <script>
-        // Store all translations for client-side use
+        // Store all translations and FAQ data for client-side use
         const translations = {{ all_languages|tojson }};
         const languageNames = {{ language_names|tojson }};
-        const faqData = {{ FAQ_DATA|tojson }};
+        const faqData = {{ (FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
 
         // Translation function
@@ -993,26 +992,26 @@
         // Change language function
         function changeLanguage(lang, event = null) {
             currentLanguage = lang;
-            
+
             // Update page direction for RTL languages
             document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
             document.documentElement.lang = lang;
-            
+
             // Update current language display
             const flags = {
                 'en': '🇺🇸', 'tr': '🇹🇷', 'es': '🇪🇸', 'de': '🇩🇪', 
                 'fr': '🇫🇷', 'ar': '🇸🇦', 'ru': '🇷🇺', 'zh': '🇨🇳', 'hi': '🇮🇳'
             };
-            
+
             document.querySelector('#current-language').textContent = languageNames[lang];
             document.querySelector('.flag-emoji').textContent = flags[lang];
-            
+
             // Update all translatable elements
             document.querySelectorAll('[data-translate]').forEach(element => {
                 const key = element.getAttribute('data-translate');
                 translateElement(element, key, lang);
             });
-            
+
             // Update specific elements that don't use data-translate
             if (document.getElementById('main-heading')) {
                 document.getElementById('main-heading').textContent = translations[lang]['main_heading'];
@@ -1020,7 +1019,7 @@
             if (document.getElementById('subtitle')) {
                 document.getElementById('subtitle').textContent = translations[lang]['subtitle'];
             }
-            
+
             // Update FAQ subtitle
             const faqSubtitle = document.getElementById('faq-subtitle');
             if (faqSubtitle) {
@@ -1037,25 +1036,25 @@
                 };
                 faqSubtitle.textContent = faqSubtitles[lang];
             }
-            
+
             // Update FAQ content
             updateFAQContent(lang);
-            
+
             // Update meta description
             const metaDescription = document.querySelector('meta[name="description"]');
             if (metaDescription) {
                 metaDescription.setAttribute('content', translations[lang]['description']);
             }
-            
+
             // Update document title
             document.title = translations[lang]['title'];
-            
+
             // Update form placeholders and dynamic content
             updateDynamicContent(lang);
-            
+
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
-            
+
             // Prevent default link behavior if event is provided
             if (event) {
                 event.preventDefault();
@@ -1072,7 +1071,7 @@
                         element.textContent = faqData[lang][index].question;
                     }
                 });
-                
+
                 // Update answers
                 document.querySelectorAll('.faq-answer').forEach((element, index) => {
                     if (faqData[lang][index]) {
@@ -1086,7 +1085,7 @@
         function updateDynamicContent(lang) {
             const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
             const maxSize = {{ config.max_upload_size_mb }};
-            
+
             // Update limit text
             const limitText = document.getElementById('limitText');
             if (limitText) {
@@ -1096,13 +1095,13 @@
                     limitText.innerHTML = translations[lang]['max_size'] + ' ' + maxSize + ' MB';
                 }
             }
-            
+
             // Update drop zone text
             const dropZoneText = document.getElementById('dropZoneText');
             if (dropZoneText) {
                 dropZoneText.textContent = isBatchMode ? translations[lang]['drag_drop_batch'] : translations[lang]['drag_drop'];
             }
-            
+
             // Update submit button text
             const submitBtnText = document.getElementById('submitBtnText');
             if (submitBtnText) {
@@ -1189,7 +1188,7 @@
         function toggleFAQ(index) {
             const answer = document.getElementById(`faq-answer-${index}`);
             const icon = document.getElementById(`faq-icon-${index}`);
-            
+
             if (answer.classList.contains('hidden')) {
                 answer.classList.remove('hidden');
                 icon.style.transform = 'rotate(180deg)';
@@ -1211,32 +1210,32 @@
             const batchModeInput = document.getElementById('batchModeInput');
             const fileInput = document.getElementById('fileInput');
             const filesInput = document.getElementById('filesInput');
-            
+
             if (batchMode) {
                 // Switch to batch mode
                 singleBtn.classList.remove('active');
                 batchBtn.classList.add('active');
-                
+
                 dropZone.setAttribute('for', 'filesInput');
                 batchModeInput.value = 'true';
-                
+
                 fileInput.removeAttribute('required');
                 filesInput.setAttribute('required', 'required');
             } else {
                 // Switch to single mode
                 batchBtn.classList.remove('active');
                 singleBtn.classList.add('active');
-                
+
                 dropZone.setAttribute('for', 'fileInput');
                 batchModeInput.value = 'false';
-                
+
                 filesInput.removeAttribute('required');
                 fileInput.setAttribute('required', 'required');
             }
-            
+
             // Update dynamic content
             updateDynamicContent(currentLanguage);
-            
+
             // Clear file selections
             fileInput.value = '';
             filesInput.value = '';
@@ -1248,7 +1247,7 @@
             const batchFileInfo = document.getElementById('batchFileInfo');
             const batchFileCount = document.getElementById('batchFileCount');
             const batchFileList = document.getElementById('batchFileList');
-            
+
             if (input.files && input.files.length > 0) {
                 if (input.files.length > maxBatchFiles) {
                     alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
@@ -1256,17 +1255,17 @@
                     batchFileInfo.classList.add('hidden');
                     return;
                 }
-                
+
                 batchFileCount.textContent = input.files.length;
                 batchFileList.innerHTML = '';
-                
+
                 for (let i = 0; i < input.files.length; i++) {
                     const fileDiv = document.createElement('div');
                     fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
                     fileDiv.textContent = `${i + 1}. ${input.files[i].name}`;
                     batchFileList.appendChild(fileDiv);
                 }
-                
+
                 batchFileInfo.classList.remove('hidden');
             } else {
                 batchFileInfo.classList.add('hidden');
@@ -1277,7 +1276,7 @@
         document.getElementById('uploadForm').addEventListener('submit', function(e) {
             const submitButton = this.querySelector('button[type="submit"]');
             const loadingText = isBatchMode ? 'Dosyalar dönüştürülüyor...' : 'Dönüştürülüyor...';
-            
+
             submitButton.innerHTML = `
                 <span class="flex items-center justify-center">
                     <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
