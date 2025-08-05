@@ -1163,6 +1163,19 @@ def clear_stats():
 
     return redirect(url_for('admin_panel'))
 
+# Error handlers
+@app.errorhandler(404)
+def not_found_error(error):
+    lang = session.get('language', 'tr')
+    settings = load_settings()
+    return render_template('404.html', lang=lang, settings=settings), 404
+
+@app.errorhandler(500)
+def internal_error(error):
+    lang = session.get('language', 'tr')
+    settings = load_settings()
+    return render_template('500.html', lang=lang, settings=settings), 500
+
 if __name__ == '__main__':
     # Initialize config and stats files if they don't exist
     if not os.path.exists(CONFIG_FILE):
