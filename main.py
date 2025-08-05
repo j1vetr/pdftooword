@@ -1239,7 +1239,8 @@ def png_to_jpg_page():
                          texts=png_to_jpg_texts,
                          language_names=LANGUAGE_NAMES,
                          all_languages=LANGUAGES,
-                         meta_description=get_meta_description(lang, 'png_to_jpg'))
+                         meta_description=get_meta_description(lang, 'png_to_jpg'),
+                         FAQ_DATA=FAQ_DATA)
 
 @app.route('/upload-png-to-jpg', methods=['POST'])
 def upload_png_to_jpg():
@@ -1336,7 +1337,8 @@ def upload_png_to_jpg():
                              texts=png_to_jpg_texts,
                              language_names=LANGUAGE_NAMES,
                              all_languages=LANGUAGES,
-                             meta_description=get_meta_description(lang, 'png_to_jpg'))
+                             meta_description=get_meta_description(lang, 'png_to_jpg'),
+                             FAQ_DATA=FAQ_DATA)
 
     except Exception as e:
         error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
