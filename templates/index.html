@@ -982,10 +982,30 @@
         const faqData = {{ (FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
 
-        // Translation function
+        // Safe translation function with fallbacks
         function translateElement(element, key, lang) {
+            if (!element) return;
+            
+            let text = '';
             if (translations[lang] && translations[lang][key]) {
-                element.textContent = translations[lang][key];
+                text = translations[lang][key];
+            } else if (translations['en'] && translations['en'][key]) {
+                text = translations['en'][key]; // Fallback to English
+            } else {
+                text = key; // Fallback to key itself
+            }
+            
+            element.textContent = text;
+        }
+
+        // Safe get translation function
+        function getTranslation(key, lang = currentLanguage) {
+            if (translations[lang] && translations[lang][key]) {
+                return translations[lang][key];
+            } else if (translations['en'] && translations['en'][key]) {
+                return translations['en'][key]; // Fallback to English
+            } else {
+                return key; // Fallback to key itself
             }
         }
 
@@ -1090,38 +1110,38 @@
             const limitText = document.getElementById('limitText');
             if (limitText) {
                 if (isBatchMode) {
-                    limitText.innerHTML = translations[lang]['max_files'] + ' ' + maxBatchFiles + ' • ' + translations[lang]['max_size'] + ' ' + maxSize + ' MB (' + translations[lang]['per_file'] + ')';
+                    limitText.innerHTML = getTranslation('max_files', lang) + ' ' + maxBatchFiles + ' • ' + getTranslation('max_size', lang) + ' ' + maxSize + ' MB (' + getTranslation('per_file', lang) + ')';
                 } else {
-                    limitText.innerHTML = translations[lang]['max_size'] + ' ' + maxSize + ' MB';
+                    limitText.innerHTML = getTranslation('max_size', lang) + ' ' + maxSize + ' MB';
                 }
             }
 
             // Update drop zone text
             const dropZoneText = document.getElementById('dropZoneText');
             if (dropZoneText) {
-                dropZoneText.textContent = isBatchMode ? translations[lang]['drag_drop_batch'] : translations[lang]['drag_drop'];
+                dropZoneText.textContent = isBatchMode ? getTranslation('drag_drop_batch', lang) : getTranslation('drag_drop', lang);
             }
 
             // Update submit button text
             const submitBtnText = document.getElementById('submitBtnText');
             if (submitBtnText) {
-                submitBtnText.textContent = isBatchMode ? translations[lang]['batch_upload_button'] : translations[lang]['upload_button'];
+                submitBtnText.textContent = isBatchMode ? getTranslation('batch_upload_button', lang) : getTranslation('upload_button', lang);
             }
 
             // Update file selection labels
             const selectedFileLabel = document.getElementById('selected-file-label');
             if (selectedFileLabel) {
-                selectedFileLabel.textContent = translations[lang]['selected_file'];
+                selectedFileLabel.textContent = getTranslation('selected_file', lang);
             }
 
             const selectedFilesLabel = document.getElementById('selected-files-label');
             if (selectedFilesLabel) {
-                selectedFilesLabel.textContent = translations[lang]['selected_files'];
+                selectedFilesLabel.textContent = getTranslation('selected_files', lang);
             }
 
             const filesLabel = document.getElementById('files-label');
             if (filesLabel) {
-                filesLabel.textContent = translations[lang]['files'];
+                filesLabel.textContent = getTranslation('files', lang);
             }
         }
 
@@ -1289,28 +1309,39 @@
         }
 
         // Form validation and loading state
-        document.getElementById('uploadForm').addEventListener('submit', function(e) {
-            const submitButton = this.querySelector('button[type="submit"]');
-            const loadingText = isBatchMode ? translations[currentLanguage]['converting_files'] : translations[currentLanguage]['converting'];
+        const uploadForm = document.getElementById('uploadForm');
+        if (uploadForm) {
+            uploadForm.addEventListener('submit', function(e) {
+                const submitButton = this.querySelector('button[type="submit"]');
+                if (submitButton) {
+                    const loadingText = isBatchMode ? 
+                        (translations[currentLanguage] && translations[currentLanguage]['converting_files'] ? translations[currentLanguage]['converting_files'] : 'Converting files...') : 
+                        (translations[currentLanguage] && translations[currentLanguage]['converting'] ? translations[currentLanguage]['converting'] : 'Converting...');
 
-            submitButton.innerHTML = `
-                <span class="flex items-center justify-center">
-                    <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                    </svg>
-                    ${loadingText}
-                </span>
-            `;
-            submitButton.disabled = true;
-        });
+                    submitButton.innerHTML = `
+                        <span class="flex items-center justify-center">
+                            <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 818-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                            </svg>
+                            ${loadingText}
+                        </span>
+                    `;
+                    submitButton.disabled = true;
+                }
+            });
+        }
 
         // Language switch
         document.querySelectorAll('.dropdown-content a').forEach(link => {
             link.addEventListener('click', function(e) {
-                e.preventDefault();
+                if (e && e.preventDefault) {
+                    e.preventDefault();
+                }
                 const lang = this.href.split('lang=')[1];
-                changeLanguage(lang, e);
+                if (lang) {
+                    changeLanguage(lang, e);
+                }
             });
         });
     </script>
