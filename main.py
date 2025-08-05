@@ -1,5 +1,9 @@
 
 from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify, session
+from flask_wtf import FlaskForm, CSRFProtect
+from flask_wtf.file import FileField, FileRequired, FileAllowed
+from wtforms import StringField, TextAreaField, IntegerField, SelectField, PasswordField, HiddenField
+from wtforms.validators import DataRequired, Length, NumberRange
 from PIL import Image
 import os
 import io
@@ -8,6 +12,8 @@ import csv
 import re
 import requests
 import shutil
+import bcrypt
+import magic
 from datetime import datetime, timedelta
 from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -17,6 +23,11 @@ import time
 import hashlib
 import zipfile
 from urllib.parse import urljoin
+
+# Initialize Flask app with CSRF protection
+app = Flask(__name__)
+app.secret_key = os.environ.get('FLASK_SECRET_KEY', 'dijita-gorsel-donusturucu-2025-secret-key-ultra-secure')
+csrf = CSRFProtect(app)
 
 # Extended Multilingual content with 9 languages
 LANGUAGES = {
@@ -48,7 +59,7 @@ LANGUAGES = {
         'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
         'description': 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
         'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
-        'subtitle': 'JPG ve JPEG dosyalarınızı PNG formatına dönüştürün',
+        'subtitle': 'JPG ve JPEG dosylarınızı PNG formatına dönüştürün',
         'upload_button': 'Dosya Seç ve Dönüştür',
         'batch_upload_button': 'Toplu Dönüştürme',
         'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
@@ -452,9 +463,6 @@ FAQ_DATA = {
     ]
 }
 
-app = Flask(__name__)
-app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
-
 # Paths
 DATA_FOLDER = 'data'
 UPLOAD_FOLDER = 'uploads'
@@ -465,6 +473,8 @@ ERROR_LOG_FILE = os.path.join(DATA_FOLDER, 'error_log.json')
 VISITOR_LOG_FILE = os.path.join(DATA_FOLDER, 'visitor_log.json')
 USERS_FILE = os.path.join(DATA_FOLDER, 'users.json')
 SETTINGS_FILE = os.path.join(DATA_FOLDER, 'settings.json')
+LOGIN_ATTEMPTS_FILE = os.path.join(DATA_FOLDER, 'login_attempts.json')
+ADMIN_LOGS_FILE = os.path.join(DATA_FOLDER, 'admin_logs.json')
 
 # Create directories
 for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
@@ -472,6 +482,7 @@ for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
 
 ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
 ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
+ALLOWED_MIME_TYPES = {'image/jpeg', 'image/jpg', 'image/png'}
 
 # Default configuration
 DEFAULT_CONFIG = {
@@ -489,13 +500,13 @@ DEFAULT_STATS = {
     "last_updated": datetime.now().isoformat()
 }
 
-# Default users
+# Default users with bcrypt hashed password
 DEFAULT_USERS = {
     "users": [
         {
             "id": 1,
             "username": "Dijita",
-            "password": "Dijita1234@@",
+            "password": bcrypt.hashpw("Dijita1234@@".encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
             "role": "admin",
             "created_at": datetime.now().isoformat(),
             "last_login": None
@@ -531,9 +542,43 @@ DEFAULT_SETTINGS = {
     "preload_css": ""
 }
 
-def hash_password(password):
-    """Hash password with SHA256"""
-    return hashlib.sha256(password.encode()).hexdigest()
+# WTForms for secure form handling
+class LoginForm(FlaskForm):
+    username = StringField('Username', validators=[DataRequired(), Length(min=3, max=50)])
+    password = PasswordField('Password', validators=[DataRequired(), Length(min=6, max=100)])
+
+class AdminConfigForm(FlaskForm):
+    max_upload_size_mb = IntegerField('Max Upload Size (MB)', validators=[DataRequired(), NumberRange(min=1, max=100)])
+    delete_after_hours = IntegerField('Delete After Hours', validators=[DataRequired(), NumberRange(min=1, max=720)])
+    ads_code = TextAreaField('AdSense Code')
+    success_message = TextAreaField('Success Message', validators=[DataRequired()])
+
+class AdminSettingsForm(FlaskForm):
+    theme = SelectField('Theme', choices=[('dark', 'Dark'), ('light', 'Light'), ('blue', 'Blue')])
+    ad_placement = SelectField('Ad Placement', choices=[('top', 'Top'), ('after_conversion', 'After Conversion'), ('footer', 'Footer')])
+    custom_ad_code = TextAreaField('Custom Ad Code')
+    max_batch_files = IntegerField('Max Batch Files', validators=[DataRequired(), NumberRange(min=1, max=100)])
+    seo_title = StringField('SEO Title', validators=[DataRequired(), Length(max=200)])
+    seo_description = TextAreaField('SEO Description', validators=[DataRequired(), Length(max=500)])
+
+class SEOSettingsForm(FlaskForm):
+    google_analytics_id = StringField('Google Analytics ID')
+    google_search_console_id = StringField('Google Search Console ID')
+    enable_hreflang = SelectField('Enable Hreflang', choices=[('true', 'Yes'), ('false', 'No')])
+    structured_data_software = TextAreaField('Software JSON-LD')
+    structured_data_faq = TextAreaField('FAQ JSON-LD')
+    preload_fonts = StringField('Preload Fonts URL')
+    preload_css = StringField('Preload CSS URL')
+
+class AddUserForm(FlaskForm):
+    username = StringField('Username', validators=[DataRequired(), Length(min=3, max=50)])
+    password = PasswordField('Password', validators=[DataRequired(), Length(min=6, max=100)])
+    role = SelectField('Role', choices=[('admin', 'Admin')])
+
+class ChangePasswordForm(FlaskForm):
+    current_password = PasswordField('Current Password', validators=[DataRequired()])
+    new_password = PasswordField('New Password', validators=[DataRequired(), Length(min=6, max=100)])
+    confirm_password = PasswordField('Confirm Password', validators=[DataRequired()])
 
 def load_users():
     """Load users from JSON file"""
@@ -548,6 +593,126 @@ def save_users(users_data):
     with open(USERS_FILE, 'w', encoding='utf-8') as f:
         json.dump(users_data, f, ensure_ascii=False, indent=2)
 
+def load_login_attempts():
+    """Load login attempts tracking"""
+    try:
+        with open(LOGIN_ATTEMPTS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return {}
+
+def save_login_attempts(attempts_data):
+    """Save login attempts tracking"""
+    with open(LOGIN_ATTEMPTS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(attempts_data, f, ensure_ascii=False, indent=2)
+
+def log_admin_activity(action, username, ip_address, success=True, details=None):
+    """Log admin activities securely"""
+    try:
+        if os.path.exists(ADMIN_LOGS_FILE):
+            with open(ADMIN_LOGS_FILE, 'r', encoding='utf-8') as f:
+                logs = json.load(f)
+        else:
+            logs = []
+
+        log_entry = {
+            'timestamp': datetime.now().isoformat(),
+            'action': action,
+            'username': username,
+            'ip_address': ip_address,
+            'success': success,
+            'details': details
+        }
+
+        logs.append(log_entry)
+
+        # Keep only last 1000 log entries
+        if len(logs) > 1000:
+            logs = logs[-1000:]
+
+        with open(ADMIN_LOGS_FILE, 'w', encoding='utf-8') as f:
+            json.dump(logs, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+def is_ip_blocked(ip_address):
+    """Check if IP is blocked due to too many failed attempts"""
+    attempts = load_login_attempts()
+    ip_data = attempts.get(ip_address, {})
+    
+    if ip_data:
+        failed_count = ip_data.get('failed_count', 0)
+        last_attempt = datetime.fromisoformat(ip_data.get('last_attempt', datetime.now().isoformat()))
+        
+        # Block for 10 minutes after 3 failed attempts
+        if failed_count >= 3:
+            if datetime.now() - last_attempt < timedelta(minutes=10):
+                return True
+            else:
+                # Reset after block period
+                attempts[ip_address] = {'failed_count': 0, 'last_attempt': datetime.now().isoformat()}
+                save_login_attempts(attempts)
+    
+    return False
+
+def record_login_attempt(ip_address, success):
+    """Record login attempt for brute force protection"""
+    attempts = load_login_attempts()
+    
+    if success:
+        # Reset on successful login
+        if ip_address in attempts:
+            del attempts[ip_address]
+    else:
+        # Increment failed attempts
+        ip_data = attempts.get(ip_address, {'failed_count': 0})
+        ip_data['failed_count'] += 1
+        ip_data['last_attempt'] = datetime.now().isoformat()
+        attempts[ip_address] = ip_data
+    
+    save_login_attempts(attempts)
+
+def check_user_credentials(username, password):
+    """Check if username/password combination is valid with bcrypt"""
+    users_data = load_users()
+    for user in users_data['users']:
+        if user['username'] == username:
+            # Check if password is bcrypt hashed or plain text (for migration)
+            if user['password'].startswith('$2b$'):
+                # bcrypt hash
+                if bcrypt.checkpw(password.encode('utf-8'), user['password'].encode('utf-8')):
+                    # Update last login
+                    user['last_login'] = datetime.now().isoformat()
+                    save_users(users_data)
+                    return user
+            else:
+                # Plain text password - upgrade to bcrypt
+                if user['password'] == password:
+                    user['password'] = bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+                    user['last_login'] = datetime.now().isoformat()
+                    save_users(users_data)
+                    return user
+    return None
+
+def login_required(f):
+    @wraps(f)
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            return redirect(url_for('login'))
+        
+        # Check session expiry (15 minutes)
+        if 'last_activity' in session:
+            last_activity = datetime.fromisoformat(session['last_activity'])
+            if datetime.now() - last_activity > timedelta(minutes=15):
+                session.clear()
+                flash('Oturum süresi doldu. Lütfen tekrar giriş yapın.', 'error')
+                return redirect(url_for('login'))
+        
+        # Update last activity
+        session['last_activity'] = datetime.now().isoformat()
+        return f(*args, **kwargs)
+    return decorated_function
+
 def load_settings():
     """Load admin settings from JSON file"""
     try:
@@ -560,25 +725,6 @@ def save_settings(settings_data):
     """Save admin settings to JSON file"""
     with open(SETTINGS_FILE, 'w', encoding='utf-8') as f:
         json.dump(settings_data, f, ensure_ascii=False, indent=2)
-
-def check_user_credentials(username, password):
-    """Check if username/password combination is valid"""
-    users_data = load_users()
-    for user in users_data['users']:
-        if user['username'] == username and user['password'] == password:
-            # Update last login
-            user['last_login'] = datetime.now().isoformat()
-            save_users(users_data)
-            return user
-    return None
-
-def login_required(f):
-    @wraps(f)
-    def decorated_function(*args, **kwargs):
-        if 'user_id' not in session:
-            return redirect(url_for('login'))
-        return f(*args, **kwargs)
-    return decorated_function
 
 def load_config():
     """Load configuration from JSON file"""
@@ -845,6 +991,14 @@ def cleanup_old_files():
                         except OSError:
                             pass
 
+def sanitize_input(text):
+    """Sanitize user input to prevent XSS"""
+    if not text:
+        return text
+    # Basic XSS prevention - escape HTML characters
+    import html
+    return html.escape(str(text).strip())
+
 def sanitize_turkish_filename(filename):
     """Replace Turkish characters with safe alternatives"""
     turkish_chars = {
@@ -872,6 +1026,38 @@ def allowed_file(filename, conversion_type='jpg_to_png'):
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in allowed_exts
 
+def validate_file_security(file_stream, filename):
+    """Enhanced file validation with MIME type checking"""
+    # Check file extension
+    if not filename or '.' not in filename:
+        return False, "Invalid filename"
+    
+    ext = filename.rsplit('.', 1)[1].lower()
+    if ext not in (ALLOWED_EXTENSIONS_JPG_TO_PNG | ALLOWED_EXTENSIONS_PNG_TO_JPG):
+        return False, "File extension not allowed"
+    
+    # Check MIME type using python-magic
+    try:
+        file_stream.seek(0)
+        file_data = file_stream.read(2048)  # Read first 2KB for MIME detection
+        file_stream.seek(0)
+        
+        mime_type = magic.from_buffer(file_data, mime=True)
+        if mime_type not in ALLOWED_MIME_TYPES:
+            return False, f"MIME type {mime_type} not allowed"
+        
+        # Additional check: try to open as image
+        try:
+            img = Image.open(file_stream)
+            img.verify()  # Verify it's a valid image
+            file_stream.seek(0)  # Reset stream position
+        except Exception:
+            return False, "File is not a valid image"
+        
+        return True, "Valid file"
+    except Exception as e:
+        return False, f"File validation error: {str(e)}"
+
 def check_file_size(file_stream):
     """Check if file size is within limits"""
     config = load_config()
@@ -886,8 +1072,21 @@ def check_file_size(file_stream):
 
 @app.before_request
 def before_request():
-    """Clean up old files before each request"""
+    """Clean up old files and set security headers"""
     cleanup_old_files()
+    
+    # Set security headers
+    @app.after_request
+    def after_request(response):
+        response.headers['X-Content-Type-Options'] = 'nosniff'
+        response.headers['X-Frame-Options'] = 'DENY'
+        response.headers['X-XSS-Protection'] = '1; mode=block'
+        
+        # Set secure cookie flags for admin sessions
+        if 'user_id' in session:
+            response.set_cookie('session', httponly=True, secure=True, samesite='Lax')
+        
+        return response
 
 @app.route('/api/translations')
 def get_translations():
@@ -899,24 +1098,52 @@ def get_translations():
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
-    if request.method == 'POST':
-        username = request.form.get('username')
-        password = request.form.get('password')
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
+    # Check if IP is blocked
+    if is_ip_blocked(ip_address):
+        flash('Çok fazla başarısız giriş denemesi. 10 dakika sonra tekrar deneyin.', 'error')
+        log_admin_activity('login_blocked', '', ip_address, False, 'IP blocked due to brute force')
+        return render_template('login.html', settings=load_settings())
 
+    form = LoginForm()
+    
+    if form.validate_on_submit():
+        username = sanitize_input(form.username.data)
+        password = form.password.data
+        
         user = check_user_credentials(username, password)
         if user:
             session['user_id'] = user['id']
             session['username'] = user['username']
             session['role'] = user['role']
+            session['last_activity'] = datetime.now().isoformat()
+            
+            # Set secure session cookies
+            session.permanent = True
+            app.permanent_session_lifetime = timedelta(minutes=15)
+            
+            record_login_attempt(ip_address, True)
+            log_admin_activity('login_success', username, ip_address, True)
             flash('Başarıyla giriş yaptınız!', 'success')
             return redirect(url_for('admin_panel'))
         else:
+            record_login_attempt(ip_address, False)
+            log_admin_activity('login_failed', username, ip_address, False, 'Invalid credentials')
             flash('Kullanıcı adı veya şifre hatalı!', 'error')
 
-    return render_template('login.html', settings=load_settings())
+    return render_template('login.html', settings=load_settings(), form=form)
 
 @app.route('/logout')
 def logout():
+    username = session.get('username', 'Unknown')
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
+    log_admin_activity('logout', username, ip_address, True)
     session.clear()
     flash('Başarıyla çıkış yaptınız!', 'success')
     return redirect(url_for('login'))
@@ -983,6 +1210,7 @@ def index():
                          structured_data_faq=structured_data_faq)
 
 @app.route('/upload', methods=['POST'])
+@csrf.exempt  # This is for public file upload - we'll validate manually
 def upload_file():
     config = load_config()
     settings = load_settings()
@@ -1021,6 +1249,13 @@ def handle_single_upload(config, settings, ip_address):
 
         # Sanitize Turkish characters in filename
         sanitized_filename = sanitize_turkish_filename(file.filename)
+
+        # Enhanced security validation
+        is_valid, validation_message = validate_file_security(file.stream, sanitized_filename)
+        if not is_valid:
+            log_error('upload_error', f'File validation failed: {validation_message}', sanitized_filename, ip_address)
+            flash(f'Dosya doğrulama hatası: {validation_message}', 'error')
+            return redirect(url_for('index'))
 
         if not allowed_file(sanitized_filename, 'jpg_to_png'):
             log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
@@ -1104,6 +1339,12 @@ def handle_batch_upload(config, settings, ip_address):
                 
             # Sanitize Turkish characters in filename
             sanitized_filename = sanitize_turkish_filename(file.filename)
+            
+            # Enhanced security validation
+            is_valid, validation_message = validate_file_security(file.stream, sanitized_filename)
+            if not is_valid:
+                flash(f'{sanitized_filename}: {validation_message}', 'error')
+                continue
             
             if not allowed_file(sanitized_filename, 'jpg_to_png'):
                 flash(f'{sanitized_filename}: Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
@@ -1218,7 +1459,7 @@ def png_to_jpg_page():
         png_to_jpg_texts.update({
             'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
             'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
-            'subtitle': 'PNG dosyalarınızı JPG formatına dönüştürün',
+            'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
             'supported_formats': 'Desteklenen format: PNG',
             'download_button': 'JPG Dosyasını İndir'
         })
@@ -1241,6 +1482,7 @@ def png_to_jpg_page():
                          meta_description=get_meta_description(lang, 'png_to_jpg'))
 
 @app.route('/upload-png-to-jpg', methods=['POST'])
+@csrf.exempt  # This is for public file upload - we'll validate manually
 def upload_png_to_jpg():
     config = load_config()
     settings = load_settings()
@@ -1263,6 +1505,13 @@ def upload_png_to_jpg():
 
         # Sanitize Turkish characters in filename
         sanitized_filename = sanitize_turkish_filename(file.filename)
+
+        # Enhanced security validation
+        is_valid, validation_message = validate_file_security(file.stream, sanitized_filename)
+        if not is_valid:
+            log_error('upload_error', f'File validation failed: {validation_message}', sanitized_filename, ip_address)
+            flash(f'Dosya doğrulama hatası: {validation_message}', 'error')
+            return redirect(url_for('png_to_jpg_page'))
 
         if not allowed_file(sanitized_filename, 'png_to_jpg'):
             log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
@@ -1391,7 +1640,7 @@ def robots():
     robots_txt = f'''User-agent: *
 Allow: /
 Allow: /png-to-jpg
-Disallow: /admin
+Disallow: /admin-7852
 Disallow: /login
 Disallow: /logout
 Disallow: /download/
@@ -1403,13 +1652,14 @@ Sitemap: {sitemap_url}'''
     return Response(robots_txt, mimetype='text/plain')
 
 @app.route('/feedback', methods=['POST'])
+@csrf.exempt  # This is for public feedback - we'll validate manually
 def submit_feedback():
     """Handle feedback form submissions"""
     try:
-        name = request.form.get('name', '').strip()
-        email = request.form.get('email', '').strip()
-        message = request.form.get('message', '').strip()
-        language = request.form.get('language', 'en')
+        name = sanitize_input(request.form.get('name', '').strip())
+        email = sanitize_input(request.form.get('email', '').strip())
+        message = sanitize_input(request.form.get('message', '').strip())
+        language = sanitize_input(request.form.get('language', 'en'))
         
         if not name or not email or not message:
             flash('Tüm alanları doldurun' if language == 'tr' else 'Please fill all fields', 'error')
@@ -1463,13 +1713,20 @@ def download_file(filename):
         flash(f'İndirme hatası: {str(e)}', 'error')
         return redirect(url_for('index'))
 
-@app.route('/admin')
+# SECURE ADMIN ROUTES WITH CUSTOM URL
+@app.route('/admin-7852')
 @login_required
 def admin_panel():
     config = load_config()
     stats = get_stats_summary()
     settings = load_settings()
     users_data = load_users()
+
+    # Log admin panel access
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    log_admin_activity('admin_panel_access', session.get('username'), ip_address, True)
 
     # Get error logs
     error_logs = []
@@ -1511,111 +1768,157 @@ def admin_panel():
                          languages=LANGUAGES,
                          language_names=LANGUAGE_NAMES)
 
-@app.route('/admin/kaydet', methods=['POST'])
+@app.route('/admin-7852/kaydet', methods=['POST'])
 @login_required
 def save_admin_config():
+    form = AdminConfigForm()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
-        config = {
-            'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
-            'delete_after_hours': int(request.form.get('delete_after_hours', 48)),
-            'ads_code': request.form.get('ads_code', ''),
-            'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
-        }
+        if form.validate_on_submit():
+            config = {
+                'max_upload_size_mb': float(form.max_upload_size_mb.data),
+                'delete_after_hours': int(form.delete_after_hours.data),
+                'ads_code': sanitize_input(form.ads_code.data) if form.ads_code.data else '',
+                'success_message': sanitize_input(form.success_message.data)
+            }
 
-        save_config(config)
-        flash('Ayarlar başarıyla kaydedildi!', 'success')
+            save_config(config)
+            log_admin_activity('config_updated', session.get('username'), ip_address, True)
+            flash('Ayarlar başarıyla kaydedildi!', 'success')
+        else:
+            flash('Form doğrulama hatası!', 'error')
     except Exception as e:
+        log_admin_activity('config_update_failed', session.get('username'), ip_address, False, str(e))
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/ayarlar-kaydet', methods=['POST'])
+@app.route('/admin-7852/ayarlar-kaydet', methods=['POST'])
 @login_required
 def save_admin_settings():
+    form = AdminSettingsForm()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
-        settings = load_settings()
-        
-        # Basic settings
-        settings.update({
-            'theme': request.form.get('theme', 'dark'),
-            'ad_placement': request.form.get('ad_placement', 'after_conversion'),
-            'custom_ad_code': request.form.get('custom_ad_code', ''),
-            'max_batch_files': int(request.form.get('max_batch_files', 20)),
-            'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
-            'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description'])
-        })
+        if form.validate_on_submit():
+            settings = load_settings()
+            
+            # Basic settings with input sanitization
+            settings.update({
+                'theme': sanitize_input(form.theme.data),
+                'ad_placement': sanitize_input(form.ad_placement.data),
+                'custom_ad_code': sanitize_input(form.custom_ad_code.data) if form.custom_ad_code.data else '',
+                'max_batch_files': int(form.max_batch_files.data),
+                'seo_title': sanitize_input(form.seo_title.data),
+                'seo_description': sanitize_input(form.seo_description.data)
+            })
 
-        save_settings(settings)
-        flash('Ayarlar başarıyla kaydedildi!', 'success')
+            save_settings(settings)
+            log_admin_activity('settings_updated', session.get('username'), ip_address, True)
+            flash('Ayarlar başarıyla kaydedildi!', 'success')
+        else:
+            flash('Form doğrulama hatası!', 'error')
     except Exception as e:
+        log_admin_activity('settings_update_failed', session.get('username'), ip_address, False, str(e))
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/seo-kaydet', methods=['POST'])
+@app.route('/admin-7852/seo-kaydet', methods=['POST'])
 @login_required
 def save_seo_settings():
+    form = SEOSettingsForm()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
-        settings = load_settings()
-        
-        # SEO settings
-        settings.update({
-            'google_analytics_id': request.form.get('google_analytics_id', ''),
-            'google_search_console_id': request.form.get('google_search_console_id', ''),
-            'enable_hreflang': request.form.get('enable_hreflang') == 'on',
-            'structured_data_software': request.form.get('structured_data_software', ''),
-            'structured_data_faq': request.form.get('structured_data_faq', ''),
-            'preload_fonts': request.form.get('preload_fonts', ''),
-            'preload_css': request.form.get('preload_css', '')
-        })
+        if form.validate_on_submit():
+            settings = load_settings()
+            
+            # SEO settings with input sanitization
+            settings.update({
+                'google_analytics_id': sanitize_input(form.google_analytics_id.data) if form.google_analytics_id.data else '',
+                'google_search_console_id': sanitize_input(form.google_search_console_id.data) if form.google_search_console_id.data else '',
+                'enable_hreflang': form.enable_hreflang.data == 'true',
+                'structured_data_software': sanitize_input(form.structured_data_software.data) if form.structured_data_software.data else '',
+                'structured_data_faq': sanitize_input(form.structured_data_faq.data) if form.structured_data_faq.data else '',
+                'preload_fonts': sanitize_input(form.preload_fonts.data) if form.preload_fonts.data else '',
+                'preload_css': sanitize_input(form.preload_css.data) if form.preload_css.data else ''
+            })
 
-        # Language-specific meta descriptions
-        language_meta_descriptions = {}
-        for lang in LANGUAGES.keys():
-            desc_key = f'meta_description_{lang}'
-            if request.form.get(desc_key):
-                language_meta_descriptions[lang] = request.form.get(desc_key)
-        
-        if language_meta_descriptions:
-            settings['language_meta_descriptions'] = language_meta_descriptions
+            # Language-specific meta descriptions with sanitization
+            language_meta_descriptions = {}
+            for lang in LANGUAGES.keys():
+                desc_key = f'meta_description_{lang}'
+                if request.form.get(desc_key):
+                    language_meta_descriptions[lang] = sanitize_input(request.form.get(desc_key))
+            
+            if language_meta_descriptions:
+                settings['language_meta_descriptions'] = language_meta_descriptions
 
-        save_settings(settings)
-        flash('SEO ayarları başarıyla kaydedildi!', 'success')
+            save_settings(settings)
+            log_admin_activity('seo_settings_updated', session.get('username'), ip_address, True)
+            flash('SEO ayarları başarıyla kaydedildi!', 'success')
+        else:
+            flash('Form doğrulama hatası!', 'error')
     except Exception as e:
+        log_admin_activity('seo_settings_update_failed', session.get('username'), ip_address, False, str(e))
         flash(f'SEO ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/kullanici-ekle', methods=['POST'])
+@app.route('/admin-7852/kullanici-ekle', methods=['POST'])
 @login_required
 def add_user():
+    form = AddUserForm()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
-        users_data = load_users()
+        if form.validate_on_submit():
+            users_data = load_users()
+            username = sanitize_input(form.username.data)
+            password = form.password.data  # Don't sanitize password
 
-        new_user = {
-            'id': max([u['id'] for u in users_data['users']], default=0) + 1,
-            'username': request.form.get('username'),
-            'password': request.form.get('password'),
-            'role': request.form.get('role', 'admin'),
-            'created_at': datetime.now().isoformat(),
-            'last_login': None
-        }
+            # Check if username already exists
+            if any(u['username'] == username for u in users_data['users']):
+                flash('Bu kullanıcı adı zaten mevcut!', 'error')
+            else:
+                new_user = {
+                    'id': max([u['id'] for u in users_data['users']], default=0) + 1,
+                    'username': username,
+                    'password': bcrypt.hashpw(password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8'),
+                    'role': form.role.data,
+                    'created_at': datetime.now().isoformat(),
+                    'last_login': None
+                }
 
-        # Check if username already exists
-        if any(u['username'] == new_user['username'] for u in users_data['users']):
-            flash('Bu kullanıcı adı zaten mevcut!', 'error')
+                users_data['users'].append(new_user)
+                save_users(users_data)
+                log_admin_activity('user_added', session.get('username'), ip_address, True, f'Added user: {username}')
+                flash('Kullanıcı başarıyla eklendi!', 'success')
         else:
-            users_data['users'].append(new_user)
-            save_users(users_data)
-            flash('Kullanıcı başarıyla eklendi!', 'success')
+            flash('Form doğrulama hatası!', 'error')
     except Exception as e:
+        log_admin_activity('user_add_failed', session.get('username'), ip_address, False, str(e))
         flash(f'Kullanıcı eklenirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/kullanici-sil/<int:user_id>', methods=['POST'])
+@app.route('/admin-7852/kullanici-sil/<int:user_id>', methods=['POST'])
 @login_required
 def delete_user(user_id):
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
         users_data = load_users()
 
@@ -1623,45 +1926,69 @@ def delete_user(user_id):
         if user_id == session.get('user_id'):
             flash('Kendi hesabınızı silemezsiniz!', 'error')
         else:
+            deleted_user = None
+            for user in users_data['users']:
+                if user['id'] == user_id:
+                    deleted_user = user['username']
+                    break
+            
             users_data['users'] = [u for u in users_data['users'] if u['id'] != user_id]
             save_users(users_data)
+            log_admin_activity('user_deleted', session.get('username'), ip_address, True, f'Deleted user: {deleted_user}')
             flash('Kullanıcı başarıyla silindi!', 'success')
     except Exception as e:
+        log_admin_activity('user_delete_failed', session.get('username'), ip_address, False, str(e))
         flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/sifre-degistir', methods=['POST'])
+@app.route('/admin-7852/sifre-degistir', methods=['POST'])
 @login_required
 def change_password():
+    form = ChangePasswordForm()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
-        current_password = request.form.get('current_password')
-        new_password = request.form.get('new_password')
-        confirm_password = request.form.get('confirm_password')
+        if form.validate_on_submit():
+            current_password = form.current_password.data
+            new_password = form.new_password.data
+            confirm_password = form.confirm_password.data
 
-        if new_password != confirm_password:
-            flash('Yeni şifreler eşleşmiyor!', 'error')
+            if new_password != confirm_password:
+                flash('Yeni şifreler eşleşmiyor!', 'error')
+            else:
+                users_data = load_users()
+                for user in users_data['users']:
+                    if user['id'] == session.get('user_id'):
+                        # Check current password with bcrypt
+                        if bcrypt.checkpw(current_password.encode('utf-8'), user['password'].encode('utf-8')):
+                            user['password'] = bcrypt.hashpw(new_password.encode('utf-8'), bcrypt.gensalt()).decode('utf-8')
+                            save_users(users_data)
+                            log_admin_activity('password_changed', session.get('username'), ip_address, True)
+                            flash('Şifreniz başarıyla değiştirildi!', 'success')
+                        else:
+                            log_admin_activity('password_change_failed', session.get('username'), ip_address, False, 'Invalid current password')
+                            flash('Mevcut şifre hatalı!', 'error')
+                        break
         else:
-            users_data = load_users()
-            for user in users_data['users']:
-                if user['id'] == session.get('user_id'):
-                    if user['password'] == current_password:
-                        user['password'] = new_password
-                        save_users(users_data)
-                        flash('Şifreniz başarıyla değiştirildi!', 'success')
-                    else:
-                        flash('Mevcut şifre hatalı!', 'error')
-                    break
+            flash('Form doğrulama hatası!', 'error')
     except Exception as e:
+        log_admin_activity('password_change_error', session.get('username'), ip_address, False, str(e))
         flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/istatistik-csv')
+@app.route('/admin-7852/istatistik-csv')
 @login_required
 def download_stats_csv():
     stats = load_stats()
-    settings = load_settings()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
+    log_admin_activity('stats_csv_download', session.get('username'), ip_address, True)
 
     output = io.StringIO()
     writer = csv.writer(output)
@@ -1691,13 +2018,19 @@ def download_stats_csv():
     )
     return response
 
-@app.route('/admin/istatistik-temizle', methods=['POST'])
+@app.route('/admin-7852/istatistik-temizle', methods=['POST'])
 @login_required
 def clear_stats():
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    
     try:
         save_stats(DEFAULT_STATS.copy())
+        log_admin_activity('stats_cleared', session.get('username'), ip_address, True)
         flash('İstatistikler başarıyla temizlendi!', 'success')
     except Exception as e:
+        log_admin_activity('stats_clear_failed', session.get('username'), ip_address, False, str(e))
         flash(f'İstatistikler temizlenirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
