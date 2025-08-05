@@ -980,7 +980,8 @@ def index():
                          meta_description=meta_desc,
                          hreflang_tags=hreflang_tags,
                          structured_data_software=structured_data_software,
-                         structured_data_faq=structured_data_faq)
+                         structured_data_faq=structured_data_faq,
+                         FAQ_DATA=FAQ_DATA)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
