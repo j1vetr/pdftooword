@@ -9,6 +9,12 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Dynamic Favicon -->
+    {% if settings and settings.favicon_url %}
+    <link rel="icon" type="image/x-icon" href="{{ settings.favicon_url }}">
+    <link rel="shortcut icon" href="{{ settings.favicon_url }}">
+    {% endif %}
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
@@ -202,6 +208,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
                         </svg>
                         <span class="hidden sm:inline">Geri Bildirim</span>
+                    </button>
+                    <button 
+                        onclick="showTab('images')" 
+                        id="tab-images"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Resimler</span>
                     </button>
                     <button 
                         onclick="showTab('settings')" 
@@ -826,6 +842,160 @@
                     <p class="text-white/50">Kullanıcılardan gelen geri bildirimler burada görüntülenecek</p>
                 </div>
                 {% endif %}
+            </div>
+        </div>
+
+        <!-- Images Tab -->
+        <div id="content-images" class="tab-content hidden">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                <!-- Favicon Upload -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                        </svg>
+                        Favicon Yükle
+                    </h3>
+                    
+                    <form action="/admin/upload-images" method="post" enctype="multipart/form-data" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Favicon Dosyası</label>
+                            <input 
+                                type="file" 
+                                name="favicon" 
+                                accept=".ico,.png,.jpg,.jpeg,.svg"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-white file:bg-blue-600 hover:file:bg-blue-700 file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >
+                            <p class="text-sm text-white/60 mt-2">Desteklenen formatlar: ICO, PNG, JPG, JPEG, SVG</p>
+                            {% if settings.favicon_url %}
+                            <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                                <p class="text-green-300 text-sm">✅ Mevcut favicon: {{ settings.favicon_url }}</p>
+                                <img src="{{ settings.favicon_url }}" alt="Current Favicon" class="w-8 h-8 mt-2 rounded">
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Favicon Yükle
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Open Graph Image Upload -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Open Graph Resmi
+                    </h3>
+                    
+                    <form action="/admin/upload-images" method="post" enctype="multipart/form-data" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">OG Resim Dosyası</label>
+                            <input 
+                                type="file" 
+                                name="og_image" 
+                                accept=".png,.jpg,.jpeg"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-white file:bg-green-600 hover:file:bg-green-700 file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            >
+                            <p class="text-sm text-white/60 mt-2">Önerilen boyut: 1200x630px, Desteklenen formatlar: PNG, JPG, JPEG</p>
+                            {% if settings.og_image_url %}
+                            <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                                <p class="text-green-300 text-sm">✅ Mevcut OG resmi: {{ settings.og_image_url }}</p>
+                                <img src="{{ settings.og_image_url }}" alt="Current OG Image" class="w-32 h-16 mt-2 rounded object-cover">
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-white/90 font-medium mb-2">Genişlik (px)</label>
+                                <input 
+                                    type="number" 
+                                    name="og_image_width" 
+                                    value="{{ settings.og_image_width if settings.og_image_width else '1200' }}"
+                                    placeholder="1200"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                >
+                            </div>
+                            <div>
+                                <label class="block text-white/90 font-medium mb-2">Yükseklik (px)</label>
+                                <input 
+                                    type="number" 
+                                    name="og_image_height" 
+                                    value="{{ settings.og_image_height if settings.og_image_height else '630' }}"
+                                    placeholder="630"
+                                    class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                >
+                            </div>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Open Graph Resmi Yükle
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Current Images Display -->
+            <div class="mt-8 bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-7 h-7 mr-3 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"/>
+                    </svg>
+                    Mevcut Resimler
+                </h3>
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div class="bg-white/5 rounded-xl p-4">
+                        <h4 class="text-white font-bold mb-3">Favicon Önizleme</h4>
+                        {% if settings.favicon_url %}
+                        <div class="flex items-center space-x-4">
+                            <img src="{{ settings.favicon_url }}" alt="Favicon" class="w-8 h-8 rounded">
+                            <div>
+                                <p class="text-green-300 text-sm">✅ Aktif</p>
+                                <p class="text-white/60 text-xs">{{ settings.favicon_url }}</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-8">
+                            <svg class="w-12 h-12 mx-auto text-white/40 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z"/>
+                            </svg>
+                            <p class="text-white/60">Favicon yüklenmemiş</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="bg-white/5 rounded-xl p-4">
+                        <h4 class="text-white font-bold mb-3">OG Resmi Önizleme</h4>
+                        {% if settings.og_image_url %}
+                        <div>
+                            <img src="{{ settings.og_image_url }}" alt="OG Image" class="w-full h-32 object-cover rounded mb-3">
+                            <div>
+                                <p class="text-green-300 text-sm">✅ Aktif</p>
+                                <p class="text-white/60 text-xs">{{ settings.og_image_url }}</p>
+                                <p class="text-white/60 text-xs">Boyut: {{ settings.og_image_width }}x{{ settings.og_image_height }}px</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-8">
+                            <svg class="w-12 h-12 mx-auto text-white/40 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <p class="text-white/60">OG resmi yüklenmemiş</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
             </div>
         </div>
 

@@ -16,6 +16,7 @@ import time
 import hashlib
 import zipfile
 from urllib.parse import urljoin
+import uuid
 
 # Extended Multilingual content with 9 languages
 LANGUAGES = {
@@ -728,6 +729,8 @@ app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 DATA_FOLDER = 'data'
 UPLOAD_FOLDER = 'uploads'
 CONVERTED_FOLDER = 'converted'
+STATIC_FOLDER = 'static'
+IMAGES_FOLDER = os.path.join(STATIC_FOLDER, 'images')
 CONFIG_FILE = os.path.join(DATA_FOLDER, 'config.json')
 STATS_FILE = os.path.join(DATA_FOLDER, 'stats.json')
 ERROR_LOG_FILE = os.path.join(DATA_FOLDER, 'error_log.json')
@@ -736,7 +739,7 @@ USERS_FILE = os.path.join(DATA_FOLDER, 'users.json')
 SETTINGS_FILE = os.path.join(DATA_FOLDER, 'settings.json')
 
 # Create directories
-for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
+for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER, STATIC_FOLDER, IMAGES_FOLDER]:
     os.makedirs(folder, exist_ok=True)
 
 ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
@@ -798,7 +801,11 @@ DEFAULT_SETTINGS = {
     "structured_data_faq": "",
     "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
     "preload_css": "",
-    "footer_text": "© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita"
+    "footer_text": "© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita",
+    "favicon_url": "",
+    "og_image_url": "",
+    "og_image_width": "1200",
+    "og_image_height": "630"
 }
 
 def hash_password(password):
@@ -1141,6 +1148,27 @@ def allowed_file(filename, conversion_type='jpg_to_png'):
 
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in allowed_exts
+
+def allowed_image_file(filename):
+    """Check if file is an allowed image type for favicon/OG images"""
+    ALLOWED_IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'ico', 'svg'}
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_IMAGE_EXTENSIONS
+
+def save_uploaded_image(file, image_type):
+    """Save uploaded image and return URL"""
+    if file and allowed_image_file(file.filename):
+        # Generate unique filename
+        file_ext = file.filename.rsplit('.', 1)[1].lower()
+        unique_filename = f"{image_type}_{uuid.uuid4().hex}.{file_ext}"
+        file_path = os.path.join(IMAGES_FOLDER, unique_filename)
+        
+        # Save file
+        file.save(file_path)
+        
+        # Return relative URL
+        return f"/static/images/{unique_filename}"
+    return None
 
 def check_file_size(file_stream):
     """Check if file size is within limits"""
@@ -1733,6 +1761,11 @@ def submit_feedback():
 
     return redirect(url_for('index', lang=language, FAQ_DATA=FAQ_DATA))
 
+@app.route('/static/images/<filename>')
+def serve_image(filename):
+    """Serve uploaded images"""
+    return send_file(os.path.join(IMAGES_FOLDER, filename))
+
 @app.route('/download/<filename>')
 def download_file(filename):
     try:
@@ -1939,6 +1972,59 @@ def change_password():
     except Exception as e:
         flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
 
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/upload-images', methods=['POST'])
+@login_required
+def upload_images():
+    try:
+        settings = load_settings()
+        
+        # Handle favicon upload
+        if 'favicon' in request.files:
+            favicon_file = request.files['favicon']
+            if favicon_file.filename:
+                favicon_url = save_uploaded_image(favicon_file, 'favicon')
+                if favicon_url:
+                    # Remove old favicon if exists
+                    if settings.get('favicon_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['favicon_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['favicon_url'] = favicon_url
+                    flash('Favicon başarıyla yüklendi!', 'success')
+                else:
+                    flash('Favicon yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+        
+        # Handle OG image upload
+        if 'og_image' in request.files:
+            og_image_file = request.files['og_image']
+            if og_image_file.filename:
+                og_image_url = save_uploaded_image(og_image_file, 'og_image')
+                if og_image_url:
+                    # Remove old OG image if exists
+                    if settings.get('og_image_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['og_image_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['og_image_url'] = og_image_url
+                    flash('Open Graph resmi başarıyla yüklendi!', 'success')
+                else:
+                    flash('Open Graph resmi yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+        
+        # Update OG image dimensions if provided
+        og_width = request.form.get('og_image_width')
+        og_height = request.form.get('og_image_height')
+        if og_width:
+            settings['og_image_width'] = og_width
+        if og_height:
+            settings['og_image_height'] = og_height
+            
+        save_settings(settings)
+        
+    except Exception as e:
+        flash(f'Resim yükleme hatası: {str(e)}', 'error')
+    
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/istatistik-csv')

@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="tr" class="h-full">
 <head>
@@ -58,6 +57,20 @@
             font-weight: 600 !important;
         }
     </style>
+    <!-- Dynamic Favicon and Open Graph Image Links -->
+    {% if settings %}
+        {% if settings.favicon_url %}
+        <link rel="icon" href="{{ url_for('static', filename=settings.favicon_url) }}" type="image/x-icon">
+        {% endif %}
+        {% if settings.og_image_url %}
+        <meta property="og:image" content="{{ url_for('static', filename=settings.og_image_url) }}">
+        {% else %}
+        <meta property="og:image" content="{{ url_for('static', filename='images/default-og-image.png') }}">
+        {% endif %}
+    {% else %}
+        <link rel="icon" href="{{ url_for('static', filename='images/default-favicon.png') }}" type="image/x-icon">
+        <meta property="og:image" content="{{ url_for('static', filename='images/default-og-image.png') }}">
+    {% endif %}
 </head>
 <body class="h-full bg-gradient-to-br from-indigo-900 via-purple-900 to-pink-900 dark:from-gray-900 dark:via-blue-900 dark:to-indigo-900" style="font-family: 'Montserrat', sans-serif; font-weight: 500;">
     <!-- Animated Background Elements -->
@@ -100,7 +113,7 @@
 
             <!-- Login Form -->
             <div class="backdrop-blur-2xl bg-white/10 dark:bg-black/10 rounded-2xl shadow-2xl border border-white/20 dark:border-gray-700/30 p-8 animate-fade-in">
-                
+
                 <!-- Flash Messages -->
                 {% with messages = get_flashed_messages(with_categories=true) %}
                     {% if messages %}
@@ -204,7 +217,7 @@
         function toggleTheme() {
             const html = document.documentElement;
             const isDark = html.classList.contains('dark');
-            
+
             if (isDark) {
                 html.classList.remove('dark');
                 localStorage.setItem('theme', 'light');
@@ -218,7 +231,7 @@
         document.addEventListener('DOMContentLoaded', function() {
             const savedTheme = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-            
+
             if (savedTheme === 'dark' || (savedTheme === null && prefersDark)) {
                 document.documentElement.classList.add('dark');
             }

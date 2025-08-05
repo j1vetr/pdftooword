@@ -19,21 +19,33 @@
     <!-- Preload Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
     <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
-    <!-- Open Graph -->
+    <!-- Dynamic Favicon -->
+    {% if settings.favicon_url %}
+    <link rel="icon" type="image/x-icon" href="{{ settings.favicon_url }}">
+    <link rel="shortcut icon" href="{{ settings.favicon_url }}">
+    {% endif %}
+
+    <!-- Open Graph Meta Tags -->
     <meta property="og:title" content="{{ texts.title }}">
     <meta property="og:description" content="{{ meta_description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
-    <meta property="og:image" content="{{ request.url_root }}static/og-image.jpg">
+    {% if settings.og_image_url %}
+    <meta property="og:image" content="{{ request.url_root.rstrip('/') }}{{ settings.og_image_url }}">
+    <meta property="og:image:width" content="{{ settings.og_image_width if settings.og_image_width else '1200' }}">
+    <meta property="og:image:height" content="{{ settings.og_image_height if settings.og_image_height else '630' }}">
+    <meta property="og:image:alt" content="{{ texts.title }}">
+    {% endif %}
 
-    <!-- Twitter Card -->
+    <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ texts.title }}">
     <meta name="twitter:description" content="{{ meta_description }}">
-    <meta name="twitter:image" content="{{ request.url_root }}static/twitter-image.jpg">
+    {% if settings.og_image_url %}
+    <meta name="twitter:image" content="{{ request.url_root.rstrip('/') }}{{ settings.og_image_url }}">
+    {% endif %}
 
     <!-- Google Analytics 4 -->
     {% if settings.google_analytics_id %}
