@@ -17,10 +17,19 @@ localPort = 5000
 externalPort = 80
 
 [workflows]
-runButton = "Run Flask App"
+runButton = "Run Flask App Fixed"
 
 [[workflows.workflow]]
 name = "Run Flask App"
+author = 45958810
+mode = "sequential"
+
+[[workflows.workflow.tasks]]
+task = "shell.exec"
+args = "python main.py"
+
+[[workflows.workflow]]
+name = "Run Flask App Fixed"
 author = 45958810
 mode = "sequential"
 

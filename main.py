@@ -2059,4 +2059,15 @@ if __name__ == '__main__':
     if not os.path.exists(SETTINGS_FILE):
         save_settings(DEFAULT_SETTINGS)
 
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Try different ports if 5000 is in use
+    ports_to_try = [5000, 8080, 8000, 3000, 5001]
+    for port in ports_to_try:
+        try:
+            app.run(host='0.0.0.0', port=port, debug=False)
+            break
+        except OSError as e:
+            if "Address already in use" in str(e) and port != ports_to_try[-1]:
+                print(f"Port {port} is in use, trying next port...")
+                continue
+            else:
+                raise e
