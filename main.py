@@ -1,3 +1,4 @@
+
 from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify, session
 from PIL import Image
 import os
@@ -17,31 +18,8 @@ import hashlib
 import zipfile
 from urllib.parse import urljoin
 
-# Multilingual content
+# Extended Multilingual content with 9 languages
 LANGUAGES = {
-    'tr': {
-        'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
-        'description': 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
-        'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
-        'subtitle': 'JPG ve JPEG dosyalarınızı PNG formatına dönüştürün',
-        'upload_button': 'Dosya Seç ve Dönüştür',
-        'batch_upload_button': 'Toplu Dönüştürme',
-        'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
-        'drag_drop_batch': 'Dosyaları buraya sürükleyin veya tıklayın (Toplu)',
-        'supported_formats': 'Desteklenen formatlar: JPG, JPEG',
-        'max_size': 'Maksimum dosya boyutu:',
-        'max_files': 'Maksimum dosya sayısı:',
-        'single_mode': 'Tekli Dönüştürme',
-        'batch_mode': 'Toplu Dönüştürme',
-        'feature1_title': '⚡ Hızlı Dönüştürme',
-        'feature1_desc': 'Dosyalarınızı saniyeler içinde PNG formatına dönüştürün',
-        'feature2_title': '🔒 Güvenli İşlem',
-        'feature2_desc': 'Dosyalarınız güvenli sunucularımızda işlenir ve otomatik silinir',
-        'feature3_title': '💎 Kalite Korunur',
-        'feature3_desc': 'Dönüştürme işlemi sırasında görüntü kalitesi korunur',
-        'faq_title': 'Sıkça Sorulan Sorular',
-        'download_button': 'PNG Dosyasını İndir'
-    },
     'en': {
         'title': 'JPG to PNG Converter - Free Online Tool',
         'description': 'Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.',
@@ -63,8 +41,214 @@ LANGUAGES = {
         'feature3_title': '💎 Quality Preserved',
         'feature3_desc': 'Image quality is preserved during conversion',
         'faq_title': 'Frequently Asked Questions',
-        'download_button': 'Download PNG File'
+        'download_button': 'Download PNG File',
+        'language_selector': 'Language'
+    },
+    'tr': {
+        'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
+        'description': 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
+        'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
+        'subtitle': 'JPG ve JPEG dosyalarınızı PNG formatına dönüştürün',
+        'upload_button': 'Dosya Seç ve Dönüştür',
+        'batch_upload_button': 'Toplu Dönüştürme',
+        'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
+        'drag_drop_batch': 'Dosyaları buraya sürükleyin veya tıklayın (Toplu)',
+        'supported_formats': 'Desteklenen formatlar: JPG, JPEG',
+        'max_size': 'Maksimum dosya boyutu:',
+        'max_files': 'Maksimum dosya sayısı:',
+        'single_mode': 'Tekli Dönüştürme',
+        'batch_mode': 'Toplu Dönüştürme',
+        'feature1_title': '⚡ Hızlı Dönüştürme',
+        'feature1_desc': 'Dosyalarınızı saniyeler içinde PNG formatına dönüştürün',
+        'feature2_title': '🔒 Güvenli İşlem',
+        'feature2_desc': 'Dosyalarınız güvenli sunucularımızda işlenir ve otomatik silinir',
+        'feature3_title': '💎 Kalite Korunur',
+        'feature3_desc': 'Dönüştürme işlemi sırasında görüntü kalitesi korunur',
+        'faq_title': 'Sıkça Sorulan Sorular',
+        'download_button': 'PNG Dosyasını İndir',
+        'language_selector': 'Dil'
+    },
+    'es': {
+        'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
+        'description': 'Convierte tus archivos JPG y JPEG a formato PNG de forma rápida y segura. Completamente gratis sin pérdida de calidad.',
+        'main_heading': 'Conversor JPG a PNG',
+        'subtitle': 'Convierte tus archivos JPG y JPEG a formato PNG',
+        'upload_button': 'Seleccionar Archivo y Convertir',
+        'batch_upload_button': 'Conversión por Lotes',
+        'drag_drop': 'Arrastra el archivo aquí o haz clic para seleccionar',
+        'drag_drop_batch': 'Arrastra archivos aquí o haz clic para seleccionar (Lotes)',
+        'supported_formats': 'Formatos compatibles: JPG, JPEG',
+        'max_size': 'Tamaño máximo de archivo:',
+        'max_files': 'Archivos máximos:',
+        'single_mode': 'Conversión Individual',
+        'batch_mode': 'Conversión por Lotes',
+        'feature1_title': '⚡ Conversión Rápida',
+        'feature1_desc': 'Convierte tus archivos a formato PNG en segundos',
+        'feature2_title': '🔒 Proceso Seguro',
+        'feature2_desc': 'Tus archivos se procesan en servidores seguros y se eliminan automáticamente',
+        'feature3_title': '💎 Calidad Preservada',
+        'feature3_desc': 'La calidad de imagen se preserva durante la conversión',
+        'faq_title': 'Preguntas Frecuentes',
+        'download_button': 'Descargar Archivo PNG',
+        'language_selector': 'Idioma'
+    },
+    'de': {
+        'title': 'JPG zu PNG Konverter - Kostenloses Online-Tool',
+        'description': 'Konvertieren Sie Ihre JPG- und JPEG-Dateien schnell und sicher in das PNG-Format. Völlig kostenlos ohne Qualitätsverlust.',
+        'main_heading': 'JPG zu PNG Konverter',
+        'subtitle': 'Konvertieren Sie Ihre JPG- und JPEG-Dateien in das PNG-Format',
+        'upload_button': 'Datei Auswählen und Konvertieren',
+        'batch_upload_button': 'Stapel-Konvertierung',
+        'drag_drop': 'Datei hier hinziehen oder klicken zum Auswählen',
+        'drag_drop_batch': 'Dateien hier hinziehen oder klicken zum Auswählen (Stapel)',
+        'supported_formats': 'Unterstützte Formate: JPG, JPEG',
+        'max_size': 'Maximale Dateigröße:',
+        'max_files': 'Maximale Dateien:',
+        'single_mode': 'Einzelkonvertierung',
+        'batch_mode': 'Stapel-Konvertierung',
+        'feature1_title': '⚡ Schnelle Konvertierung',
+        'feature1_desc': 'Konvertieren Sie Ihre Dateien in Sekunden ins PNG-Format',
+        'feature2_title': '🔒 Sicherer Prozess',
+        'feature2_desc': 'Ihre Dateien werden auf sicheren Servern verarbeitet und automatisch gelöscht',
+        'feature3_title': '💎 Qualität Erhalten',
+        'feature3_desc': 'Die Bildqualität bleibt während der Konvertierung erhalten',
+        'faq_title': 'Häufig Gestellte Fragen',
+        'download_button': 'PNG-Datei Herunterladen',
+        'language_selector': 'Sprache'
+    },
+    'fr': {
+        'title': 'Convertisseur JPG vers PNG - Outil en Ligne Gratuit',
+        'description': 'Convertissez vos fichiers JPG et JPEG au format PNG rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.',
+        'main_heading': 'Convertisseur JPG vers PNG',
+        'subtitle': 'Convertissez vos fichiers JPG et JPEG au format PNG',
+        'upload_button': 'Sélectionner un Fichier et Convertir',
+        'batch_upload_button': 'Conversion par Lots',
+        'drag_drop': 'Glissez le fichier ici ou cliquez pour sélectionner',
+        'drag_drop_batch': 'Glissez les fichiers ici ou cliquez pour sélectionner (Lots)',
+        'supported_formats': 'Formats supportés: JPG, JPEG',
+        'max_size': 'Taille maximale du fichier:',
+        'max_files': 'Fichiers maximum:',
+        'single_mode': 'Conversion Simple',
+        'batch_mode': 'Conversion par Lots',
+        'feature1_title': '⚡ Conversion Rapide',
+        'feature1_desc': 'Convertissez vos fichiers au format PNG en quelques secondes',
+        'feature2_title': '🔒 Processus Sécurisé',
+        'feature2_desc': 'Vos fichiers sont traités sur des serveurs sécurisés et supprimés automatiquement',
+        'feature3_title': '💎 Qualité Préservée',
+        'feature3_desc': 'La qualité de l\'image est préservée pendant la conversion',
+        'faq_title': 'Questions Fréquemment Posées',
+        'download_button': 'Télécharger le Fichier PNG',
+        'language_selector': 'Langue'
+    },
+    'ar': {
+        'title': 'محول JPG إلى PNG - أداة مجانية عبر الإنترنت',
+        'description': 'قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.',
+        'main_heading': 'محول JPG إلى PNG',
+        'subtitle': 'قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG',
+        'upload_button': 'اختر ملف وحوّل',
+        'batch_upload_button': 'تحويل مجموعي',
+        'drag_drop': 'اسحب الملف هنا أو انقر للاختيار',
+        'drag_drop_batch': 'اسحب الملفات هنا أو انقر للاختيار (مجموعي)',
+        'supported_formats': 'التنسيقات المدعومة: JPG، JPEG',
+        'max_size': 'الحد الأقصى لحجم الملف:',
+        'max_files': 'الحد الأقصى للملفات:',
+        'single_mode': 'تحويل فردي',
+        'batch_mode': 'تحويل مجموعي',
+        'feature1_title': '⚡ تحويل سريع',
+        'feature1_desc': 'حوّل ملفاتك إلى تنسيق PNG في ثوانٍ',
+        'feature2_title': '🔒 عملية آمنة',
+        'feature2_desc': 'تتم معالجة ملفاتك على خوادم آمنة وحذفها تلقائياً',
+        'feature3_title': '💎 جودة محفوظة',
+        'feature3_desc': 'جودة الصورة محفوظة أثناء التحويل',
+        'faq_title': 'الأسئلة الشائعة',
+        'download_button': 'تحميل ملف PNG',
+        'language_selector': 'اللغة'
+    },
+    'ru': {
+        'title': 'Конвертер JPG в PNG - Бесплатный Онлайн Инструмент',
+        'description': 'Конвертируйте ваши JPG и JPEG файлы в формат PNG быстро и безопасно. Совершенно бесплатно без потери качества.',
+        'main_heading': 'Конвертер JPG в PNG',
+        'subtitle': 'Конвертируйте ваши JPG и JPEG файлы в формат PNG',
+        'upload_button': 'Выбрать Файл и Конвертировать',
+        'batch_upload_button': 'Пакетная Конвертация',
+        'drag_drop': 'Перетащите файл сюда или нажмите для выбора',
+        'drag_drop_batch': 'Перетащите файлы сюда или нажмите для выбора (Пакет)',
+        'supported_formats': 'Поддерживаемые форматы: JPG, JPEG',
+        'max_size': 'Максимальный размер файла:',
+        'max_files': 'Максимум файлов:',
+        'single_mode': 'Одиночная Конвертация',
+        'batch_mode': 'Пакетная Конвертация',
+        'feature1_title': '⚡ Быстрая Конвертация',
+        'feature1_desc': 'Конвертируйте ваши файлы в формат PNG за секунды',
+        'feature2_title': '🔒 Безопасный Процесс',
+        'feature2_desc': 'Ваши файлы обрабатываются на безопасных серверах и автоматически удаляются',
+        'feature3_title': '💎 Качество Сохранено',
+        'feature3_desc': 'Качество изображения сохраняется во время конвертации',
+        'faq_title': 'Часто Задаваемые Вопросы',
+        'download_button': 'Скачать PNG Файл',
+        'language_selector': 'Язык'
+    },
+    'zh': {
+        'title': 'JPG转PNG转换器 - 免费在线工具',
+        'description': '快速安全地将您的JPG和JPEG文件转换为PNG格式。完全免费，无质量损失。',
+        'main_heading': 'JPG转PNG转换器',
+        'subtitle': '将您的JPG和JPEG文件转换为PNG格式',
+        'upload_button': '选择文件并转换',
+        'batch_upload_button': '批量转换',
+        'drag_drop': '将文件拖到这里或点击选择',
+        'drag_drop_batch': '将文件拖到这里或点击选择（批量）',
+        'supported_formats': '支持的格式：JPG、JPEG',
+        'max_size': '最大文件大小：',
+        'max_files': '最大文件数：',
+        'single_mode': '单个转换',
+        'batch_mode': '批量转换',
+        'feature1_title': '⚡ 快速转换',
+        'feature1_desc': '在几秒钟内将您的文件转换为PNG格式',
+        'feature2_title': '🔒 安全过程',
+        'feature2_desc': '您的文件在安全服务器上处理并自动删除',
+        'feature3_title': '💎 质量保持',
+        'feature3_desc': '转换过程中图像质量得到保持',
+        'faq_title': '常见问题',
+        'download_button': '下载PNG文件',
+        'language_selector': '语言'
+    },
+    'hi': {
+        'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
+        'description': 'अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।',
+        'main_heading': 'JPG से PNG कन्वर्टर',
+        'subtitle': 'अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में कन्वर्ट करें',
+        'upload_button': 'फाइल चुनें और कन्वर्ट करें',
+        'batch_upload_button': 'बैच कन्वर्ट',
+        'drag_drop': 'फाइल को यहाँ खींचें या चुनने के लिए क्लिक करें',
+        'drag_drop_batch': 'फाइलों को यहाँ खींचें या चुनने के लिए क्लिक करें (बैच)',
+        'supported_formats': 'समर्थित फॉर्मेट: JPG, JPEG',
+        'max_size': 'अधिकतम फाइल आकार:',
+        'max_files': 'अधिकतम फाइलें:',
+        'single_mode': 'एकल कन्वर्ट',
+        'batch_mode': 'बैच कन्वर्ट',
+        'feature1_title': '⚡ तेज़ कन्वर्जन',
+        'feature1_desc': 'अपनी फाइलों को सेकंडों में PNG फॉर्मेट में कन्वर्ट करें',
+        'feature2_title': '🔒 सुरक्षित प्रक्रिया',
+        'feature2_desc': 'आपकी फाइलें सुरक्षित सर्वर पर प्रोसेस होती हैं और स्वचालित रूप से हटा दी जाती हैं',
+        'feature3_title': '💎 गुणवत्ता संरक्षित',
+        'feature3_desc': 'कन्वर्जन के दौरान इमेज की गुणवत्ता संरक्षित रहती है',
+        'faq_title': 'अक्सर पूछे जाने वाले प्रश्न',
+        'download_button': 'PNG फाइल डाउनलोड करें',
+        'language_selector': 'भाषा'
     }
+}
+
+# Language names for dropdown
+LANGUAGE_NAMES = {
+    'en': 'English',
+    'tr': 'Türkçe',
+    'es': 'Español',
+    'de': 'Deutsch',
+    'fr': 'Français',
+    'ar': 'العربية',
+    'ru': 'Русский',
+    'zh': '中文',
+    'hi': 'हिन्दी'
 }
 
 FAQ_DATA = [
@@ -409,16 +593,30 @@ def detect_language():
         return session['language']
     
     # Get browser language
-    accept_language = request.headers.get('Accept-Language', 'tr')
-    if 'en' in accept_language.lower():
-        return 'en'
-    return 'tr'
+    accept_language = request.headers.get('Accept-Language', 'en')
+    if 'tr' in accept_language.lower():
+        return 'tr'
+    elif 'es' in accept_language.lower():
+        return 'es'
+    elif 'de' in accept_language.lower():
+        return 'de'
+    elif 'fr' in accept_language.lower():
+        return 'fr'
+    elif 'ar' in accept_language.lower():
+        return 'ar'
+    elif 'ru' in accept_language.lower():
+        return 'ru'
+    elif 'zh' in accept_language.lower():
+        return 'zh'
+    elif 'hi' in accept_language.lower():
+        return 'hi'
+    return 'en'
 
 def get_text(key, lang=None):
     """Get localized text"""
     if lang is None:
         lang = detect_language()
-    return LANGUAGES.get(lang, LANGUAGES['tr']).get(key, key)
+    return LANGUAGES.get(lang, LANGUAGES['en']).get(key, key)
 
 def get_meta_description(lang=None, conversion_type='jpg_to_png'):
     """Get dynamic meta description based on language and conversion type"""
@@ -431,7 +629,7 @@ def get_meta_description(lang=None, conversion_type='jpg_to_png'):
         else:
             return 'PNG dosyalarınızı JPG formatına hızlı ve güvenli bir şekilde dönüştürün. Optimize edilmiş kalite ile tamamen ücretsiz.'
     else:  # jpg_to_png
-        return LANGUAGES.get(lang, LANGUAGES['tr']).get('description', 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün.')
+        return LANGUAGES.get(lang, LANGUAGES['en']).get('description', 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün.')
 
 def cleanup_old_files():
     """Clean up old converted files based on config"""
@@ -495,6 +693,14 @@ def before_request():
     """Clean up old files before each request"""
     cleanup_old_files()
 
+@app.route('/api/translations')
+def get_translations():
+    """API endpoint to get all translations for client-side use"""
+    return jsonify({
+        'languages': LANGUAGES,
+        'language_names': LANGUAGE_NAMES
+    })
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     if request.method == 'POST':
@@ -529,7 +735,7 @@ def index():
     if lang in LANGUAGES:
         session['language'] = lang
     else:
-        lang = 'tr'
+        lang = 'en'
 
     # Log visitor
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
@@ -544,6 +750,8 @@ def index():
                          lang=lang,
                          texts=LANGUAGES[lang],
                          faq_data=FAQ_DATA,
+                         language_names=LANGUAGE_NAMES,
+                         all_languages=LANGUAGES,
                          meta_description=get_meta_description(lang, 'jpg_to_png'))
 
 @app.route('/upload', methods=['POST'])
@@ -620,7 +828,7 @@ def handle_single_upload(config, settings, ip_address):
         # Update statistics
         update_stats(original_name, output_filename, file_size_mb)
 
-        lang = session.get('language', 'tr')
+        lang = session.get('language', 'en')
         success_message = config.get('success_message', DEFAULT_CONFIG['success_message'])
         flash(success_message, 'success')
 
@@ -631,6 +839,8 @@ def handle_single_upload(config, settings, ip_address):
                              settings=settings,
                              lang=lang,
                              texts=LANGUAGES[lang],
+                             language_names=LANGUAGE_NAMES,
+                             all_languages=LANGUAGES,
                              faq_data=FAQ_DATA)
 
     except Exception as e:
@@ -730,7 +940,7 @@ def handle_batch_upload(config, settings, ip_address):
         # Clean up individual files
         shutil.rmtree(batch_folder)
         
-        lang = session.get('language', 'tr')
+        lang = session.get('language', 'en')
         success_message = f'🎉 {len(converted_files)} dosya başarıyla PNG formatına dönüştürüldü! ZIP dosyasını indirebilirsiniz.'
         flash(success_message, 'success')
         
@@ -745,6 +955,8 @@ def handle_batch_upload(config, settings, ip_address):
                              settings=settings,
                              lang=lang,
                              texts=LANGUAGES[lang],
+                             language_names=LANGUAGE_NAMES,
+                             all_languages=LANGUAGES,
                              faq_data=FAQ_DATA)
                              
     except Exception as e:
@@ -763,7 +975,7 @@ def png_to_jpg_page():
     if lang in LANGUAGES:
         session['language'] = lang
     else:
-        lang = 'tr'
+        lang = 'en'
 
     # Log visitor
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
@@ -796,6 +1008,8 @@ def png_to_jpg_page():
                          settings=settings,
                          lang=lang,
                          texts=png_to_jpg_texts,
+                         language_names=LANGUAGE_NAMES,
+                         all_languages=LANGUAGES,
                          meta_description=get_meta_description(lang, 'png_to_jpg'))
 
 @app.route('/upload-png-to-jpg', methods=['POST'])
@@ -861,7 +1075,7 @@ def upload_png_to_jpg():
         # Update statistics
         update_stats(original_name, output_filename, file_size_mb)
 
-        lang = session.get('language', 'tr')
+        lang = session.get('language', 'en')
         success_message = '🎉 Dosyanız başarıyla JPG formatına dönüştürüldü! Artık indirebilirsiniz.'
         flash(success_message, 'success')
 
@@ -891,6 +1105,8 @@ def upload_png_to_jpg():
                              settings=settings,
                              lang=lang,
                              texts=png_to_jpg_texts,
+                             language_names=LANGUAGE_NAMES,
+                             all_languages=LANGUAGES,
                              meta_description=get_meta_description(lang, 'png_to_jpg'))
 
     except Exception as e:
@@ -912,7 +1128,7 @@ def sitemap():
     ]
     
     # Add language variants
-    languages = ['tr', 'en']
+    languages = list(LANGUAGES.keys())
     
     sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
@@ -1166,13 +1382,13 @@ def clear_stats():
 # Error handlers
 @app.errorhandler(404)
 def not_found_error(error):
-    lang = session.get('language', 'tr')
+    lang = session.get('language', 'en')
     settings = load_settings()
     return render_template('404.html', lang=lang, settings=settings), 404
 
 @app.errorhandler(500)
 def internal_error(error):
-    lang = session.get('language', 'tr')
+    lang = session.get('language', 'en')
     settings = load_settings()
     return render_template('500.html', lang=lang, settings=settings), 500
 
