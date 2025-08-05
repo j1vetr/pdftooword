@@ -1080,16 +1080,12 @@
             submitButton.disabled = true;
         });
 
-        // Language switch animation
+        // Language switch - no animation
         document.querySelectorAll('.dropdown-content a').forEach(link => {
             link.addEventListener('click', function(e) {
                 e.preventDefault();
-                document.body.style.opacity = '0.7';
-                setTimeout(() => {
-                    const lang = this.href.split('lang=')[1];
-                    changeLanguage(lang);
-                    document.body.style.opacity = '1';
-                }, 200);
+                const lang = this.href.split('lang=')[1];
+                changeLanguage(lang);
             });
         });
     </script>
