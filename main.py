@@ -797,7 +797,8 @@ DEFAULT_SETTINGS = {
     "structured_data_software": "",
     "structured_data_faq": "",
     "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
-    "preload_css": ""
+    "preload_css": "",
+    "footer_text": "© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita"
 }
 
 def hash_password(password):
@@ -1802,7 +1803,8 @@ def save_admin_settings():
             'custom_ad_code': request.form.get('custom_ad_code', ''),
             'max_batch_files': int(request.form.get('max_batch_files', 20)),
             'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
-            'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description'])
+            'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description']),
+            'footer_text': request.form.get('footer_text', DEFAULT_SETTINGS['footer_text'])
         })
 
         save_settings(settings)

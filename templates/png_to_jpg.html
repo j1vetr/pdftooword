@@ -565,31 +565,7 @@
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
                 <p class="text-gray-400 compact-text" id="footer-text">
-                    © 2025 {{ texts.title }}. 
-                    {{ texts.all_rights_reserved if texts.all_rights_reserved else (
-                        'All rights reserved.' if lang == 'en' else
-                        'Tüm hakları saklıdır.' if lang == 'tr' else
-                        'Todos los derechos reservados.' if lang == 'es' else
-                        'Alle Rechte vorbehalten.' if lang == 'de' else
-                        'Tous droits réservés.' if lang == 'fr' else
-                        'جميع الحقوق محفوظة.' if lang == 'ar' else
-                        'Все права защищены.' if lang == 'ru' else
-                        '版权所有。' if lang == 'zh' else
-                        'सभी अधिकार सुरक्षित।'
-                    ) }} | 
-                    <a href="mailto:info@dijita.com" class="text-cyan-400 hover:text-cyan-300 transition-colors">
-                        {{ texts.powered_by if texts.powered_by else (
-                            'Powered by Dijita' if lang == 'en' else
-                            'Dijita ile güçlendirilmiştir' if lang == 'tr' else
-                            'Impulsado por Dijita' if lang == 'es' else
-                            'Unterstützt von Dijita' if lang == 'de' else
-                            'Alimenté par Dijita' if lang == 'fr' else
-                            'مدعوم من ديجيتا' if lang == 'ar' else
-                            'При поддержке Dijita' if lang == 'ru' else
-                            '由 Dijita 提供支持' if lang == 'zh' else
-                            'Dijita द्वारा संचालित'
-                        ) }}
-                    </a>
+                    {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
                 </p>
             </div>
         </footer>
