@@ -230,31 +230,31 @@
                 </svg>
             </button>
             <div class="dropdown-content">
-                <a href="?lang=en" class="{{ 'active' if lang == 'en' else '' }}" onclick="changeLanguage('en')">
+                <a href="?lang=en" class="{{ 'active' if lang == 'en' else '' }}" onclick="changeLanguage('en', event)">
                     <span class="flag-emoji">🇺🇸</span>English
                 </a>
-                <a href="?lang=tr" class="{{ 'active' if lang == 'tr' else '' }}" onclick="changeLanguage('tr')">
+                <a href="?lang=tr" class="{{ 'active' if lang == 'tr' else '' }}" onclick="changeLanguage('tr', event)">
                     <span class="flag-emoji">🇹🇷</span>Türkçe
                 </a>
-                <a href="?lang=es" class="{{ 'active' if lang == 'es' else '' }}" onclick="changeLanguage('es')">
+                <a href="?lang=es" class="{{ 'active' if lang == 'es' else '' }}" onclick="changeLanguage('es', event)">
                     <span class="flag-emoji">🇪🇸</span>Español
                 </a>
-                <a href="?lang=de" class="{{ 'active' if lang == 'de' else '' }}" onclick="changeLanguage('de')">
+                <a href="?lang=de" class="{{ 'active' if lang == 'de' else '' }}" onclick="changeLanguage('de', event)">
                     <span class="flag-emoji">🇩🇪</span>Deutsch
                 </a>
-                <a href="?lang=fr" class="{{ 'active' if lang == 'fr' else '' }}" onclick="changeLanguage('fr')">
+                <a href="?lang=fr" class="{{ 'active' if lang == 'fr' else '' }}" onclick="changeLanguage('fr', event)">
                     <span class="flag-emoji">🇫🇷</span>Français
                 </a>
-                <a href="?lang=ar" class="{{ 'active' if lang == 'ar' else '' }}" onclick="changeLanguage('ar')">
+                <a href="?lang=ar" class="{{ 'active' if lang == 'ar' else '' }}" onclick="changeLanguage('ar', event)">
                     <span class="flag-emoji">🇸🇦</span>العربية
                 </a>
-                <a href="?lang=ru" class="{{ 'active' if lang == 'ru' else '' }}" onclick="changeLanguage('ru')">
+                <a href="?lang=ru" class="{{ 'active' if lang == 'ru' else '' }}" onclick="changeLanguage('ru', event)">
                     <span class="flag-emoji">🇷🇺</span>Русский
                 </a>
-                <a href="?lang=zh" class="{{ 'active' if lang == 'zh' else '' }}" onclick="changeLanguage('zh')">
+                <a href="?lang=zh" class="{{ 'active' if lang == 'zh' else '' }}" onclick="changeLanguage('zh', event)">
                     <span class="flag-emoji">🇨🇳</span>中文
                 </a>
-                <a href="?lang=hi" class="{{ 'active' if lang == 'hi' else '' }}" onclick="changeLanguage('hi')">
+                <a href="?lang=hi" class="{{ 'active' if lang == 'hi' else '' }}" onclick="changeLanguage('hi', event)">
                     <span class="flag-emoji">🇮🇳</span>हिन्दी
                 </a>
             </div>
@@ -818,7 +818,7 @@
         }
 
         // Change language function
-        function changeLanguage(lang) {
+        function changeLanguage(lang, event = null) {
             currentLanguage = lang;
             
             // Update page direction for RTL languages
@@ -863,8 +863,10 @@
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
             
-            // Prevent default link behavior
-            event.preventDefault();
+            // Prevent default link behavior if event is provided
+            if (event) {
+                event.preventDefault();
+            }
             return false;
         }
 
@@ -1085,7 +1087,7 @@
             link.addEventListener('click', function(e) {
                 e.preventDefault();
                 const lang = this.href.split('lang=')[1];
-                changeLanguage(lang);
+                changeLanguage(lang, e);
             });
         });
     </script>
