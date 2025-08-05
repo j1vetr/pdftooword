@@ -1,6 +1,6 @@
 {
-  "total_conversions": 4,
-  "total_data_mb": 3.82,
+  "total_conversions": 6,
+  "total_data_mb": 5.74,
   "conversions": [
     {
       "timestamp": "2025-08-05T03:24:44.490281",
@@ -25,7 +25,19 @@
       "original_filename": "WhatsApp_Gorsel_2025-06-03_saat_03.14.39_a4a1a594.jpg",
       "converted_filename": "converted-4.png",
       "file_size_mb": 0.96
+    },
+    {
+      "timestamp": "2025-08-05T15:22:18.604425",
+      "original_filename": "WhatsApp_Gorsel_2025-06-03_saat_03.14.39_a4a1a594.jpg",
+      "converted_filename": "converted-5.png",
+      "file_size_mb": 0.96
+    },
+    {
+      "timestamp": "2025-08-05T15:25:44.465962",
+      "original_filename": "WhatsApp_Gorsel_2025-06-03_saat_03.14.39_a4a1a594.jpg",
+      "converted_filename": "converted-6.png",
+      "file_size_mb": 0.96
     }
   ],
-  "last_updated": "2025-08-05T03:44:11.215335"
+  "last_updated": "2025-08-05T15:25:44.465986"
 }
