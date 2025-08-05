@@ -1,4 +1,3 @@
-
 from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify, session
 from PIL import Image
 import os
@@ -435,7 +434,7 @@ FAQ_DATA = {
         },
         {
             'question': 'क्या ऑनलाइन JPG PNG कन्वर्टर सुरक्षित है?',
-            'answer': 'हां, हमारा JPG PNG कन्वर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फ़ाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं।'
+            'answer': 'हां, हमारा JPG PNG कन्वर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं।'
         },
         {
             'question': 'JPG PNG रूपांतरण में कितना समय लगता है?',
@@ -509,7 +508,7 @@ DEFAULT_SETTINGS = {
     "ad_placement": "after_conversion",
     "custom_ad_code": "",
     "max_batch_files": 20,
-    "seo_title": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
+    "seo_title": "JPG'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç",
     "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
     "google_analytics_id": "",
     "google_search_console_id": "",
@@ -787,7 +786,7 @@ def detect_language():
     """Detect user language from browser or session"""
     if 'language' in session:
         return session['language']
-    
+
     # Get browser language
     accept_language = request.headers.get('Accept-Language', 'en')
     if 'tr' in accept_language.lower():
@@ -818,7 +817,7 @@ def get_meta_description(lang=None, conversion_type='jpg_to_png'):
     """Get dynamic meta description based on language and conversion type"""
     if lang is None:
         lang = detect_language()
-    
+
     if conversion_type == 'png_to_jpg':
         if lang == 'en':
             return 'Convert your PNG files to JPG format quickly and securely. Completely free with optimized quality.'
@@ -868,7 +867,7 @@ def allowed_file(filename, conversion_type='jpg_to_png'):
         allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
     else:  # png_to_jpg
         allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
-    
+
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in allowed_exts
 
@@ -925,7 +924,7 @@ def logout():
 def index():
     config = load_config()
     settings = load_settings()
-    
+
     # Handle language selection
     lang = request.args.get('lang', detect_language())
     if lang in LANGUAGES:
@@ -952,17 +951,17 @@ def index():
 
     # Get language-specific meta description
     meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'jpg_to_png')
-    
+
     # Parse structured data from settings
     structured_data_software = ""
     structured_data_faq = ""
-    
+
     if settings.get('structured_data_software'):
         try:
             structured_data_software = json.loads(settings['structured_data_software'])
         except:
             structured_data_software = ""
-    
+
     if settings.get('structured_data_faq'):
         try:
             structured_data_faq = json.loads(settings['structured_data_faq'])
@@ -993,7 +992,7 @@ def upload_file():
     try:
         # Check if it's batch upload
         batch_mode = request.form.get('batch_mode') == 'true'
-        
+
         if batch_mode:
             return handle_batch_upload(config, settings, ip_address)
         else:
@@ -1081,97 +1080,97 @@ def handle_batch_upload(config, settings, ip_address):
     try:
         files = request.files.getlist('files')
         max_batch_files = settings.get('max_batch_files', 20)
-        
+
         if not files or len(files) == 0:
             flash('Lütfen en az bir dosya seçin', 'error')
             return redirect(url_for('index'))
-            
+
         if len(files) > max_batch_files:
             flash(f'Maksimum {max_batch_files} dosya yükleyebilirsiniz', 'error')
             return redirect(url_for('index'))
 
         converted_files = []
         total_size_mb = 0
-        
+
         # Create a unique batch folder
         batch_id = int(time.time())
         batch_folder = os.path.join(CONVERTED_FOLDER, f'batch_{batch_id}')
         os.makedirs(batch_folder, exist_ok=True)
-        
+
         for file in files:
             if file.filename == '':
                 continue
-                
+
             # Sanitize Turkish characters in filename
             sanitized_filename = sanitize_turkish_filename(file.filename)
-            
+
             if not allowed_file(sanitized_filename, 'jpg_to_png'):
                 flash(f'{sanitized_filename}: Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
                 continue
-                
+
             # Check file size
             size_ok, file_size, max_size = check_file_size(file.stream)
             if not size_ok:
                 flash(f'{sanitized_filename}: Dosya boyutu çok büyük (Max: {max_size} MB)', 'error')
                 continue
-                
+
             try:
                 # Open and convert the image
                 img = Image.open(file.stream)
-                
+
                 # Convert to RGB if necessary
                 if img.mode not in ('RGB', 'RGBA'):
                     img = img.convert('RGB')
-                
+
                 # Generate SEO-friendly output filename
                 original_name = secure_filename(sanitized_filename)
                 conversion_number = get_next_conversion_number()
                 output_filename = f"converted-{conversion_number}.png"
                 output_path = os.path.join(batch_folder, output_filename)
-                
+
                 # Save as PNG
                 img.save(output_path, 'PNG', optimize=True)
-                
+
                 # Calculate file size in MB
                 file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
                 total_size_mb += file_size_mb
-                
+
                 converted_files.append({
                     'original': original_name,
                     'converted': output_filename,
                     'size_mb': file_size_mb
                 })
-                
+
                 # Update statistics for each file
                 update_stats(original_name, output_filename, file_size_mb)
-                
+
             except Exception as e:
                 flash(f'{sanitized_filename}: Dönüştürme hatası - {str(e)}', 'error')
                 continue
-        
+
         if not converted_files:
             flash('Hiçbir dosya dönüştürülemedi', 'error')
             # Clean up empty batch folder
             if os.path.exists(batch_folder):
                 shutil.rmtree(batch_folder)
             return redirect(url_for('index'))
-        
+
         # Create ZIP file
         zip_filename = f'converted_images_{batch_id}.zip'
         zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
-        
+
         with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
             for converted_file in converted_files:
                 file_path = os.path.join(batch_folder, converted_file['converted'])
                 zipf.write(file_path, converted_file['converted'])
-        
+
         # Clean up individual files
         shutil.rmtree(batch_folder)
-        
+
         lang = session.get('language', 'en')
         success_message = f'🎉 {len(converted_files)} dosya başarıyla PNG formatına dönüştürüldü! ZIP dosyasını indirebilirsiniz.'
         flash(success_message, 'success')
-        
+
         return render_template('index.html', 
                              converted_zip=zip_filename,
                              batch_info={
@@ -1186,7 +1185,7 @@ def handle_batch_upload(config, settings, ip_address):
                              language_names=LANGUAGE_NAMES,
                              all_languages=LANGUAGES,
                              faq_data=FAQ_DATA)
-                             
+
     except Exception as e:
         error_msg = f'Toplu dönüştürme sırasında hata oluştu: {str(e)}'
         log_error('batch_conversion_error', str(e), None, ip_address)
@@ -1197,7 +1196,7 @@ def handle_batch_upload(config, settings, ip_address):
 def png_to_jpg_page():
     config = load_config()
     settings = load_settings()
-    
+
     # Handle language selection
     lang = request.args.get('lang', detect_language())
     if lang in LANGUAGES:
@@ -1348,27 +1347,27 @@ def sitemap():
     """Generate dynamic sitemap.xml"""
     # Get the base URL
     base_url = request.url_root
-    
+
     # Define all routes with their priorities and change frequencies
     routes = [
         {'url': '', 'priority': '1.0', 'changefreq': 'daily'},  # Homepage
         {'url': 'png-to-jpg', 'priority': '0.8', 'changefreq': 'weekly'},  # PNG to JPG
     ]
-    
+
     # Add language variants
     languages = list(LANGUAGES.keys())
-    
+
     sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">'''
-    
+
     for route in routes:
         for lang in languages:
             if route['url']:
                 url = urljoin(base_url, f"{route['url']}?lang={lang}")
             else:
                 url = f"{base_url}?lang={lang}"
-            
+
             sitemap_xml += f'''
     <url>
         <loc>{url}</loc>
@@ -1376,10 +1375,10 @@ def sitemap():
         <changefreq>{route['changefreq']}</changefreq>
         <priority>{route['priority']}</priority>
     </url>'''
-    
+
     sitemap_xml += '''
 </urlset>'''
-    
+
     return Response(sitemap_xml, mimetype='application/xml')
 
 @app.route('/robots.txt')
@@ -1387,7 +1386,7 @@ def robots():
     """Generate dynamic robots.txt"""
     base_url = request.url_root
     sitemap_url = urljoin(base_url, 'sitemap.xml')
-    
+
     robots_txt = f'''User-agent: *
 Allow: /
 Allow: /png-to-jpg
@@ -1399,7 +1398,7 @@ Disallow: /uploads/
 Disallow: /converted/
 
 Sitemap: {sitemap_url}'''
-    
+
     return Response(robots_txt, mimetype='text/plain')
 
 @app.route('/feedback', methods=['POST'])
@@ -1410,19 +1409,19 @@ def submit_feedback():
         email = request.form.get('email', '').strip()
         message = request.form.get('message', '').strip()
         language = request.form.get('language', 'en')
-        
+
         if not name or not email or not message:
             flash('Tüm alanları doldurun' if language == 'tr' else 'Please fill all fields', 'error')
             return redirect(url_for('index', lang=language))
-        
+
         # Save feedback to file
         feedback_file = os.path.join(DATA_FOLDER, 'feedback.json')
         feedback_data = []
-        
+
         if os.path.exists(feedback_file):
             with open(feedback_file, 'r', encoding='utf-8') as f:
                 feedback_data = json.load(f)
-        
+
         feedback_entry = {
             'timestamp': datetime.now().isoformat(),
             'name': name,
@@ -1431,23 +1430,23 @@ def submit_feedback():
             'language': language,
             'ip_address': request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
         }
-        
+
         feedback_data.append(feedback_entry)
-        
+
         # Keep only last 100 feedback entries
         if len(feedback_data) > 100:
             feedback_data = feedback_data[-100:]
-        
+
         with open(feedback_file, 'w', encoding='utf-8') as f:
             json.dump(feedback_data, f, ensure_ascii=False, indent=2)
-        
+
         success_message = 'Geri bildiriminiz başarıyla gönderildi!' if language == 'tr' else 'Your feedback has been sent successfully!'
         flash(success_message, 'success')
-        
+
     except Exception as e:
         error_message = 'Geri bildirim gönderilirken hata oluştu' if language == 'tr' else 'Error sending feedback'
         flash(error_message, 'error')
-    
+
     return redirect(url_for('index', lang=language))
 
 @app.route('/download/<filename>')
@@ -1514,146 +1513,128 @@ def admin_panel():
 @app.route('/admin/kaydet', methods=['POST'])
 @login_required
 def save_admin_config():
-    try:
-        config = {
-            'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
-            'delete_after_hours': int(request.form.get('delete_after_hours', 48)),
-            'ads_code': request.form.get('ads_code', ''),
-            'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
-        }
+    config = {
+        'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
+        'delete_after_hours': int(request.form.get('delete_after_hours', 48)),
+        'ads_code': request.form.get('ads_code', ''),
+        'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
+    }
 
-        save_config(config)
-        flash('Ayarlar başarıyla kaydedildi!', 'success')
-    except Exception as e:
-        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+    save_config(config)
+    flash('Ayarlar başarıyla kaydedildi!', 'success')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/ayarlar-kaydet', methods=['POST'])
 @login_required
 def save_admin_settings():
-    try:
-        settings = load_settings()
-        
-        # Basic settings
-        settings.update({
-            'theme': request.form.get('theme', 'dark'),
-            'ad_placement': request.form.get('ad_placement', 'after_conversion'),
-            'custom_ad_code': request.form.get('custom_ad_code', ''),
-            'max_batch_files': int(request.form.get('max_batch_files', 20)),
-            'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
-            'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description'])
-        })
+    settings = load_settings()
 
-        save_settings(settings)
-        flash('Ayarlar başarıyla kaydedildi!', 'success')
-    except Exception as e:
-        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+    # Basic settings
+    settings.update({
+        'theme': request.form.get('theme', 'dark'),
+        'ad_placement': request.form.get('ad_placement', 'after_conversion'),
+        'custom_ad_code': request.form.get('custom_ad_code', ''),
+        'max_batch_files': int(request.form.get('max_batch_files', 20)),
+        'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
+        'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description'])
+    })
+
+    save_settings(settings)
+    flash('Ayarlar başarıyla kaydedildi!', 'success')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/seo-kaydet', methods=['POST'])
 @login_required
 def save_seo_settings():
-    try:
-        settings = load_settings()
-        
-        # SEO settings
-        settings.update({
-            'google_analytics_id': request.form.get('google_analytics_id', ''),
-            'google_search_console_id': request.form.get('google_search_console_id', ''),
-            'enable_hreflang': request.form.get('enable_hreflang') == 'on',
-            'structured_data_software': request.form.get('structured_data_software', ''),
-            'structured_data_faq': request.form.get('structured_data_faq', ''),
-            'preload_fonts': request.form.get('preload_fonts', ''),
-            'preload_css': request.form.get('preload_css', '')
-        })
+    settings = load_settings()
 
-        # Language-specific meta descriptions
-        language_meta_descriptions = {}
-        for lang in LANGUAGES.keys():
-            desc_key = f'meta_description_{lang}'
-            if request.form.get(desc_key):
-                language_meta_descriptions[lang] = request.form.get(desc_key)
-        
-        if language_meta_descriptions:
-            settings['language_meta_descriptions'] = language_meta_descriptions
+    # SEO settings
+    settings.update({
+        'google_analytics_id': request.form.get('google_analytics_id', ''),
+        'google_search_console_id': request.form.get('google_search_console_id', ''),
+        'enable_hreflang': request.form.get('enable_hreflang') == 'on',
+        'structured_data_software': request.form.get('structured_data_software', ''),
+        'structured_data_faq': request.form.get('structured_data_faq', ''),
+        'preload_fonts': request.form.get('preload_fonts', ''),
+        'preload_css': request.form.get('preload_css', '')
+    })
 
-        save_settings(settings)
-        flash('SEO ayarları başarıyla kaydedildi!', 'success')
-    except Exception as e:
-        flash(f'SEO ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
+    # Language-specific meta descriptions
+    language_meta_descriptions = {}
+    for lang in LANGUAGES.keys():
+        desc_key = f'meta_description_{lang}'
+        if request.form.get(desc_key):
+            language_meta_descriptions[lang] = request.form.get(desc_key)
+
+    if language_meta_descriptions:
+        settings['language_meta_descriptions'] = language_meta_descriptions
+
+    save_settings(settings)
+    flash('SEO ayarları başarıyla kaydedildi!', 'success')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/kullanici-ekle', methods=['POST'])
 @login_required
 def add_user():
-    try:
-        users_data = load_users()
+    users_data = load_users()
 
-        new_user = {
-            'id': max([u['id'] for u in users_data['users']], default=0) + 1,
-            'username': request.form.get('username'),
-            'password': request.form.get('password'),
-            'role': request.form.get('role', 'admin'),
-            'created_at': datetime.now().isoformat(),
-            'last_login': None
-        }
+    new_user = {
+        'id': max([u['id'] for u in users_data['users']], default=0) + 1,
+        'username': request.form.get('username'),
+        'password': request.form.get('password'),
+        'role': request.form.get('role', 'admin'),
+        'created_at': datetime.now().isoformat(),
+        'last_login': None
+    }
 
-        # Check if username already exists
-        if any(u['username'] == new_user['username'] for u in users_data['users']):
-            flash('Bu kullanıcı adı zaten mevcut!', 'error')
-        else:
-            users_data['users'].append(new_user)
-            save_users(users_data)
-            flash('Kullanıcı başarıyla eklendi!', 'success')
-    except Exception as e:
-        flash(f'Kullanıcı eklenirken hata oluştu: {str(e)}', 'error')
+    # Check if username already exists
+    if any(u['username'] == new_user['username'] for u in users_data['users']):
+        flash('Bu kullanıcı adı zaten mevcut!', 'error')
+    else:
+        users_data['users'].append(new_user)
+        save_users(users_data)
+        flash('Kullanıcı başarıyla eklendi!', 'success')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/kullanici-sil/<int:user_id>', methods=['POST'])
 @login_required
 def delete_user(user_id):
-    try:
-        users_data = load_users()
+    users_data = load_users()
 
-        # Don't allow deleting the current user
-        if user_id == session.get('user_id'):
-            flash('Kendi hesabınızı silemezsiniz!', 'error')
-        else:
-            users_data['users'] = [u for u in users_data['users'] if u['id'] != user_id]
-            save_users(users_data)
-            flash('Kullanıcı başarıyla silindi!', 'success')
-    except Exception as e:
-        flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
+    # Don't allow deleting the current user
+    if user_id == session.get('user_id'):
+        flash('Kendi hesabınızı silemezsiniz!', 'error')
+    else:
+        users_data['users'] = [u for u in users_data['users'] if u['id'] != user_id]
+        save_users(users_data)
+        flash('Kullanıcı başarıyla silindi!', 'success')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/sifre-degistir', methods=['POST'])
 @login_required
 def change_password():
-    try:
-        current_password = request.form.get('current_password')
-        new_password = request.form.get('new_password')
-        confirm_password = request.form.get('confirm_password')
+    current_password = request.form.get('current_password')
+    new_password = request.form.get('new_password')
+    confirm_password = request.form.get('confirm_password')
 
-        if new_password != confirm_password:
-            flash('Yeni şifreler eşleşmiyor!', 'error')
-        else:
-            users_data = load_users()
-            for user in users_data['users']:
-                if user['id'] == session.get('user_id'):
-                    if user['password'] == current_password:
-                        user['password'] = new_password
-                        save_users(users_data)
-                        flash('Şifreniz başarıyla değiştirildi!', 'success')
-                    else:
-                        flash('Mevcut şifre hatalı!', 'error')
-                    break
-    except Exception as e:
-        flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
+    if new_password != confirm_password:
+        flash('Yeni şifreler eşleşmiyor!', 'error')
+    else:
+        users_data = load_users()
+        for user in users_data['users']:
+            if user['id'] == session.get('user_id'):
+                if user['password'] == current_password:
+                    user['password'] = new_password
+                    save_users(users_data)
+                    flash('Şifreniz başarıyla değiştirildi!', 'success')
+                else:
+                    flash('Mevcut şifre hatalı!', 'error')
+                break
 
     return redirect(url_for('admin_panel'))
 
@@ -1694,11 +1675,8 @@ def download_stats_csv():
 @app.route('/admin/istatistik-temizle', methods=['POST'])
 @login_required
 def clear_stats():
-    try:
-        save_stats(DEFAULT_STATS.copy())
-        flash('İstatistikler başarıyla temizlendi!', 'success')
-    except Exception as e:
-        flash(f'İstatistikler temizlenirken hata oluştu: {str(e)}', 'error')
+    save_stats(DEFAULT_STATS.copy())
+    flash('İstatistikler başarıyla temizlendi!', 'success')
 
     return redirect(url_for('admin_panel'))
 
@@ -1726,4 +1704,17 @@ if __name__ == '__main__':
     if not os.path.exists(SETTINGS_FILE):
         save_settings(DEFAULT_SETTINGS)
 
-    app.run(host='0.0.0.0', port=5000, debug=True)
+    # Configure secure session cookies
+    app.config.update(
+        SESSION_COOKIE_SECURE=False,  # Set to True when using HTTPS
+        SESSION_COOKIE_HTTPONLY=True,
+        SESSION_COOKIE_SAMESITE='Lax',
+        PERMANENT_SESSION_LIFETIME=timedelta(hours=2)
+    )
+
+    # Use port 8080 to avoid conflicts
+    try:
+        app.run(host='0.0.0.0', port=8080, debug=False)
+    except Exception as e:
+        print(f"Failed to start server: {e}")
+        exit(1)
