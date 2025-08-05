@@ -577,6 +577,27 @@
                                     </label>
                                 </div>
 
+                                <!-- Inline Error Display -->
+                                {% if upload_error %}
+                                <div id="uploadError" class="mt-4 animate-slideUp">
+                                    <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                                        <div class="flex items-center">
+                                            <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                                <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                            </svg>
+                                            <div class="flex-1">
+                                                <p class="text-red-300 font-medium">{{ upload_error }}</p>
+                                                {% if error_type == 'invalid_extension' %}
+                                                <p class="text-red-200 text-sm mt-1">Please select a PNG file and try again.</p>
+                                                {% elif error_type == 'file_too_large' %}
+                                                <p class="text-red-200 text-sm mt-1">Try compressing your image or select a smaller file.</p>
+                                                {% endif %}
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                {% endif %}
+
                                 <div id="fileInfo" class="mt-4 hidden">
                                     <div class="glass-card rounded-xl p-3">
                                         <p class="text-gray-300 compact-text">
@@ -817,8 +838,63 @@
         function handleFileSelect(input) {
             if (input.files && input.files[0]) {
                 const file = input.files[0];
-                fileName.textContent = file.name;
-                fileInfo.classList.remove('hidden');
+                const fileExt = file.name.split('.').pop().toLowerCase();
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                
+                // Hide any existing error
+                const existingError = document.getElementById('clientUploadError');
+                if (existingError) {
+                    existingError.remove();
+                }
+                
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
+                
+                // Check file extension
+                if (fileExt !== 'png') {
+                    hasError = true;
+                    errorMessage = `Only PNG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
+                    errorHint = 'Please select a PNG file and try again.';
+                }
+                
+                // Check file size
+                if (!hasError && file.size > maxSize) {
+                    hasError = true;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
+                    errorHint = 'Try compressing your image or select a smaller file.';
+                }
+                
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                    
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+                    
+                    // Clear the file input
+                    input.value = '';
+                    fileInfo.classList.add('hidden');
+                } else {
+                    // Show file info if valid
+                    fileName.textContent = file.name;
+                    fileInfo.classList.remove('hidden');
+                }
             }
         }
 

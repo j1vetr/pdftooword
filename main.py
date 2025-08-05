@@ -1149,6 +1149,59 @@ def allowed_file(filename, conversion_type='jpg_to_png'):
     return '.' in filename and \
            filename.rsplit('.', 1)[1].lower() in allowed_exts
 
+def get_file_extension(filename):
+    """Get file extension from filename"""
+    if '.' in filename:
+        return filename.rsplit('.', 1)[1].lower()
+    return ''
+
+def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
+    """Validate file upload and return validation result with specific error messages"""
+    result = {
+        'valid': False,
+        'error_type': None,
+        'error_message': None,
+        'file_size': 0
+    }
+    
+    if not file or file.filename == '':
+        result['error_type'] = 'no_file'
+        result['error_message'] = 'Please select a file'
+        return result
+    
+    # Check file extension
+    file_ext = get_file_extension(file.filename)
+    if not file_ext:
+        result['error_type'] = 'no_extension'
+        result['error_message'] = 'File must have a valid extension'
+        return result
+    
+    if conversion_type == 'jpg_to_png':
+        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
+        allowed_ext_str = 'JPG, JPEG'
+    else:
+        allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
+        allowed_ext_str = 'PNG'
+    
+    if file_ext not in allowed_exts:
+        result['error_type'] = 'invalid_extension'
+        result['error_message'] = f'Only {allowed_ext_str} files are allowed. You uploaded a .{file_ext.upper()} file.'
+        return result
+    
+    # Check file size
+    file.stream.seek(0, 2)  # Seek to end
+    file_size = file.stream.tell()
+    file.stream.seek(0)  # Reset to beginning
+    result['file_size'] = file_size
+    
+    if file_size > (max_size_mb * 1024 * 1024):
+        result['error_type'] = 'file_too_large'
+        result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB'
+        return result
+    
+    result['valid'] = True
+    return result
+
 def allowed_image_file(filename):
     """Check if file is an allowed image type for favicon/OG images"""
     ALLOWED_IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'ico', 'svg'}
@@ -1285,32 +1338,28 @@ def handle_single_upload(config, settings, ip_address):
     texts = LANGUAGES.get(lang, LANGUAGES['en'])
     
     try:
-        if 'file' not in request.files:
-            log_error('upload_error', 'No file in request', None, ip_address)
-            flash(texts['please_select_file'], 'error')
-            return redirect(url_for('index'))
-
-        file = request.files['file']
-
-        if file.filename == '':
-            log_error('upload_error', 'Empty filename', None, ip_address)
-            flash(texts['no_file_selected'], 'error')
-            return redirect(url_for('index'))
-
-        # Sanitize Turkish characters in filename
-        sanitized_filename = sanitize_turkish_filename(file.filename)
-
-        if not allowed_file(sanitized_filename, 'jpg_to_png'):
-            log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
-            flash(texts['only_jpg_jpeg_accepted'], 'error')
-            return redirect(url_for('index'))
-
-        # Check file size
-        size_ok, file_size, max_size = check_file_size(file.stream)
-        if not size_ok:
-            log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
-            flash(f"{texts['file_too_large']} {max_size} {texts['can_upload']}", 'error')
-            return redirect(url_for('index'))
+        file = request.files.get('file')
+        max_size_mb = config.get('max_upload_size_mb', 10)
+        
+        # Validate file upload
+        validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
+        
+        if not validation_result['valid']:
+            log_error('upload_error', validation_result['error_message'], file.filename if file else None, ip_address)
+            
+            # Return to index with inline error
+            return render_template('index.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
+                                 meta_description=get_meta_description(lang, 'jpg_to_png'),
+                                 upload_error=validation_result['error_message'],
+                                 error_type=validation_result['error_type'],
+                                 FAQ_DATA=FAQ_DATA)
 
         # Open and convert the image
         img = Image.open(file.stream)
@@ -1535,33 +1584,46 @@ def upload_png_to_jpg():
     try:
         lang = session.get('language', 'en')
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        file = request.files.get('file')
+        max_size_mb = config.get('max_upload_size_mb', 10)
         
-        if 'file' not in request.files:
-            log_error('upload_error', 'No file in request', None, ip_address)
-            flash(f"{texts['please_select_file']} PNG", 'error')
-            return redirect(url_for('png_to_jpg_page'))
-
-        file = request.files['file']
-
-        if file.filename == '':
-            log_error('upload_error', 'Empty filename', None, ip_address)
-            flash(texts['no_file_selected'], 'error')
-            return redirect(url_for('png_to_jpg_page'))
-
-        # Sanitize Turkish characters in filename
-        sanitized_filename = sanitize_turkish_filename(file.filename)
-
-        if not allowed_file(sanitized_filename, 'png_to_jpg'):
-            log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
-            flash('Sadece PNG dosyları kabul edilmektedir', 'error')
-            return redirect(url_for('png_to_jpg_page'))
-
-        # Check file size
-        size_ok, file_size, max_size = check_file_size(file.stream)
-        if not size_ok:
-            log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
-            flash(f"{texts['file_too_large']} {max_size} {texts['can_upload']}", 'error')
-            return redirect(url_for('png_to_jpg_page'))
+        # Validate file upload
+        validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
+        
+        if not validation_result['valid']:
+            log_error('upload_error', validation_result['error_message'], file.filename if file else None, ip_address)
+            
+            # Create PNG to JPG specific texts for error response
+            png_to_jpg_texts = LANGUAGES[lang].copy()
+            if lang == 'tr':
+                png_to_jpg_texts.update({
+                    'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
+                    'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
+                    'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
+                    'supported_formats': 'Desteklenen format: PNG',
+                    'download_button': 'JPG Dosyasını İndir'
+                })
+            else:
+                png_to_jpg_texts.update({
+                    'title': 'PNG to JPG Converter - Free Online Tool',
+                    'main_heading': 'PNG to JPG Converter',
+                    'subtitle': 'Convert your PNG files to JPG format',
+                    'supported_formats': 'Supported format: PNG',
+                    'download_button': 'Download JPG File'
+                })
+            
+            # Return to png_to_jpg page with inline error
+            return render_template('png_to_jpg.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=png_to_jpg_texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 meta_description=get_meta_description(lang, 'png_to_jpg'),
+                                 upload_error=validation_result['error_message'],
+                                 error_type=validation_result['error_type'],
+                                 FAQ_DATA=FAQ_DATA)
 
         # Open and convert the image
         img = Image.open(file.stream)

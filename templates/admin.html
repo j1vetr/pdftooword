@@ -145,94 +145,194 @@
             {% endif %}
         {% endwith %}
 
-        <!-- Navigation Tabs -->
-        <div class="mb-8 animate-fade-in">
-            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-2">
-                <nav class="flex flex-wrap gap-2">
-                    <button 
-                        onclick="showTab('dashboard')" 
-                        id="tab-dashboard"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Dashboard</span>
-                    </button>
-                    <button 
-                        onclick="showTab('errors')" 
-                        id="tab-errors"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Hata Logları</span>
-                    </button>
-                    <button 
-                        onclick="showTab('visitors')" 
-                        id="tab-visitors"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        <span class="hidden sm:inline">IP Logları</span>
-                    </button>
-                    <button 
-                        onclick="showTab('users')" 
-                        id="tab-users"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Kullanıcılar</span>
-                    </button>
-                    <button 
-                        onclick="showTab('seo')" 
-                        id="tab-seo"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                        <span class="hidden sm:inline">SEO</span>
-                    </button>
-                    <button 
-                        onclick="showTab('feedback')" 
-                        id="tab-feedback"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Geri Bildirim</span>
-                    </button>
-                    <button 
-                        onclick="showTab('images')" 
-                        id="tab-images"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Resimler</span>
-                    </button>
-                    <button 
-                        onclick="showTab('settings')" 
-                        id="tab-settings"
-                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
-                    >
-                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        <span class="hidden sm:inline">Ayarlar</span>
-                    </button>
-                </nav>
-            </div>
+        <!-- Mobile Menu Toggle -->
+        <div class="lg:hidden mb-4">
+            <button 
+                id="sidebar-toggle"
+                class="w-full bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-4 flex items-center justify-between text-white hover:bg-white/20 transition-all duration-300"
+            >
+                <span class="flex items-center">
+                    <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+                    </svg>
+                    Menu
+                </span>
+                <svg id="sidebar-arrow" class="w-5 h-5 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                </svg>
+            </button>
         </div>
+
+        <!-- Layout Container -->
+        <div class="flex flex-col lg:flex-row gap-6">
+            <!-- Sidebar -->
+            <aside id="sidebar" class="lg:w-80 lg:flex-shrink-0 hidden lg:block animate-fade-in">
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 overflow-hidden sticky top-24">
+                    <!-- Overview Section -->
+                    <div class="p-4 border-b border-white/20 dark:border-gray-700/20">
+                        <h3 class="text-lg font-bold text-white/90 flex items-center mb-3">
+                            <svg class="w-5 h-5 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Genel Bakış
+                        </h3>
+                        <button 
+                            onclick="showTab('dashboard')" 
+                            id="tab-dashboard"
+                            class="sidebar-item w-full flex items-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg mb-2"
+                        >
+                            <svg class="w-5 h-5 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                            Dashboard
+                        </button>
+                    </div>
+
+                    <!-- System Monitoring Section -->
+                    <div class="p-4 border-b border-white/20 dark:border-gray-700/20">
+                        <button 
+                            class="w-full text-left flex items-center justify-between text-white/90 font-bold mb-3"
+                            onclick="toggleSidebarSection('monitoring')"
+                        >
+                            <span class="flex items-center">
+                                <svg class="w-5 h-5 mr-2 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                Sistem İzleme
+                            </span>
+                            <svg id="monitoring-arrow" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="monitoring-items" class="space-y-2">
+                            <button 
+                                onclick="showTab('errors')" 
+                                id="tab-errors"
+                                class="sidebar-item w-full flex items-center px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                            >
+                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                </svg>
+                                Hata Logları
+                            </button>
+                            <button 
+                                onclick="showTab('visitors')" 
+                                id="tab-visitors"
+                                class="sidebar-item w-full flex items-center px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                            >
+                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                IP Logları
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- User Management Section -->
+                    <div class="p-4 border-b border-white/20 dark:border-gray-700/20">
+                        <button 
+                            class="w-full text-left flex items-center justify-between text-white/90 font-bold mb-3"
+                            onclick="toggleSidebarSection('users')"
+                        >
+                            <span class="flex items-center">
+                                <svg class="w-5 h-5 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                                </svg>
+                                Kullanıcı Yönetimi
+                            </span>
+                            <svg id="users-arrow" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="users-items" class="space-y-2">
+                            <button 
+                                onclick="showTab('users')" 
+                                id="tab-users"
+                                class="sidebar-item w-full flex items-center px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                            >
+                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                </svg>
+                                Kullanıcılar
+                            </button>
+                            <button 
+                                onclick="showTab('feedback')" 
+                                id="tab-feedback"
+                                class="sidebar-item w-full flex items-center px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                            >
+                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                                </svg>
+                                Geri Bildirim
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Content Management Section -->
+                    <div class="p-4 border-b border-white/20 dark:border-gray-700/20">
+                        <button 
+                            class="w-full text-left flex items-center justify-between text-white/90 font-bold mb-3"
+                            onclick="toggleSidebarSection('content')"
+                        >
+                            <span class="flex items-center">
+                                <svg class="w-5 h-5 mr-2 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"/>
+                                </svg>
+                                İçerik Yönetimi
+                            </span>
+                            <svg id="content-arrow" class="w-4 h-4 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </button>
+                        <div id="content-items" class="space-y-2">
+                            <button 
+                                onclick="showTab('seo')" 
+                                id="tab-seo"
+                                class="sidebar-item w-full flex items-center px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                            >
+                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                SEO Ayarları
+                            </button>
+                            <button 
+                                onclick="showTab('images')" 
+                                id="tab-images"
+                                class="sidebar-item w-full flex items-center px-4 py-2 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                            >
+                                <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                Resim Yönetimi
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- System Settings Section -->
+                    <div class="p-4">
+                        <h3 class="text-lg font-bold text-white/90 flex items-center mb-3">
+                            <svg class="w-5 h-5 mr-2 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Sistem Ayarları
+                        </h3>
+                        <button 
+                            onclick="showTab('settings')" 
+                            id="tab-settings"
+                            class="sidebar-item w-full flex items-center px-4 py-3 text-sm text-white/70 hover:text-white hover:bg-white/10 rounded-lg transition-all duration-300"
+                        >
+                            <svg class="w-4 h-4 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 100-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 100-4m0 4v2m0-6V4"/>
+                            </svg>
+                            Genel Ayarlar
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="flex-1 min-w-0">
 
         <!-- Tab Contents -->
         
@@ -1190,6 +1290,7 @@
                     Güvenli Çıkış
                 </a>
             </div>
+        </main>
         </div>
     </main>
 
@@ -1214,21 +1315,54 @@
                 content.classList.add('hidden');
             });
 
-            // Remove active class from all tab buttons
-            const tabButtons = document.querySelectorAll('.tab-button');
-            tabButtons.forEach(button => {
-                button.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white', 'shadow-lg');
-                button.classList.add('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+            // Remove active class from all sidebar items
+            const sidebarItems = document.querySelectorAll('.sidebar-item');
+            sidebarItems.forEach(item => {
+                item.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white', 'shadow-lg');
+                item.classList.add('text-white/70', 'hover:text-white', 'hover:bg-white/10');
             });
 
             // Show selected tab content
             document.getElementById('content-' + tabName).classList.remove('hidden');
 
-            // Add active class to selected tab button
+            // Add active class to selected sidebar item
             const activeButton = document.getElementById('tab-' + tabName);
             activeButton.classList.remove('text-white/70', 'hover:text-white', 'hover:bg-white/10');
             activeButton.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white', 'shadow-lg');
+            
+            // Hide mobile sidebar after selection
+            if (window.innerWidth < 1024) {
+                document.getElementById('sidebar').classList.add('hidden');
+                document.getElementById('sidebar-arrow').classList.remove('rotate-180');
+            }
         }
+
+        function toggleSidebarSection(section) {
+            const items = document.getElementById(section + '-items');
+            const arrow = document.getElementById(section + '-arrow');
+            
+            if (items.classList.contains('hidden')) {
+                items.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                items.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        }
+
+        // Sidebar toggle functionality
+        document.getElementById('sidebar-toggle').addEventListener('click', function() {
+            const sidebar = document.getElementById('sidebar');
+            const arrow = document.getElementById('sidebar-arrow');
+            
+            if (sidebar.classList.contains('hidden')) {
+                sidebar.classList.remove('hidden');
+                arrow.classList.add('rotate-180');
+            } else {
+                sidebar.classList.add('hidden');
+                arrow.classList.remove('rotate-180');
+            }
+        });
 
         // Initialize theme and chart
         document.addEventListener('DOMContentLoaded', function() {
