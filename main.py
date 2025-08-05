@@ -1,5 +1,5 @@
 
-from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify
+from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify, session
 from PIL import Image
 import os
 import io
@@ -14,6 +14,7 @@ from werkzeug.security import check_password_hash, generate_password_hash
 from functools import wraps
 import base64
 import time
+import hashlib
 
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
@@ -26,16 +27,14 @@ CONFIG_FILE = os.path.join(DATA_FOLDER, 'config.json')
 STATS_FILE = os.path.join(DATA_FOLDER, 'stats.json')
 ERROR_LOG_FILE = os.path.join(DATA_FOLDER, 'error_log.json')
 VISITOR_LOG_FILE = os.path.join(DATA_FOLDER, 'visitor_log.json')
+USERS_FILE = os.path.join(DATA_FOLDER, 'users.json')
+SETTINGS_FILE = os.path.join(DATA_FOLDER, 'settings.json')
 
 # Create directories
 for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
     os.makedirs(folder, exist_ok=True)
 
 ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
-
-# Admin credentials
-ADMIN_USERNAME = 'Dijita'
-ADMIN_PASSWORD = 'Dijita1234@@'
 
 # Default configuration
 DEFAULT_CONFIG = {
@@ -53,25 +52,75 @@ DEFAULT_STATS = {
     "last_updated": datetime.now().isoformat()
 }
 
-def check_auth(username, password):
+# Default users
+DEFAULT_USERS = {
+    "users": [
+        {
+            "id": 1,
+            "username": "Dijita",
+            "password": "Dijita1234@@",
+            "role": "admin",
+            "created_at": datetime.now().isoformat(),
+            "last_login": None
+        }
+    ]
+}
+
+# Default settings
+DEFAULT_SETTINGS = {
+    "theme": "dark",
+    "ad_placement": "after_conversion",
+    "custom_ad_code": ""
+}
+
+def hash_password(password):
+    """Hash password with SHA256"""
+    return hashlib.sha256(password.encode()).hexdigest()
+
+def load_users():
+    """Load users from JSON file"""
+    try:
+        with open(USERS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return DEFAULT_USERS.copy()
+
+def save_users(users_data):
+    """Save users to JSON file"""
+    with open(USERS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(users_data, f, ensure_ascii=False, indent=2)
+
+def load_settings():
+    """Load admin settings from JSON file"""
+    try:
+        with open(SETTINGS_FILE, 'r', encoding='utf-8') as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return DEFAULT_SETTINGS.copy()
+
+def save_settings(settings_data):
+    """Save admin settings to JSON file"""
+    with open(SETTINGS_FILE, 'w', encoding='utf-8') as f:
+        json.dump(settings_data, f, ensure_ascii=False, indent=2)
+
+def check_user_credentials(username, password):
     """Check if username/password combination is valid"""
-    return username == ADMIN_USERNAME and password == ADMIN_PASSWORD
+    users_data = load_users()
+    for user in users_data['users']:
+        if user['username'] == username and user['password'] == password:
+            # Update last login
+            user['last_login'] = datetime.now().isoformat()
+            save_users(users_data)
+            return user
+    return None
 
-def authenticate():
-    """Send a 401 response to enable basic auth"""
-    return Response(
-        'Giriş yapmanız gerekiyor.\n'
-        'Kullanıcı adı ve şifrenizi girin.', 401,
-        {'WWW-Authenticate': 'Basic realm="Admin Panel"'})
-
-def requires_auth(f):
+def login_required(f):
     @wraps(f)
-    def decorated(*args, **kwargs):
-        auth = request.authorization
-        if not auth or not check_auth(auth.username, auth.password):
-            return authenticate()
+    def decorated_function(*args, **kwargs):
+        if 'user_id' not in session:
+            return redirect(url_for('login'))
         return f(*args, **kwargs)
-    return decorated
+    return decorated_function
 
 def load_config():
     """Load configuration from JSON file"""
@@ -328,9 +377,34 @@ def before_request():
     """Clean up old files before each request"""
     cleanup_old_files()
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        user = check_user_credentials(username, password)
+        if user:
+            session['user_id'] = user['id']
+            session['username'] = user['username']
+            session['role'] = user['role']
+            flash('Başarıyla giriş yaptınız!', 'success')
+            return redirect(url_for('admin_panel'))
+        else:
+            flash('Kullanıcı adı veya şifre hatalı!', 'error')
+    
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash('Başarıyla çıkış yaptınız!', 'success')
+    return redirect(url_for('login'))
+
 @app.route('/')
 def index():
     config = load_config()
+    settings = load_settings()
     
     # Log visitor
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
@@ -339,7 +413,7 @@ def index():
     country = get_country_from_ip(ip_address)
     log_visitor(ip_address, country)
     
-    return render_template('index.html', config=config)
+    return render_template('index.html', config=config, settings=settings)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
@@ -426,10 +500,12 @@ def download_file(filename):
         return redirect(url_for('index'))
 
 @app.route('/admin')
-@requires_auth
+@login_required
 def admin_panel():
     config = load_config()
     stats = get_stats_summary()
+    settings = load_settings()
+    users_data = load_users()
     
     # Get error logs
     error_logs = []
@@ -451,6 +527,9 @@ def admin_panel():
     return render_template('admin.html', 
                          config=config, 
                          stats=stats,
+                         settings=settings,
+                         users=users_data['users'],
+                         current_user=session.get('username'),
                          error_logs=error_logs,
                          uploads_size_mb=round(uploads_size_mb, 2),
                          converted_size_mb=round(converted_size_mb, 2),
@@ -459,7 +538,7 @@ def admin_panel():
                          country_stats=country_stats)
 
 @app.route('/admin/kaydet', methods=['POST'])
-@requires_auth
+@login_required
 def save_admin_config():
     try:
         config = {
@@ -476,8 +555,96 @@ def save_admin_config():
     
     return redirect(url_for('admin_panel'))
 
+@app.route('/admin/ayarlar-kaydet', methods=['POST'])
+@login_required
+def save_admin_settings():
+    try:
+        settings = {
+            'theme': request.form.get('theme', 'dark'),
+            'ad_placement': request.form.get('ad_placement', 'after_conversion'),
+            'custom_ad_code': request.form.get('custom_ad_code', '')
+        }
+        
+        save_settings(settings)
+        flash('Tema ve reklam ayarları başarıyla kaydedildi!', 'success')
+    except Exception as e:
+        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/kullanici-ekle', methods=['POST'])
+@login_required
+def add_user():
+    try:
+        users_data = load_users()
+        
+        new_user = {
+            'id': max([u['id'] for u in users_data['users']], default=0) + 1,
+            'username': request.form.get('username'),
+            'password': request.form.get('password'),
+            'role': request.form.get('role', 'admin'),
+            'created_at': datetime.now().isoformat(),
+            'last_login': None
+        }
+        
+        # Check if username already exists
+        if any(u['username'] == new_user['username'] for u in users_data['users']):
+            flash('Bu kullanıcı adı zaten mevcut!', 'error')
+        else:
+            users_data['users'].append(new_user)
+            save_users(users_data)
+            flash('Kullanıcı başarıyla eklendi!', 'success')
+    except Exception as e:
+        flash(f'Kullanıcı eklenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/kullanici-sil/<int:user_id>', methods=['POST'])
+@login_required
+def delete_user(user_id):
+    try:
+        users_data = load_users()
+        
+        # Don't allow deleting the current user
+        if user_id == session.get('user_id'):
+            flash('Kendi hesabınızı silemezsiniz!', 'error')
+        else:
+            users_data['users'] = [u for u in users_data['users'] if u['id'] != user_id]
+            save_users(users_data)
+            flash('Kullanıcı başarıyla silindi!', 'success')
+    except Exception as e:
+        flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/sifre-degistir', methods=['POST'])
+@login_required
+def change_password():
+    try:
+        current_password = request.form.get('current_password')
+        new_password = request.form.get('new_password')
+        confirm_password = request.form.get('confirm_password')
+        
+        if new_password != confirm_password:
+            flash('Yeni şifreler eşleşmiyor!', 'error')
+        else:
+            users_data = load_users()
+            for user in users_data['users']:
+                if user['id'] == session.get('user_id'):
+                    if user['password'] == current_password:
+                        user['password'] = new_password
+                        save_users(users_data)
+                        flash('Şifreniz başarıyla değiştirildi!', 'success')
+                    else:
+                        flash('Mevcut şifre hatalı!', 'error')
+                    break
+    except Exception as e:
+        flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
 @app.route('/admin/istatistik-csv')
-@requires_auth
+@login_required
 def download_stats_csv():
     stats = load_stats()
     
@@ -510,7 +677,7 @@ def download_stats_csv():
     return response
 
 @app.route('/admin/istatistik-temizle', methods=['POST'])
-@requires_auth
+@login_required
 def clear_stats():
     try:
         save_stats(DEFAULT_STATS.copy())
@@ -526,5 +693,9 @@ if __name__ == '__main__':
         save_config(DEFAULT_CONFIG)
     if not os.path.exists(STATS_FILE):
         save_stats(DEFAULT_STATS)
+    if not os.path.exists(USERS_FILE):
+        save_users(DEFAULT_USERS)
+    if not os.path.exists(SETTINGS_FILE):
+        save_settings(DEFAULT_SETTINGS)
     
     app.run(host='0.0.0.0', port=5000, debug=True)

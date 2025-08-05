@@ -152,6 +152,16 @@
                         <span class="hidden sm:inline">IP Logları</span>
                     </button>
                     <button 
+                        onclick="showTab('users')" 
+                        id="tab-users"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Kullanıcılar</span>
+                    </button>
+                    <button 
                         onclick="showTab('settings')" 
                         id="tab-settings"
                         class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
@@ -412,19 +422,217 @@
             </div>
         </div>
 
-        <!-- Settings Tab -->
-        <div id="content-settings" class="tab-content hidden">
-            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-8">
-                <div class="flex items-center mb-8">
-                    <svg class="w-8 h-8 text-purple-400 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                    </svg>
-                    <h3 class="text-2xl font-bold text-white">Sistem Ayarları</h3>
+        <!-- Users Management Tab -->
+        <div id="content-users" class="tab-content hidden">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                <!-- Add New User -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                        </svg>
+                        Yeni Kullanıcı Ekle
+                    </h3>
+                    
+                    <form action="/admin/kullanici-ekle" method="post" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-white/90 mb-2">Kullanıcı Adı</label>
+                            <input 
+                                type="text" 
+                                name="username" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                placeholder="Kullanıcı adı girin"
+                            >
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-white/90 mb-2">Şifre</label>
+                            <input 
+                                type="password" 
+                                name="password" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                                placeholder="Şifre girin"
+                            >
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Kullanıcı Ekle
+                        </button>
+                    </form>
                 </div>
 
-                <form action="/admin/kaydet" method="post" class="space-y-6">
-                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Change Password -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"/>
+                        </svg>
+                        Şifre Değiştir
+                    </h3>
+                    
+                    <form action="/admin/sifre-degistir" method="post" class="space-y-4">
+                        <div>
+                            <label class="block text-sm font-bold text-white/90 mb-2">Mevcut Şifre</label>
+                            <input 
+                                type="password" 
+                                name="current_password" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                placeholder="Mevcut şifrenizi girin"
+                            >
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-white/90 mb-2">Yeni Şifre</label>
+                            <input 
+                                type="password" 
+                                name="new_password" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                placeholder="Yeni şifrenizi girin"
+                            >
+                        </div>
+                        <div>
+                            <label class="block text-sm font-bold text-white/90 mb-2">Yeni Şifre (Tekrar)</label>
+                            <input 
+                                type="password" 
+                                name="confirm_password" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                                placeholder="Yeni şifrenizi tekrar girin"
+                            >
+                        </div>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Şifreyi Değiştir
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Users List -->
+            <div class="mt-8 bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 overflow-hidden">
+                <div class="px-6 py-4 border-b border-white/20 dark:border-gray-700/20">
+                    <h3 class="text-xl font-bold text-white flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"/>
+                        </svg>
+                        Tüm Kullanıcılar ({{ users|length }})
+                    </h3>
+                </div>
+                
+                <div class="divide-y divide-white/10">
+                    {% for user in users %}
+                    <div class="p-6 hover:bg-white/5 transition-colors duration-300">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center">
+                                <div class="w-10 h-10 bg-gradient-to-r from-purple-500 to-pink-500 rounded-full flex items-center justify-center mr-4">
+                                    <span class="text-white font-bold text-sm">{{ user.username[0]|upper }}</span>
+                                </div>
+                                <div>
+                                    <h4 class="text-white font-bold text-lg">
+                                        {{ user.username }}
+                                        {% if user.username == current_user %}
+                                        <span class="text-green-400 text-sm">(Siz)</span>
+                                        {% endif %}
+                                    </h4>
+                                    <p class="text-white/70 text-sm">
+                                        Kayıt: {{ user.created_at.split('T')[0] }}
+                                        {% if user.last_login %}
+                                        • Son giriş: {{ user.last_login.split('T')[0] }}
+                                        {% endif %}
+                                    </p>
+                                </div>
+                            </div>
+                            {% if user.username != current_user %}
+                            <form action="/admin/kullanici-sil/{{ user.id }}" method="post" class="inline">
+                                <button 
+                                    type="submit" 
+                                    onclick="return confirm('{{ user.username }} kullanıcısını silmek istediğinizden emin misiniz?')"
+                                    class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded-lg transition-all duration-300"
+                                >
+                                    Sil
+                                </button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="content-settings" class="tab-content hidden">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                <!-- Theme and UI Settings -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"/>
+                        </svg>
+                        Tema ve Reklam Ayarları
+                    </h3>
+                    
+                    <form action="/admin/ayarlar-kaydet" method="post" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Admin Panel Teması</label>
+                            <select 
+                                name="theme" 
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                            >
+                                <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %} class="bg-gray-800 text-white">Koyu Tema</option>
+                                <option value="light" {% if settings.theme == 'light' %}selected{% endif %} class="bg-gray-800 text-white">Açık Tema</option>
+                                <option value="blue" {% if settings.theme == 'blue' %}selected{% endif %} class="bg-gray-800 text-white">Mavi Tema</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Reklam Konumu</label>
+                            <select 
+                                name="ad_placement" 
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                            >
+                                <option value="top" {% if settings.ad_placement == 'top' %}selected{% endif %} class="bg-gray-800 text-white">Ana Sayfa Üstü</option>
+                                <option value="after_conversion" {% if settings.ad_placement == 'after_conversion' %}selected{% endif %} class="bg-gray-800 text-white">Dönüştürme Sonrası</option>
+                                <option value="footer" {% if settings.ad_placement == 'footer' %}selected{% endif %} class="bg-gray-800 text-white">Sayfa Altı</option>
+                            </select>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Özel Reklam Kodu</label>
+                            <textarea 
+                                name="custom_ad_code" 
+                                rows="4"
+                                placeholder="Reklam kodunu buraya yapıştırın..."
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                            >{{ settings.custom_ad_code }}</textarea>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Tema ve Reklam Ayarlarını Kaydet
+                        </button>
+                    </form>
+                </div>
+
+                <!-- System Settings -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        Sistem Ayarları
+                    </h3>
+
+                    <form action="/admin/kaydet" method="post" class="space-y-6">
                         <div>
                             <label for="max_upload_size_mb" class="block text-lg font-bold text-white/90 mb-3">
                                 Maksimum Dosya Boyutu (MB)
@@ -437,7 +645,7 @@
                                 min="1"
                                 max="100"
                                 step="0.5"
-                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-medium"
                             >
                         </div>
 
@@ -452,48 +660,57 @@
                                 value="{{ config.delete_after_hours }}"
                                 min="1"
                                 max="720"
-                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-medium"
                             >
                         </div>
-                    </div>
 
-                    <div>
-                        <label for="ads_code" class="block text-lg font-bold text-white/90 mb-3">
-                            AdSense HTML Kodu
-                        </label>
-                        <textarea 
-                            name="ads_code" 
-                            id="ads_code" 
-                            rows="4"
-                            placeholder="AdSense reklam kodunuzu buraya yapıştırın..."
-                            class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
-                        >{{ config.ads_code }}</textarea>
-                    </div>
+                        <div>
+                            <label for="ads_code" class="block text-lg font-bold text-white/90 mb-3">
+                                AdSense HTML Kodu
+                            </label>
+                            <textarea 
+                                name="ads_code" 
+                                id="ads_code" 
+                                rows="4"
+                                placeholder="AdSense reklam kodunuzu buraya yapıştırın..."
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-medium"
+                            >{{ config.ads_code }}</textarea>
+                        </div>
 
-                    <div>
-                        <label for="success_message" class="block text-lg font-bold text-white/90 mb-3">
-                            Başarı Mesajı
-                        </label>
-                        <textarea 
-                            name="success_message" 
-                            id="success_message" 
-                            rows="3"
-                            class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
-                        >{{ config.success_message }}</textarea>
-                    </div>
+                        <div>
+                            <label for="success_message" class="block text-lg font-bold text-white/90 mb-3">
+                                Başarı Mesajı
+                            </label>
+                            <textarea 
+                                name="success_message" 
+                                id="success_message" 
+                                rows="3"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent font-medium"
+                            >{{ config.success_message }}</textarea>
+                        </div>
 
-                    <button 
-                        type="submit" 
-                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 text-lg shadow-lg"
-                    >
-                        <span class="flex items-center justify-center">
-                            <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7H5a2 2 0 00-2 2v9a2 2 0 002 2h14a2 2 0 002-2V9a2 2 0 00-2-2h-3m-1 4l-3-3m0 0l-3 3m3-3v12"/>
-                            </svg>
-                            Ayarları Kaydet
-                        </span>
-                    </button>
-                </form>
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Sistem Ayarlarını Kaydet
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Logout Button -->
+            <div class="mt-8 text-center">
+                <a 
+                    href="/logout" 
+                    onclick="return confirm('Çıkış yapmak istediğinizden emin misiniz?')"
+                    class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 shadow-lg"
+                >
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    Güvenli Çıkış
+                </a>
             </div>
         </div>
     </main>
