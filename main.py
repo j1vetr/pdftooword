@@ -1437,17 +1437,7 @@ def save_uploaded_image(file, image_type):
         return f"/static/images/{unique_filename}"
     return None
 
-def check_file_size(file_stream):
-    """Check if file size is within limits"""
-    config = load_config()
-    max_size_mb = config.get('max_upload_size_mb', 10)
-    max_size_bytes = max_size_mb * 1024 * 1024
 
-    file_stream.seek(0, 2)  # Seek to end
-    file_size = file_stream.tell()
-    file_stream.seek(0)  # Reset to beginning
-
-    return file_size <= max_size_bytes, file_size, max_size_mb
 
 @app.before_request
 def before_request():
@@ -1555,10 +1545,7 @@ def handle_single_upload(config, settings, ip_address):
         file = request.files.get('file')
         max_size_mb = config.get('max_upload_size_mb', 10)
 
-        # Sanitize Turkish characters in filename
-        sanitized_filename = sanitize_turkish_filename(file.filename)
-
-        # Validate file upload
+        # Validate file upload first (before sanitizing filename)
         validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
 
         if not validation_result['valid']:
@@ -1578,6 +1565,9 @@ def handle_single_upload(config, settings, ip_address):
                                  error_type=validation_result['error_type'],
                                  FAQ_DATA=FAQ_DATA)
 
+        # Sanitize Turkish characters in filename after validation passes
+        sanitized_filename = sanitize_turkish_filename(file.filename)
+        
         # Open and convert the image
         img = Image.open(file.stream)
 
@@ -1650,18 +1640,18 @@ def handle_batch_upload(config, settings, ip_address):
             if file.filename == '':
                 continue
 
-            # Sanitize Turkish characters in filename
+            # Get max size from config
+            max_size_mb = config.get('max_upload_size_mb', 10)
+            
+            # Validate each file before processing
+            validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
+            
+            if not validation_result['valid']:
+                flash(f'{file.filename}: {validation_result["error_message"]}', 'error')
+                continue
+
+            # Sanitize Turkish characters in filename after validation passes
             sanitized_filename = sanitize_turkish_filename(file.filename)
-
-            if not allowed_file(sanitized_filename, 'jpg_to_png'):
-                flash(f'{sanitized_filename}: {texts["only_jpg_jpeg_accepted"]}', 'error')
-                continue
-
-            # Check file size
-            size_ok, file_size, max_size = check_file_size(file.stream)
-            if not size_ok:
-                flash(f'{sanitized_filename}: {texts["file_too_large_max"]} {max_size} {texts["mb_per_file"]}', 'error')
-                continue
 
             try:
                 # Open and convert the image
@@ -1804,7 +1794,7 @@ def upload_png_to_jpg():
         file = request.files.get('file')
         max_size_mb = config.get('max_upload_size_mb', 10)
 
-        # Validate file upload
+        # Validate file upload first
         validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
 
         if not validation_result['valid']:
@@ -1993,53 +1983,7 @@ def logout():
     flash('Başarıyla çıkış yapıldı.', 'success')
     return redirect(url_for('login'))
 
-@app.route('/feedback', methods=['POST'])
-def submit_feedback():
-    """Handle feedback form submissions"""
-    try:
-        name = request.form.get('name', '').strip()
-        email = request.form.get('email', '').strip()
-        message = request.form.get('message', '').strip()
-        language = request.form.get('language', 'en')
 
-        if not name or not email or not message:
-            flash('Tüm alanları doldurun' if language == 'tr' else 'Please fill all fields', 'error')
-            return redirect(url_for('index', lang=language, FAQ_DATA=FAQ_DATA))
-
-        # Save feedback to file
-        feedback_file = os.path.join(DATA_FOLDER, 'feedback.json')
-        feedback_data = []
-
-        if os.path.exists(feedback_file):
-            with open(feedback_file, 'r', encoding='utf-8') as f:
-                feedback_data = json.load(f)
-
-        feedback_entry = {
-            'timestamp': datetime.now().isoformat(),
-            'name': name,
-            'email': email,
-            'message': message,
-            'language': language,
-            'ip_address': request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
-        }
-
-        feedback_data.append(feedback_entry)
-
-        # Keep only last 100 feedback entries
-        if len(feedback_data) > 100:
-            feedback_data = feedback_data[-100:]
-
-        with open(feedback_file, 'w', encoding='utf-8') as f:
-            json.dump(feedback_data, f, ensure_ascii=False, indent=2)
-
-        success_message = 'Geri bildiriminiz başarıyla gönderildi!' if language == 'tr' else 'Your feedback has been sent successfully!'
-        flash(success_message, 'success')
-
-    except Exception as e:
-        error_message = 'Geri bildirim gönderilirken hata oluştu' if language == 'tr' else 'Error sending feedback'
-        flash(error_message, 'error')
-
-    return redirect(url_for('index', lang=language, FAQ_DATA=FAQ_DATA))
 
 @app.route('/static/images/<filename>')
 def serve_image(filename):
@@ -2073,12 +2017,7 @@ def admin_panel():
         with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
             error_logs = json.load(f)[-10:]  # Last 10 errors
 
-    # Get feedback data
-    feedback_data = []
-    feedback_file = os.path.join(DATA_FOLDER, 'feedback.json')
-    if os.path.exists(feedback_file):
-        with open(feedback_file, 'r', encoding='utf-8') as f:
-            feedback_data = json.load(f)[-20:]  # Last 20 feedback entries
+    
 
     # Get disk usage
     uploads_size_mb = get_folder_size(UPLOAD_FOLDER)
@@ -2098,7 +2037,6 @@ def admin_panel():
                          users=users_data['users'],
                          current_user=session.get('username'),
                          error_logs=error_logs,
-                         feedback_data=feedback_data,
                          uploads_size_mb=round(uploads_size_mb, 2),
                          converted_size_mb=round(converted_size_mb, 2),
                          total_disk_usage=round(total_disk_usage, 2),
