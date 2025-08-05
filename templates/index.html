@@ -288,7 +288,7 @@
                         </div>
 
                         <!-- After Conversion Ad Placement -->
-                        {% if settings.ad_placement == 'after_conversion' and settings.custom_ad_code %}
+                        {% if settings and settings.ad_placement == 'after_conversion' and settings.custom_ad_code %}
                         <div class="mt-6 p-6 bg-white/5 rounded-2xl border border-white/20 backdrop-blur-sm">
                             {{ settings.custom_ad_code|safe }}
                         </div>
@@ -298,7 +298,7 @@
             </div>
 
             <!-- Top Ad Placement -->
-            {% if settings.ad_placement == 'top' and settings.custom_ad_code %}
+            {% if settings and settings.ad_placement == 'top' and settings.custom_ad_code %}
             <div class="mt-8 text-center animate-slide-up" style="animation-delay: 0.3s;">
                 <div class="backdrop-blur-lg bg-white/5 rounded-3xl p-6 border border-white/10">
                     {{ settings.custom_ad_code|safe }}
@@ -347,7 +347,7 @@
             {% endif %}
 
             <!-- Footer Ad Placement -->
-            {% if settings.ad_placement == 'footer' and settings.custom_ad_code %}
+            {% if settings and settings.ad_placement == 'footer' and settings.custom_ad_code %}
             <div class="mt-10 text-center animate-slide-up" style="animation-delay: 0.5s;">
                 <div class="backdrop-blur-lg bg-white/5 rounded-3xl p-6 border border-white/10">
                     {{ settings.custom_ad_code|safe }}

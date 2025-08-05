@@ -1,4 +1,3 @@
-
 from flask import Flask, request, render_template, send_file, flash, redirect, url_for, Response, jsonify, session
 from PIL import Image
 import os
@@ -162,7 +161,7 @@ def log_error(error_type, error_message, filename=None, ip_address=None):
                 error_log = json.load(f)
         else:
             error_log = []
-        
+
         error_entry = {
             'timestamp': datetime.now().isoformat(),
             'error_type': error_type,
@@ -170,13 +169,13 @@ def log_error(error_type, error_message, filename=None, ip_address=None):
             'filename': filename,
             'ip_address': ip_address
         }
-        
+
         error_log.append(error_entry)
-        
+
         # Keep only last 100 errors
         if len(error_log) > 100:
             error_log = error_log[-100:]
-        
+
         with open(ERROR_LOG_FILE, 'w', encoding='utf-8') as f:
             json.dump(error_log, f, ensure_ascii=False, indent=2)
     except Exception:
@@ -187,7 +186,7 @@ def get_country_from_ip(ip_address):
     try:
         if ip_address in ['127.0.0.1', 'localhost', '::1']:
             return 'Local'
-        
+
         response = requests.get(f'http://ip-api.com/json/{ip_address}', timeout=5)
         if response.status_code == 200:
             data = response.json()
@@ -204,19 +203,19 @@ def log_visitor(ip_address, country):
                 visitor_log = json.load(f)
         else:
             visitor_log = []
-        
+
         visitor_entry = {
             'timestamp': datetime.now().isoformat(),
             'ip_address': ip_address,
             'country': country
         }
-        
+
         visitor_log.append(visitor_entry)
-        
+
         # Keep only last 1000 visitors
         if len(visitor_log) > 1000:
             visitor_log = visitor_log[-1000:]
-        
+
         with open(VISITOR_LOG_FILE, 'w', encoding='utf-8') as f:
             json.dump(visitor_log, f, ensure_ascii=False, indent=2)
     except Exception:
@@ -238,34 +237,34 @@ def get_folder_size(folder_path):
 def update_stats(original_filename, converted_filename, file_size_mb):
     """Update conversion statistics"""
     stats = load_stats()
-    
+
     conversion_entry = {
         'timestamp': datetime.now().isoformat(),
         'original_filename': original_filename,
         'converted_filename': converted_filename,
         'file_size_mb': round(file_size_mb, 2)
     }
-    
+
     stats['total_conversions'] += 1
     stats['total_data_mb'] += file_size_mb
     stats['total_data_mb'] = round(stats['total_data_mb'], 2)
     stats['conversions'].append(conversion_entry)
-    
+
     # Keep only last 100 conversions to prevent file from growing too large
     if len(stats['conversions']) > 100:
         stats['conversions'] = stats['conversions'][-100:]
-    
+
     save_stats(stats)
 
 def get_stats_summary():
     """Get formatted stats summary"""
     stats = load_stats()
     last_5_conversions = stats['conversions'][-5:][::-1]  # Last 5, reversed
-    
+
     average_size = 0
     if stats['total_conversions'] > 0:
         average_size = stats['total_data_mb'] / stats['total_conversions']
-    
+
     return {
         'total_conversions': stats['total_conversions'],
         'total_data_mb': stats['total_data_mb'],
@@ -278,16 +277,16 @@ def get_daily_conversion_stats():
     try:
         stats = load_stats()
         daily_counts = {}
-        
+
         for conversion in stats['conversions']:
             date = conversion['timestamp'][:10]  # Get YYYY-MM-DD
             daily_counts[date] = daily_counts.get(date, 0) + 1
-        
+
         # Get last 7 days
         from datetime import date, timedelta
         today = date.today()
         last_7_days = []
-        
+
         for i in range(6, -1, -1):
             day = today - timedelta(days=i)
             day_str = day.isoformat()
@@ -295,7 +294,7 @@ def get_daily_conversion_stats():
                 'date': day_str,
                 'count': daily_counts.get(day_str, 0)
             })
-        
+
         return last_7_days
     except Exception:
         return []
@@ -305,15 +304,15 @@ def get_country_stats():
     try:
         if not os.path.exists(VISITOR_LOG_FILE):
             return []
-        
+
         with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
             visitor_log = json.load(f)
-        
+
         country_counts = {}
         for visitor in visitor_log:
             country = visitor.get('country', 'Unknown')
             country_counts[country] = country_counts.get(country, 0) + 1
-        
+
         # Sort by count and return top 10
         sorted_countries = sorted(country_counts.items(), key=lambda x: x[1], reverse=True)[:10]
         return [{'country': country, 'count': count} for country, count in sorted_countries]
@@ -325,7 +324,7 @@ def cleanup_old_files():
     config = load_config()
     delete_after_hours = config.get('delete_after_hours', 48)
     cutoff_time = datetime.now() - timedelta(hours=delete_after_hours)
-    
+
     for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
         if os.path.exists(folder):
             for filename in os.listdir(folder):
@@ -348,10 +347,10 @@ def sanitize_turkish_filename(filename):
         'ö': 'o', 'Ö': 'O',
         'ı': 'i', 'İ': 'I'
     }
-    
+
     for turkish, safe in turkish_chars.items():
         filename = filename.replace(turkish, safe)
-    
+
     # Remove any remaining non-ASCII characters and special chars
     filename = re.sub(r'[^\w\-_\.]', '_', filename)
     return filename
@@ -365,11 +364,11 @@ def check_file_size(file_stream):
     config = load_config()
     max_size_mb = config.get('max_upload_size_mb', 10)
     max_size_bytes = max_size_mb * 1024 * 1024
-    
+
     file_stream.seek(0, 2)  # Seek to end
     file_size = file_stream.tell()
     file_stream.seek(0)  # Reset to beginning
-    
+
     return file_size <= max_size_bytes, file_size, max_size_mb
 
 @app.before_request
@@ -382,7 +381,7 @@ def login():
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
-        
+
         user = check_user_credentials(username, password)
         if user:
             session['user_id'] = user['id']
@@ -392,8 +391,8 @@ def login():
             return redirect(url_for('admin_panel'))
         else:
             flash('Kullanıcı adı veya şifre hatalı!', 'error')
-    
-    return render_template('login.html')
+
+    return render_template('login.html', settings=load_settings())
 
 @app.route('/logout')
 def logout():
@@ -405,14 +404,14 @@ def logout():
 def index():
     config = load_config()
     settings = load_settings()
-    
+
     # Log visitor
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
     if ip_address:
         ip_address = ip_address.split(',')[0].strip()
     country = get_country_from_ip(ip_address)
     log_visitor(ip_address, country)
-    
+
     return render_template('index.html', config=config, settings=settings)
 
 @app.route('/upload', methods=['POST'])
@@ -421,65 +420,66 @@ def upload_file():
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
     if ip_address:
         ip_address = ip_address.split(',')[0].strip()
-    
+
     try:
         if 'file' not in request.files:
             log_error('upload_error', 'No file in request', None, ip_address)
             flash('Lütfen bir dosya seçin', 'error')
             return redirect(url_for('index'))
-        
+
         file = request.files['file']
-        
+
         if file.filename == '':
             log_error('upload_error', 'Empty filename', None, ip_address)
             flash('Dosya seçilmedi', 'error')
             return redirect(url_for('index'))
-        
+
         # Sanitize Turkish characters in filename
         sanitized_filename = sanitize_turkish_filename(file.filename)
-        
+
         if not allowed_file(sanitized_filename):
             log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
             flash('Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
             return redirect(url_for('index'))
-        
+
         # Check file size
         size_ok, file_size, max_size = check_file_size(file.stream)
         if not size_ok:
             log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
             flash(f'Dosya boyutu çok büyük. Maksimum {max_size} MB yükleyebilirsiniz.', 'error')
             return redirect(url_for('index'))
-        
+
         # Open and convert the image
         img = Image.open(file.stream)
-        
+
         # Convert to RGB if necessary
         if img.mode not in ('RGB', 'RGBA'):
             img = img.convert('RGB')
-        
+
         # Generate output filename
         original_name = secure_filename(sanitized_filename)
         name_without_ext = os.path.splitext(original_name)[0]
         output_filename = f"{name_without_ext}_{int(time.time())}.png"
         output_path = os.path.join(CONVERTED_FOLDER, output_filename)
-        
+
         # Save as PNG
         img.save(output_path, 'PNG', optimize=True)
-        
+
         # Calculate file size in MB
         file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
-        
+
         # Update statistics
         update_stats(original_name, output_filename, file_size_mb)
-        
+
         success_message = config.get('success_message', DEFAULT_CONFIG['success_message'])
         flash(success_message, 'success')
-        
+
         return render_template('index.html', 
                              converted_file=output_filename,
                              original_filename=original_name,
-                             config=config)
-        
+                             config=config,
+                             settings=load_settings())
+
     except Exception as e:
         error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
         log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
@@ -506,24 +506,24 @@ def admin_panel():
     stats = get_stats_summary()
     settings = load_settings()
     users_data = load_users()
-    
+
     # Get error logs
     error_logs = []
     if os.path.exists(ERROR_LOG_FILE):
         with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
             error_logs = json.load(f)[-10:]  # Last 10 errors
-    
+
     # Get disk usage
     uploads_size_mb = get_folder_size(UPLOAD_FOLDER)
     converted_size_mb = get_folder_size(CONVERTED_FOLDER)
     total_disk_usage = uploads_size_mb + converted_size_mb
-    
+
     # Get daily conversion data for chart
     daily_stats = get_daily_conversion_stats()
-    
+
     # Get country statistics
     country_stats = get_country_stats()
-    
+
     return render_template('admin.html', 
                          config=config, 
                          stats=stats,
@@ -547,12 +547,12 @@ def save_admin_config():
             'ads_code': request.form.get('ads_code', ''),
             'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
         }
-        
+
         save_config(config)
         flash('Ayarlar başarıyla kaydedildi!', 'success')
     except Exception as e:
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/ayarlar-kaydet', methods=['POST'])
@@ -564,12 +564,12 @@ def save_admin_settings():
             'ad_placement': request.form.get('ad_placement', 'after_conversion'),
             'custom_ad_code': request.form.get('custom_ad_code', '')
         }
-        
+
         save_settings(settings)
         flash('Tema ve reklam ayarları başarıyla kaydedildi!', 'success')
     except Exception as e:
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/kullanici-ekle', methods=['POST'])
@@ -577,7 +577,7 @@ def save_admin_settings():
 def add_user():
     try:
         users_data = load_users()
-        
+
         new_user = {
             'id': max([u['id'] for u in users_data['users']], default=0) + 1,
             'username': request.form.get('username'),
@@ -586,7 +586,7 @@ def add_user():
             'created_at': datetime.now().isoformat(),
             'last_login': None
         }
-        
+
         # Check if username already exists
         if any(u['username'] == new_user['username'] for u in users_data['users']):
             flash('Bu kullanıcı adı zaten mevcut!', 'error')
@@ -596,7 +596,7 @@ def add_user():
             flash('Kullanıcı başarıyla eklendi!', 'success')
     except Exception as e:
         flash(f'Kullanıcı eklenirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/kullanici-sil/<int:user_id>', methods=['POST'])
@@ -604,7 +604,7 @@ def add_user():
 def delete_user(user_id):
     try:
         users_data = load_users()
-        
+
         # Don't allow deleting the current user
         if user_id == session.get('user_id'):
             flash('Kendi hesabınızı silemezsiniz!', 'error')
@@ -614,7 +614,7 @@ def delete_user(user_id):
             flash('Kullanıcı başarıyla silindi!', 'success')
     except Exception as e:
         flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/sifre-degistir', methods=['POST'])
@@ -624,7 +624,7 @@ def change_password():
         current_password = request.form.get('current_password')
         new_password = request.form.get('new_password')
         confirm_password = request.form.get('confirm_password')
-        
+
         if new_password != confirm_password:
             flash('Yeni şifreler eşleşmiyor!', 'error')
         else:
@@ -640,20 +640,21 @@ def change_password():
                     break
     except Exception as e:
         flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/istatistik-csv')
 @login_required
 def download_stats_csv():
     stats = load_stats()
-    
+    settings = load_settings()
+
     output = io.StringIO()
     writer = csv.writer(output)
-    
+
     # Write header
     writer.writerow(['Tarih', 'Saat', 'Orijinal Dosya', 'PNG Dosya', 'Boyut (MB)'])
-    
+
     # Write data
     for conversion in stats['conversions']:
         timestamp = datetime.fromisoformat(conversion['timestamp'])
@@ -664,11 +665,11 @@ def download_stats_csv():
             conversion['converted_filename'],
             conversion['file_size_mb']
         ])
-    
+
     output.seek(0)
     csv_content = output.getvalue()
     output.close()
-    
+
     response = Response(
         csv_content,
         mimetype='text/csv',
@@ -684,7 +685,7 @@ def clear_stats():
         flash('İstatistikler başarıyla temizlendi!', 'success')
     except Exception as e:
         flash(f'İstatistikler temizlenirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 if __name__ == '__main__':
@@ -697,5 +698,5 @@ if __name__ == '__main__':
         save_users(DEFAULT_USERS)
     if not os.path.exists(SETTINGS_FILE):
         save_settings(DEFAULT_SETTINGS)
-    
+
     app.run(host='0.0.0.0', port=5000, debug=True)
