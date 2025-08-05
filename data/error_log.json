@@ -1,2 +1,16 @@
-
-[]
+[
+  {
+    "timestamp": "2025-08-05T02:57:38.244026",
+    "error_type": "conversion_error",
+    "error_message": "'settings' is undefined",
+    "filename": "333.jpg",
+    "ip_address": "78.177.162.147"
+  },
+  {
+    "timestamp": "2025-08-05T02:58:49.068418",
+    "error_type": "conversion_error",
+    "error_message": "'settings' is undefined",
+    "filename": "WhatsApp Görsel 2025-06-03 saat 03.14.39_a4a1a594.jpg",
+    "ip_address": "78.177.162.147"
+  }
+]
