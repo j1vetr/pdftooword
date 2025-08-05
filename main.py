@@ -7,11 +7,13 @@ import json
 import csv
 from datetime import datetime, timedelta
 from werkzeug.utils import secure_filename
-import threading
+from werkzeug.security import check_password_hash, generate_password_hash
+from functools import wraps
+import base64
 import time
 
 app = Flask(__name__)
-app.secret_key = 'gorsel-donusturucu-2025-secret-key'
+app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 
 # Paths
 DATA_FOLDER = 'data'
@@ -26,13 +28,16 @@ for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
 
 ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
 
+# Admin credentials
+ADMIN_USERNAME = 'Dijita'
+ADMIN_PASSWORD = 'Dijita1234@@'
+
 # Default configuration
 DEFAULT_CONFIG = {
-    "max_upload_size_mb": 5,
-    "delete_after_hours": 24,
-    "ads_enabled": False,
+    "max_upload_size_mb": 10,
+    "delete_after_hours": 48,
     "ads_code": "",
-    "conversion_message": "Dosyanız başarıyla PNG formatına dönüştürüldü! İndirme işleminizi tamamlayın."
+    "success_message": "🎉 Dosyanız başarıyla PNG formatına dönüştürüldü! Artık indirebilirsiniz."
 }
 
 # Default stats
@@ -42,6 +47,26 @@ DEFAULT_STATS = {
     "conversions": [],
     "last_updated": datetime.now().isoformat()
 }
+
+def check_auth(username, password):
+    """Check if username/password combination is valid"""
+    return username == ADMIN_USERNAME and password == ADMIN_PASSWORD
+
+def authenticate():
+    """Send a 401 response to enable basic auth"""
+    return Response(
+        'Giriş yapmanız gerekiyor.\n'
+        'Kullanıcı adı ve şifrenizi girin.', 401,
+        {'WWW-Authenticate': 'Basic realm="Admin Panel"'})
+
+def requires_auth(f):
+    @wraps(f)
+    def decorated(*args, **kwargs):
+        auth = request.authorization
+        if not auth or not check_auth(auth.username, auth.password):
+            return authenticate()
+        return f(*args, **kwargs)
+    return decorated
 
 def load_config():
     """Load configuration from JSON file"""
@@ -116,7 +141,7 @@ def get_stats_summary():
 def cleanup_old_files():
     """Clean up old converted files based on config"""
     config = load_config()
-    delete_after_hours = config.get('delete_after_hours', 24)
+    delete_after_hours = config.get('delete_after_hours', 48)
     cutoff_time = datetime.now() - timedelta(hours=delete_after_hours)
     
     for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
@@ -138,7 +163,7 @@ def allowed_file(filename):
 def check_file_size(file_stream):
     """Check if file size is within limits"""
     config = load_config()
-    max_size_mb = config.get('max_upload_size_mb', 5)
+    max_size_mb = config.get('max_upload_size_mb', 10)
     max_size_bytes = max_size_mb * 1024 * 1024
     
     file_stream.seek(0, 2)  # Seek to end
@@ -162,7 +187,7 @@ def upload_file():
     config = load_config()
     
     if 'file' not in request.files:
-        flash('Dosya seçilmedi', 'error')
+        flash('Lütfen bir dosya seçin', 'error')
         return redirect(url_for('index'))
     
     file = request.files['file']
@@ -172,7 +197,7 @@ def upload_file():
         return redirect(url_for('index'))
     
     if not allowed_file(file.filename):
-        flash('Sadece JPG/JPEG dosyaları desteklenmektedir', 'error')
+        flash('Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
         return redirect(url_for('index'))
     
     # Check file size
@@ -204,15 +229,15 @@ def upload_file():
         # Update statistics
         update_stats(original_name, output_filename, file_size_mb)
         
-        conversion_message = config.get('conversion_message', 'Dosyanız başarıyla dönüştürüldü!')
-        flash(conversion_message, 'success')
+        success_message = config.get('success_message', DEFAULT_CONFIG['success_message'])
+        flash(success_message, 'success')
         
         return render_template('index.html', 
                              converted_file=output_filename, 
                              config=config)
         
     except Exception as e:
-        flash(f'Dönüştürme hatası: {str(e)}', 'error')
+        flash(f'Dönüştürme sırasında hata oluştu: {str(e)}', 'error')
         return redirect(url_for('index'))
 
 @app.route('/download/<filename>')
@@ -222,27 +247,28 @@ def download_file(filename):
         if os.path.exists(file_path):
             return send_file(file_path, as_attachment=True)
         else:
-            flash('Dosya bulunamadı', 'error')
+            flash('Dosya bulunamadı veya süresi dolmuş', 'error')
             return redirect(url_for('index'))
     except Exception as e:
         flash(f'İndirme hatası: {str(e)}', 'error')
         return redirect(url_for('index'))
 
 @app.route('/admin')
+@requires_auth
 def admin_panel():
     config = load_config()
     stats = get_stats_summary()
     return render_template('admin.html', config=config, stats=stats)
 
-@app.route('/admin/save-config', methods=['POST'])
+@app.route('/admin/kaydet', methods=['POST'])
+@requires_auth
 def save_admin_config():
     try:
         config = {
-            'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 5)),
-            'delete_after_hours': int(request.form.get('delete_after_hours', 24)),
-            'ads_enabled': 'ads_enabled' in request.form,
+            'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
+            'delete_after_hours': int(request.form.get('delete_after_hours', 48)),
             'ads_code': request.form.get('ads_code', ''),
-            'conversion_message': request.form.get('conversion_message', DEFAULT_CONFIG['conversion_message'])
+            'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
         }
         
         save_config(config)
@@ -252,7 +278,8 @@ def save_admin_config():
     
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/download-stats-csv')
+@app.route('/admin/istatistik-csv')
+@requires_auth
 def download_stats_csv():
     stats = load_stats()
     
@@ -260,13 +287,14 @@ def download_stats_csv():
     writer = csv.writer(output)
     
     # Write header
-    writer.writerow(['Tarih', 'Orijinal Dosya', 'Dönüştürülen Dosya', 'Dosya Boyutu (MB)'])
+    writer.writerow(['Tarih', 'Saat', 'Orijinal Dosya', 'PNG Dosya', 'Boyut (MB)'])
     
     # Write data
     for conversion in stats['conversions']:
-        timestamp = datetime.fromisoformat(conversion['timestamp']).strftime('%d.%m.%Y %H:%M:%S')
+        timestamp = datetime.fromisoformat(conversion['timestamp'])
         writer.writerow([
-            timestamp,
+            timestamp.strftime('%d.%m.%Y'),
+            timestamp.strftime('%H:%M:%S'),
             conversion['original_filename'],
             conversion['converted_filename'],
             conversion['file_size_mb']
@@ -283,7 +311,8 @@ def download_stats_csv():
     )
     return response
 
-@app.route('/admin/clear-stats', methods=['POST'])
+@app.route('/admin/istatistik-temizle', methods=['POST'])
+@requires_auth
 def clear_stats():
     try:
         save_stats(DEFAULT_STATS.copy())
