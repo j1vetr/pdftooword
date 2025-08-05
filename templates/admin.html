@@ -1,0 +1,583 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - JPG PNG Dönüştürücü</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-900 text-white min-h-screen">
+    <!-- Navigation -->
+    <nav class="bg-gray-800 border-b border-gray-700">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16">
+                <div class="flex items-center">
+                    <h1 class="text-xl font-semibold text-white">Admin Panel</h1>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <span class="text-gray-300">Hoş geldin, {{ current_user }}</span>
+                    <a href="{{ url_for('logout') }}" class="bg-red-600 hover:bg-red-700 px-3 py-2 rounded-md text-sm font-medium">
+                        Çıkış Yap
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="max-w-7xl mx-auto py-6 sm:px-6 lg:px-8">
+        <!-- Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="mb-4 p-4 rounded-md {% if category == 'error' %}bg-red-600{% else %}bg-green-600{% endif %}">
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <!-- Dashboard Stats -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-medium text-white mb-2">Toplam Dönüştürme</h3>
+                <p class="text-3xl font-bold text-blue-400">{{ stats.total_conversions }}</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-medium text-white mb-2">Toplam Veri (MB)</h3>
+                <p class="text-3xl font-bold text-green-400">{{ stats.total_data_mb }}</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-medium text-white mb-2">Ortalama Dosya Boyutu</h3>
+                <p class="text-3xl font-bold text-yellow-400">{{ stats.average_size_mb }} MB</p>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-medium text-white mb-2">Disk Kullanımı</h3>
+                <p class="text-3xl font-bold text-purple-400">{{ total_disk_usage }} MB</p>
+            </div>
+        </div>
+
+        <!-- Charts -->
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-medium text-white mb-4">Son 7 Gün Dönüştürme</h3>
+                <canvas id="dailyChart" width="400" height="200"></canvas>
+            </div>
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h3 class="text-lg font-medium text-white mb-4">Ülke İstatistikleri</h3>
+                <div class="space-y-2">
+                    {% for country in country_stats %}
+                    <div class="flex justify-between">
+                        <span>{{ country.country }}</span>
+                        <span class="text-blue-400">{{ country.count }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+
+        <!-- Tabs -->
+        <div class="border-b border-gray-700 mb-6">
+            <nav class="-mb-px flex space-x-8">
+                <button onclick="showTab('config')" id="config-tab" class="tab-button whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-blue-500 text-blue-400">
+                    Genel Ayarlar
+                </button>
+                <button onclick="showTab('settings')" id="settings-tab" class="tab-button whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300">
+                    Site Ayarları
+                </button>
+                <button onclick="showTab('seo')" id="seo-tab" class="tab-button whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300">
+                    SEO Ayarları
+                </button>
+                <button onclick="showTab('users')" id="users-tab" class="tab-button whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300">
+                    Kullanıcı Yönetimi
+                </button>
+                <button onclick="showTab('logs')" id="logs-tab" class="tab-button whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300">
+                    Loglar & İstatistikler
+                </button>
+                <button onclick="showTab('feedback')" id="feedback-tab" class="tab-button whitespace-nowrap py-2 px-1 border-b-2 font-medium text-sm border-transparent text-gray-400 hover:text-gray-300 hover:border-gray-300">
+                    Geri Bildirimler
+                </button>
+            </nav>
+        </div>
+
+        <!-- Config Tab -->
+        <div id="config-content" class="tab-content">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h2 class="text-xl font-semibold text-white mb-4">Genel Ayarlar</h2>
+                <form method="POST" action="{{ url_for('save_admin_config') }}">
+                    {{ csrf_token() }}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Maksimum Dosya Boyutu (MB)</label>
+                            <input type="number" name="max_upload_size_mb" value="{{ config.max_upload_size_mb }}" min="1" max="100"
+                                   class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Dosyaları Sil (Saat)</label>
+                            <input type="number" name="delete_after_hours" value="{{ config.delete_after_hours }}" min="1" max="720"
+                                   class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">AdSense Kodu</label>
+                        <textarea name="ads_code" rows="3"
+                                  class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ config.ads_code }}</textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Başarı Mesajı</label>
+                        <textarea name="success_message" rows="2" required
+                                  class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ config.success_message }}</textarea>
+                    </div>
+
+                    <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Settings Tab -->
+        <div id="settings-content" class="tab-content hidden">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h2 class="text-xl font-semibold text-white mb-4">Site Ayarları</h2>
+                <form method="POST" action="{{ url_for('save_admin_settings') }}">
+                    {{ csrf_token() }}
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Tema</label>
+                            <select name="theme" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <option value="dark" {% if settings.theme == 'dark' %}selected{% endif %}>Dark</option>
+                                <option value="light" {% if settings.theme == 'light' %}selected{% endif %}>Light</option>
+                                <option value="blue" {% if settings.theme == 'blue' %}selected{% endif %}>Blue</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Reklam Yerleşimi</label>
+                            <select name="ad_placement" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <option value="top" {% if settings.ad_placement == 'top' %}selected{% endif %}>Üst</option>
+                                <option value="after_conversion" {% if settings.ad_placement == 'after_conversion' %}selected{% endif %}>Dönüştürme Sonrası</option>
+                                <option value="footer" {% if settings.ad_placement == 'footer' %}selected{% endif %}>Alt</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Maksimum Toplu Dosya Sayısı</label>
+                        <input type="number" name="max_batch_files" value="{{ settings.max_batch_files }}" min="1" max="100"
+                               class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">SEO Başlık</label>
+                        <input type="text" name="seo_title" value="{{ settings.seo_title }}" maxlength="200" required
+                               class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">SEO Açıklama</label>
+                        <textarea name="seo_description" rows="3" maxlength="500" required
+                                  class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ settings.seo_description }}</textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Özel Reklam Kodu</label>
+                        <textarea name="custom_ad_code" rows="3"
+                                  class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ settings.custom_ad_code }}</textarea>
+                    </div>
+
+                    <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- SEO Tab -->
+        <div id="seo-content" class="tab-content hidden">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h2 class="text-xl font-semibold text-white mb-4">SEO Ayarları</h2>
+                <form method="POST" action="{{ url_for('save_seo_settings') }}">
+                    {{ csrf_token() }}
+
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Google Analytics ID</label>
+                            <input type="text" name="google_analytics_id" value="{{ settings.google_analytics_id }}" placeholder="G-XXXXXXXXXX"
+                                   class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Google Search Console ID</label>
+                            <input type="text" name="google_search_console_id" value="{{ settings.google_search_console_id }}" placeholder="google-site-verification"
+                                   class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        </div>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Hreflang Etkinleştir</label>
+                        <select name="enable_hreflang" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            <option value="true" {% if settings.enable_hreflang %}selected{% endif %}>Evet</option>
+                            <option value="false" {% if not settings.enable_hreflang %}selected{% endif %}>Hayır</option>
+                        </select>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Preload Fonts URL</label>
+                        <input type="text" name="preload_fonts" value="{{ settings.preload_fonts }}" placeholder="https://fonts.googleapis.com/..."
+                               class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Preload CSS URL</label>
+                        <input type="text" name="preload_css" value="{{ settings.preload_css }}" placeholder="https://..."
+                               class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                    </div>
+
+                    <!-- Language-specific Meta Descriptions -->
+                    <div class="mt-6">
+                        <h3 class="text-lg font-medium text-white mb-4">Dil Bazlı Meta Açıklamalar</h3>
+                        <div class="space-y-4">
+                            {% for lang_code, lang_name in language_names.items() %}
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">{{ lang_name }} Meta Açıklama</label>
+                                <textarea name="meta_description_{{ lang_code }}" rows="2" maxlength="500"
+                                          class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ settings.language_meta_descriptions.get(lang_code, '') }}</textarea>
+                            </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <div class="mt-6">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">Software JSON-LD Structured Data</label>
+                        <textarea name="structured_data_software" rows="8" placeholder='{"@context": "https://schema.org", "@type": "SoftwareApplication", ...}'
+                                  class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ settings.structured_data_software }}</textarea>
+                    </div>
+
+                    <div class="mt-4">
+                        <label class="block text-sm font-medium text-gray-300 mb-2">FAQ JSON-LD Structured Data</label>
+                        <textarea name="structured_data_faq" rows="8" placeholder='{"@context": "https://schema.org", "@type": "FAQPage", ...}'
+                                  class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">{{ settings.structured_data_faq }}</textarea>
+                    </div>
+
+                    <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                        SEO Ayarlarını Kaydet
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Users Tab -->
+        <div id="users-content" class="tab-content hidden">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h2 class="text-xl font-semibold text-white mb-4">Kullanıcı Yönetimi</h2>
+
+                <!-- Add User Form -->
+                <form method="POST" action="{{ url_for('add_user') }}" class="mb-6">
+                    {{ csrf_token() }}
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Kullanıcı Adı</label>
+                            <input type="text" name="username" required minlength="3" maxlength="50"
+                                   class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Şifre</label>
+                            <input type="password" name="password" required minlength="6" maxlength="100"
+                                   class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-300 mb-2">Rol</label>
+                            <select name="role" class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                                <option value="admin">Admin</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type="submit" class="mt-4 bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded">
+                        Kullanıcı Ekle
+                    </button>
+                </form>
+
+                <!-- Users List -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-sm text-left text-gray-300">
+                        <thead class="text-xs text-gray-400 uppercase bg-gray-700">
+                            <tr>
+                                <th scope="col" class="px-6 py-3">ID</th>
+                                <th scope="col" class="px-6 py-3">Kullanıcı Adı</th>
+                                <th scope="col" class="px-6 py-3">Rol</th>
+                                <th scope="col" class="px-6 py-3">Oluşturulma</th>
+                                <th scope="col" class="px-6 py-3">Son Giriş</th>
+                                <th scope="col" class="px-6 py-3">İşlemler</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for user in users %}
+                            <tr class="bg-gray-800 border-b border-gray-700">
+                                <td class="px-6 py-4">{{ user.id }}</td>
+                                <td class="px-6 py-4 font-medium text-white">{{ user.username }}</td>
+                                <td class="px-6 py-4">{{ user.role }}</td>
+                                <td class="px-6 py-4">{{ user.created_at[:10] if user.created_at else '-' }}</td>
+                                <td class="px-6 py-4">{{ user.last_login[:10] if user.last_login else 'Hiç' }}</td>
+                                <td class="px-6 py-4">
+                                    {% if user.username != current_user %}
+                                    <form method="POST" action="{{ url_for('delete_user', user_id=user.id) }}" class="inline" onsubmit="return confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')">
+                                        {{ csrf_token() }}
+                                        <button type="submit" class="bg-red-600 hover:bg-red-700 text-white text-xs font-bold py-1 px-2 rounded">
+                                            Sil
+                                        </button>
+                                    </form>
+                                    {% else %}
+                                    <span class="text-gray-500 text-xs">Mevcut Kullanıcı</span>
+                                    {% endif %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+
+                <!-- Change Password Form -->
+                <div class="mt-8 pt-6 border-t border-gray-700">
+                    <h3 class="text-lg font-medium text-white mb-4">Şifre Değiştir</h3>
+                    <form method="POST" action="{{ url_for('change_password') }}">
+                        {{ csrf_token() }}
+                        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Mevcut Şifre</label>
+                                <input type="password" name="current_password" required
+                                       class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Yeni Şifre</label>
+                                <input type="password" name="new_password" required minlength="6" maxlength="100"
+                                       class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            </div>
+                            <div>
+                                <label class="block text-sm font-medium text-gray-300 mb-2">Yeni Şifre (Tekrar)</label>
+                                <input type="password" name="confirm_password" required minlength="6" maxlength="100"
+                                       class="bg-gray-700 border border-gray-600 text-white text-sm rounded-lg focus:ring-blue-500 focus:border-blue-500 block w-full p-2.5">
+                            </div>
+                        </div>
+                        <button type="submit" class="mt-4 bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded">
+                            Şifreyi Değiştir
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Tab -->
+        <div id="logs-content" class="tab-content hidden">
+            <div class="space-y-6">
+                <!-- Error Logs -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <div class="flex justify-between items-center mb-4">
+                        <h2 class="text-xl font-semibold text-white">Hata Logları</h2>
+                        <div class="space-x-2">
+                            <a href="{{ url_for('download_stats_csv') }}" class="bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded text-sm">
+                                İstatistik İndir (CSV)
+                            </a>
+                            <form method="POST" action="{{ url_for('clear_stats') }}" class="inline" onsubmit="return confirm('Tüm istatistikleri temizlemek istediğinizden emin misiniz?')">
+                                {{ csrf_token() }}
+                                <button type="submit" class="bg-red-600 hover:bg-red-700 text-white font-bold py-2 px-4 rounded text-sm">
+                                    İstatistikleri Temizle
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+
+                    {% if error_logs %}
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-300">
+                            <thead class="text-xs text-gray-400 uppercase bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">Zaman</th>
+                                    <th scope="col" class="px-4 py-3">Hata Türü</th>
+                                    <th scope="col" class="px-4 py-3">Mesaj</th>
+                                    <th scope="col" class="px-4 py-3">Dosya</th>
+                                    <th scope="col" class="px-4 py-3">IP</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for error in error_logs %}
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-4 text-xs">{{ error.timestamp[:19] }}</td>
+                                    <td class="px-4 py-4">
+                                        <span class="bg-red-600 text-white px-2 py-1 rounded text-xs">{{ error.error_type }}</span>
+                                    </td>
+                                    <td class="px-4 py-4 text-xs max-w-md truncate">{{ error.error_message }}</td>
+                                    <td class="px-4 py-4 text-xs">{{ error.filename or '-' }}</td>
+                                    <td class="px-4 py-4 text-xs">{{ error.ip_address or '-' }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-gray-400">Henüz hata kaydı bulunmuyor.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Recent Conversions -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <h2 class="text-xl font-semibold text-white mb-4">Son Dönüştürmeler</h2>
+                    {% if stats.last_5_conversions %}
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-sm text-left text-gray-300">
+                            <thead class="text-xs text-gray-400 uppercase bg-gray-700">
+                                <tr>
+                                    <th scope="col" class="px-4 py-3">Zaman</th>
+                                    <th scope="col" class="px-4 py-3">Orijinal Dosya</th>
+                                    <th scope="col" class="px-4 py-3">PNG Dosya</th>
+                                    <th scope="col" class="px-4 py-3">Boyut (MB)</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for conversion in stats.last_5_conversions %}
+                                <tr class="bg-gray-800 border-b border-gray-700">
+                                    <td class="px-4 py-4 text-xs">{{ conversion.timestamp[:19] }}</td>
+                                    <td class="px-4 py-4 text-xs max-w-md truncate">{{ conversion.original_filename }}</td>
+                                    <td class="px-4 py-4 text-xs">{{ conversion.converted_filename }}</td>
+                                    <td class="px-4 py-4 text-xs">{{ conversion.file_size_mb }}</td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <p class="text-gray-400">Henüz dönüştürme yapılmamış.</p>
+                    {% endif %}
+                </div>
+
+                <!-- Disk Usage -->
+                <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                    <h2 class="text-xl font-semibold text-white mb-4">Disk Kullanımı</h2>
+                    <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-blue-400">{{ uploads_size_mb }} MB</p>
+                            <p class="text-gray-300">Yüklenen Dosyalar</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-green-400">{{ converted_size_mb }} MB</p>
+                            <p class="text-gray-300">Dönüştürülen Dosyalar</p>
+                        </div>
+                        <div class="text-center">
+                            <p class="text-2xl font-bold text-purple-400">{{ total_disk_usage }} MB</p>
+                            <p class="text-gray-300">Toplam Kullanım</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Tab -->
+        <div id="feedback-content" class="tab-content hidden">
+            <div class="bg-gray-800 p-6 rounded-lg border border-gray-700">
+                <h2 class="text-xl font-semibold text-white mb-4">Geri Bildirimler</h2>
+                {% if feedback_data %}
+                <div class="space-y-4">
+                    {% for feedback in feedback_data %}
+                    <div class="bg-gray-700 p-4 rounded-lg border border-gray-600">
+                        <div class="flex justify-between items-start mb-2">
+                            <div>
+                                <h3 class="font-semibold text-white">{{ feedback.name }}</h3>
+                                <p class="text-gray-400 text-sm">{{ feedback.email }} | {{ feedback.language.upper() }}</p>
+                            </div>
+                            <span class="text-gray-400 text-xs">{{ feedback.timestamp[:19] }}</span>
+                        </div>
+                        <p class="text-gray-300">{{ feedback.message }}</p>
+                        <p class="text-gray-500 text-xs mt-2">IP: {{ feedback.ip_address }}</p>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <p class="text-gray-400">Henüz geri bildirim bulunmuyor.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showTab(tabName) {
+            // Hide all tab contents
+            var tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(function(content) {
+                content.classList.add('hidden');
+            });
+
+            // Remove active class from all tab buttons
+            var tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(function(button) {
+                button.classList.remove('border-blue-500', 'text-blue-400');
+                button.classList.add('border-transparent', 'text-gray-400');
+            });
+
+            // Show selected tab content
+            var selectedContent = document.getElementById(tabName + '-content');
+            if (selectedContent) {
+                selectedContent.classList.remove('hidden');
+            }
+
+            // Add active class to selected tab button
+            var selectedButton = document.getElementById(tabName + '-tab');
+            if (selectedButton) {
+                selectedButton.classList.add('border-blue-500', 'text-blue-400');
+                selectedButton.classList.remove('border-transparent', 'text-gray-400');
+            }
+        }
+
+        // Initialize chart
+        document.addEventListener('DOMContentLoaded', function() {
+            var ctx = document.getElementById('dailyChart');
+            if (ctx) {
+                ctx = ctx.getContext('2d');
+                var dailyData = {{ daily_stats | tojsonfilter | safe }};
+
+                new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: dailyData.map(function(item) { return item.date; }),
+                        datasets: [{
+                            label: 'Dönüştürmeler',
+                            data: dailyData.map(function(item) { return item.count; }),
+                            borderColor: 'rgb(59, 130, 246)',
+                            backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                            tension: 0.1
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: 'white'
+                                }
+                            }
+                        },
+                        scales: {
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: 'white'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                }
+                            },
+                            x: {
+                                ticks: {
+                                    color: 'white'
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)'
+                                }
+                            }
+                        }
+                    }
+                });
+            }
+        });
+    </script>
+</body>
+</html>
