@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ settings.seo_title if settings and settings.seo_title else texts.title }}</title>
+    <title>{{ texts['title'] }}</title>
     <meta name="description" content="{{ meta_description }}">
     <meta name="keywords" content="jpg png converter, jpeg png converter, online image converter, free format converter, image conversion tool">
     <meta name="robots" content="index, follow">
@@ -20,6 +20,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
 
     <!-- Open Graph -->
     <meta property="og:title" content="{{ texts.title }}">
@@ -105,7 +106,7 @@
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            font-family: 'Montserrat', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
             background: #000000;
             min-height: 100vh;
             overflow-x: hidden;
@@ -961,7 +962,7 @@
         // Safe translation function with fallbacks
         function translateElement(element, key, lang) {
             if (!element) return;
-            
+
             let text = '';
             if (translations[lang] && translations[lang][key]) {
                 text = translations[lang][key];
@@ -970,7 +971,7 @@
             } else {
                 text = key; // Fallback to key itself
             }
-            
+
             element.textContent = text;
         }
 
@@ -999,8 +1000,14 @@
                 'fr': '🇫🇷', 'ar': '🇸🇦', 'ru': '🇷🇺', 'zh': '🇨🇳', 'hi': '🇮🇳'
             };
 
-            document.querySelector('#current-language').textContent = languageNames[lang];
-            document.querySelector('.flag-emoji').textContent = flags[lang];
+            const currentLanguageSpan = document.querySelector('#current-language');
+            if (currentLanguageSpan) {
+                 currentLanguageSpan.textContent = languageNames[lang];
+            }
+            const flagEmojiSpan = document.querySelector('.flag-emoji');
+             if (flagEmojiSpan) {
+                flagEmojiSpan.textContent = flags[lang];
+             }
 
             // Update all translatable elements
             document.querySelectorAll('[data-translate]').forEach(element => {
@@ -1009,11 +1016,13 @@
             });
 
             // Update specific elements that don't use data-translate
-            if (document.getElementById('main-heading')) {
-                document.getElementById('main-heading').textContent = translations[lang]['main_heading'];
+            const mainHeading = document.getElementById('main-heading');
+            if (mainHeading) {
+                mainHeading.textContent = translations[lang]['main_heading'];
             }
-            if (document.getElementById('subtitle')) {
-                document.getElementById('subtitle').textContent = translations[lang]['subtitle'];
+            const subtitle = document.getElementById('subtitle');
+            if (subtitle) {
+                subtitle.textContent = translations[lang]['subtitle'];
             }
 
             // Update FAQ subtitle
@@ -1052,7 +1061,7 @@
             localStorage.setItem('preferredLanguage', lang);
 
             // Prevent default link behavior if event is provided
-            if (event) {
+            if (event && event.preventDefault) {
                 event.preventDefault();
             }
             return false;
@@ -1138,19 +1147,27 @@
         const fileName = document.getElementById('fileName');
 
         ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
-            dropZone.addEventListener(eventName, preventDefaults, false);
+            if (dropZone) {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            }
             document.body.addEventListener(eventName, preventDefaults, false);
         });
 
         ['dragenter', 'dragover'].forEach(eventName => {
-            dropZone.addEventListener(eventName, highlight, false);
+            if (dropZone) {
+                dropZone.addEventListener(eventName, highlight, false);
+            }
         });
 
         ['dragleave', 'drop'].forEach(eventName => {
-            dropZone.addEventListener(eventName, unhighlight, false);
+            if (dropZone) {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            }
         });
 
-        dropZone.addEventListener('drop', handleDrop, false);
+        if (dropZone) {
+            dropZone.addEventListener('drop', handleDrop, false);
+        }
 
         function preventDefaults(e) {
             e.preventDefault();
@@ -1158,41 +1175,57 @@
         }
 
         function highlight(e) {
-            dropZone.classList.add('drag-over');
+            if (dropZone) {
+                dropZone.classList.add('drag-over');
+            }
         }
 
         function unhighlight(e) {
-            dropZone.classList.remove('drag-over');
+            if (dropZone) {
+                dropZone.classList.remove('drag-over');
+            }
         }
 
         function handleDrop(e) {
             const dt = e.dataTransfer;
             const files = dt.files;
 
-            if (files.length > 0) {
+            if (files && files.length > 0) {
                 if (isBatchMode) {
                     if (files.length > maxBatchFiles) {
                         alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
                         return;
                     }
-                    document.getElementById('filesInput').files = files;
-                    handleBatchFileSelect(document.getElementById('filesInput'));
+                    const filesInput = document.getElementById('filesInput');
+                    if (filesInput) {
+                         filesInput.files = files;
+                         handleBatchFileSelect(filesInput);
+                    }
                 } else {
                     if (files.length > 1) {
                         alert('Tekli modda sadece bir dosya seçebilirsiniz');
                         return;
                     }
-                    document.getElementById('fileInput').files = files;
-                    handleFileSelect(document.getElementById('fileInput'));
+                    const fileInput = document.getElementById('fileInput');
+                    if (fileInput) {
+                        fileInput.files = files;
+                        handleFileSelect(fileInput);
+                    }
                 }
             }
         }
 
         function handleFileSelect(input) {
-            if (input.files && input.files[0]) {
+            if (input && input.files && input.files[0]) {
                 const file = input.files[0];
-                fileName.textContent = file.name;
-                fileInfo.classList.remove('hidden');
+                const fileNameSpan = document.getElementById('fileName');
+                if (fileNameSpan) {
+                    fileNameSpan.textContent = file.name;
+                }
+                const fileInfoDiv = document.getElementById('fileInfo');
+                if (fileInfoDiv) {
+                     fileInfoDiv.classList.remove('hidden');
+                }
             }
         }
 
@@ -1201,12 +1234,14 @@
             const answer = document.getElementById(`faq-answer-${index}`);
             const icon = document.getElementById(`faq-icon-${index}`);
 
-            if (answer.classList.contains('hidden')) {
-                answer.classList.remove('hidden');
-                icon.style.transform = 'rotate(180deg)';
-            } else {
-                answer.classList.add('hidden');
-                icon.style.transform = 'rotate(0deg)';
+            if (answer && icon) {
+                 if (answer.classList.contains('hidden')) {
+                    answer.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
             }
         }
 
@@ -1218,41 +1253,43 @@
             isBatchMode = batchMode;
             const singleBtn = document.getElementById('singleModeBtn');
             const batchBtn = document.getElementById('batchModeBtn');
-            const dropZone = document.getElementById('dropZone');
+            const dropZoneLabel = document.getElementById('dropZone');
             const batchModeInput = document.getElementById('batchModeInput');
             const fileInput = document.getElementById('fileInput');
             const filesInput = document.getElementById('filesInput');
 
             if (batchMode) {
                 // Switch to batch mode
-                singleBtn.classList.remove('active');
-                batchBtn.classList.add('active');
+                if (singleBtn) singleBtn.classList.remove('active');
+                if (batchBtn) batchBtn.classList.add('active');
 
-                dropZone.setAttribute('for', 'filesInput');
-                batchModeInput.value = 'true';
+                if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'filesInput');
+                if (batchModeInput) batchModeInput.value = 'true';
 
-                fileInput.removeAttribute('required');
-                filesInput.setAttribute('required', 'required');
+                if (fileInput) fileInput.removeAttribute('required');
+                if (filesInput) filesInput.setAttribute('required', 'required');
             } else {
                 // Switch to single mode
-                batchBtn.classList.remove('active');
-                singleBtn.classList.add('active');
+                if (batchBtn) batchBtn.classList.remove('active');
+                if (singleBtn) singleBtn.classList.add('active');
 
-                dropZone.setAttribute('for', 'fileInput');
-                batchModeInput.value = 'false';
+                if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'fileInput');
+                if (batchModeInput) batchModeInput.value = 'false';
 
-                filesInput.removeAttribute('required');
-                fileInput.setAttribute('required', 'required');
+                if (filesInput) filesInput.removeAttribute('required');
+                if (fileInput) fileInput.setAttribute('required', 'required');
             }
 
             // Update dynamic content
             updateDynamicContent(currentLanguage);
 
             // Clear file selections
-            fileInput.value = '';
-            filesInput.value = '';
-            document.getElementById('fileInfo').classList.add('hidden');
-            document.getElementById('batchFileInfo').classList.add('hidden');
+            if (fileInput) fileInput.value = '';
+            if (filesInput) filesInput.value = '';
+            const fileInfoDiv = document.getElementById('fileInfo');
+            if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
+            const batchFileInfoDiv = document.getElementById('batchFileInfo');
+            if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
         }
 
         function handleBatchFileSelect(input) {
@@ -1260,27 +1297,27 @@
             const batchFileCount = document.getElementById('batchFileCount');
             const batchFileList = document.getElementById('batchFileList');
 
-            if (input.files && input.files.length > 0) {
+            if (input && input.files && input.files.length > 0) {
                 if (input.files.length > maxBatchFiles) {
                     alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
                     input.value = '';
-                    batchFileInfo.classList.add('hidden');
+                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
                     return;
                 }
 
-                batchFileCount.textContent = input.files.length;
-                batchFileList.innerHTML = '';
+                if (batchFileCount) batchFileCount.textContent = input.files.length;
+                if (batchFileList) batchFileList.innerHTML = '';
 
                 for (let i = 0; i < input.files.length; i++) {
                     const fileDiv = document.createElement('div');
                     fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
                     fileDiv.textContent = `${i + 1}. ${input.files[i].name}`;
-                    batchFileList.appendChild(fileDiv);
+                    if (batchFileList) batchFileList.appendChild(fileDiv);
                 }
 
-                batchFileInfo.classList.remove('hidden');
+                if (batchFileInfo) batchFileInfo.classList.remove('hidden');
             } else {
-                batchFileInfo.classList.add('hidden');
+                if (batchFileInfo) batchFileInfo.classList.add('hidden');
             }
         }
 
@@ -1298,7 +1335,7 @@
                         <span class="flex items-center justify-center">
                             <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 818-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                             ${loadingText}
                         </span>

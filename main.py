@@ -1663,6 +1663,28 @@ Sitemap: {sitemap_url}'''
 
     return Response(robots_txt, mimetype='text/plain')
 
+@app.route('/login', methods=['GET', 'POST'])
+def login():
+    if request.method == 'POST':
+        username = request.form.get('username')
+        password = request.form.get('password')
+        
+        user = check_user_credentials(username, password)
+        if user:
+            session['user_id'] = user['id']
+            session['username'] = user['username']
+            return redirect(url_for('admin_panel'))
+        else:
+            flash('Kullanıcı adı veya şifre hatalı!', 'error')
+    
+    return render_template('login.html')
+
+@app.route('/logout')
+def logout():
+    session.clear()
+    flash('Başarıyla çıkış yapıldı.', 'success')
+    return redirect(url_for('login'))
+
 @app.route('/feedback', methods=['POST'])
 def submit_feedback():
     """Handle feedback form submissions"""
