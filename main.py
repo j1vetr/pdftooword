@@ -15,6 +15,69 @@ import base64
 import time
 import hashlib
 
+# Multilingual content
+LANGUAGES = {
+    'tr': {
+        'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
+        'description': 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
+        'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
+        'subtitle': 'JPG ve JPEG dosyalarınızı PNG formatına dönüştürün',
+        'upload_button': 'Dosya Seç ve Dönüştür',
+        'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
+        'supported_formats': 'Desteklenen formatlar: JPG, JPEG',
+        'max_size': 'Maksimum dosya boyutu:',
+        'feature1_title': '⚡ Hızlı Dönüştürme',
+        'feature1_desc': 'Dosyalarınızı saniyeler içinde PNG formatına dönüştürün',
+        'feature2_title': '🔒 Güvenli İşlem',
+        'feature2_desc': 'Dosyalarınız güvenli sunucularımızda işlenir ve otomatik silinir',
+        'feature3_title': '💎 Kalite Korunur',
+        'feature3_desc': 'Dönüştürme işlemi sırasında görüntü kalitesi korunur',
+        'faq_title': 'Sıkça Sorulan Sorular',
+        'download_button': 'PNG Dosyasını İndir'
+    },
+    'en': {
+        'title': 'JPG to PNG Converter - Free Online Tool',
+        'description': 'Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.',
+        'main_heading': 'JPG to PNG Converter',
+        'subtitle': 'Convert your JPG and JPEG files to PNG format',
+        'upload_button': 'Select File and Convert',
+        'drag_drop': 'Drag file here or click to select',
+        'supported_formats': 'Supported formats: JPG, JPEG',
+        'max_size': 'Maximum file size:',
+        'feature1_title': '⚡ Fast Conversion',
+        'feature1_desc': 'Convert your files to PNG format in seconds',
+        'feature2_title': '🔒 Secure Process',
+        'feature2_desc': 'Your files are processed on secure servers and automatically deleted',
+        'feature3_title': '💎 Quality Preserved',
+        'feature3_desc': 'Image quality is preserved during conversion',
+        'faq_title': 'Frequently Asked Questions',
+        'download_button': 'Download PNG File'
+    }
+}
+
+FAQ_DATA = [
+    {
+        'question': 'JPG\'den PNG\'ye dönüştürme nedir ve neden gereklidir?',
+        'answer': 'JPG\'den PNG\'ye dönüştürme, JPEG formatındaki görüntü dosyalarını PNG formatına çevirme işlemidir. PNG formatı kayıpsız sıkıştırma kullanır ve şeffaflık destekler, bu nedenle logo tasarımı, web grafikleri ve kaliteli baskı işleri için tercih edilir. PNG dosyaları JPEG\'e göre daha büyük boyutta olabilir ancak görüntü kalitesi mükemmel korunur.'
+    },
+    {
+        'question': 'Online JPG PNG dönüştürücü güvenli midir?',
+        'answer': 'Evet, JPG PNG dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
+    },
+    {
+        'question': 'JPG PNG çevirme işlemi ne kadar sürer?',
+        'answer': 'JPG\'den PNG\'ye dönüştürme işlemi genellikle 1-5 saniye arasında tamamlanır. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
+    },
+    {
+        'question': 'PNG formatının JPG formatına göre avantajları nelerdir?',
+        'answer': 'PNG formatının başlıca avantajları şunlardır: Kayıpsız sıkıştırma ile mükemmel görüntü kalitesi, şeffaflık desteği, daha iyi renk derinliği, web tarayıcılarında mükemmel uyumluluk. PNG özellikle logo, grafik tasarım, ekran görüntüleri ve kaliteli baskı işleri için ideal formattır.'
+    },
+    {
+        'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
+        'answer': 'JPG PNG dönüştürücümüz ile tek seferinde maksimum 10 MB boyutunda dosya yükleyebilirsiniz. Bu boyut çoğu fotoğraf ve görüntü dosyası için yeterlidir. Daha büyük dosyalar için dosyanızı önce sıkıştırabilir veya boyutunu küçültebilirsiniz.'
+    }
+]
+
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 
@@ -319,6 +382,23 @@ def get_country_stats():
     except Exception:
         return []
 
+def detect_language():
+    """Detect user language from browser or session"""
+    if 'language' in session:
+        return session['language']
+    
+    # Get browser language
+    accept_language = request.headers.get('Accept-Language', 'tr')
+    if 'en' in accept_language.lower():
+        return 'en'
+    return 'tr'
+
+def get_text(key, lang=None):
+    """Get localized text"""
+    if lang is None:
+        lang = detect_language()
+    return LANGUAGES.get(lang, LANGUAGES['tr']).get(key, key)
+
 def cleanup_old_files():
     """Clean up old converted files based on config"""
     config = load_config()
@@ -404,6 +484,13 @@ def logout():
 def index():
     config = load_config()
     settings = load_settings()
+    
+    # Handle language selection
+    lang = request.args.get('lang', detect_language())
+    if lang in LANGUAGES:
+        session['language'] = lang
+    else:
+        lang = 'tr'
 
     # Log visitor
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
@@ -412,7 +499,12 @@ def index():
     country = get_country_from_ip(ip_address)
     log_visitor(ip_address, country)
 
-    return render_template('index.html', config=config, settings=settings)
+    return render_template('index.html', 
+                         config=config, 
+                         settings=settings,
+                         lang=lang,
+                         texts=LANGUAGES[lang],
+                         faq_data=FAQ_DATA)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
@@ -471,6 +563,7 @@ def upload_file():
         # Update statistics
         update_stats(original_name, output_filename, file_size_mb)
 
+        lang = session.get('language', 'tr')
         success_message = config.get('success_message', DEFAULT_CONFIG['success_message'])
         flash(success_message, 'success')
 
@@ -478,7 +571,10 @@ def upload_file():
                              converted_file=output_filename,
                              original_filename=original_name,
                              config=config,
-                             settings=load_settings())
+                             settings=load_settings(),
+                             lang=lang,
+                             texts=LANGUAGES[lang],
+                             faq_data=FAQ_DATA)
 
     except Exception as e:
         error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
