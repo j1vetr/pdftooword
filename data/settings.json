@@ -2,5 +2,26 @@
 {
   "theme": "dark",
   "ad_placement": "after_conversion",
-  "custom_ad_code": ""
+  "custom_ad_code": "",
+  "max_batch_files": 20,
+  "seo_title": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
+  "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+  "google_analytics_id": "",
+  "google_search_console_id": "",
+  "enable_hreflang": true,
+  "language_meta_descriptions": {
+    "en": "Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.",
+    "tr": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+    "es": "Convierte tus archivos JPG y JPEG a formato PNG de forma rápida y segura. Completamente gratis sin pérdida de calidad.",
+    "de": "Konvertieren Sie Ihre JPG- und JPEG-Dateien schnell und sicher in das PNG-Format. Völlig kostenlos ohne Qualitätsverlust.",
+    "fr": "Convertissez vos fichiers JPG et JPEG au format PNG rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.",
+    "ar": "قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.",
+    "ru": "Конвертируйте ваши JPG и JPEG файлы в формат PNG быстро и безопасно. Совершенно бесплатно без потери качества.",
+    "zh": "快速安全地将您的JPG和JPEG文件转换为PNG格式。完全免费，无质量损失。",
+    "hi": "अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।"
+  },
+  "structured_data_software": "",
+  "structured_data_faq": "",
+  "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+  "preload_css": ""
 }

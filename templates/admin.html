@@ -162,6 +162,26 @@
                         <span class="hidden sm:inline">Kullanıcılar</span>
                     </button>
                     <button 
+                        onclick="showTab('seo')" 
+                        id="tab-seo"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">SEO</span>
+                    </button>
+                    <button 
+                        onclick="showTab('feedback')" 
+                        id="tab-feedback"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Geri Bildirim</span>
+                    </button>
+                    <button 
                         onclick="showTab('settings')" 
                         id="tab-settings"
                         class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
@@ -563,6 +583,227 @@
                     </div>
                     {% endfor %}
                 </div>
+            </div>
+        </div>
+
+        <!-- SEO Settings Tab -->
+        <div id="content-seo" class="tab-content hidden">
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+                <!-- SEO & Analytics Settings -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        SEO ve Analitik Ayarları
+                    </h3>
+                    
+                    <form action="/admin/seo-kaydet" method="post" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Google Analytics 4 ID</label>
+                            <input 
+                                type="text" 
+                                name="google_analytics_id" 
+                                value="{{ settings.google_analytics_id if settings and settings.google_analytics_id else '' }}"
+                                placeholder="G-XXXXXXXXXX"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            >
+                            <p class="text-sm text-white/60 mt-2">Google Analytics 4 tracking ID'nizi girin</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Google Search Console Verification Code</label>
+                            <input 
+                                type="text" 
+                                name="google_search_console_id" 
+                                value="{{ settings.google_search_console_id if settings and settings.google_search_console_id else '' }}"
+                                placeholder="verification-code-here"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            >
+                            <p class="text-sm text-white/60 mt-2">Google Search Console doğrulama kodunuzu girin</p>
+                        </div>
+                        
+                        <div>
+                            <label class="flex items-center space-x-3">
+                                <input 
+                                    type="checkbox" 
+                                    name="enable_hreflang" 
+                                    {{ 'checked' if settings.enable_hreflang else '' }}
+                                    class="w-5 h-5 text-green-600 bg-white/10 border-white/30 rounded focus:ring-green-500 focus:ring-2"
+                                >
+                                <span class="text-white font-medium">Hreflang Etiketlerini Etkinleştir</span>
+                            </label>
+                            <p class="text-sm text-white/60 mt-2">Çok dilli SEO için hreflang etiketleri ekler</p>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Preload Fonts URL</label>
+                            <input 
+                                type="url" 
+                                name="preload_fonts" 
+                                value="{{ settings.preload_fonts if settings and settings.preload_fonts else '' }}"
+                                placeholder="https://fonts.googleapis.com/css2?family=..."
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            >
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Preload CSS URL</label>
+                            <input 
+                                type="url" 
+                                name="preload_css" 
+                                value="{{ settings.preload_css if settings and settings.preload_css else '' }}"
+                                placeholder="https://cdn.example.com/styles.css"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-green-500 focus:border-transparent"
+                            >
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            SEO Ayarlarını Kaydet
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Language Meta Descriptions -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                        </svg>
+                        Dil Bazlı Meta Açıklamaları
+                    </h3>
+                    
+                    <form action="/admin/seo-kaydet" method="post" class="space-y-4">
+                        {% for lang_code, lang_name in language_names.items() %}
+                        <div>
+                            <label class="block text-white/90 font-medium mb-2">{{ lang_name }} Meta Description</label>
+                            <textarea 
+                                name="meta_description_{{ lang_code }}" 
+                                rows="3"
+                                placeholder="Meta description for {{ lang_name }}..."
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent"
+                            >{{ settings.language_meta_descriptions[lang_code] if settings and settings.language_meta_descriptions and lang_code in settings.language_meta_descriptions else '' }}</textarea>
+                        </div>
+                        {% endfor %}
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Meta Açıklamaları Kaydet
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Structured Data Editors -->
+            <div class="mt-8 grid grid-cols-1 xl:grid-cols-2 gap-8">
+                <!-- Software Application Structured Data -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/>
+                        </svg>
+                        Software Application JSON-LD
+                    </h3>
+                    
+                    <form action="/admin/seo-kaydet" method="post">
+                        <div class="mb-4">
+                            <textarea 
+                                name="structured_data_software" 
+                                rows="12"
+                                placeholder='{"@context": "https://schema.org", "@type": "SoftwareApplication", ...}'
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-mono text-sm"
+                            >{{ settings.structured_data_software if settings and settings.structured_data_software else '' }}</textarea>
+                            <p class="text-sm text-white/60 mt-2">Geçerli JSON-LD formatında structured data girin</p>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Software JSON-LD Kaydet
+                        </button>
+                    </form>
+                </div>
+
+                <!-- FAQ Structured Data -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-orange-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.228 9c.549-1.165 2.03-2 3.772-2 2.21 0 4 1.343 4 3 0 1.4-1.278 2.575-3.006 2.907-.542.104-.994.54-.994 1.093m0 3h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        FAQ Page JSON-LD
+                    </h3>
+                    
+                    <form action="/admin/seo-kaydet" method="post">
+                        <div class="mb-4">
+                            <textarea 
+                                name="structured_data_faq" 
+                                rows="12"
+                                placeholder='{"@context": "https://schema.org", "@type": "FAQPage", ...}'
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-orange-500 focus:border-transparent font-mono text-sm"
+                            >{{ settings.structured_data_faq if settings and settings.structured_data_faq else '' }}</textarea>
+                            <p class="text-sm text-white/60 mt-2">Geçerli JSON-LD formatında FAQ structured data girin</p>
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-orange-600 to-red-600 hover:from-orange-700 hover:to-red-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            FAQ JSON-LD Kaydet
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+
+        <!-- Feedback Management Tab -->
+        <div id="content-feedback" class="tab-content hidden">
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                    </svg>
+                    Kullanıcı Geri Bildirimleri ({{ feedback_data|length if feedback_data else 0 }})
+                </h3>
+                
+                {% if feedback_data %}
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    {% for feedback in feedback_data %}
+                    <div class="bg-white/5 border border-white/20 rounded-xl p-4">
+                        <div class="flex items-start justify-between mb-3">
+                            <div>
+                                <h4 class="text-white font-bold text-lg">{{ feedback.name }}</h4>
+                                <p class="text-white/70 text-sm">{{ feedback.email }}</p>
+                                <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium bg-blue-500/30 text-blue-200 mt-1">
+                                    {{ language_names[feedback.language] if feedback.language in language_names else feedback.language }}
+                                </span>
+                            </div>
+                            <div class="text-white/50 text-xs text-right">
+                                {{ feedback.timestamp.split('T')[0] }}<br>
+                                {{ feedback.timestamp.split('T')[1].split('.')[0] }}<br>
+                                <span class="text-white/30">{{ feedback.ip_address }}</span>
+                            </div>
+                        </div>
+                        <div class="bg-white/5 rounded-lg p-3">
+                            <p class="text-white/90 leading-relaxed">{{ feedback.message }}</p>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-16">
+                    <svg class="w-16 h-16 mx-auto text-white/40 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 8h10M7 12h4m1 8l-4-4H5a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v8a2 2 0 01-2 2h-3l-4 4z"/>
+                    </svg>
+                    <p class="text-white/70 text-lg">Henüz geri bildirim yok</p>
+                    <p class="text-white/50">Kullanıcılardan gelen geri bildirimler burada görüntülenecek</p>
+                </div>
+                {% endif %}
             </div>
         </div>
 

@@ -6,22 +6,88 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ settings.seo_title if settings and settings.seo_title else texts.title }}</title>
     <meta name="description" content="{{ meta_description }}">
-    <meta name="keywords" content="jpg png dönüştürücü, jpeg png çevirici, online görüntü dönüştürücü, ücretsiz format değiştirici">
+    <meta name="keywords" content="jpg png converter, jpeg png converter, online image converter, free format converter, image conversion tool">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ request.url }}">
     
+    <!-- Hreflang Tags -->
+    {% if hreflang_tags %}
+    {% for hreflang in hreflang_tags %}
+    <link rel="alternate" hreflang="{{ hreflang.lang }}" href="{{ hreflang.url }}">
+    {% endfor %}
+    {% endif %}
+    
+    <!-- Preload Fonts and CSS -->
+    {% if settings.preload_fonts %}
+    <link rel="preload" href="{{ settings.preload_fonts }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ settings.preload_fonts }}"></noscript>
+    {% endif %}
+    {% if settings.preload_css %}
+    <link rel="preload" href="{{ settings.preload_css }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="{{ settings.preload_css }}"></noscript>
+    {% endif %}
+    
     <!-- Open Graph -->
     <meta property="og:title" content="{{ texts.title }}">
-    <meta property="og:description" content="{{ texts.description }}">
+    <meta property="og:description" content="{{ meta_description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
+    <meta property="og:image" content="{{ request.url_root }}static/og-image.jpg">
     
     <!-- Twitter Card -->
-    <meta name="twitter:card" content="summary">
+    <meta name="twitter:card" content="summary_large_image">
     <meta name="twitter:title" content="{{ texts.title }}">
-    <meta name="twitter:description" content="{{ texts.description }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
+    <meta name="twitter:image" content="{{ request.url_root }}static/twitter-image.jpg">
     
-    <!-- Structured Data for FAQ -->
+    <!-- Google Analytics 4 -->
+    {% if settings.google_analytics_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.google_analytics_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ settings.google_analytics_id }}');
+    </script>
+    {% endif %}
+    
+    <!-- Google Search Console -->
+    {% if settings.google_search_console_id %}
+    <meta name="google-site-verification" content="{{ settings.google_search_console_id }}">
+    {% endif %}
+    
+    <!-- Custom Structured Data for Software Application -->
+    {% if structured_data_software %}
+    <script type="application/ld+json">
+    {{ structured_data_software|tojson }}
+    </script>
+    {% else %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "{{ texts.title }}",
+        "description": "{{ meta_description }}",
+        "url": "{{ request.url }}",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": ["JPG to PNG conversion", "Batch processing", "No quality loss", "Free to use"],
+        "screenshot": "{{ request.url_root }}static/app-screenshot.jpg"
+    }
+    </script>
+    {% endif %}
+    
+    <!-- Custom Structured Data for FAQ -->
+    {% if structured_data_faq %}
+    <script type="application/ld+json">
+    {{ structured_data_faq|tojson }}
+    </script>
+    {% else %}
     <script type="application/ld+json">
     {
         "@context": "https://schema.org",
@@ -40,24 +106,7 @@
         ]
     }
     </script>
-    
-    <!-- Website Structured Data -->
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "{{ texts.title }}",
-        "description": "{{ texts.description }}",
-        "url": "{{ request.url }}",
-        "applicationCategory": "UtilitiesApplication",
-        "operatingSystem": "Web",
-        "offers": {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD"
-        }
-    }
-    </script>
+    {% endif %}
     
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -548,9 +597,172 @@
             </div>
         </section>
 
+        <!-- Feedback Form Section -->
+        <section class="max-w-2xl mx-auto mt-16 animate-slide-up" style="animation-delay: 0.5s;" id="feedback-section">
+            <div class="glass-effect rounded-3xl p-8 border border-white/30">
+                <div class="text-center mb-8">
+                    <h2 class="text-3xl font-bold text-white mb-4" id="feedback-title">
+                        {{ texts.feedback_title if texts.feedback_title else (
+                            'Send us your feedback' if lang == 'en' else
+                            'Geri bildiriminizi gönderin' if lang == 'tr' else
+                            'Envíanos tus comentarios' if lang == 'es' else
+                            'Senden Sie uns Ihr Feedback' if lang == 'de' else
+                            'Envoyez-nous vos commentaires' if lang == 'fr' else
+                            'أرسل لنا ملاحظاتك' if lang == 'ar' else
+                            'Отправьте нам свой отзыв' if lang == 'ru' else
+                            '向我们发送您的反馈' if lang == 'zh' else
+                            'हमें अपना फीडबैक भेजें'
+                        ) }}
+                    </h2>
+                    <p class="text-white/80" id="feedback-subtitle">
+                        {{ texts.feedback_subtitle if texts.feedback_subtitle else (
+                            'Help us improve our service' if lang == 'en' else
+                            'Hizmetimizi geliştirmemize yardımcı olun' if lang == 'tr' else
+                            'Ayúdanos a mejorar nuestro servicio' if lang == 'es' else
+                            'Helfen Sie uns, unseren Service zu verbessern' if lang == 'de' else
+                            'Aidez-nous à améliorer notre service' if lang == 'fr' else
+                            'ساعدنا في تحسين خدمتنا' if lang == 'ar' else
+                            'Помогите нам улучшить наш сервис' if lang == 'ru' else
+                            '帮助我们改进服务' if lang == 'zh' else
+                            'हमारी सेवा में सुधार करने में हमारी सहायता करें'
+                        ) }}
+                    </p>
+                </div>
+                
+                <form action="/feedback" method="post" class="space-y-6">
+                    <input type="hidden" name="language" value="{{ lang }}">
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-white/90 font-medium mb-2" id="name-label">
+                                {{ texts.name_label if texts.name_label else (
+                                    'Name' if lang == 'en' else
+                                    'Ad' if lang == 'tr' else
+                                    'Nombre' if lang == 'es' else
+                                    'Name' if lang == 'de' else
+                                    'Nom' if lang == 'fr' else
+                                    'الاسم' if lang == 'ar' else
+                                    'Имя' if lang == 'ru' else
+                                    '姓名' if lang == 'zh' else
+                                    'नाम'
+                                ) }}
+                            </label>
+                            <input 
+                                type="text" 
+                                name="name" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder="{{ texts.name_placeholder if texts.name_placeholder else (
+                                    'Your name' if lang == 'en' else
+                                    'Adınız' if lang == 'tr' else
+                                    'Tu nombre' if lang == 'es' else
+                                    'Ihr Name' if lang == 'de' else
+                                    'Votre nom' if lang == 'fr' else
+                                    'اسمك' if lang == 'ar' else
+                                    'Ваше имя' if lang == 'ru' else
+                                    '您的姓名' if lang == 'zh' else
+                                    'आपका नाम'
+                                ) }}"
+                            >
+                        </div>
+                        
+                        <div>
+                            <label class="block text-white/90 font-medium mb-2" id="email-label">
+                                {{ texts.email_label if texts.email_label else (
+                                    'Email' if lang == 'en' else
+                                    'E-posta' if lang == 'tr' else
+                                    'Correo electrónico' if lang == 'es' else
+                                    'E-Mail' if lang == 'de' else
+                                    'E-mail' if lang == 'fr' else
+                                    'البريد الإلكتروني' if lang == 'ar' else
+                                    'Электронная почта' if lang == 'ru' else
+                                    '电子邮件' if lang == 'zh' else
+                                    'ईमेल'
+                                ) }}
+                            </label>
+                            <input 
+                                type="email" 
+                                name="email" 
+                                required
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder="{{ texts.email_placeholder if texts.email_placeholder else (
+                                    'your@email.com' if lang == 'en' else
+                                    'email@adresiniz.com' if lang == 'tr' else
+                                    'tu@email.com' if lang == 'es' else
+                                    'ihre@email.de' if lang == 'de' else
+                                    'votre@email.fr' if lang == 'fr' else
+                                    'your@email.com' if lang == 'ar' else
+                                    'ваш@email.ru' if lang == 'ru' else
+                                    '您的邮箱@email.com' if lang == 'zh' else
+                                    'आपका@email.com'
+                                ) }}"
+                            >
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <label class="block text-white/90 font-medium mb-2" id="message-label">
+                            {{ texts.message_label if texts.message_label else (
+                                'Message' if lang == 'en' else
+                                'Mesaj' if lang == 'tr' else
+                                'Mensaje' if lang == 'es' else
+                                'Nachricht' if lang == 'de' else
+                                'Message' if lang == 'fr' else
+                                'الرسالة' if lang == 'ar' else
+                                'Сообщение' if lang == 'ru' else
+                                '消息' if lang == 'zh' else
+                                'संदेश'
+                            ) }}
+                        </label>
+                        <textarea 
+                            name="message" 
+                            rows="4" 
+                            required
+                            class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent resize-none"
+                            placeholder="{{ texts.message_placeholder if texts.message_placeholder else (
+                                'Tell us about your experience or suggestions...' if lang == 'en' else
+                                'Deneyiminizi veya önerilerinizi bize anlatın...' if lang == 'tr' else
+                                'Cuéntanos sobre tu experiencia o sugerencias...' if lang == 'es' else
+                                'Erzählen Sie uns von Ihren Erfahrungen oder Vorschlägen...' if lang == 'de' else
+                                'Parlez-nous de votre expérience ou de vos suggestions...' if lang == 'fr' else
+                                'أخبرنا عن تجربتك أو اقتراحاتك...' if lang == 'ar' else
+                                'Расскажите нам о своем опыте или предложениях...' if lang == 'ru' else
+                                '告诉我们您的体验或建议...' if lang == 'zh' else
+                                'हमें अपने अनुभव या सुझावों के बारे में बताएं...'
+                            ) }}"
+                        ></textarea>
+                    </div>
+                    
+                    <button 
+                        type="submit" 
+                        class="w-full bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl"
+                    >
+                        <span class="flex items-center justify-center">
+                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/>
+                            </svg>
+                            <span id="send-feedback-btn">
+                                {{ texts.send_feedback if texts.send_feedback else (
+                                    'Send Feedback' if lang == 'en' else
+                                    'Geri Bildirim Gönder' if lang == 'tr' else
+                                    'Enviar Comentarios' if lang == 'es' else
+                                    'Feedback Senden' if lang == 'de' else
+                                    'Envoyer Commentaires' if lang == 'fr' else
+                                    'إرسال الملاحظات' if lang == 'ar' else
+                                    'Отправить Отзыв' if lang == 'ru' else
+                                    '发送反馈' if lang == 'zh' else
+                                    'फीडबैक भेजें'
+                                ) }}
+                            </span>
+                        </span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
         <!-- Footer Ad Placement -->
         {% if settings and settings.ad_placement == 'footer' and settings.custom_ad_code %}
-        <div class="mt-16 text-center animate-slide-up" style="animation-delay: 0.5s;">
+        <div class="mt-16 text-center animate-slide-up" style="animation-delay: 0.6s;">
             <div class="backdrop-blur-lg bg-white/5 rounded-3xl p-6 border border-white/10">
                 {{ settings.custom_ad_code|safe }}
             </div>
@@ -558,12 +770,33 @@
         {% endif %}
 
         <!-- Footer -->
-        <footer class="text-center mt-16 animate-slide-up" style="animation-delay: 0.6s;">
+        <footer class="text-center mt-16 animate-slide-up" style="animation-delay: 0.7s;">
             <div class="glass-effect rounded-2xl p-6">
-                <p class="text-white/70">
-                    © 2025 JPG PNG Dönüştürücü. Tüm hakları saklıdır. | 
+                <p class="text-white/70" id="footer-text">
+                    © 2025 {{ texts.title }}. 
+                    {{ texts.all_rights_reserved if texts.all_rights_reserved else (
+                        'All rights reserved.' if lang == 'en' else
+                        'Tüm hakları saklıdır.' if lang == 'tr' else
+                        'Todos los derechos reservados.' if lang == 'es' else
+                        'Alle Rechte vorbehalten.' if lang == 'de' else
+                        'Tous droits réservés.' if lang == 'fr' else
+                        'جميع الحقوق محفوظة.' if lang == 'ar' else
+                        'Все права защищены.' if lang == 'ru' else
+                        '版权所有。' if lang == 'zh' else
+                        'सभी अधिकार सुरक्षित।'
+                    ) }} | 
                     <a href="mailto:info@dijita.com" class="text-white/90 hover:text-white transition-colors">
-                        Dijita ile güçlendirilmiştir
+                        {{ texts.powered_by if texts.powered_by else (
+                            'Powered by Dijita' if lang == 'en' else
+                            'Dijita ile güçlendirilmiştir' if lang == 'tr' else
+                            'Impulsado por Dijita' if lang == 'es' else
+                            'Unterstützt von Dijita' if lang == 'de' else
+                            'Alimenté par Dijita' if lang == 'fr' else
+                            'مدعوم من ديجيتا' if lang == 'ar' else
+                            'При поддержке Dijita' if lang == 'ru' else
+                            '由 Dijita 提供支持' if lang == 'zh' else
+                            'Dijita द्वारा संचालित'
+                        ) }}
                     </a>
                 </p>
             </div>

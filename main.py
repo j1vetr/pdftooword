@@ -251,28 +251,206 @@ LANGUAGE_NAMES = {
     'hi': 'हिन्दी'
 }
 
-FAQ_DATA = [
-    {
-        'question': 'JPG\'den PNG\'ye dönüştürme nedir ve neden gereklidir?',
-        'answer': 'JPG\'den PNG\'ye dönüştürme, JPEG formatındaki görüntü dosyalarını PNG formatına çevirme işlemidir. PNG formatı kayıpsız sıkıştırma kullanır ve şeffaflık destekler, bu nedenle logo tasarımı, web grafikleri ve kaliteli baskı işleri için tercih edilir. PNG dosyaları JPEG\'e göre daha büyük boyutta olabilir ancak görüntü kalitesi mükemmel korunur.'
-    },
-    {
-        'question': 'Online JPG PNG dönüştürücü güvenli midir?',
-        'answer': 'Evet, JPG PNG dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
-    },
-    {
-        'question': 'JPG PNG çevirme işlemi ne kadar sürer?',
-        'answer': 'JPG\'den PNG\'ye dönüştürme işlemi genellikle 1-5 saniye arasında tamamlanır. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
-    },
-    {
-        'question': 'PNG formatının JPG formatına göre avantajları nelerdir?',
-        'answer': 'PNG formatının başlıca avantajları şunlardır: Kayıpsız sıkıştırma ile mükemmel görüntü kalitesi, şeffaflık desteği, daha iyi renk derinliği, web tarayıcılarında mükemmel uyumluluk. PNG özellikle logo, grafik tasarım, ekran görüntüleri ve kaliteli baskı işleri için ideal formattır.'
-    },
-    {
-        'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
-        'answer': 'JPG PNG dönüştürücümüz ile tek seferinde maksimum 10 MB boyutunda dosya yükleyebilirsiniz. Bu boyut çoğu fotoğraf ve görüntü dosyası için yeterlidir. Daha büyük dosyalar için dosyanızı önce sıkıştırabilir veya boyutunu küçültebilirsiniz.'
-    }
-]
+FAQ_DATA = {
+    'en': [
+        {
+            'question': 'What is JPG to PNG conversion and why is it needed?',
+            'answer': 'JPG to PNG conversion is the process of converting JPEG format image files to PNG format. PNG format uses lossless compression and supports transparency, making it preferred for logo design, web graphics and high-quality printing. PNG files may be larger than JPEG but image quality is perfectly preserved.'
+        },
+        {
+            'question': 'Is the online JPG PNG converter safe?',
+            'answer': 'Yes, our JPG PNG converter is completely safe. Your uploaded files are protected with SSL encryption and automatically deleted from our servers after processing. No files are stored or shared with third parties. Your privacy is our priority.'
+        },
+        {
+            'question': 'How long does JPG PNG conversion take?',
+            'answer': 'JPG to PNG conversion usually takes between 1-5 seconds. Processing time may vary depending on file size and your internet speed. Thanks to our fast servers, even large files are processed quickly.'
+        },
+        {
+            'question': 'What are the advantages of PNG format over JPG format?',
+            'answer': 'The main advantages of PNG format are: Perfect image quality with lossless compression, transparency support, better color depth, perfect compatibility in web browsers. PNG is ideal especially for logos, graphic design, screenshots and high-quality printing.'
+        },
+        {
+            'question': 'What is the maximum file size I can upload?',
+            'answer': 'With our JPG PNG converter, you can upload files up to 10 MB at once. This size is sufficient for most photo and image files. For larger files, you can compress your file first or reduce its size.'
+        }
+    ],
+    'tr': [
+        {
+            'question': 'JPG\'den PNG\'ye dönüştürme nedir ve neden gereklidir?',
+            'answer': 'JPG\'den PNG\'ye dönüştürme, JPEG formatındaki görüntü dosyalarını PNG formatına çevirme işlemidir. PNG formatı kayıpsız sıkıştırma kullanır ve şeffaflık destekler, bu nedenle logo tasarımı, web grafikleri ve kaliteli baskı işleri için tercih edilir. PNG dosyaları JPEG\'e göre daha büyük boyutta olabilir ancak görüntü kalitesi mükemmel korunur.'
+        },
+        {
+            'question': 'Online JPG PNG dönüştürücü güvenli midir?',
+            'answer': 'Evet, JPG PNG dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
+        },
+        {
+            'question': 'JPG PNG çevirme işlemi ne kadar sürer?',
+            'answer': 'JPG\'den PNG\'ye dönüştürme işlemi genellikle 1-5 saniye arasında tamamlanır. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
+        },
+        {
+            'question': 'PNG formatının JPG formatına göre avantajları nelerdir?',
+            'answer': 'PNG formatının başlıca avantajları şunlardır: Kayıpsız sıkıştırma ile mükemmel görüntü kalitesi, şeffaflık desteği, daha iyi renk derinliği, web tarayıcılarında mükemmel uyumluluk. PNG özellikle logo, grafik tasarım, ekran görüntüleri ve kaliteli baskı işleri için ideal formattır.'
+        },
+        {
+            'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
+            'answer': 'JPG PNG dönüştürücümüz ile tek seferinde maksimum 10 MB boyutunda dosya yükleyebilirsiniz. Bu boyut çoğu fotoğraf ve görüntü dosyası için yeterlidir. Daha büyük dosyalar için dosyanızı önce sıkıştırabilir veya boyutunu küçültebilirsiniz.'
+        }
+    ],
+    'es': [
+        {
+            'question': '¿Qué es la conversión de JPG a PNG y por qué es necesaria?',
+            'answer': 'La conversión de JPG a PNG es el proceso de convertir archivos de imagen en formato JPEG a formato PNG. El formato PNG utiliza compresión sin pérdidas y admite transparencia, por lo que es preferido para el diseño de logotipos, gráficos web e impresión de alta calidad.'
+        },
+        {
+            'question': '¿Es seguro el convertidor en línea de JPG a PNG?',
+            'answer': 'Sí, nuestro convertidor de JPG a PNG es completamente seguro. Sus archivos cargados están protegidos con cifrado SSL y se eliminan automáticamente de nuestros servidores después del procesamiento.'
+        },
+        {
+            'question': '¿Cuánto tiempo tarda la conversión de JPG a PNG?',
+            'answer': 'La conversión de JPG a PNG generalmente toma entre 1-5 segundos. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet.'
+        },
+        {
+            'question': '¿Cuáles son las ventajas del formato PNG sobre el formato JPG?',
+            'answer': 'Las principales ventajas del formato PNG son: Calidad de imagen perfecta con compresión sin pérdidas, soporte de transparencia, mejor profundidad de color, compatibilidad perfecta en navegadores web.'
+        },
+        {
+            'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
+            'answer': 'Con nuestro convertidor de JPG a PNG, puede cargar archivos de hasta 10 MB de una vez. Este tamaño es suficiente para la mayoría de archivos de fotos e imágenes.'
+        }
+    ],
+    'de': [
+        {
+            'question': 'Was ist JPG zu PNG Konvertierung und warum wird sie benötigt?',
+            'answer': 'JPG zu PNG Konvertierung ist der Prozess der Umwandlung von JPEG-Format Bilddateien in PNG-Format. PNG-Format verwendet verlustfreie Komprimierung und unterstützt Transparenz.'
+        },
+        {
+            'question': 'Ist der Online JPG PNG Konverter sicher?',
+            'answer': 'Ja, unser JPG PNG Konverter ist völlig sicher. Ihre hochgeladenen Dateien sind mit SSL-Verschlüsselung geschützt und werden nach der Verarbeitung automatisch von unseren Servern gelöscht.'
+        },
+        {
+            'question': 'Wie lange dauert die JPG PNG Konvertierung?',
+            'answer': 'Die JPG zu PNG Konvertierung dauert normalerweise zwischen 1-5 Sekunden. Die Verarbeitungszeit kann je nach Dateigröße und Ihrer Internetgeschwindigkeit variieren.'
+        },
+        {
+            'question': 'Was sind die Vorteile des PNG-Formats gegenüber dem JPG-Format?',
+            'answer': 'Die Hauptvorteile des PNG-Formats sind: Perfekte Bildqualität mit verlustfreier Komprimierung, Transparenzunterstützung, bessere Farbtiefe, perfekte Kompatibilität in Webbrowsern.'
+        },
+        {
+            'question': 'Wie groß darf die Datei sein, die ich hochladen kann?',
+            'answer': 'Mit unserem JPG PNG Konverter können Sie Dateien bis zu 10 MB auf einmal hochladen. Diese Größe ist für die meisten Foto- und Bilddateien ausreichend.'
+        }
+    ],
+    'fr': [
+        {
+            'question': 'Qu\'est-ce que la conversion JPG vers PNG et pourquoi est-elle nécessaire?',
+            'answer': 'La conversion JPG vers PNG est le processus de conversion des fichiers d\'image au format JPEG vers le format PNG. Le format PNG utilise une compression sans perte et prend en charge la transparence.'
+        },
+        {
+            'question': 'Le convertisseur en ligne JPG PNG est-il sûr?',
+            'answer': 'Oui, notre convertisseur JPG PNG est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et supprimés automatiquement de nos serveurs après traitement.'
+        },
+        {
+            'question': 'Combien de temps prend la conversion JPG PNG?',
+            'answer': 'La conversion JPG vers PNG prend généralement entre 1-5 secondes. Le temps de traitement peut varier en fonction de la taille du fichier et de votre vitesse Internet.'
+        },
+        {
+            'question': 'Quels sont les avantages du format PNG par rapport au format JPG?',
+            'answer': 'Les principaux avantages du format PNG sont: Qualité d\'image parfaite avec compression sans perte, support de transparence, meilleure profondeur de couleur, compatibilité parfaite dans les navigateurs web.'
+        },
+        {
+            'question': 'Quelle est la taille maximale de fichier que je peux télécharger?',
+            'answer': 'Avec notre convertisseur JPG PNG, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois. Cette taille est suffisante pour la plupart des fichiers de photos et d\'images.'
+        }
+    ],
+    'ar': [
+        {
+            'question': 'ما هو تحويل JPG إلى PNG ولماذا هو مطلوب؟',
+            'answer': 'تحويل JPG إلى PNG هو عملية تحويل ملفات الصور بتنسيق JPEG إلى تنسيق PNG. يستخدم تنسيق PNG ضغطًا بدون فقدان ويدعم الشفافية.'
+        },
+        {
+            'question': 'هل محول JPG PNG عبر الإنترنت آمن؟',
+            'answer': 'نعم، محول JPG PNG الخاص بنا آمن تمامًا. ملفاتك المرفوعة محمية بتشفير SSL ويتم حذفها تلقائيًا من خوادمنا بعد المعالجة.'
+        },
+        {
+            'question': 'كم من الوقت يستغرق تحويل JPG PNG؟',
+            'answer': 'يستغرق تحويل JPG إلى PNG عادة بين 1-5 ثواني. قد يختلف وقت المعالجة حسب حجم الملف وسرعة الإنترنت لديك.'
+        },
+        {
+            'question': 'ما هي مزايا تنسيق PNG مقارنة بتنسيق JPG؟',
+            'answer': 'المزايا الرئيسية لتنسيق PNG هي: جودة صورة مثالية مع ضغط بدون فقدان، دعم الشفافية، عمق لوني أفضل، توافق مثالي في متصفحات الويب.'
+        },
+        {
+            'question': 'ما هو الحد الأقصى لحجم الملف الذي يمكنني رفعه؟',
+            'answer': 'مع محول JPG PNG الخاص بنا، يمكنك رفع ملفات تصل إلى 10 ميجابايت في المرة الواحدة. هذا الحجم كافٍ لمعظم ملفات الصور والرسوم.'
+        }
+    ],
+    'ru': [
+        {
+            'question': 'Что такое конвертация JPG в PNG и зачем она нужна?',
+            'answer': 'Конвертация JPG в PNG - это процесс преобразования файлов изображений формата JPEG в формат PNG. Формат PNG использует сжатие без потерь и поддерживает прозрачность.'
+        },
+        {
+            'question': 'Безопасен ли онлайн конвертер JPG PNG?',
+            'answer': 'Да, наш конвертер JPG PNG полностью безопасен. Ваши загруженные файлы защищены SSL-шифрованием и автоматически удаляются с наших серверов после обработки.'
+        },
+        {
+            'question': 'Сколько времени занимает конвертация JPG PNG?',
+            'answer': 'Конвертация JPG в PNG обычно занимает от 1 до 5 секунд. Время обработки может варьироваться в зависимости от размера файла и скорости вашего интернета.'
+        },
+        {
+            'question': 'Каковы преимущества формата PNG перед форматом JPG?',
+            'answer': 'Основные преимущества формата PNG: Идеальное качество изображения со сжатием без потерь, поддержка прозрачности, лучшая глубина цвета, идеальная совместимость в веб-браузерах.'
+        },
+        {
+            'question': 'Какой максимальный размер файла я могу загрузить?',
+            'answer': 'С нашим конвертером JPG PNG вы можете загружать файлы размером до 10 МБ за раз. Этого размера достаточно для большинства фото и изображений.'
+        }
+    ],
+    'zh': [
+        {
+            'question': '什么是JPG转PNG转换，为什么需要它？',
+            'answer': 'JPG转PNG转换是将JPEG格式图像文件转换为PNG格式的过程。PNG格式使用无损压缩并支持透明度。'
+        },
+        {
+            'question': '在线JPG PNG转换器安全吗？',
+            'answer': '是的，我们的JPG PNG转换器完全安全。您上传的文件受SSL加密保护，处理后会自动从我们的服务器中删除。'
+        },
+        {
+            'question': 'JPG PNG转换需要多长时间？',
+            'answer': 'JPG转PNG转换通常需要1-5秒。处理时间可能因文件大小和您的网络速度而有所不同。'
+        },
+        {
+            'question': 'PNG格式相比JPG格式有什么优势？',
+            'answer': 'PNG格式的主要优势是：无损压缩的完美图像质量，透明度支持，更好的色彩深度，在网络浏览器中的完美兼容性。'
+        },
+        {
+            'question': '我可以上传的最大文件大小是多少？',
+            'answer': '使用我们的JPG PNG转换器，您可以一次上传最大10 MB的文件。这个大小对于大多数照片和图像文件来说是足够的。'
+        }
+    ],
+    'hi': [
+        {
+            'question': 'JPG से PNG रूपांतरण क्या है और यह क्यों आवश्यक है?',
+            'answer': 'JPG से PNG रूपांतरण JPEG प्रारूप की छवि फ़ाइलों को PNG प्रारूप में परिवर्तित करने की प्रक्रिया है। PNG प्रारूप हानिरहित संपीड़न का उपयोग करता है और पारदर्शिता का समर्थन करता है।'
+        },
+        {
+            'question': 'क्या ऑनलाइन JPG PNG कन्वर्टर सुरक्षित है?',
+            'answer': 'हां, हमारा JPG PNG कन्वर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फ़ाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं।'
+        },
+        {
+            'question': 'JPG PNG रूपांतरण में कितना समय लगता है?',
+            'answer': 'JPG से PNG रूपांतरण आमतौर पर 1-5 सेकंड के बीच पूरा होता है। प्रसंस्करण का समय फ़ाइल के आकार और आपकी इंटरनेट की गति के आधार पर भिन्न हो सकता है।'
+        },
+        {
+            'question': 'JPG प्रारूप की तुलना में PNG प्रारूप के क्या फायदे हैं?',
+            'answer': 'PNG प्रारूप के मुख्य फायदे हैं: हानिरहित संपीड़न के साथ पूर्ण छवि गुणवत्ता, पारदर्शिता समर्थन, बेहतर रंग गहराई, वेब ब्राउज़र में पूर्ण संगतता।'
+        },
+        {
+            'question': 'मैं कितने MB तक की फ़ाइल अपलोड कर सकता हूं?',
+            'answer': 'हमारे JPG PNG कन्वर्टर के साथ, आप एक बार में 10 MB तक की फ़ाइलें अपलोड कर सकते हैं। यह आकार अधिकांश फोटो और छवि फ़ाइलों के लिए पर्याप्त है।'
+        }
+    ]
+}
 
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
@@ -332,7 +510,25 @@ DEFAULT_SETTINGS = {
     "custom_ad_code": "",
     "max_batch_files": 20,
     "seo_title": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
-    "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz."
+    "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+    "google_analytics_id": "",
+    "google_search_console_id": "",
+    "enable_hreflang": True,
+    "language_meta_descriptions": {
+        "en": "Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.",
+        "tr": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+        "es": "Convierte tus archivos JPG y JPEG a formato PNG de forma rápida y segura. Completamente gratis sin pérdida de calidad.",
+        "de": "Konvertieren Sie Ihre JPG- und JPEG-Dateien schnell und sicher in das PNG-Format. Völlig kostenlos ohne Qualitätsverlust.",
+        "fr": "Convertissez vos fichiers JPG et JPEG au format PNG rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.",
+        "ar": "قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.",
+        "ru": "Конвертируйте ваши JPG и JPEG файлы в формат PNG быстро и безопасно. Совершенно бесплатно без потери качества.",
+        "zh": "快速安全地将您的JPG和JPEG文件转换为PNG格式。完全免费，无质量损失。",
+        "hi": "अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।"
+    },
+    "structured_data_software": "",
+    "structured_data_faq": "",
+    "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
+    "preload_css": ""
 }
 
 def hash_password(password):
@@ -744,15 +940,47 @@ def index():
     country = get_country_from_ip(ip_address)
     log_visitor(ip_address, country)
 
+    # Generate hreflang tags
+    hreflang_tags = []
+    if settings.get('enable_hreflang', True):
+        base_url = request.url_root.rstrip('/')
+        for lang_code in LANGUAGES.keys():
+            hreflang_tags.append({
+                'lang': lang_code,
+                'url': f"{base_url}/?lang={lang_code}"
+            })
+
+    # Get language-specific meta description
+    meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'jpg_to_png')
+    
+    # Parse structured data from settings
+    structured_data_software = ""
+    structured_data_faq = ""
+    
+    if settings.get('structured_data_software'):
+        try:
+            structured_data_software = json.loads(settings['structured_data_software'])
+        except:
+            structured_data_software = ""
+    
+    if settings.get('structured_data_faq'):
+        try:
+            structured_data_faq = json.loads(settings['structured_data_faq'])
+        except:
+            structured_data_faq = ""
+
     return render_template('index.html', 
                          config=config, 
                          settings=settings,
                          lang=lang,
                          texts=LANGUAGES[lang],
-                         faq_data=FAQ_DATA,
+                         faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
                          language_names=LANGUAGE_NAMES,
                          all_languages=LANGUAGES,
-                         meta_description=get_meta_description(lang, 'jpg_to_png'))
+                         meta_description=meta_desc,
+                         hreflang_tags=hreflang_tags,
+                         structured_data_software=structured_data_software,
+                         structured_data_faq=structured_data_faq)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
@@ -1174,6 +1402,54 @@ Sitemap: {sitemap_url}'''
     
     return Response(robots_txt, mimetype='text/plain')
 
+@app.route('/feedback', methods=['POST'])
+def submit_feedback():
+    """Handle feedback form submissions"""
+    try:
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        message = request.form.get('message', '').strip()
+        language = request.form.get('language', 'en')
+        
+        if not name or not email or not message:
+            flash('Tüm alanları doldurun' if language == 'tr' else 'Please fill all fields', 'error')
+            return redirect(url_for('index', lang=language))
+        
+        # Save feedback to file
+        feedback_file = os.path.join(DATA_FOLDER, 'feedback.json')
+        feedback_data = []
+        
+        if os.path.exists(feedback_file):
+            with open(feedback_file, 'r', encoding='utf-8') as f:
+                feedback_data = json.load(f)
+        
+        feedback_entry = {
+            'timestamp': datetime.now().isoformat(),
+            'name': name,
+            'email': email,
+            'message': message,
+            'language': language,
+            'ip_address': request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+        }
+        
+        feedback_data.append(feedback_entry)
+        
+        # Keep only last 100 feedback entries
+        if len(feedback_data) > 100:
+            feedback_data = feedback_data[-100:]
+        
+        with open(feedback_file, 'w', encoding='utf-8') as f:
+            json.dump(feedback_data, f, ensure_ascii=False, indent=2)
+        
+        success_message = 'Geri bildiriminiz başarıyla gönderildi!' if language == 'tr' else 'Your feedback has been sent successfully!'
+        flash(success_message, 'success')
+        
+    except Exception as e:
+        error_message = 'Geri bildirim gönderilirken hata oluştu' if language == 'tr' else 'Error sending feedback'
+        flash(error_message, 'error')
+    
+    return redirect(url_for('index', lang=language))
+
 @app.route('/download/<filename>')
 def download_file(filename):
     try:
@@ -1201,6 +1477,13 @@ def admin_panel():
         with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
             error_logs = json.load(f)[-10:]  # Last 10 errors
 
+    # Get feedback data
+    feedback_data = []
+    feedback_file = os.path.join(DATA_FOLDER, 'feedback.json')
+    if os.path.exists(feedback_file):
+        with open(feedback_file, 'r', encoding='utf-8') as f:
+            feedback_data = json.load(f)[-20:]  # Last 20 feedback entries
+
     # Get disk usage
     uploads_size_mb = get_folder_size(UPLOAD_FOLDER)
     converted_size_mb = get_folder_size(CONVERTED_FOLDER)
@@ -1219,11 +1502,14 @@ def admin_panel():
                          users=users_data['users'],
                          current_user=session.get('username'),
                          error_logs=error_logs,
+                         feedback_data=feedback_data,
                          uploads_size_mb=round(uploads_size_mb, 2),
                          converted_size_mb=round(converted_size_mb, 2),
                          total_disk_usage=round(total_disk_usage, 2),
                          daily_stats=daily_stats,
-                         country_stats=country_stats)
+                         country_stats=country_stats,
+                         languages=LANGUAGES,
+                         language_names=LANGUAGE_NAMES)
 
 @app.route('/admin/kaydet', methods=['POST'])
 @login_required
@@ -1247,19 +1533,56 @@ def save_admin_config():
 @login_required
 def save_admin_settings():
     try:
-        settings = {
+        settings = load_settings()
+        
+        # Basic settings
+        settings.update({
             'theme': request.form.get('theme', 'dark'),
             'ad_placement': request.form.get('ad_placement', 'after_conversion'),
             'custom_ad_code': request.form.get('custom_ad_code', ''),
             'max_batch_files': int(request.form.get('max_batch_files', 20)),
             'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
             'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description'])
-        }
+        })
 
         save_settings(settings)
         flash('Ayarlar başarıyla kaydedildi!', 'success')
     except Exception as e:
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/seo-kaydet', methods=['POST'])
+@login_required
+def save_seo_settings():
+    try:
+        settings = load_settings()
+        
+        # SEO settings
+        settings.update({
+            'google_analytics_id': request.form.get('google_analytics_id', ''),
+            'google_search_console_id': request.form.get('google_search_console_id', ''),
+            'enable_hreflang': request.form.get('enable_hreflang') == 'on',
+            'structured_data_software': request.form.get('structured_data_software', ''),
+            'structured_data_faq': request.form.get('structured_data_faq', ''),
+            'preload_fonts': request.form.get('preload_fonts', ''),
+            'preload_css': request.form.get('preload_css', '')
+        })
+
+        # Language-specific meta descriptions
+        language_meta_descriptions = {}
+        for lang in LANGUAGES.keys():
+            desc_key = f'meta_description_{lang}'
+            if request.form.get(desc_key):
+                language_meta_descriptions[lang] = request.form.get(desc_key)
+        
+        if language_meta_descriptions:
+            settings['language_meta_descriptions'] = language_meta_descriptions
+
+        save_settings(settings)
+        flash('SEO ayarları başarıyla kaydedildi!', 'success')
+    except Exception as e:
+        flash(f'SEO ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
