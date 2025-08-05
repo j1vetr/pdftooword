@@ -722,6 +722,220 @@ FAQ_DATA = {
     ]
 }
 
+# Language names for dropdown
+LANGUAGE_NAMES = {
+    'en': 'English',
+    'tr': 'Türkçe',
+    'es': 'Español',
+    'de': 'Deutsch',
+    'fr': 'Français',
+    'ar': 'العربية',
+    'ru': 'Русский',
+    'zh': '中文',
+    'hi': 'हिन्दी'
+}
+
+FAQ_DATA = {
+    'en': [
+        {
+            'question': 'What is JPG to PNG conversion and why is it needed?',
+            'answer': 'JPG to PNG conversion is the process of converting JPEG format image files to PNG format. PNG format uses lossless compression and supports transparency, making it preferred for logo design, web graphics and high-quality printing. PNG files may be larger than JPEG but image quality is perfectly preserved.'
+        },
+        {
+            'question': 'Is the online JPG PNG converter safe?',
+            'answer': 'Yes, our JPG PNG converter is completely safe. Your uploaded files are protected with SSL encryption and automatically deleted from our servers after processing. No files are stored or shared with third parties. Your privacy is our priority.'
+        },
+        {
+            'question': 'How long does JPG PNG conversion take?',
+            'answer': 'JPG to PNG conversion usually takes between 1-5 seconds. Processing time may vary depending on file size and your internet speed. Thanks to our fast servers, even large files are processed quickly.'
+        },
+        {
+            'question': 'What are the advantages of PNG format over JPG format?',
+            'answer': 'The main advantages of PNG format are: Perfect image quality with lossless compression, transparency support, better color depth, perfect compatibility in web browsers. PNG is ideal especially for logos, graphic design, screenshots and high-quality printing.'
+        },
+        {
+            'question': 'What is the maximum file size I can upload?',
+            'answer': 'With our JPG PNG converter, you can upload files up to 10 MB at once. This size is sufficient for most photo and image files. For larger files, you can compress your file first or reduce its size.'
+        }
+    ],
+    'tr': [
+        {
+            'question': 'JPG\'den PNG\'ye dönüştürme nedir ve neden gereklidir?',
+            'answer': 'JPG\'den PNG\'ye dönüştürme, JPEG formatındaki görüntü dosyalarını PNG formatına çevirme işlemidir. PNG formatı kayıpsız sıkıştırma kullanır ve şeffaflık destekler, bu nedenle logo tasarımı, web grafikleri ve kaliteli baskı işleri için tercih edilir. PNG dosyaları JPEG\'e göre daha büyük boyutta olabilir ancak görüntü kalitesi mükemmel korunur.'
+        },
+        {
+            'question': 'Online JPG PNG dönüştürücü güvenli midir?',
+            'answer': 'Evet, JPG PNG dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
+        },
+        {
+            'question': 'JPG PNG çevirme işlemi ne kadar sürer?',
+            'answer': 'JPG\'den PNG\'ye dönüştürme işlemi genellikle 1-5 saniye arasında tamamlanır. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
+        },
+        {
+            'question': 'PNG formatının JPG formatına göre avantajları nelerdir?',
+            'answer': 'PNG formatının başlıca avantajları şunlardır: Kayıpsız sıkıştırma ile mükemmel görüntü kalitesi, şeffaflık desteği, daha iyi renk derinliği, web tarayıcılarında mükemmel uyumluluk. PNG özellikle logo, grafik tasarım, ekran görüntüleri ve kaliteli baskı işleri için ideal formattır.'
+        },
+        {
+            'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
+            'answer': 'JPG PNG dönüştürücümüz ile tek seferinde maksimum 10 MB boyutunda dosya yükleyebilirsiniz. Bu boyut çoğu fotoğraf ve görüntü dosyası için yeterlidir. Daha büyük dosyalar için dosyanızı önce sıkıştırabilir veya boyutunu küçültebilirsiniz.'
+        }
+    ],
+    'es': [
+        {
+            'question': '¿Qué es la conversión de JPG a PNG y por qué es necesaria?',
+            'answer': 'La conversión de JPG a PNG es el proceso de convertir archivos de imagen en formato JPEG a formato PNG. El formato PNG utiliza compresión sin pérdidas y admite transparencia, por lo que es preferido para el diseño de logotipos, gráficos web e impresión de alta calidad. Los archivos PNG pueden ser más grandes que JPEG pero la calidad de imagen se conserva perfectamente.'
+        },
+        {
+            'question': '¿Es seguro el convertidor en línea de JPG a PNG?',
+            'answer': 'Sí, nuestro convertidor de JPG a PNG es completamente seguro. Sus archivos cargados están protegidos con cifrado SSL y se eliminan automáticamente de nuestros servidores después del procesamiento. No se almacenan archivos ni se comparten con terceros. Su privacidad es nuestra prioridad.'
+        },
+        {
+            'question': '¿Cuánto tiempo tarda la conversión de JPG a PNG?',
+            'answer': 'La conversión de JPG a PNG generalmente toma entre 1-5 segundos. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet. Gracias a nuestros servidores rápidos, even los archivos grandes se procesan rápidamente.'
+        },
+        {
+            'question': '¿Cuáles son las ventajas del formato PNG sobre el formato JPG?',
+            'answer': 'Las principales ventajas del formato PNG son: Calidad de imagen perfecta con compresión sin pérdidas, soporte de transparencia, mejor profundidad de color, compatibilidad perfecta en navegadores web. PNG es ideal especialmente para logotipos, diseño gráfico, capturas de pantalla e impresión de alta calidad.'
+        },
+        {
+            'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
+            'answer': 'Con nuestro convertidor de JPG a PNG, puede cargar archivos de hasta 10 MB de una vez. Este tamaño es suficiente para la mayoría de archivos de fotos e imágenes. Para archivos más grandes, puede comprimir su archivo primero o reducir su tamaño.'
+        }
+    ],
+    'de': [
+        {
+            'question': 'Was ist JPG zu PNG Konvertierung und warum wird sie benötigt?',
+            'answer': 'JPG zu PNG Konvertierung ist der Prozess der Umwandlung von JPEG-Format Bilddateien in PNG-Format. PNG-Format verwendet verlustfreie Komprimierung und unterstützt Transparenz, wodurch es für Logo-Design, Web-Grafiken und hochwertigen Druck bevorzugt wird. PNG-Dateien können größer als JPEG sein, aber die Bildqualität bleibt perfekt erhalten.'
+        },
+        {
+            'question': 'Ist der Online JPG PNG Konverter sicher?',
+            'answer': 'Ja, unser JPG PNG Konverter ist völlig sicher. Ihre hochgeladenen Dateien sind mit SSL-Verschlüsselung geschützt und werden nach der Verarbeitung automatisch von unseren Servern gelöscht. Keine Dateien werden gespeichert oder mit Dritten geteilt. Ihr Datenschutz ist unsere Priorität.'
+        },
+        {
+            'question': 'Wie lange dauert die JPG PNG Konvertierung?',
+            'answer': 'Die JPG zu PNG Konvertierung dauert normalerweise zwischen 1-5 Sekunden. Die Verarbeitungszeit kann je nach Dateigröße und Ihrer Internetgeschwindigkeit variieren. Dank unserer schnellen Server werden sogar große Dateien schnell verarbeitet.'
+        },
+        {
+            'question': 'Was sind die Vorteile des PNG-Formats gegenüber dem JPG-Format?',
+            'answer': 'Die Hauptvorteile des PNG-Formats sind: Perfekte Bildqualität mit verlustfreier Komprimierung, Transparenzunterstützung, bessere Farbtiefe, perfekte Kompatibilität in Webbrowsern. PNG ist ideal besonders für Logos, Grafikdesign, Screenshots und hochwertigen Druck.'
+        },
+        {
+            'question': 'Wie groß darf die Datei sein, die ich hochladen kann?',
+            'answer': 'Mit unserem JPG PNG Konverter können Sie Dateien bis zu 10 MB auf einmal hochladen. Diese Größe ist für die meisten Foto- und Bilddateien ausreichend. Für größere Dateien können Sie Ihre Datei zuerst komprimieren oder ihre Größe reduzieren.'
+        }
+    ],
+    'fr': [
+        {
+            'question': 'Qu\'est-ce que la conversion JPG vers PNG et pourquoi est-elle nécessaire?',
+            'answer': 'La conversion JPG vers PNG est le processus de conversion des fichiers d\'image au format JPEG vers le format PNG. Le format PNG utilise une compression sans perte et prend en charge la transparence, ce qui le rend préféré pour la conception de logos, les graphiques web et l\'impression de haute qualité. Les fichiers PNG peuvent être plus volumineux que JPEG mais la qualité d\'image est parfaitement préservée.'
+        },
+        {
+            'question': 'Le convertisseur en ligne JPG PNG est-il sûr?',
+            'answer': 'Oui, notre convertisseur JPG PNG est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et supprimés automatiquement de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
+        },
+        {
+            'question': 'Combien de temps prend la conversion JPG PNG?',
+            'answer': 'La conversion JPG vers PNG prend généralement entre 1-5 secondes. Le temps de traitement peut varier en fonction de la taille du fichier et de votre vitesse Internet. Grâce à nos serveurs rapides, même les gros fichiers sont traités rapidement.'
+        },
+        {
+            'question': 'Quels sont les avantages du format PNG par rapport au format JPG?',
+            'answer': 'Les principaux avantages du format PNG sont: Qualité d\'image parfaite avec compression sans perte, support de transparence, meilleure profondeur de couleur, compatibilité parfaite dans les navigateurs web. PNG est idéal surtout pour les logos, la conception graphique, les captures d\'écran et l\'impression de haute qualité.'
+        },
+        {
+            'question': 'Quelle est la taille maximale de fichier que je peux télécharger?',
+            'answer': 'Avec notre convertisseur JPG PNG, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois. Cette taille est suffisante pour la plupart des fichiers de photos et d\'images. Pour des fichiers plus volumineux, vous pouvez d\'abord comprimer votre fichier ou réduire sa taille.'
+        }
+    ],
+    'ar': [
+        {
+            'question': 'ما هو تحويل JPG إلى PNG ولماذا هو مطلوب؟',
+            'answer': 'تحويل JPG إلى PNG هو عملية تحويل ملفات الصور بتنسيق JPEG إلى تنسيق PNG. يستخدم تنسيق PNG ضغطًا بدون فقدان ويدعم الشفافية، مما يجعله مفضلاً لتصميم الشعارات والرسوم البيانية للويب والطباعة عالية الجودة. قد تكون ملفات PNG أكبر من JPEG ولكن جودة الصورة محفوظة بشكل مثالي.'
+        },
+        {
+            'question': 'هل محول JPG PNG عبر الإنترنت آمن؟',
+            'answer': 'نعم، محول JPG PNG الخاص بنا آمن تمامًا. ملفاتك المرفوعة محمية بتشفير SSL ويتم حذفها تلقائيًا من خوادمنا بعد المعالجة. لا يتم تخزين ملفات أو مشاركتها مع أطراف ثالثة. خصوصيتك هي أولويتنا.'
+        },
+        {
+            'question': 'كم من الوقت يستغرق تحويل JPG PNG؟',
+            'answer': 'يستغرق تحويل JPG إلى PNG عادة بين 1-5 ثواني. قد يختلف وقت المعالجة حسب حجم الملف وسرعة الإنترنت لديك. بفضل خوادمنا السريعة، حتى الملفات الكبيرة تتم معالجتها بسرعة.'
+        },
+        {
+            'question': 'ما هي مزايا تنسيق PNG مقارنة بتنسيق JPG؟',
+            'answer': 'المزايا الرئيسية لتنسيق PNG هي: جودة صورة مثالية مع ضغط بدون فقدان، دعم الشفافية، عمق لوني أفضل، توافق مثالي في متصفحات الويب. PNG مثالي خاصة للشعارات والتصميم الجرافيكي ولقطات الشاشة والطباعة عالية الجودة.'
+        },
+        {
+            'question': 'ما هو الحد الأقصى لحجم الملف الذي يمكنني رفعه؟',
+            'answer': 'مع محول JPG PNG الخاص بنا، يمكنك رفع ملفات تصل إلى 10 ميجابايت في المرة الواحدة. هذا الحجم كافٍ لمعظم ملفات الصور والرسوم. للملفات الأكبر، يمكنك ضغط ملفك أولاً أو تقليل حجمه.'
+        }
+    ],
+    'ru': [
+        {
+            'question': 'Что такое конвертация JPG в PNG и зачем она нужна?',
+            'answer': 'Конвертация JPG в PNG - это процесс преобразования файлов изображений формата JPEG в формат PNG. Формат PNG использует сжатие без потерь и поддерживает прозрачность, что делает его предпочтительным для дизайна логотипов, веб-графики и высококачественной печати. Файлы PNG могут быть больше чем JPEG, но качество изображения сохраняется идеально.'
+        },
+        {
+            'question': 'Безопасен ли онлайн конвертер JPG PNG?',
+            'answer': 'Да, наш конвертер JPG PNG полностью безопасен. Ваши загруженные файлы защищены SSL-шифрованием и автоматически удаляются с наших серверов после обработки. Никакие файлы не сохраняются и не передаются третьим лицам. Ваша конфиденциальность - наш приоритет.'
+        },
+        {
+            'question': 'Сколько времени занимает конвертация JPG PNG?',
+            'answer': 'Конвертация JPG в PNG обычно занимает от 1 до 5 секунд. Время обработки может варьироваться в зависимости от размера файла и скорости вашего интернета. Благодаря нашим быстрым серверам, даже большие файлы обрабатываются быстро.'
+        },
+        {
+            'question': 'Каковы преимущества формата PNG перед форматом JPG?',
+            'answer': 'Основные преимущества формата PNG: Идеальное качество изображения со сжатием без потерь, поддержка прозрачности, лучшая глубина цвета, идеальная совместимость в веб-браузерах. PNG идеален особенно для логотипов, графического дизайна, скриншотов и высококачественной печати.'
+        },
+        {
+            'question': 'Какой максимальный размер файла я могу загрузить?',
+            'answer': 'С нашим конвертером JPG PNG вы можете загружать файлы размером до 10 МБ за раз. Этого размера достаточно для большинства фото и изображений. Для более крупных файлов вы можете сначала сжать ваш файл или уменьшить его размер.'
+        }
+    ],
+    'zh': [
+        {
+            'question': '什么是JPG转PNG转换，为什么需要它？',
+            'answer': 'JPG转PNG转换是将JPEG格式图像文件转换为PNG格式的过程。PNG格式使用无损压缩并支持透明度，使其成为徽标设计、网络图形和高质量打印的首选。PNG文件可能比JPEG更大，但图像质量完美保存。'
+        },
+        {
+            'question': '在线JPG PNG转换器安全吗？',
+            'answer': '是的，我们的JPG PNG转换器完全安全。您上传的文件受SSL加密保护，处理后会自动从我们的服务器中删除。不会存储文件或与第三方共享。您的隐私是我们的优先考虑。'
+        },
+        {
+            'question': 'JPG PNG转换需要多长时间？',
+            'answer': 'JPG转PNG转换通常需要1-5秒。处理时间可能因文件大小和您的网络速度而有所不同。由于我们的快速服务器，即使是大文件也能快速处理。'
+        },
+        {
+            'question': 'PNG格式相比JPG格式有什么优势？',
+            'answer': 'PNG格式的主要优势是：无损压缩的完美图像质量，透明度支持，更好的色彩深度，在网络浏览器中的完美兼容性。PNG特别适合徽标、图形设计、屏幕截图和高质量打印。'
+        },
+        {
+            'question': '我可以上传的最大文件大小是多少？',
+            'answer': '使用我们的JPG PNG转换器，您可以一次上传最大10 MB的文件。这个大小对于大多数照片和图像文件来说是足够的。对于更大的文件，您可以先压缩文件或减小其大小。'
+        }
+    ],
+    'hi': [
+        {
+            'question': 'JPG से PNG रूपांतरण क्या है और यह क्यों आवश्यक है?',
+            'answer': 'JPG से PNG रूपांतरण JPEG प्रारूप की छवि फ़ाइलों को PNG प्रारूप में परिवर्तित करने की प्रक्रिया है। PNG प्रारूप हानिरहित संपीड़न का उपयोग करता है और पारदर्शिता का समर्थन करता है, जो इसे लोगो डिज़ाइन, वेब ग्राफिक्स और उच्च-गुणवत्ता मुद्रण के लिए पसंदीदा बनाता है। PNG फ़ाइलें JPEG से बड़ी हो सकती हैं लेकिन छवि गुणवत्ता पूर्ण रूप से संरक्षित रहती है।'
+        },
+        {
+            'question': 'क्या ऑनलाइन JPG PNG कन्वर्टर सुरक्षित है?',
+            'answer': 'हां, हमारा JPG PNG कन्वर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फ़ाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं। कोई फ़ाइलें संग्रहीत नहीं की जातीं या तीसरे पक्ष के साथ साझा नहीं की जातीं। आपकी गोपनीयता हमारी प्राथमिकता है।'
+        },
+        {
+            'question': 'JPG PNG रूपांतरण में कितना समय लगता है?',
+            'answer': 'JPG से PNG रूपांतरण आमतौर पर 1-5 सेकंड के बीच पूरा होता है। प्रसंस्करण का समय फ़ाइल के आकार और आपकी इंटरनेट की गति के आधार पर भिन्न हो सकता है। हमारे तेज़ सर्वर की बदौलत, बड़ी फ़ाइलें भी जल्दी प्रोसेस हो जाती हैं।'
+        },
+        {
+            'question': 'JPG प्रारूप की तुलना में PNG प्रारूप के क्या फायदे हैं?',
+            'answer': 'PNG प्रारूप के मुख्य फायदे हैं: हानिरहित संपीड़न के साथ पूर्ण छवि गुणवत्ता, पारदर्शिता समर्थन, बेहतर रंग गहराई, वेब ब्राउज़र में पूर्ण संगतता। PNG विशेष रूप से लोगो, ग्राफिक डिज़ाइन, स्क्रीनशॉट और उच्च-गुणवत्ता मुद्रण के लिए आदर्श है।'
+        },
+        {
+            'question': 'मैं कितने MB तक की फ़ाइल अपलोड कर सकता हूं?',
+            'answer': 'हमारे JPG PNG कन्वर्टर के साथ, आप एक बार में 10 MB तक की फ़ाइलें अपलोड कर सकते हैं। यह आकार अधिकांश फोटो और छवि फ़ाइलों के लिए पर्याप्त है। बड़ी फ़ाइलों के लिए, आप पहले अपनी फ़ाइल को संपीड़ित कर सकते हैं या इसका आकार कम कर सकते हैं।'
+        }
+    ]
+}
+
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 
@@ -1163,42 +1377,42 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
         'error_message': None,
         'file_size': 0
     }
-    
+
     if not file or file.filename == '':
         result['error_type'] = 'no_file'
         result['error_message'] = 'Please select a file'
         return result
-    
+
     # Check file extension
     file_ext = get_file_extension(file.filename)
     if not file_ext:
         result['error_type'] = 'no_extension'
         result['error_message'] = 'File must have a valid extension'
         return result
-    
+
     if conversion_type == 'jpg_to_png':
         allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
         allowed_ext_str = 'JPG, JPEG'
     else:
         allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
         allowed_ext_str = 'PNG'
-    
+
     if file_ext not in allowed_exts:
         result['error_type'] = 'invalid_extension'
         result['error_message'] = f'Only {allowed_ext_str} files are allowed. You uploaded a .{file_ext.upper()} file.'
         return result
-    
+
     # Check file size
     file.stream.seek(0, 2)  # Seek to end
     file_size = file.stream.tell()
     file.stream.seek(0)  # Reset to beginning
     result['file_size'] = file_size
-    
+
     if file_size > (max_size_mb * 1024 * 1024):
         result['error_type'] = 'file_too_large'
         result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB'
         return result
-    
+
     result['valid'] = True
     return result
 
@@ -1215,10 +1429,10 @@ def save_uploaded_image(file, image_type):
         file_ext = file.filename.rsplit('.', 1)[1].lower()
         unique_filename = f"{image_type}_{uuid.uuid4().hex}.{file_ext}"
         file_path = os.path.join(IMAGES_FOLDER, unique_filename)
-        
+
         # Save file
         file.save(file_path)
-        
+
         # Return relative URL
         return f"/static/images/{unique_filename}"
     return None
@@ -1336,17 +1550,20 @@ def upload_file():
 def handle_single_upload(config, settings, ip_address):
     lang = session.get('language', 'en')
     texts = LANGUAGES.get(lang, LANGUAGES['en'])
-    
+
     try:
         file = request.files.get('file')
         max_size_mb = config.get('max_upload_size_mb', 10)
-        
+
+        # Sanitize Turkish characters in filename
+        sanitized_filename = sanitize_turkish_filename(file.filename)
+
         # Validate file upload
         validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
-        
+
         if not validation_result['valid']:
             log_error('upload_error', validation_result['error_message'], file.filename if file else None, ip_address)
-            
+
             # Return to index with inline error
             return render_template('index.html',
                                  config=config,
@@ -1408,7 +1625,7 @@ def handle_single_upload(config, settings, ip_address):
 def handle_batch_upload(config, settings, ip_address):
     lang = session.get('language', 'en')
     texts = LANGUAGES.get(lang, LANGUAGES['en'])
-    
+
     try:
         files = request.files.getlist('files')
         max_batch_files = settings.get('max_batch_files', 20)
@@ -1586,13 +1803,13 @@ def upload_png_to_jpg():
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
         file = request.files.get('file')
         max_size_mb = config.get('max_upload_size_mb', 10)
-        
+
         # Validate file upload
         validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
-        
+
         if not validation_result['valid']:
             log_error('upload_error', validation_result['error_message'], file.filename if file else None, ip_address)
-            
+
             # Create PNG to JPG specific texts for error response
             png_to_jpg_texts = LANGUAGES[lang].copy()
             if lang == 'tr':
@@ -1611,7 +1828,7 @@ def upload_png_to_jpg():
                     'supported_formats': 'Supported format: PNG',
                     'download_button': 'Download JPG File'
                 })
-            
+
             # Return to png_to_jpg page with inline error
             return render_template('png_to_jpg.html',
                                  config=config,
@@ -1638,7 +1855,8 @@ def upload_png_to_jpg():
             img = img.convert('RGB')
 
         # Generate SEO-friendly output filename
-        original_name = secure_filename(sanitized_filename)
+        original_name = secure_filename(file.filename) # Use original filename here for display
+        sanitized_filename = sanitize_turkish_filename(original_name) # Sanitize for internal use
         conversion_number = get_next_conversion_number()
         output_filename = f"converted-{conversion_number}.jpg"
         output_path = os.path.join(CONVERTED_FOLDER, output_filename)
@@ -1758,7 +1976,7 @@ def login():
     if request.method == 'POST':
         username = request.form.get('username')
         password = request.form.get('password')
-        
+
         user = check_user_credentials(username, password)
         if user:
             session['user_id'] = user['id']
@@ -1766,7 +1984,7 @@ def login():
             return redirect(url_for('admin_panel'))
         else:
             flash('Kullanıcı adı veya şifre hatalı!', 'error')
-    
+
     return render_template('login.html')
 
 @app.route('/logout')
@@ -2041,7 +2259,7 @@ def change_password():
 def upload_images():
     try:
         settings = load_settings()
-        
+
         # Handle favicon upload
         if 'favicon' in request.files:
             favicon_file = request.files['favicon']
@@ -2057,7 +2275,7 @@ def upload_images():
                     flash('Favicon başarıyla yüklendi!', 'success')
                 else:
                     flash('Favicon yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
-        
+
         # Handle OG image upload
         if 'og_image' in request.files:
             og_image_file = request.files['og_image']
@@ -2073,7 +2291,7 @@ def upload_images():
                     flash('Open Graph resmi başarıyla yüklendi!', 'success')
                 else:
                     flash('Open Graph resmi yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
-        
+
         # Update OG image dimensions if provided
         og_width = request.form.get('og_image_width')
         og_height = request.form.get('og_image_height')
@@ -2081,12 +2299,12 @@ def upload_images():
             settings['og_image_width'] = og_width
         if og_height:
             settings['og_image_height'] = og_height
-            
+
         save_settings(settings)
-        
+
     except Exception as e:
         flash(f'Resim yükleme hatası: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/istatistik-csv')
