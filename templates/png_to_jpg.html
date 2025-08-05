@@ -476,7 +476,7 @@
                                 <div id="fileInfo" class="mt-4 hidden">
                                     <div class="glass-card rounded-xl p-3">
                                         <p class="text-gray-300 compact-text">
-                                            <span class="font-medium text-cyan-400">Seçilen dosya:</span> 
+                                            <span class="font-medium text-cyan-400" id="selected-file-label">{{ texts.selected_file }}</span> 
                                             <span id="fileName" class="text-white"></span>
                                         </p>
                                     </div>
@@ -508,9 +508,9 @@
                         </div>
                         
                         <div>
-                            <h3 class="text-2xl font-bold text-white mb-3 orbitron">Dönüştürme Tamamlandı! 🎉</h3>
-                            <p class="text-gray-300 compact-text">
-                                <strong class="text-cyan-400">{{ original_filename }}</strong> dosyanız başarıyla JPG formatına dönüştürüldü.
+                            <h3 class="text-2xl font-bold text-white mb-3 orbitron" id="conversion-success-title">{{ texts.conversion_completed }}</h3>
+                            <p class="text-gray-300 compact-text" id="conversion-success-message">
+                                <strong class="text-cyan-400">{{ original_filename }}</strong> {{ texts.file_converted_successfully.replace('PNG', 'JPG') if texts.file_converted_successfully else 'has been successfully converted to JPG format.' }}
                             </p>
                         </div>
 
@@ -725,13 +725,13 @@
         // Form validation and loading state
         document.getElementById('uploadForm').addEventListener('submit', function(e) {
             const submitButton = this.querySelector('button[type="submit"]');
-            const loadingText = 'Dönüştürülüyor...';
+            const loadingText = translations[currentLanguage]['converting'];
             
             submitButton.innerHTML = `
                 <span class="flex items-center justify-center">
                     <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 818-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
                     ${loadingText}
                 </span>

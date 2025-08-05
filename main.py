@@ -41,13 +41,43 @@ LANGUAGES = {
         'feature3_desc': 'Image quality is preserved during conversion',
         'faq_title': 'Frequently Asked Questions',
         'download_button': 'Download PNG File',
-        'language_selector': 'Language'
+        'language_selector': 'Language',
+        # Post-conversion messages
+        'conversion_completed': 'Conversion Completed! 🎉',
+        'file_converted_successfully': 'has been successfully converted to PNG format.',
+        'batch_conversion_completed': 'Batch Conversion Completed! 🎉',
+        'files_converted_successfully': 'files have been successfully converted to PNG format.',
+        'total_size': 'Total size:',
+        'new_conversion': 'New Conversion',
+        'download_zip': 'Download ZIP File',
+        'converted_files': 'Converted Files:',
+        'selected_file': 'Selected file:',
+        'selected_files': 'Selected files:',
+        'files': 'files',
+        # Error messages
+        'please_select_file': 'Please select a file',
+        'no_file_selected': 'No file selected',
+        'only_jpg_jpeg_accepted': 'Only JPG and JPEG files are accepted',
+        'file_too_large': 'File size is too large. Maximum',
+        'can_upload': 'MB can be uploaded.',
+        'conversion_error': 'An error occurred during conversion:',
+        'batch_conversion_error': 'An error occurred during batch conversion:',
+        'no_files_converted': 'No files could be converted',
+        'max_files_exceeded': 'Maximum',
+        'files_can_be_selected': 'files can be selected',
+        'file_too_large_max': 'File size too large (Max:',
+        'mb_per_file': 'MB per file)',
+        'conversion_error_for_file': 'Conversion error',
+        # Dynamic content
+        'converting': 'Converting...',
+        'converting_files': 'Converting files...',
+        'per_file': 'per file'
     },
     'tr': {
         'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
         'description': 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
         'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
-        'subtitle': 'JPG ve JPEG dosyalarınızı PNG formatına dönüştürün',
+        'subtitle': 'JPG ve JPEG dosylarınızı PNG formatına dönüştürün',
         'upload_button': 'Dosya Seç ve Dönüştür',
         'batch_upload_button': 'Toplu Dönüştürme',
         'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
@@ -58,14 +88,44 @@ LANGUAGES = {
         'single_mode': 'Tekli Dönüştürme',
         'batch_mode': 'Toplu Dönüştürme',
         'feature1_title': '⚡ Hızlı Dönüştürme',
-        'feature1_desc': 'Dosyalarınızı saniyeler içinde PNG formatına dönüştürün',
+        'feature1_desc': 'Dosylarınızı saniyeler içinde PNG formatına dönüştürün',
         'feature2_title': '🔒 Güvenli İşlem',
-        'feature2_desc': 'Dosyalarınız güvenli sunucularımızda işlenir ve otomatik silinir',
+        'feature2_desc': 'Dosylarınız güvenli sunucularımızda işlenir ve otomatik silinir',
         'feature3_title': '💎 Kalite Korunur',
         'feature3_desc': 'Dönüştürme işlemi sırasında görüntü kalitesi korunur',
         'faq_title': 'Sıkça Sorulan Sorular',
         'download_button': 'PNG Dosyasını İndir',
-        'language_selector': 'Dil'
+        'language_selector': 'Dil',
+        # Post-conversion messages
+        'conversion_completed': 'Dönüştürme Tamamlandı! 🎉',
+        'file_converted_successfully': 'dosyanız başarıyla PNG formatına dönüştürüldü.',
+        'batch_conversion_completed': 'Toplu Dönüştürme Tamamlandı! 🎉',
+        'files_converted_successfully': 'dosya başarıyla PNG formatına dönüştürüldü.',
+        'total_size': 'Toplam boyut:',
+        'new_conversion': 'Yeni Dönüştürme',
+        'download_zip': 'ZIP Dosyasını İndir',
+        'converted_files': 'Dönüştürülen Dosyalar:',
+        'selected_file': 'Seçilen dosya:',
+        'selected_files': 'Seçilen dosyalar:',
+        'files': 'dosya',
+        # Error messages
+        'please_select_file': 'Lütfen bir dosya seçin',
+        'no_file_selected': 'Dosya seçilmedi',
+        'only_jpg_jpeg_accepted': 'Sadece JPG ve JPEG dosyları kabul edilmektedir',
+        'file_too_large': 'Dosya boyutu çok büyük. Maksimum',
+        'can_upload': 'MB yükleyebilirsiniz.',
+        'conversion_error': 'Dönüştürme sırasında hata oluştu:',
+        'batch_conversion_error': 'Toplu dönüştürme sırasında hata oluştu:',
+        'no_files_converted': 'Hiçbir dosya dönüştürülemedi',
+        'max_files_exceeded': 'Maksimum',
+        'files_can_be_selected': 'dosya seçebilirsiniz',
+        'file_too_large_max': 'Dosya boyutu çok büyük (Maks:',
+        'mb_per_file': 'MB dosya başına)',
+        'conversion_error_for_file': 'Dönüştürme hatası',
+        # Dynamic content
+        'converting': 'Dönüştürülüyor...',
+        'converting_files': 'Dosyalar dönüştürülüyor...',
+        'per_file': 'her dosya'
     },
     'es': {
         'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
@@ -982,17 +1042,20 @@ def upload_file():
         return redirect(url_for('index'))
 
 def handle_single_upload(config, settings, ip_address):
+    lang = session.get('language', 'en')
+    texts = LANGUAGES.get(lang, LANGUAGES['en'])
+    
     try:
         if 'file' not in request.files:
             log_error('upload_error', 'No file in request', None, ip_address)
-            flash('Lütfen bir dosya seçin', 'error')
+            flash(texts['please_select_file'], 'error')
             return redirect(url_for('index'))
 
         file = request.files['file']
 
         if file.filename == '':
             log_error('upload_error', 'Empty filename', None, ip_address)
-            flash('Dosya seçilmedi', 'error')
+            flash(texts['no_file_selected'], 'error')
             return redirect(url_for('index'))
 
         # Sanitize Turkish characters in filename
@@ -1000,14 +1063,14 @@ def handle_single_upload(config, settings, ip_address):
 
         if not allowed_file(sanitized_filename, 'jpg_to_png'):
             log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
-            flash('Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
+            flash(texts['only_jpg_jpeg_accepted'], 'error')
             return redirect(url_for('index'))
 
         # Check file size
         size_ok, file_size, max_size = check_file_size(file.stream)
         if not size_ok:
             log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
-            flash(f'Dosya boyutu çok büyük. Maksimum {max_size} MB yükleyebilirsiniz.', 'error')
+            flash(f"{texts['file_too_large']} {max_size} {texts['can_upload']}", 'error')
             return redirect(url_for('index'))
 
         # Open and convert the image
@@ -1033,7 +1096,8 @@ def handle_single_upload(config, settings, ip_address):
         update_stats(original_name, output_filename, file_size_mb)
 
         lang = session.get('language', 'en')
-        success_message = config.get('success_message', DEFAULT_CONFIG['success_message'])
+        texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        success_message = f"🎉 {original_name} {texts['file_converted_successfully']}"
         flash(success_message, 'success')
 
         return render_template('index.html', 
@@ -1054,16 +1118,19 @@ def handle_single_upload(config, settings, ip_address):
         return redirect(url_for('index'))
 
 def handle_batch_upload(config, settings, ip_address):
+    lang = session.get('language', 'en')
+    texts = LANGUAGES.get(lang, LANGUAGES['en'])
+    
     try:
         files = request.files.getlist('files')
         max_batch_files = settings.get('max_batch_files', 20)
 
         if not files or len(files) == 0:
-            flash('Lütfen en az bir dosya seçin', 'error')
+            flash(texts['please_select_file'], 'error')
             return redirect(url_for('index'))
 
         if len(files) > max_batch_files:
-            flash(f'Maksimum {max_batch_files} dosya yükleyebilirsiniz', 'error')
+            flash(f"{texts['max_files_exceeded']} {max_batch_files} {texts['files_can_be_selected']}", 'error')
             return redirect(url_for('index'))
 
         converted_files = []
@@ -1082,13 +1149,13 @@ def handle_batch_upload(config, settings, ip_address):
             sanitized_filename = sanitize_turkish_filename(file.filename)
 
             if not allowed_file(sanitized_filename, 'jpg_to_png'):
-                flash(f'{sanitized_filename}: Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
+                flash(f'{sanitized_filename}: {texts["only_jpg_jpeg_accepted"]}', 'error')
                 continue
 
             # Check file size
             size_ok, file_size, max_size = check_file_size(file.stream)
             if not size_ok:
-                flash(f'{sanitized_filename}: Dosya boyutu çok büyük (Max: {max_size} MB)', 'error')
+                flash(f'{sanitized_filename}: {texts["file_too_large_max"]} {max_size} {texts["mb_per_file"]}', 'error')
                 continue
 
             try:
@@ -1122,11 +1189,11 @@ def handle_batch_upload(config, settings, ip_address):
                 update_stats(original_name, output_filename, file_size_mb)
 
             except Exception as e:
-                flash(f'{sanitized_filename}: Dönüştürme hatası - {str(e)}', 'error')
+                flash(f'{sanitized_filename}: {texts["conversion_error_for_file"]} - {str(e)}', 'error')
                 continue
 
         if not converted_files:
-            flash('Hiçbir dosya dönüştürülemedi', 'error')
+            flash(texts['no_files_converted'], 'error')
             # Clean up empty batch folder
             if os.path.exists(batch_folder):
                 shutil.rmtree(batch_folder)
@@ -1145,7 +1212,8 @@ def handle_batch_upload(config, settings, ip_address):
         shutil.rmtree(batch_folder)
 
         lang = session.get('language', 'en')
-        success_message = f'🎉 {len(converted_files)} dosya başarıyla PNG formatına dönüştürüldü! ZIP dosyasını indirebilirsiniz.'
+        texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        success_message = f'🎉 {len(converted_files)} {texts["files_converted_successfully"]} {texts["download_zip"]}!'
         flash(success_message, 'success')
 
         return render_template('index.html', 
@@ -1226,16 +1294,19 @@ def upload_png_to_jpg():
         ip_address = ip_address.split(',')[0].strip()
 
     try:
+        lang = session.get('language', 'en')
+        texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        
         if 'file' not in request.files:
             log_error('upload_error', 'No file in request', None, ip_address)
-            flash('Lütfen bir PNG dosyası seçin', 'error')
+            flash(f"{texts['please_select_file']} PNG", 'error')
             return redirect(url_for('png_to_jpg_page'))
 
         file = request.files['file']
 
         if file.filename == '':
             log_error('upload_error', 'Empty filename', None, ip_address)
-            flash('Dosya seçilmedi', 'error')
+            flash(texts['no_file_selected'], 'error')
             return redirect(url_for('png_to_jpg_page'))
 
         # Sanitize Turkish characters in filename
@@ -1243,14 +1314,14 @@ def upload_png_to_jpg():
 
         if not allowed_file(sanitized_filename, 'png_to_jpg'):
             log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
-            flash('Sadece PNG dosyaları kabul edilmektedir', 'error')
+            flash('Sadece PNG dosyları kabul edilmektedir', 'error')
             return redirect(url_for('png_to_jpg_page'))
 
         # Check file size
         size_ok, file_size, max_size = check_file_size(file.stream)
         if not size_ok:
             log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
-            flash(f'Dosya boyutu çok büyük. Maksimum {max_size} MB yükleyebilirsiniz.', 'error')
+            flash(f"{texts['file_too_large']} {max_size} {texts['can_upload']}", 'error')
             return redirect(url_for('png_to_jpg_page'))
 
         # Open and convert the image
@@ -1281,7 +1352,8 @@ def upload_png_to_jpg():
         update_stats(original_name, output_filename, file_size_mb)
 
         lang = session.get('language', 'en')
-        success_message = '🎉 Dosyanız başarıyla JPG formatına dönüştürüldü! Artık indirebilirsiniz.'
+        texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        success_message = f"🎉 {original_name} {texts['file_converted_successfully'].replace('PNG', 'JPG')}"
         flash(success_message, 'success')
 
         # Create PNG to JPG specific texts for response
