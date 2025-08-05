@@ -3,10 +3,10 @@
     {
       "id": 1,
       "username": "Dijita",
-      "password": "Dijita1234@@",
+      "password": "$2b$12$H3E7mhue89p8V6iZTsH6keMLrorwokVwr4EAtGG3S0rbCaIESK9D.",
       "role": "admin",
       "created_at": "2025-01-01T00:00:00",
-      "last_login": "2025-08-05T02:57:59.087014"
+      "last_login": "2025-08-05T04:51:04.866225"
     }
   ]
 }
