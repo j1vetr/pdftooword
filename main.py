@@ -5,6 +5,9 @@ import os
 import io
 import json
 import csv
+import re
+import requests
+import shutil
 from datetime import datetime, timedelta
 from werkzeug.utils import secure_filename
 from werkzeug.security import check_password_hash, generate_password_hash
@@ -21,6 +24,8 @@ UPLOAD_FOLDER = 'uploads'
 CONVERTED_FOLDER = 'converted'
 CONFIG_FILE = os.path.join(DATA_FOLDER, 'config.json')
 STATS_FILE = os.path.join(DATA_FOLDER, 'stats.json')
+ERROR_LOG_FILE = os.path.join(DATA_FOLDER, 'error_log.json')
+VISITOR_LOG_FILE = os.path.join(DATA_FOLDER, 'visitor_log.json')
 
 # Create directories
 for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
@@ -100,6 +105,87 @@ def save_stats(stats):
     with open(STATS_FILE, 'w', encoding='utf-8') as f:
         json.dump(stats, f, ensure_ascii=False, indent=2)
 
+def log_error(error_type, error_message, filename=None, ip_address=None):
+    """Log errors to error_log.json"""
+    try:
+        if os.path.exists(ERROR_LOG_FILE):
+            with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
+                error_log = json.load(f)
+        else:
+            error_log = []
+        
+        error_entry = {
+            'timestamp': datetime.now().isoformat(),
+            'error_type': error_type,
+            'error_message': error_message,
+            'filename': filename,
+            'ip_address': ip_address
+        }
+        
+        error_log.append(error_entry)
+        
+        # Keep only last 100 errors
+        if len(error_log) > 100:
+            error_log = error_log[-100:]
+        
+        with open(ERROR_LOG_FILE, 'w', encoding='utf-8') as f:
+            json.dump(error_log, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass  # Don't let logging errors break the app
+
+def get_country_from_ip(ip_address):
+    """Get country from IP using free GeoIP service"""
+    try:
+        if ip_address in ['127.0.0.1', 'localhost', '::1']:
+            return 'Local'
+        
+        response = requests.get(f'http://ip-api.com/json/{ip_address}', timeout=5)
+        if response.status_code == 200:
+            data = response.json()
+            return data.get('country', 'Unknown')
+        return 'Unknown'
+    except Exception:
+        return 'Unknown'
+
+def log_visitor(ip_address, country):
+    """Log visitor info"""
+    try:
+        if os.path.exists(VISITOR_LOG_FILE):
+            with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+                visitor_log = json.load(f)
+        else:
+            visitor_log = []
+        
+        visitor_entry = {
+            'timestamp': datetime.now().isoformat(),
+            'ip_address': ip_address,
+            'country': country
+        }
+        
+        visitor_log.append(visitor_entry)
+        
+        # Keep only last 1000 visitors
+        if len(visitor_log) > 1000:
+            visitor_log = visitor_log[-1000:]
+        
+        with open(VISITOR_LOG_FILE, 'w', encoding='utf-8') as f:
+            json.dump(visitor_log, f, ensure_ascii=False, indent=2)
+    except Exception:
+        pass
+
+def get_folder_size(folder_path):
+    """Get folder size in MB"""
+    try:
+        total_size = 0
+        for dirpath, dirnames, filenames in os.walk(folder_path):
+            for filename in filenames:
+                file_path = os.path.join(dirpath, filename)
+                if os.path.exists(file_path):
+                    total_size += os.path.getsize(file_path)
+        return total_size / (1024 * 1024)  # Convert to MB
+    except Exception:
+        return 0
+
 def update_stats(original_filename, converted_filename, file_size_mb):
     """Update conversion statistics"""
     stats = load_stats()
@@ -138,6 +224,53 @@ def get_stats_summary():
         'average_size_mb': round(average_size, 2)
     }
 
+def get_daily_conversion_stats():
+    """Get daily conversion statistics for chart"""
+    try:
+        stats = load_stats()
+        daily_counts = {}
+        
+        for conversion in stats['conversions']:
+            date = conversion['timestamp'][:10]  # Get YYYY-MM-DD
+            daily_counts[date] = daily_counts.get(date, 0) + 1
+        
+        # Get last 7 days
+        from datetime import date, timedelta
+        today = date.today()
+        last_7_days = []
+        
+        for i in range(6, -1, -1):
+            day = today - timedelta(days=i)
+            day_str = day.isoformat()
+            last_7_days.append({
+                'date': day_str,
+                'count': daily_counts.get(day_str, 0)
+            })
+        
+        return last_7_days
+    except Exception:
+        return []
+
+def get_country_stats():
+    """Get conversion statistics by country"""
+    try:
+        if not os.path.exists(VISITOR_LOG_FILE):
+            return []
+        
+        with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+            visitor_log = json.load(f)
+        
+        country_counts = {}
+        for visitor in visitor_log:
+            country = visitor.get('country', 'Unknown')
+            country_counts[country] = country_counts.get(country, 0) + 1
+        
+        # Sort by count and return top 10
+        sorted_countries = sorted(country_counts.items(), key=lambda x: x[1], reverse=True)[:10]
+        return [{'country': country, 'count': count} for country, count in sorted_countries]
+    except Exception:
+        return []
+
 def cleanup_old_files():
     """Clean up old converted files based on config"""
     config = load_config()
@@ -155,6 +288,24 @@ def cleanup_old_files():
                             os.remove(file_path)
                         except OSError:
                             pass
+
+def sanitize_turkish_filename(filename):
+    """Replace Turkish characters with safe alternatives"""
+    turkish_chars = {
+        'ğ': 'g', 'Ğ': 'G',
+        'ü': 'u', 'Ü': 'U',
+        'ş': 's', 'Ş': 'S',
+        'ç': 'c', 'Ç': 'C',
+        'ö': 'o', 'Ö': 'O',
+        'ı': 'i', 'İ': 'I'
+    }
+    
+    for turkish, safe in turkish_chars.items():
+        filename = filename.replace(turkish, safe)
+    
+    # Remove any remaining non-ASCII characters and special chars
+    filename = re.sub(r'[^\w\-_\.]', '_', filename)
+    return filename
 
 def allowed_file(filename):
     return '.' in filename and \
@@ -180,33 +331,51 @@ def before_request():
 @app.route('/')
 def index():
     config = load_config()
+    
+    # Log visitor
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    country = get_country_from_ip(ip_address)
+    log_visitor(ip_address, country)
+    
     return render_template('index.html', config=config)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
     config = load_config()
-    
-    if 'file' not in request.files:
-        flash('Lütfen bir dosya seçin', 'error')
-        return redirect(url_for('index'))
-    
-    file = request.files['file']
-    
-    if file.filename == '':
-        flash('Dosya seçilmedi', 'error')
-        return redirect(url_for('index'))
-    
-    if not allowed_file(file.filename):
-        flash('Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
-        return redirect(url_for('index'))
-    
-    # Check file size
-    size_ok, file_size, max_size = check_file_size(file.stream)
-    if not size_ok:
-        flash(f'Dosya boyutu çok büyük. Maksimum {max_size} MB yükleyebilirsiniz.', 'error')
-        return redirect(url_for('index'))
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
     
     try:
+        if 'file' not in request.files:
+            log_error('upload_error', 'No file in request', None, ip_address)
+            flash('Lütfen bir dosya seçin', 'error')
+            return redirect(url_for('index'))
+        
+        file = request.files['file']
+        
+        if file.filename == '':
+            log_error('upload_error', 'Empty filename', None, ip_address)
+            flash('Dosya seçilmedi', 'error')
+            return redirect(url_for('index'))
+        
+        # Sanitize Turkish characters in filename
+        sanitized_filename = sanitize_turkish_filename(file.filename)
+        
+        if not allowed_file(sanitized_filename):
+            log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
+            flash('Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
+            return redirect(url_for('index'))
+        
+        # Check file size
+        size_ok, file_size, max_size = check_file_size(file.stream)
+        if not size_ok:
+            log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
+            flash(f'Dosya boyutu çok büyük. Maksimum {max_size} MB yükleyebilirsiniz.', 'error')
+            return redirect(url_for('index'))
+        
         # Open and convert the image
         img = Image.open(file.stream)
         
@@ -215,7 +384,7 @@ def upload_file():
             img = img.convert('RGB')
         
         # Generate output filename
-        original_name = secure_filename(file.filename)
+        original_name = secure_filename(sanitized_filename)
         name_without_ext = os.path.splitext(original_name)[0]
         output_filename = f"{name_without_ext}_{int(time.time())}.png"
         output_path = os.path.join(CONVERTED_FOLDER, output_filename)
@@ -233,11 +402,14 @@ def upload_file():
         flash(success_message, 'success')
         
         return render_template('index.html', 
-                             converted_file=output_filename, 
+                             converted_file=output_filename,
+                             original_filename=original_name,
                              config=config)
         
     except Exception as e:
-        flash(f'Dönüştürme sırasında hata oluştu: {str(e)}', 'error')
+        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
+        flash(error_msg, 'error')
         return redirect(url_for('index'))
 
 @app.route('/download/<filename>')
@@ -258,7 +430,33 @@ def download_file(filename):
 def admin_panel():
     config = load_config()
     stats = get_stats_summary()
-    return render_template('admin.html', config=config, stats=stats)
+    
+    # Get error logs
+    error_logs = []
+    if os.path.exists(ERROR_LOG_FILE):
+        with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
+            error_logs = json.load(f)[-10:]  # Last 10 errors
+    
+    # Get disk usage
+    uploads_size_mb = get_folder_size(UPLOAD_FOLDER)
+    converted_size_mb = get_folder_size(CONVERTED_FOLDER)
+    total_disk_usage = uploads_size_mb + converted_size_mb
+    
+    # Get daily conversion data for chart
+    daily_stats = get_daily_conversion_stats()
+    
+    # Get country statistics
+    country_stats = get_country_stats()
+    
+    return render_template('admin.html', 
+                         config=config, 
+                         stats=stats,
+                         error_logs=error_logs,
+                         uploads_size_mb=round(uploads_size_mb, 2),
+                         converted_size_mb=round(converted_size_mb, 2),
+                         total_disk_usage=round(total_disk_usage, 2),
+                         daily_stats=daily_stats,
+                         country_stats=country_stats)
 
 @app.route('/admin/kaydet', methods=['POST'])
 @requires_auth

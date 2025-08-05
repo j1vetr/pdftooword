@@ -38,6 +38,17 @@
                             '100%': { opacity: '1', transform: 'translateY(0)' },
                         }
                     }
+                },
+                utilities: {
+                    '.drop-zone-active': {
+                        'border-color': '#3b82f6',
+                        'background-color': 'rgba(59, 130, 246, 0.1)'
+                    },
+                    '.progress-bar': {
+                        'width': '0%',
+                        'transition': 'width 0.3s ease'
+                    }
+                }
                 }
             }
         }
@@ -112,23 +123,85 @@
                 {% endwith %}
 
                 <!-- Upload Form -->
-                <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-10">
+                <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-10" id="uploadForm">
                     <div class="space-y-6">
                         <label for="file" class="block text-xl font-bold text-white mb-6 flex items-center">
                             <span class="text-3xl mr-3">📸</span>
                             Dönüştürülecek JPG/JPEG Dosyasını Seçin
                         </label>
-                        <div class="relative group">
+                        
+                        <!-- Drag & Drop Zone -->
+                        <div id="dropZone" class="relative group">
+                            <div class="border-3 border-dashed border-white/40 rounded-2xl p-8 bg-white/5 hover:border-blue-400 hover:bg-white/10 transition-all duration-300 text-center cursor-pointer">
+                                <div id="dropContent" class="space-y-4">
+                                    <svg class="w-16 h-16 mx-auto text-white/70 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                    </svg>
+                                    <p class="text-lg text-white/90 font-bold">Dosyayı buraya sürükleyip bırakın</p>
+                                    <p class="text-white/70">veya</p>
+                                    <button type="button" onclick="document.getElementById('file').click()" class="bg-gradient-to-r from-blue-600 to-purple-700 hover:from-blue-700 hover:to-purple-800 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300">
+                                        Dosya Seç
+                                    </button>
+                                </div>
+                            </div>
                             <input 
                                 type="file" 
                                 name="file" 
                                 id="file" 
                                 accept=".jpg,.jpeg"
                                 required
-                                class="block w-full text-white file:mr-8 file:py-5 file:px-10 file:rounded-2xl file:border-0 file:text-lg file:font-bold file:bg-gradient-to-r file:from-blue-600 file:to-purple-700 file:text-white hover:file:from-blue-700 hover:file:to-purple-800 file:transition-all file:duration-300 file:shadow-xl hover:file:shadow-2xl file:cursor-pointer bg-white/5 border-3 border-dashed border-white/40 rounded-2xl p-8 hover:border-blue-400 hover:bg-white/10 transition-all duration-300 animate-glow"
+                                class="hidden"
                             >
-                            <div class="absolute inset-0 rounded-2xl bg-gradient-to-r from-blue-500/10 to-purple-600/10 opacity-0 group-hover:opacity-100 transition-opacity duration-300 pointer-events-none"></div>
                         </div>
+                        
+                        <!-- Image Preview -->
+                        <div id="imagePreview" class="hidden mt-6">
+                            <div class="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
+                                <h4 class="text-lg font-bold text-white mb-4 flex items-center">
+                                    <svg class="w-6 h-6 mr-2 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                    </svg>
+                                    Yüklenen Görsel Önizlemesi
+                                </h4>
+                                <div class="flex items-center space-x-6">
+                                    <img id="previewImage" class="w-32 h-32 object-cover rounded-lg border-2 border-white/30" alt="Önizleme">
+                                    <div class="flex-1">
+                                        <p id="fileName" class="text-white font-medium text-lg"></p>
+                                        <p id="fileSize" class="text-white/70 text-sm"></p>
+                                        <p id="fileDimensions" class="text-white/70 text-sm"></p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <!-- Progress Bar -->
+                        <div id="progressContainer" class="hidden">
+                            <div class="bg-white/10 rounded-2xl p-6 backdrop-blur-sm border border-white/20">
+                                <div class="flex items-center justify-between mb-2">
+                                    <span class="text-white font-bold">Dönüştürülüyor...</span>
+                                    <span id="progressText" class="text-white/70">0%</span>
+                                </div>
+                                <div class="w-full bg-white/20 rounded-full h-3">
+                                    <div id="progressBar" class="bg-gradient-to-r from-blue-500 to-purple-600 h-3 rounded-full progress-bar"></div>
+                                </div>
+                            </div>
+                        </div></div>
+                        
+                        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between text-sm text-white/80 space-y-2 sm:space-y-0">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                                </svg>
+                                <span class="font-medium">Sadece JPG ve JPEG dosyaları</span>
+                            </div>
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 mr-3 text-purple-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M9 19l3 3m0 0l3-3m-3 3V10"/>
+                                </svg>
+                                <span class="font-medium">Maksimum {{ config.max_upload_size_mb }} MB</span>
+                            </div>
+                        </div>
+                    </div>
                         <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between text-sm text-white/80 space-y-2 sm:space-y-0">
                             <div class="flex items-center">
                                 <svg class="w-5 h-5 mr-3 text-blue-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -193,6 +266,45 @@
                                 </svg>
                                 <span>Ana Sayfaya Dön</span>
                             </a>
+                        </div>
+                        
+                        <!-- Social Sharing Buttons -->
+                        <div class="mt-8 p-6 bg-white/5 rounded-2xl border border-white/20 backdrop-blur-sm">
+                            <h4 class="text-lg font-bold text-white mb-4 flex items-center">
+                                <span class="text-2xl mr-3">🚀</span>
+                                Başarını Paylaş!
+                            </h4>
+                            <div class="flex flex-wrap gap-4">
+                                <a 
+                                    href="https://twitter.com/intent/tweet?text=JPG%20dosyamı%20Dijita%20Görsel%20Dönüştürücü%20ile%20PNG%20formatına%20dönüştürdüm!%20Hızlı%20ve%20ücretsiz%20✨&url={{ request.url }}"
+                                    target="_blank"
+                                    class="flex items-center space-x-2 bg-blue-500 hover:bg-blue-600 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105"
+                                >
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+                                    </svg>
+                                    <span>Twitter/X</span>
+                                </a>
+                                <a 
+                                    href="https://wa.me/?text=JPG%20dosyamı%20Dijita%20Görsel%20Dönüştürücü%20ile%20PNG%20formatına%20dönüştürdüm!%20%F0%9F%9A%80%20{{ request.url }}"
+                                    target="_blank"
+                                    class="flex items-center space-x-2 bg-green-500 hover:bg-green-600 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105"
+                                >
+                                    <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.488"/>
+                                    </svg>
+                                    <span>WhatsApp</span>
+                                </a>
+                                <a 
+                                    href="mailto:?subject=Dijita%20Görsel%20Dönüştürücü&body=JPG%20dosyamı%20bu%20harika%20araç%20ile%20PNG%20formatına%20dönüştürdüm!%0A%0A{{ request.url }}"
+                                    class="flex items-center space-x-2 bg-purple-500 hover:bg-purple-600 text-white font-bold py-3 px-6 rounded-xl transition-all duration-300 transform hover:scale-105"
+                                >
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 7.89a2 2 0 002.83 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                    </svg>
+                                    <span>E-posta</span>
+                                </a>
+                            </div>
                         </div>
                     </div>
                 {% endif %}
@@ -271,21 +383,131 @@
             }
         });
 
-        // File input enhancement
-        document.getElementById('file').addEventListener('change', function(e) {
-            const file = e.target.files[0];
-            if (file) {
-                const label = document.querySelector('label[for="file"]');
-                label.innerHTML = `<span class="text-3xl mr-3">✅</span>Seçilen dosya: ${file.name}`;
-                
-                // Check file size
-                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
-                if (file.size > maxSize) {
-                    alert(`Dosya boyutu çok büyük! Maksimum {{ config.max_upload_size_mb }} MB yükleyebilirsiniz.`);
-                    this.value = '';
-                    label.innerHTML = '<span class="text-3xl mr-3">📸</span>Dönüştürülecek JPG/JPEG Dosyasını Seçin';
-                }
+        // Drag & Drop functionality
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('file');
+        const imagePreview = document.getElementById('imagePreview');
+        const uploadForm = document.getElementById('uploadForm');
+
+        // Prevent default drag behaviors
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        function preventDefaults (e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        // Highlight drop zone when item is dragged over it
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        function highlight(e) {
+            dropZone.classList.add('drop-zone-active');
+        }
+
+        function unhighlight(e) {
+            dropZone.classList.remove('drop-zone-active');
+        }
+
+        // Handle dropped files
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+            
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect(files[0]);
             }
+        }
+
+        // File input enhancement
+        fileInput.addEventListener('change', function(e) {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            // Validate file type
+            const allowedTypes = ['image/jpeg', 'image/jpg'];
+            if (!allowedTypes.includes(file.type)) {
+                alert('Sadece JPG ve JPEG dosyaları kabul edilmektedir!');
+                fileInput.value = '';
+                imagePreview.classList.add('hidden');
+                return;
+            }
+
+            // Check file size
+            const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+            if (file.size > maxSize) {
+                alert(`Dosya boyutu çok büyük! Maksimum {{ config.max_upload_size_mb }} MB yükleyebilirsiniz.`);
+                fileInput.value = '';
+                imagePreview.classList.add('hidden');
+                return;
+            }
+
+            // Show preview
+            showImagePreview(file);
+        }
+
+        function showImagePreview(file) {
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = document.getElementById('previewImage');
+                img.src = e.target.result;
+                
+                // Create image to get dimensions
+                const tempImg = new Image();
+                tempImg.onload = function() {
+                    document.getElementById('fileDimensions').textContent = `Boyutlar: ${this.width} x ${this.height} piksel`;
+                };
+                tempImg.src = e.target.result;
+                
+                document.getElementById('fileName').textContent = file.name;
+                document.getElementById('fileSize').textContent = `Boyut: ${(file.size / 1024 / 1024).toFixed(2)} MB`;
+                
+                imagePreview.classList.remove('hidden');
+            };
+            reader.readAsDataURL(file);
+        }
+
+        // Form submission with progress bar
+        uploadForm.addEventListener('submit', function(e) {
+            if (!fileInput.files.length) {
+                e.preventDefault();
+                alert('Lütfen bir dosya seçin!');
+                return;
+            }
+
+            // Show progress bar
+            const progressContainer = document.getElementById('progressContainer');
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            progressContainer.classList.remove('hidden');
+            
+            // Simulate progress (since we can't track real upload progress easily)
+            let progress = 0;
+            const interval = setInterval(() => {
+                progress += Math.random() * 15;
+                if (progress >= 90) {
+                    progress = 90;
+                    clearInterval(interval);
+                }
+                
+                progressBar.style.width = progress + '%';
+                progressText.textContent = Math.round(progress) + '%';
+            }, 200);
         });
     </script>
 </body>

@@ -7,6 +7,7 @@
     <title>Yönetici Paneli - Dijita Görsel Dönüştürücü</title>
     <meta name="description" content="Dijita görsel dönüştürücü yönetici paneli - Sistem ayarları ve istatistikler">
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -161,25 +162,103 @@
             <div class="bg-gradient-to-br from-orange-500/20 to-orange-600/20 backdrop-blur-lg rounded-3xl p-8 border border-orange-400/40 hover:from-orange-500/30 hover:to-orange-600/30 transition-all duration-300 hover:scale-105">
                 <div class="flex items-center justify-between">
                     <div>
-                        <p class="text-orange-200 text-lg font-bold mb-3">Hızlı İşlemler</p>
-                        <div class="space-y-3">
-                            <a 
-                                href="/admin/istatistik-csv" 
-                                class="inline-flex items-center px-4 py-2 bg-orange-500/40 hover:bg-orange-500/60 rounded-xl text-sm text-orange-100 transition-all duration-300 font-bold"
-                            >
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3"/>
-                                </svg>
-                                CSV İndir
-                            </a>
-                        </div>
+                        <p class="text-orange-200 text-lg font-bold">Disk Kullanımı</p>
+                        <p class="text-4xl font-extrabold text-white">{{ total_disk_usage }} MB</p>
+                        <p class="text-sm text-orange-200 mt-1">
+                            {% if total_disk_usage > 10240 %}
+                            <span class="text-red-300 font-bold">⚠️ 10 GB aşıldı!</span>
+                            {% else %}
+                            <span class="text-green-300">✅ Normal</span>
+                            {% endif %}
+                        </p>
                     </div>
                     <div class="bg-orange-500/40 rounded-full p-4">
                         <svg class="w-10 h-10 text-orange-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
                         </svg>
                     </div>
                 </div>
+            </div>
+        </div>
+
+        <!-- Error Monitoring -->
+        {% if error_logs %}
+        <div class="mb-16 bg-red-500/10 backdrop-blur-lg rounded-3xl border border-red-400/30 p-8 animate-fade-in">
+            <h3 class="text-2xl font-bold text-red-200 mb-6 flex items-center">
+                <svg class="w-7 h-7 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                </svg>
+                Son Hatalar ({{ error_logs|length }})
+            </h3>
+            <div class="space-y-3">
+                {% for error in error_logs %}
+                <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4">
+                    <div class="flex items-start justify-between">
+                        <div class="flex-1">
+                            <p class="text-red-200 font-bold">{{ error.error_type }}</p>
+                            <p class="text-red-300 text-sm">{{ error.error_message }}</p>
+                            {% if error.filename %}
+                            <p class="text-red-400 text-xs">Dosya: {{ error.filename }}</p>
+                            {% endif %}
+                            {% if error.ip_address %}
+                            <p class="text-red-400 text-xs">IP: {{ error.ip_address }}</p>
+                            {% endif %}
+                        </div>
+                        <div class="text-red-400 text-xs">
+                            {{ error.timestamp.split('T')[0] }}<br>
+                            {{ error.timestamp.split('T')[1].split('.')[0] }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+        </div>
+
+        <!-- Charts Section -->
+        <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 mb-16">
+            <!-- Daily Conversion Chart -->
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-3xl border border-white/30 dark:border-gray-700/30 p-8 animate-fade-in">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                    </svg>
+                    Son 7 Gün Dönüştürme Grafiği
+                </h3>
+                <canvas id="dailyChart" width="400" height="200"></canvas>
+            </div>
+
+            <!-- Country Statistics -->
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-3xl border border-white/30 dark:border-gray-700/30 p-8 animate-fade-in">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-7 h-7 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    Ülkelere Göre Ziyaretçiler
+                </h3>
+                {% if country_stats %}
+                <div class="space-y-4">
+                    {% for country in country_stats %}
+                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                        <div class="flex items-center">
+                            <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold text-sm">{{ loop.index }}</span>
+                            </div>
+                            <span class="text-white font-medium">{{ country.country }}</span>
+                        </div>
+                        <span class="text-green-300 font-bold">{{ country.count }} ziyaret</span>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-8">
+                    <svg class="w-16 h-16 mx-auto text-white/40 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p class="text-white/70">Henüz ülke verisi yok</p>
+                </div>
+                {% endif %}
             </div>
         </div>
 
@@ -370,6 +449,56 @@
             if (savedTheme === 'dark' || (savedTheme === null && prefersDark)) {
                 document.documentElement.classList.add('dark');
             }
+
+            // Initialize Chart.js
+            const ctx = document.getElementById('dailyChart').getContext('2d');
+            const dailyData = {{ daily_stats|tojson }};
+            
+            new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: dailyData.map(d => {
+                        const date = new Date(d.date);
+                        return date.toLocaleDateString('tr-TR', { month: 'short', day: 'numeric' });
+                    }),
+                    datasets: [{
+                        label: 'Günlük Dönüştürme',
+                        data: dailyData.map(d => d.count),
+                        borderColor: 'rgb(59, 130, 246)',
+                        backgroundColor: 'rgba(59, 130, 246, 0.1)',
+                        tension: 0.4,
+                        fill: true
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: {
+                                color: 'white'
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        },
+                        y: {
+                            ticks: {
+                                color: 'rgba(255, 255, 255, 0.7)'
+                            },
+                            grid: {
+                                color: 'rgba(255, 255, 255, 0.1)'
+                            }
+                        }
+                    }
+                }
+            });
         });
     </script>
 </body>
