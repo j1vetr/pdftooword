@@ -40,5 +40,19 @@
     "error_message": "Object of type Undefined is not JSON serializable",
     "filename": "WhatsApp Görsel 2025-06-03 saat 03.14.39_a4a1a594.jpg",
     "ip_address": "78.177.162.147"
+  },
+  {
+    "timestamp": "2025-08-05T23:46:15.868256",
+    "error_type": "conversion_error",
+    "error_message": "name 'sanitized_filename' is not defined",
+    "filename": "pexels-christian-heitz-285904-842711.jpg",
+    "ip_address": "78.177.162.147"
+  },
+  {
+    "timestamp": "2025-08-05T23:47:31.849675",
+    "error_type": "conversion_error",
+    "error_message": "name 'sanitized_filename' is not defined",
+    "filename": "pexels-iriser-1379636.jpg",
+    "ip_address": "78.177.162.147"
   }
 ]
