@@ -569,16 +569,50 @@
         <!-- Settings Tab -->
         <div id="content-settings" class="tab-content hidden">
             <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                <!-- Theme and UI Settings -->
+                <!-- SEO and General Settings -->
                 <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
                     <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
                         <svg class="w-7 h-7 mr-3 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 21a4 4 0 01-4-4V5a2 2 0 012-2h4a2 2 0 012 2v12a4 4 0 01-4 4zM21 5a2 2 0 00-2-2h-4a2 2 0 00-2 2v12a4 4 0 004 4h4a2 2 0 002-2V5z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
                         </svg>
-                        Tema ve Reklam Ayarları
+                        SEO ve Genel Ayarlar
                     </h3>
                     
                     <form action="/admin/ayarlar-kaydet" method="post" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Website Başlığı (SEO Title)</label>
+                            <input 
+                                type="text" 
+                                name="seo_title" 
+                                value="{{ settings.seo_title if settings and settings.seo_title else 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç' }}"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                                placeholder="Website başlığını girin..."
+                            >
+                        </div>
+                        
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Website Açıklaması (Meta Description)</label>
+                            <textarea 
+                                name="seo_description" 
+                                rows="3"
+                                placeholder="Website açıklamasını girin..."
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                            >{{ settings.seo_description if settings and settings.seo_description else 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.' }}</textarea>
+                        </div>
+
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Maksimum Toplu Dosya Sayısı</label>
+                            <input 
+                                type="number" 
+                                name="max_batch_files" 
+                                value="{{ settings.max_batch_files if settings and settings.max_batch_files else 20 }}"
+                                min="1"
+                                max="100"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                            >
+                            <p class="text-sm text-white/60 mt-2">Kullanıcıların tek seferde yükleyebileceği maksimum dosya sayısı</p>
+                        </div>
+                        
                         <div>
                             <label class="block text-lg font-bold text-white/90 mb-3">Admin Panel Teması</label>
                             <select 
@@ -617,7 +651,7 @@
                             type="submit" 
                             class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
                         >
-                            Tema ve Reklam Ayarlarını Kaydet
+                            Tüm Ayarları Kaydet
                         </button>
                     </form>
                 </div>

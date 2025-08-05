@@ -14,6 +14,7 @@ from functools import wraps
 import base64
 import time
 import hashlib
+import zipfile
 
 # Multilingual content
 LANGUAGES = {
@@ -23,9 +24,14 @@ LANGUAGES = {
         'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
         'subtitle': 'JPG ve JPEG dosyalarınızı PNG formatına dönüştürün',
         'upload_button': 'Dosya Seç ve Dönüştür',
+        'batch_upload_button': 'Toplu Dönüştürme',
         'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
+        'drag_drop_batch': 'Dosyaları buraya sürükleyin veya tıklayın (Toplu)',
         'supported_formats': 'Desteklenen formatlar: JPG, JPEG',
         'max_size': 'Maksimum dosya boyutu:',
+        'max_files': 'Maksimum dosya sayısı:',
+        'single_mode': 'Tekli Dönüştürme',
+        'batch_mode': 'Toplu Dönüştürme',
         'feature1_title': '⚡ Hızlı Dönüştürme',
         'feature1_desc': 'Dosyalarınızı saniyeler içinde PNG formatına dönüştürün',
         'feature2_title': '🔒 Güvenli İşlem',
@@ -41,9 +47,14 @@ LANGUAGES = {
         'main_heading': 'JPG to PNG Converter',
         'subtitle': 'Convert your JPG and JPEG files to PNG format',
         'upload_button': 'Select File and Convert',
+        'batch_upload_button': 'Batch Convert',
         'drag_drop': 'Drag file here or click to select',
+        'drag_drop_batch': 'Drag files here or click to select (Batch)',
         'supported_formats': 'Supported formats: JPG, JPEG',
         'max_size': 'Maximum file size:',
+        'max_files': 'Maximum files:',
+        'single_mode': 'Single Convert',
+        'batch_mode': 'Batch Convert',
         'feature1_title': '⚡ Fast Conversion',
         'feature1_desc': 'Convert your files to PNG format in seconds',
         'feature2_title': '🔒 Secure Process',
@@ -132,7 +143,10 @@ DEFAULT_USERS = {
 DEFAULT_SETTINGS = {
     "theme": "dark",
     "ad_placement": "after_conversion",
-    "custom_ad_code": ""
+    "custom_ad_code": "",
+    "max_batch_files": 20,
+    "seo_title": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
+    "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz."
 }
 
 def hash_password(password):
@@ -509,10 +523,27 @@ def index():
 @app.route('/upload', methods=['POST'])
 def upload_file():
     config = load_config()
+    settings = load_settings()
     ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
     if ip_address:
         ip_address = ip_address.split(',')[0].strip()
 
+    try:
+        # Check if it's batch upload
+        batch_mode = request.form.get('batch_mode') == 'true'
+        
+        if batch_mode:
+            return handle_batch_upload(config, settings, ip_address)
+        else:
+            return handle_single_upload(config, settings, ip_address)
+
+    except Exception as e:
+        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('conversion_error', str(e), None, ip_address)
+        flash(error_msg, 'error')
+        return redirect(url_for('index'))
+
+def handle_single_upload(config, settings, ip_address):
     try:
         if 'file' not in request.files:
             log_error('upload_error', 'No file in request', None, ip_address)
@@ -571,7 +602,7 @@ def upload_file():
                              converted_file=output_filename,
                              original_filename=original_name,
                              config=config,
-                             settings=load_settings(),
+                             settings=settings,
                              lang=lang,
                              texts=LANGUAGES[lang],
                              faq_data=FAQ_DATA)
@@ -579,6 +610,120 @@ def upload_file():
     except Exception as e:
         error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
         log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
+        flash(error_msg, 'error')
+        return redirect(url_for('index'))
+
+def handle_batch_upload(config, settings, ip_address):
+    try:
+        files = request.files.getlist('files')
+        max_batch_files = settings.get('max_batch_files', 20)
+        
+        if not files or len(files) == 0:
+            flash('Lütfen en az bir dosya seçin', 'error')
+            return redirect(url_for('index'))
+            
+        if len(files) > max_batch_files:
+            flash(f'Maksimum {max_batch_files} dosya yükleyebilirsiniz', 'error')
+            return redirect(url_for('index'))
+
+        converted_files = []
+        total_size_mb = 0
+        
+        # Create a unique batch folder
+        batch_id = int(time.time())
+        batch_folder = os.path.join(CONVERTED_FOLDER, f'batch_{batch_id}')
+        os.makedirs(batch_folder, exist_ok=True)
+        
+        for file in files:
+            if file.filename == '':
+                continue
+                
+            # Sanitize Turkish characters in filename
+            sanitized_filename = sanitize_turkish_filename(file.filename)
+            
+            if not allowed_file(sanitized_filename):
+                flash(f'{sanitized_filename}: Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
+                continue
+                
+            # Check file size
+            size_ok, file_size, max_size = check_file_size(file.stream)
+            if not size_ok:
+                flash(f'{sanitized_filename}: Dosya boyutu çok büyük (Max: {max_size} MB)', 'error')
+                continue
+                
+            try:
+                # Open and convert the image
+                img = Image.open(file.stream)
+                
+                # Convert to RGB if necessary
+                if img.mode not in ('RGB', 'RGBA'):
+                    img = img.convert('RGB')
+                
+                # Generate output filename
+                original_name = secure_filename(sanitized_filename)
+                name_without_ext = os.path.splitext(original_name)[0]
+                output_filename = f"{name_without_ext}.png"
+                output_path = os.path.join(batch_folder, output_filename)
+                
+                # Save as PNG
+                img.save(output_path, 'PNG', optimize=True)
+                
+                # Calculate file size in MB
+                file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+                total_size_mb += file_size_mb
+                
+                converted_files.append({
+                    'original': original_name,
+                    'converted': output_filename,
+                    'size_mb': file_size_mb
+                })
+                
+                # Update statistics for each file
+                update_stats(original_name, output_filename, file_size_mb)
+                
+            except Exception as e:
+                flash(f'{sanitized_filename}: Dönüştürme hatası - {str(e)}', 'error')
+                continue
+        
+        if not converted_files:
+            flash('Hiçbir dosya dönüştürülemedi', 'error')
+            # Clean up empty batch folder
+            if os.path.exists(batch_folder):
+                shutil.rmtree(batch_folder)
+            return redirect(url_for('index'))
+        
+        # Create ZIP file
+        zip_filename = f'converted_images_{batch_id}.zip'
+        zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
+        
+        with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+            for converted_file in converted_files:
+                file_path = os.path.join(batch_folder, converted_file['converted'])
+                zipf.write(file_path, converted_file['converted'])
+        
+        # Clean up individual files
+        shutil.rmtree(batch_folder)
+        
+        lang = session.get('language', 'tr')
+        success_message = f'🎉 {len(converted_files)} dosya başarıyla PNG formatına dönüştürüldü! ZIP dosyasını indirebilirsiniz.'
+        flash(success_message, 'success')
+        
+        return render_template('index.html', 
+                             converted_zip=zip_filename,
+                             batch_info={
+                                 'file_count': len(converted_files),
+                                 'total_size_mb': round(total_size_mb, 2),
+                                 'files': converted_files
+                             },
+                             config=config,
+                             settings=settings,
+                             lang=lang,
+                             texts=LANGUAGES[lang],
+                             faq_data=FAQ_DATA)
+                             
+    except Exception as e:
+        error_msg = f'Toplu dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('batch_conversion_error', str(e), None, ip_address)
         flash(error_msg, 'error')
         return redirect(url_for('index'))
 
@@ -658,11 +803,14 @@ def save_admin_settings():
         settings = {
             'theme': request.form.get('theme', 'dark'),
             'ad_placement': request.form.get('ad_placement', 'after_conversion'),
-            'custom_ad_code': request.form.get('custom_ad_code', '')
+            'custom_ad_code': request.form.get('custom_ad_code', ''),
+            'max_batch_files': int(request.form.get('max_batch_files', 20)),
+            'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
+            'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description'])
         }
 
         save_settings(settings)
-        flash('Tema ve reklam ayarları başarıyla kaydedildi!', 'success')
+        flash('Ayarlar başarıyla kaydedildi!', 'success')
     except Exception as e:
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
 

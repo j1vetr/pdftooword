@@ -4,8 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ texts.title }}</title>
-    <meta name="description" content="{{ texts.description }}">
+    <title>{{ settings.seo_title if settings and settings.seo_title else texts.title }}</title>
+    <meta name="description" content="{{ settings.seo_description if settings and settings.seo_description else texts.description }}">
     <meta name="keywords" content="jpg png dönüştürücü, jpeg png çevirici, online görüntü dönüştürücü, ücretsiz format değiştirici">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ request.url }}">
@@ -164,11 +164,34 @@
 
             <!-- Upload Form -->
             <div class="glass-effect rounded-3xl p-8 mb-8 hover-glow transition-all duration-300 animate-slide-up">
-                {% if not converted_file %}
+                {% if not converted_file and not converted_zip %}
+                    <!-- Mode Toggle -->
+                    <div class="flex justify-center mb-6">
+                        <div class="bg-white/10 p-1 rounded-xl">
+                            <button 
+                                onclick="toggleUploadMode(false)" 
+                                id="singleModeBtn"
+                                class="px-6 py-2 rounded-lg font-medium transition-all duration-300 bg-gradient-to-r from-purple-600 to-pink-600 text-white"
+                            >
+                                {{ texts.single_mode }}
+                            </button>
+                            <button 
+                                onclick="toggleUploadMode(true)" 
+                                id="batchModeBtn"
+                                class="px-6 py-2 rounded-lg font-medium transition-all duration-300 text-white/70 hover:text-white"
+                            >
+                                {{ texts.batch_mode }}
+                            </button>
+                        </div>
+                    </div>
+
                     <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
+                        
                         <div class="space-y-6">
                             <div class="text-center">
                                 <div class="relative group">
+                                    <!-- Single File Input -->
                                     <input 
                                         type="file" 
                                         name="file" 
@@ -178,6 +201,18 @@
                                         class="hidden"
                                         onchange="handleFileSelect(this)"
                                     >
+                                    
+                                    <!-- Multiple Files Input -->
+                                    <input 
+                                        type="file" 
+                                        name="files" 
+                                        id="filesInput" 
+                                        accept=".jpg,.jpeg" 
+                                        multiple
+                                        class="hidden"
+                                        onchange="handleBatchFileSelect(this)"
+                                    >
+                                    
                                     <label 
                                         for="fileInput" 
                                         class="cursor-pointer block w-full p-12 border-4 border-dashed border-white/30 rounded-2xl hover:border-white/50 transition-all duration-300 hover:bg-white/5"
@@ -190,9 +225,9 @@
                                                 </svg>
                                             </div>
                                             <div>
-                                                <p class="text-xl font-semibold text-white mb-2">{{ texts.drag_drop }}</p>
+                                                <p class="text-xl font-semibold text-white mb-2" id="dropZoneText">{{ texts.drag_drop }}</p>
                                                 <p class="text-white/70">{{ texts.supported_formats }}</p>
-                                                <p class="text-sm text-white/50 mt-2">{{ texts.max_size }} {{ config.max_upload_size_mb }} MB</p>
+                                                <p class="text-sm text-white/50 mt-2" id="limitText">{{ texts.max_size }} {{ config.max_upload_size_mb }} MB</p>
                                             </div>
                                         </div>
                                     </label>
@@ -204,17 +239,26 @@
                                         <span id="fileName"></span>
                                     </p>
                                 </div>
+                                
+                                <div id="batchFileInfo" class="mt-4 hidden">
+                                    <p class="text-white/80">
+                                        <span class="font-medium">Seçilen dosyalar:</span> 
+                                        <span id="batchFileCount">0</span> dosya
+                                    </p>
+                                    <div id="batchFileList" class="mt-2 text-sm text-white/60 max-h-32 overflow-y-auto"></div>
+                                </div>
                             </div>
 
                             <button 
                                 type="submit" 
                                 class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl"
+                                id="submitBtn"
                             >
                                 <span class="flex items-center justify-center">
                                     <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
                                     </svg>
-                                    {{ texts.upload_button }}
+                                    <span id="submitBtnText">{{ texts.upload_button }}</span>
                                 </span>
                             </button>
                         </div>
@@ -227,8 +271,8 @@
                     </div>
                     {% endif %}
 
-                {% else %}
-                    <!-- Success State -->
+                {% elif converted_file %}
+                    <!-- Single File Success State -->
                     <div class="text-center space-y-6">
                         <div class="w-20 h-20 mx-auto bg-green-500 rounded-full flex items-center justify-center animate-pulse-slow">
                             <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -263,6 +307,65 @@
                                 </svg>
                                 Yeni Dönüştürme
                             </a>
+                        </div>
+
+                        <!-- After Conversion Ad Placement -->
+                        {% if settings and settings.ad_placement == 'after_conversion' and settings.custom_ad_code %}
+                        <div class="mt-6 p-6 bg-white/5 rounded-2xl border border-white/20 backdrop-blur-sm">
+                            {{ settings.custom_ad_code|safe }}
+                        </div>
+                        {% endif %}
+                    </div>
+                {% else %}
+                    <!-- Batch Conversion Success State -->
+                    <div class="text-center space-y-6">
+                        <div class="w-20 h-20 mx-auto bg-green-500 rounded-full flex items-center justify-center animate-pulse-slow">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Toplu Dönüştürme Tamamlandı! 🎉</h3>
+                            <p class="text-white/80">
+                                <strong>{{ batch_info.file_count }}</strong> dosya başarıyla PNG formatına dönüştürüldü.
+                                <br>Toplam boyut: <strong>{{ batch_info.total_size_mb }} MB</strong>
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a 
+                                href="/download/{{ converted_zip }}" 
+                                class="inline-flex items-center justify-center bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl"
+                            >
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V4"/>
+                                </svg>
+                                ZIP Dosyasını İndir
+                            </a>
+                            
+                            <a 
+                                href="/" 
+                                class="inline-flex items-center justify-center bg-white/20 hover:bg-white/30 text-white font-medium py-4 px-8 rounded-2xl transition-all duration-300"
+                            >
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                Yeni Dönüştürme
+                            </a>
+                        </div>
+
+                        <!-- File List -->
+                        <div class="mt-6 p-4 bg-white/5 rounded-2xl">
+                            <h4 class="text-lg font-semibold text-white mb-3">Dönüştürülen Dosyalar:</h4>
+                            <div class="space-y-2 max-h-40 overflow-y-auto">
+                                {% for file in batch_info.files %}
+                                <div class="flex justify-between items-center text-sm text-white/80 bg-white/5 rounded-lg px-3 py-2">
+                                    <span>{{ file.original }}</span>
+                                    <span class="text-green-300">{{ file.size_mb|round(2) }} MB</span>
+                                </div>
+                                {% endfor %}
+                            </div>
                         </div>
 
                         <!-- After Conversion Ad Placement -->
@@ -433,16 +536,126 @@
             }
         }
 
+        // Batch upload mode toggle
+        let isBatchMode = false;
+        const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+
+        function toggleUploadMode(batchMode) {
+            isBatchMode = batchMode;
+            const singleBtn = document.getElementById('singleModeBtn');
+            const batchBtn = document.getElementById('batchModeBtn');
+            const dropZone = document.getElementById('dropZone');
+            const dropZoneText = document.getElementById('dropZoneText');
+            const limitText = document.getElementById('limitText');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const batchModeInput = document.getElementById('batchModeInput');
+            const fileInput = document.getElementById('fileInput');
+            const filesInput = document.getElementById('filesInput');
+            
+            if (batchMode) {
+                // Switch to batch mode
+                singleBtn.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white');
+                singleBtn.classList.add('text-white/70', 'hover:text-white');
+                batchBtn.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white');
+                batchBtn.classList.remove('text-white/70', 'hover:text-white');
+                
+                dropZone.setAttribute('for', 'filesInput');
+                dropZoneText.textContent = '{{ texts.drag_drop_batch }}';
+                limitText.innerHTML = '{{ texts.max_files }} ' + maxBatchFiles + ' • {{ texts.max_size }} {{ config.max_upload_size_mb }} MB (her dosya)';
+                submitBtnText.textContent = '{{ texts.batch_upload_button }}';
+                batchModeInput.value = 'true';
+                
+                fileInput.removeAttribute('required');
+                filesInput.setAttribute('required', 'required');
+            } else {
+                // Switch to single mode
+                batchBtn.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white');
+                batchBtn.classList.add('text-white/70', 'hover:text-white');
+                singleBtn.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white');
+                singleBtn.classList.remove('text-white/70', 'hover:text-white');
+                
+                dropZone.setAttribute('for', 'fileInput');
+                dropZoneText.textContent = '{{ texts.drag_drop }}';
+                limitText.textContent = '{{ texts.max_size }} {{ config.max_upload_size_mb }} MB';
+                submitBtnText.textContent = '{{ texts.upload_button }}';
+                batchModeInput.value = 'false';
+                
+                filesInput.removeAttribute('required');
+                fileInput.setAttribute('required', 'required');
+            }
+            
+            // Clear file selections
+            fileInput.value = '';
+            filesInput.value = '';
+            document.getElementById('fileInfo').classList.add('hidden');
+            document.getElementById('batchFileInfo').classList.add('hidden');
+        }
+
+        function handleBatchFileSelect(input) {
+            const batchFileInfo = document.getElementById('batchFileInfo');
+            const batchFileCount = document.getElementById('batchFileCount');
+            const batchFileList = document.getElementById('batchFileList');
+            
+            if (input.files && input.files.length > 0) {
+                if (input.files.length > maxBatchFiles) {
+                    alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
+                    input.value = '';
+                    batchFileInfo.classList.add('hidden');
+                    return;
+                }
+                
+                batchFileCount.textContent = input.files.length;
+                batchFileList.innerHTML = '';
+                
+                for (let i = 0; i < input.files.length; i++) {
+                    const fileDiv = document.createElement('div');
+                    fileDiv.className = 'text-xs py-1';
+                    fileDiv.textContent = `${i + 1}. ${input.files[i].name}`;
+                    batchFileList.appendChild(fileDiv);
+                }
+                
+                batchFileInfo.classList.remove('hidden');
+            } else {
+                batchFileInfo.classList.add('hidden');
+            }
+        }
+
+        // Update drag and drop for batch mode
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files.length > 0) {
+                if (isBatchMode) {
+                    if (files.length > maxBatchFiles) {
+                        alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
+                        return;
+                    }
+                    document.getElementById('filesInput').files = files;
+                    handleBatchFileSelect(document.getElementById('filesInput'));
+                } else {
+                    if (files.length > 1) {
+                        alert('Tekli modda sadece bir dosya seçebilirsiniz');
+                        return;
+                    }
+                    document.getElementById('fileInput').files = files;
+                    handleFileSelect(document.getElementById('fileInput'));
+                }
+            }
+        }
+
         // Form validation and loading state
         document.getElementById('uploadForm').addEventListener('submit', function(e) {
             const submitButton = this.querySelector('button[type="submit"]');
+            const loadingText = isBatchMode ? 'Dosyalar dönüştürülüyor...' : 'Dönüştürülüyor...';
+            
             submitButton.innerHTML = `
                 <span class="flex items-center justify-center">
                     <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                         <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
                         <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                     </svg>
-                    Dönüştürülüyor...
+                    ${loadingText}
                 </span>
             `;
             submitButton.disabled = true;
