@@ -1,0 +1,344 @@
+
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ settings.seo_title if settings and settings.seo_title else texts.title }}</title>
+    <meta name="description" content="{{ meta_description }}">
+    <meta name="keywords" content="png jpg dönüştürücü, png jpeg çevirici, online görüntü dönüştürücü, ücretsiz format değiştirici">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.url }}">
+    
+    <!-- Open Graph -->
+    <meta property="og:title" content="{{ texts.title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary">
+    <meta name="twitter:title" content="{{ texts.title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .gradient-bg {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        
+        .glass-effect {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .hover-glow:hover {
+            box-shadow: 0 0 30px rgba(102, 126, 234, 0.6);
+        }
+        
+        .animate-float {
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        .animate-pulse-slow {
+            animation: pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+        }
+        
+        .animate-slide-up {
+            animation: slideUp 0.8s ease-out;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .drag-over {
+            border-color: #667eea !important;
+            background-color: rgba(102, 126, 234, 0.1) !important;
+        }
+    </style>
+</head>
+<body class="gradient-bg min-h-screen">
+    <!-- Language Selector -->
+    <div class="fixed top-6 right-6 z-50">
+        <div class="flex space-x-2">
+            <a href="?lang=tr" 
+               class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium hover:bg-white/20 transition-all duration-300 {{ 'bg-white/20' if lang == 'tr' else '' }}">
+                🇹🇷 TR
+            </a>
+            <a href="?lang=en" 
+               class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium hover:bg-white/20 transition-all duration-300 {{ 'bg-white/20' if lang == 'en' else '' }}">
+                🇺🇸 EN
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="fixed top-6 left-6 z-50">
+        <div class="flex space-x-2">
+            <a href="{{ url_for('index') }}?lang={{ lang }}" 
+               class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium hover:bg-white/20 transition-all duration-300">
+                JPG → PNG
+            </a>
+            <span class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium bg-white/20">
+                PNG → JPG
+            </span>
+        </div>
+    </div>
+
+    <div class="container mx-auto px-4 py-8">
+        <!-- Header -->
+        <header class="text-center mb-12 animate-slide-up">
+            <h1 class="text-4xl md:text-6xl font-bold text-white mb-4 animate-float">
+                {{ texts.main_heading }}
+            </h1>
+            <p class="text-xl text-white/80 mb-8">{{ texts.subtitle }}</p>
+        </header>
+
+        <!-- Main Converter -->
+        <div class="max-w-2xl mx-auto">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-6 animate-slide-up">
+                        {% for category, message in messages %}
+                            <div class="glass-effect rounded-2xl p-4 mb-4 border-l-4 
+                                      {{ 'border-green-400 bg-green-500/20' if category == 'success' else 'border-red-400 bg-red-500/20' }}">
+                                <div class="flex items-center">
+                                    <div class="w-6 h-6 mr-3">
+                                        {% if category == 'error' %}
+                                        <svg class="w-6 h-6 text-red-300" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                        </svg>
+                                        {% else %}
+                                        <svg class="w-6 h-6 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        {% endif %}
+                                    </div>
+                                    <span class="text-white font-medium">{{ message }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Upload Form -->
+            <div class="glass-effect rounded-3xl p-8 mb-8 hover-glow transition-all duration-300 animate-slide-up">
+                {% if not converted_file %}
+                    <form action="/upload-png-to-jpg" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <div class="space-y-6">
+                            <div class="text-center">
+                                <div class="relative group">
+                                    <input 
+                                        type="file" 
+                                        name="file" 
+                                        id="fileInput" 
+                                        accept=".png" 
+                                        required 
+                                        class="hidden"
+                                        onchange="handleFileSelect(this)"
+                                    >
+                                    
+                                    <label 
+                                        for="fileInput" 
+                                        class="cursor-pointer block w-full p-12 border-4 border-dashed border-white/30 rounded-2xl hover:border-white/50 transition-all duration-300 hover:bg-white/5"
+                                        id="dropZone"
+                                    >
+                                        <div class="space-y-4">
+                                            <div class="w-16 h-16 mx-auto text-white/60">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="text-xl font-semibold text-white mb-2">{{ texts.drag_drop }}</p>
+                                                <p class="text-white/70">{{ texts.supported_formats }}</p>
+                                                <p class="text-sm text-white/50 mt-2">{{ texts.max_size }} {{ config.max_upload_size_mb }} MB</p>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+                                
+                                <div id="fileInfo" class="mt-4 hidden">
+                                    <p class="text-white/80">
+                                        <span class="font-medium">Seçilen dosya:</span> 
+                                        <span id="fileName"></span>
+                                    </p>
+                                </div>
+                            </div>
+
+                            <button 
+                                type="submit" 
+                                class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl"
+                            >
+                                <span class="flex items-center justify-center">
+                                    <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                    {{ texts.upload_button }}
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+                {% else %}
+                    <!-- Success State -->
+                    <div class="text-center space-y-6">
+                        <div class="w-20 h-20 mx-auto bg-green-500 rounded-full flex items-center justify-center animate-pulse-slow">
+                            <svg class="w-10 h-10 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+                        
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-2">Dönüştürme Tamamlandı! 🎉</h3>
+                            <p class="text-white/80">
+                                <strong>{{ original_filename }}</strong> dosyanız başarıyla JPG formatına dönüştürüldü.
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a 
+                                href="/download/{{ converted_file }}" 
+                                class="inline-flex items-center justify-center bg-gradient-to-r from-green-600 to-blue-600 hover:from-green-700 hover:to-blue-700 text-white font-bold py-4 px-8 rounded-2xl transition-all duration-300 transform hover:scale-105 hover:shadow-2xl"
+                            >
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V4"/>
+                                </svg>
+                                {{ texts.download_button }}
+                            </a>
+                            
+                            <a 
+                                href="/png-to-jpg" 
+                                class="inline-flex items-center justify-center bg-white/20 hover:bg-white/30 text-white font-medium py-4 px-8 rounded-2xl transition-all duration-300"
+                            >
+                                <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                Yeni Dönüştürme
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Features Grid -->
+            <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-6">
+                <div class="glass-effect rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 animate-slide-up" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-xl font-bold text-white mb-2">{{ texts.feature1_title.split(' ', 1)[1] }}</h3>
+                    <p class="text-white/70">{{ texts.feature1_desc }}</p>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 animate-slide-up" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-xl font-bold text-white mb-2">{{ texts.feature2_title.split(' ', 1)[1] }}</h3>
+                    <p class="text-white/70">{{ texts.feature2_desc }}</p>
+                </div>
+                
+                <div class="glass-effect rounded-2xl p-6 text-center hover:bg-white/10 transition-all duration-300 animate-slide-up" style="animation-delay: 0.3s;">
+                    <div class="text-4xl mb-4">💎</div>
+                    <h3 class="text-xl font-bold text-white mb-2">{{ texts.feature3_title.split(' ', 1)[1] }}</h3>
+                    <p class="text-white/70">{{ texts.feature3_desc }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <footer class="text-center mt-16 animate-slide-up" style="animation-delay: 0.6s;">
+            <div class="glass-effect rounded-2xl p-6">
+                <p class="text-white/70">
+                    © 2025 PNG JPG Dönüştürücü. Tüm hakları saklıdır. | 
+                    <a href="mailto:info@dijita.com" class="text-white/90 hover:text-white transition-colors">
+                        Dijita ile güçlendirilmiştir
+                    </a>
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Drag and drop functionality
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, preventDefaults, false);
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            dropZone.addEventListener(eventName, highlight, false);
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            dropZone.addEventListener(eventName, unhighlight, false);
+        });
+
+        dropZone.addEventListener('drop', handleDrop, false);
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            dropZone.classList.add('drag-over');
+        }
+
+        function unhighlight(e) {
+            dropZone.classList.remove('drag-over');
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files.length > 0) {
+                fileInput.files = files;
+                handleFileSelect(fileInput);
+            }
+        }
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                fileName.textContent = file.name;
+                fileInfo.classList.remove('hidden');
+            }
+        }
+
+        // Form submission loading state
+        document.getElementById('uploadForm').addEventListener('submit', function(e) {
+            const submitButton = this.querySelector('button[type="submit"]');
+            
+            submitButton.innerHTML = `
+                <span class="flex items-center justify-center">
+                    <svg class="animate-spin -ml-1 mr-3 h-5 w-5 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                        <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                        <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Dönüştürülüyor...
+                </span>
+            `;
+            submitButton.disabled = true;
+        });
+    </script>
+</body>
+</html>

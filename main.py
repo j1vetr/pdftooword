@@ -15,6 +15,7 @@ import base64
 import time
 import hashlib
 import zipfile
+from urllib.parse import urljoin
 
 # Multilingual content
 LANGUAGES = {
@@ -107,7 +108,8 @@ SETTINGS_FILE = os.path.join(DATA_FOLDER, 'settings.json')
 for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER]:
     os.makedirs(folder, exist_ok=True)
 
-ALLOWED_EXTENSIONS = {'jpg', 'jpeg'}
+ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
+ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
 
 # Default configuration
 DEFAULT_CONFIG = {
@@ -215,6 +217,11 @@ def save_config(config):
     """Save configuration to JSON file"""
     with open(CONFIG_FILE, 'w', encoding='utf-8') as f:
         json.dump(config, f, ensure_ascii=False, indent=2)
+
+def get_next_conversion_number():
+    """Get the next conversion number for SEO-friendly filenames"""
+    stats = load_stats()
+    return stats.get('total_conversions', 0) + 1
 
 def load_stats():
     """Load stats from JSON file"""
@@ -413,6 +420,19 @@ def get_text(key, lang=None):
         lang = detect_language()
     return LANGUAGES.get(lang, LANGUAGES['tr']).get(key, key)
 
+def get_meta_description(lang=None, conversion_type='jpg_to_png'):
+    """Get dynamic meta description based on language and conversion type"""
+    if lang is None:
+        lang = detect_language()
+    
+    if conversion_type == 'png_to_jpg':
+        if lang == 'en':
+            return 'Convert your PNG files to JPG format quickly and securely. Completely free with optimized quality.'
+        else:
+            return 'PNG dosyalarınızı JPG formatına hızlı ve güvenli bir şekilde dönüştürün. Optimize edilmiş kalite ile tamamen ücretsiz.'
+    else:  # jpg_to_png
+        return LANGUAGES.get(lang, LANGUAGES['tr']).get('description', 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün.')
+
 def cleanup_old_files():
     """Clean up old converted files based on config"""
     config = load_config()
@@ -449,9 +469,14 @@ def sanitize_turkish_filename(filename):
     filename = re.sub(r'[^\w\-_\.]', '_', filename)
     return filename
 
-def allowed_file(filename):
+def allowed_file(filename, conversion_type='jpg_to_png'):
+    if conversion_type == 'jpg_to_png':
+        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
+    else:  # png_to_jpg
+        allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
+    
     return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
+           filename.rsplit('.', 1)[1].lower() in allowed_exts
 
 def check_file_size(file_stream):
     """Check if file size is within limits"""
@@ -518,7 +543,8 @@ def index():
                          settings=settings,
                          lang=lang,
                          texts=LANGUAGES[lang],
-                         faq_data=FAQ_DATA)
+                         faq_data=FAQ_DATA,
+                         meta_description=get_meta_description(lang, 'jpg_to_png'))
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
@@ -560,7 +586,7 @@ def handle_single_upload(config, settings, ip_address):
         # Sanitize Turkish characters in filename
         sanitized_filename = sanitize_turkish_filename(file.filename)
 
-        if not allowed_file(sanitized_filename):
+        if not allowed_file(sanitized_filename, 'jpg_to_png'):
             log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
             flash('Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
             return redirect(url_for('index'))
@@ -579,10 +605,10 @@ def handle_single_upload(config, settings, ip_address):
         if img.mode not in ('RGB', 'RGBA'):
             img = img.convert('RGB')
 
-        # Generate output filename
+        # Generate SEO-friendly output filename
         original_name = secure_filename(sanitized_filename)
-        name_without_ext = os.path.splitext(original_name)[0]
-        output_filename = f"{name_without_ext}_{int(time.time())}.png"
+        conversion_number = get_next_conversion_number()
+        output_filename = f"converted-{conversion_number}.png"
         output_path = os.path.join(CONVERTED_FOLDER, output_filename)
 
         # Save as PNG
@@ -641,7 +667,7 @@ def handle_batch_upload(config, settings, ip_address):
             # Sanitize Turkish characters in filename
             sanitized_filename = sanitize_turkish_filename(file.filename)
             
-            if not allowed_file(sanitized_filename):
+            if not allowed_file(sanitized_filename, 'jpg_to_png'):
                 flash(f'{sanitized_filename}: Sadece JPG ve JPEG dosyaları kabul edilmektedir', 'error')
                 continue
                 
@@ -659,10 +685,10 @@ def handle_batch_upload(config, settings, ip_address):
                 if img.mode not in ('RGB', 'RGBA'):
                     img = img.convert('RGB')
                 
-                # Generate output filename
+                # Generate SEO-friendly output filename
                 original_name = secure_filename(sanitized_filename)
-                name_without_ext = os.path.splitext(original_name)[0]
-                output_filename = f"{name_without_ext}.png"
+                conversion_number = get_next_conversion_number()
+                output_filename = f"converted-{conversion_number}.png"
                 output_path = os.path.join(batch_folder, output_filename)
                 
                 # Save as PNG
@@ -726,6 +752,211 @@ def handle_batch_upload(config, settings, ip_address):
         log_error('batch_conversion_error', str(e), None, ip_address)
         flash(error_msg, 'error')
         return redirect(url_for('index'))
+
+@app.route('/png-to-jpg')
+def png_to_jpg_page():
+    config = load_config()
+    settings = load_settings()
+    
+    # Handle language selection
+    lang = request.args.get('lang', detect_language())
+    if lang in LANGUAGES:
+        session['language'] = lang
+    else:
+        lang = 'tr'
+
+    # Log visitor
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    country = get_country_from_ip(ip_address)
+    log_visitor(ip_address, country)
+
+    # Create PNG to JPG specific texts
+    png_to_jpg_texts = LANGUAGES[lang].copy()
+    if lang == 'tr':
+        png_to_jpg_texts.update({
+            'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
+            'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
+            'subtitle': 'PNG dosyalarınızı JPG formatına dönüştürün',
+            'supported_formats': 'Desteklenen format: PNG',
+            'download_button': 'JPG Dosyasını İndir'
+        })
+    else:
+        png_to_jpg_texts.update({
+            'title': 'PNG to JPG Converter - Free Online Tool',
+            'main_heading': 'PNG to JPG Converter',
+            'subtitle': 'Convert your PNG files to JPG format',
+            'supported_formats': 'Supported format: PNG',
+            'download_button': 'Download JPG File'
+        })
+
+    return render_template('png_to_jpg.html', 
+                         config=config, 
+                         settings=settings,
+                         lang=lang,
+                         texts=png_to_jpg_texts,
+                         meta_description=get_meta_description(lang, 'png_to_jpg'))
+
+@app.route('/upload-png-to-jpg', methods=['POST'])
+def upload_png_to_jpg():
+    config = load_config()
+    settings = load_settings()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+
+    try:
+        if 'file' not in request.files:
+            log_error('upload_error', 'No file in request', None, ip_address)
+            flash('Lütfen bir PNG dosyası seçin', 'error')
+            return redirect(url_for('png_to_jpg_page'))
+
+        file = request.files['file']
+
+        if file.filename == '':
+            log_error('upload_error', 'Empty filename', None, ip_address)
+            flash('Dosya seçilmedi', 'error')
+            return redirect(url_for('png_to_jpg_page'))
+
+        # Sanitize Turkish characters in filename
+        sanitized_filename = sanitize_turkish_filename(file.filename)
+
+        if not allowed_file(sanitized_filename, 'png_to_jpg'):
+            log_error('upload_error', 'Invalid file type', sanitized_filename, ip_address)
+            flash('Sadece PNG dosyaları kabul edilmektedir', 'error')
+            return redirect(url_for('png_to_jpg_page'))
+
+        # Check file size
+        size_ok, file_size, max_size = check_file_size(file.stream)
+        if not size_ok:
+            log_error('upload_error', f'File too large: {file_size} bytes', sanitized_filename, ip_address)
+            flash(f'Dosya boyutu çok büyük. Maksimum {max_size} MB yükleyebilirsiniz.', 'error')
+            return redirect(url_for('png_to_jpg_page'))
+
+        # Open and convert the image
+        img = Image.open(file.stream)
+
+        # Convert RGBA to RGB if necessary
+        if img.mode == 'RGBA':
+            # Create a white background
+            rgb_img = Image.new('RGB', img.size, (255, 255, 255))
+            rgb_img.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+            img = rgb_img
+        elif img.mode not in ('RGB',):
+            img = img.convert('RGB')
+
+        # Generate SEO-friendly output filename
+        original_name = secure_filename(sanitized_filename)
+        conversion_number = get_next_conversion_number()
+        output_filename = f"converted-{conversion_number}.jpg"
+        output_path = os.path.join(CONVERTED_FOLDER, output_filename)
+
+        # Save as JPG with quality optimization
+        img.save(output_path, 'JPEG', quality=85, optimize=True)
+
+        # Calculate file size in MB
+        file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+
+        # Update statistics
+        update_stats(original_name, output_filename, file_size_mb)
+
+        lang = session.get('language', 'tr')
+        success_message = '🎉 Dosyanız başarıyla JPG formatına dönüştürüldü! Artık indirebilirsiniz.'
+        flash(success_message, 'success')
+
+        # Create PNG to JPG specific texts for response
+        png_to_jpg_texts = LANGUAGES[lang].copy()
+        if lang == 'tr':
+            png_to_jpg_texts.update({
+                'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
+                'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
+                'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
+                'supported_formats': 'Desteklenen format: PNG',
+                'download_button': 'JPG Dosyasını İndir'
+            })
+        else:
+            png_to_jpg_texts.update({
+                'title': 'PNG to JPG Converter - Free Online Tool',
+                'main_heading': 'PNG to JPG Converter',
+                'subtitle': 'Convert your PNG files to JPG format',
+                'supported_formats': 'Supported format: PNG',
+                'download_button': 'Download JPG File'
+            })
+
+        return render_template('png_to_jpg.html', 
+                             converted_file=output_filename,
+                             original_filename=original_name,
+                             config=config,
+                             settings=settings,
+                             lang=lang,
+                             texts=png_to_jpg_texts,
+                             meta_description=get_meta_description(lang, 'png_to_jpg'))
+
+    except Exception as e:
+        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
+        flash(error_msg, 'error')
+        return redirect(url_for('png_to_jpg_page'))
+
+@app.route('/sitemap.xml')
+def sitemap():
+    """Generate dynamic sitemap.xml"""
+    # Get the base URL
+    base_url = request.url_root
+    
+    # Define all routes with their priorities and change frequencies
+    routes = [
+        {'url': '', 'priority': '1.0', 'changefreq': 'daily'},  # Homepage
+        {'url': 'png-to-jpg', 'priority': '0.8', 'changefreq': 'weekly'},  # PNG to JPG
+    ]
+    
+    # Add language variants
+    languages = ['tr', 'en']
+    
+    sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">'''
+    
+    for route in routes:
+        for lang in languages:
+            if route['url']:
+                url = urljoin(base_url, f"{route['url']}?lang={lang}")
+            else:
+                url = f"{base_url}?lang={lang}"
+            
+            sitemap_xml += f'''
+    <url>
+        <loc>{url}</loc>
+        <lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod>
+        <changefreq>{route['changefreq']}</changefreq>
+        <priority>{route['priority']}</priority>
+    </url>'''
+    
+    sitemap_xml += '''
+</urlset>'''
+    
+    return Response(sitemap_xml, mimetype='application/xml')
+
+@app.route('/robots.txt')
+def robots():
+    """Generate dynamic robots.txt"""
+    base_url = request.url_root
+    sitemap_url = urljoin(base_url, 'sitemap.xml')
+    
+    robots_txt = f'''User-agent: *
+Allow: /
+Allow: /png-to-jpg
+Disallow: /admin
+Disallow: /login
+Disallow: /logout
+Disallow: /download/
+Disallow: /uploads/
+Disallow: /converted/
+
+Sitemap: {sitemap_url}'''
+    
+    return Response(robots_txt, mimetype='text/plain')
 
 @app.route('/download/<filename>')
 def download_file(filename):

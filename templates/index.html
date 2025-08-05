@@ -5,7 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{{ settings.seo_title if settings and settings.seo_title else texts.title }}</title>
-    <meta name="description" content="{{ settings.seo_description if settings and settings.seo_description else texts.description }}">
+    <meta name="description" content="{{ meta_description }}">
     <meta name="keywords" content="jpg png dönüştürücü, jpeg png çevirici, online görüntü dönüştürücü, ücretsiz format değiştirici">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ request.url }}">
@@ -120,6 +120,19 @@
             <a href="?lang=en" 
                class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium hover:bg-white/20 transition-all duration-300 {{ 'bg-white/20' if lang == 'en' else '' }}">
                 🇺🇸 EN
+            </a>
+        </div>
+    </div>
+
+    <!-- Navigation Links -->
+    <div class="fixed top-6 left-6 z-50">
+        <div class="flex space-x-2">
+            <span class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium bg-white/20">
+                JPG → PNG
+            </span>
+            <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
+               class="px-3 py-2 rounded-lg glass-effect text-white text-sm font-medium hover:bg-white/20 transition-all duration-300">
+                PNG → JPG
             </a>
         </div>
     </div>
