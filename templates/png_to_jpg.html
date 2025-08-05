@@ -244,7 +244,7 @@
             border-color: rgba(0, 255, 255, 0.7);
         }
 
-        /* Dropdown Styles */
+        /* Navigation Dropdown Styles */
         .dropdown {
             position: relative;
             display: inline-block;
@@ -254,45 +254,43 @@
             display: none;
             position: absolute;
             right: 0;
-            background: rgba(0, 0, 0, 0.95);
+            background: rgba(17, 24, 39, 0.95);
             backdrop-filter: blur(20px);
             min-width: 200px;
             box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
             z-index: 1000;
-            border-radius: 16px;
-            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 12px;
+            border: 1px solid rgba(75, 85, 99, 0.5);
             overflow: hidden;
+            margin-top: 8px;
         }
 
         .dropdown:hover .dropdown-content {
             display: block;
         }
 
-        .dropdown-content a {
-            color: #ffffff;
-            padding: 16px 20px;
-            text-decoration: none;
-            display: flex;
-            align-items: center;
-            font-size: 14px;
+        .flag-emoji {
+            font-size: 16px;
+        }
+
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Font family for navigation */
+        nav, nav * {
+            font-family: 'Montserrat', sans-serif;
             font-weight: 500;
-            transition: all 0.3s ease;
         }
 
-        .dropdown-content a:hover {
-            background: rgba(0, 255, 255, 0.1);
-            color: #00ffff;
-        }
-
-        .dropdown-content a.active {
-            background: rgba(0, 255, 255, 0.2);
-            color: #00ffff;
+        nav h1 {
             font-weight: 600;
         }
 
-        .flag-emoji {
-            margin-right: 12px;
-            font-size: 16px;
+        nav button, nav a {
+            font-weight: 500;
         }
 
         /* Drag and Drop Styles */
@@ -370,64 +368,141 @@
     <div class="animated-bg"></div>
     <div class="geometric-overlay"></div>
 
-    <!-- Language Selector -->
-    <div class="fixed top-6 right-6 z-50" style="{{ 'left: 6px; right: auto;' if lang == 'ar' else '' }}">
-        <div class="dropdown">
-            <button class="px-4 py-3 rounded-xl glass-card text-white text-sm font-medium hover-glow flex items-center transition-all duration-300">
-                <span class="flag-emoji">
-                    {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
-                </span>
-                <span id="current-language">{{ language_names[lang] }}</span>
-                <svg class="w-4 h-4 ml-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                </svg>
-            </button>
-            <div class="dropdown-content">
-                <a href="?lang=en" class="{{ 'active' if lang == 'en' else '' }}" onclick="changeLanguage('en', event)">
-                    <span class="flag-emoji">🇺🇸</span>English
-                </a>
-                <a href="?lang=tr" class="{{ 'active' if lang == 'tr' else '' }}" onclick="changeLanguage('tr', event)">
-                    <span class="flag-emoji">🇹🇷</span>Türkçe
-                </a>
-                <a href="?lang=es" class="{{ 'active' if lang == 'es' else '' }}" onclick="changeLanguage('es', event)">
-                    <span class="flag-emoji">🇪🇸</span>Español
-                </a>
-                <a href="?lang=de" class="{{ 'active' if lang == 'de' else '' }}" onclick="changeLanguage('de', event)">
-                    <span class="flag-emoji">🇩🇪</span>Deutsch
-                </a>
-                <a href="?lang=fr" class="{{ 'active' if lang == 'fr' else '' }}" onclick="changeLanguage('fr', event)">
-                    <span class="flag-emoji">🇫🇷</span>Français
-                </a>
-                <a href="?lang=ar" class="{{ 'active' if lang == 'ar' else '' }}" onclick="changeLanguage('ar', event)">
-                    <span class="flag-emoji">🇸🇦</span>العربية
-                </a>
-                <a href="?lang=ru" class="{{ 'active' if lang == 'ru' else '' }}" onclick="changeLanguage('ru', event)">
-                    <span class="flag-emoji">🇷🇺</span>Русский
-                </a>
-                <a href="?lang=zh" class="{{ 'active' if lang == 'zh' else '' }}" onclick="changeLanguage('zh', event)">
-                    <span class="flag-emoji">🇨🇳</span>中文
-                </a>
-                <a href="?lang=hi" class="{{ 'active' if lang == 'hi' else '' }}" onclick="changeLanguage('hi', event)">
-                    <span class="flag-emoji">🇮🇳</span>हिन्दी
-                </a>
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-cyan-400/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Site Logo/Name -->
+                <div class="flex-shrink-0">
+                    <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 font-montserrat">
+                        Image Converter
+                    </h1>
+                </div>
+
+                <!-- Desktop Navigation (Center & Right) -->
+                <div class="hidden md:flex items-center justify-between flex-1 ml-8">
+                    <!-- Conversion Toggle Buttons (Center) -->
+                    <div class="flex items-center justify-center flex-1">
+                        <div class="flex bg-gray-900/80 rounded-xl p-1 border border-cyan-400/20">
+                            <a href="{{ url_for('index') }}?lang={{ lang }}" 
+                               class="px-6 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800/50 font-medium text-sm transition-all duration-300">
+                                JPG → PNG
+                            </a>
+                            <button class="px-6 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-sm transition-all duration-300 shadow-lg">
+                                PNG → JPG
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Language Selector (Right) -->
+                    <div class="flex-shrink-0 ml-8">
+                        <div class="relative dropdown">
+                            <button class="flex items-center px-4 py-2 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+                                <span class="flag-emoji mr-2">
+                                    {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
+                                </span>
+                                <span id="current-language" class="text-sm font-medium">{{ language_names[lang] }}</span>
+                                <svg class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
+                                <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('en', event)">
+                                    <span class="flag-emoji mr-3">🇺🇸</span>English
+                                </a>
+                                <a href="?lang=tr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('tr', event)">
+                                    <span class="flag-emoji mr-3">🇹🇷</span>Türkçe
+                                </a>
+                                <a href="?lang=es" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('es', event)">
+                                    <span class="flag-emoji mr-3">🇪🇸</span>Español
+                                </a>
+                                <a href="?lang=de" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('de', event)">
+                                    <span class="flag-emoji mr-3">🇩🇪</span>Deutsch
+                                </a>
+                                <a href="?lang=fr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('fr', event)">
+                                    <span class="flag-emoji mr-3">🇫🇷</span>Français
+                                </a>
+                                <a href="?lang=ar" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('ar', event)">
+                                    <span class="flag-emoji mr-3">🇸🇦</span>العربية
+                                </a>
+                                <a href="?lang=ru" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('ru', event)">
+                                    <span class="flag-emoji mr-3">🇷🇺</span>Русский
+                                </a>
+                                <a href="?lang=zh" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('zh', event)">
+                                    <span class="flag-emoji mr-3">🇨🇳</span>中文
+                                </a>
+                                <a href="?lang=hi" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('hi', event)">
+                                    <span class="flag-emoji mr-3">🇮🇳</span>हिन्दी
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="p-2 text-gray-300 hover:text-white hover:bg-gray-800/50 rounded-lg transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700/50">
+                <div class="px-2 pt-4 pb-6 space-y-4">
+                    <!-- Mobile Conversion Buttons -->
+                    <div class="space-y-2">
+                        <a href="{{ url_for('index') }}?lang={{ lang }}" 
+                           class="block w-full px-4 py-3 bg-gray-800/50 text-gray-300 font-medium rounded-lg border border-gray-700 hover:text-white hover:bg-gray-700/50 transition-all duration-200 text-center">
+                            JPG → PNG
+                        </a>
+                        <button class="w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold rounded-lg shadow-lg">
+                            PNG → JPG
+                        </button>
+                    </div>
+
+                    <!-- Mobile Language Selector -->
+                    <div class="pt-2">
+                        <div class="text-gray-400 text-sm font-medium mb-2 px-2">{{ 'اللغة' if lang == 'ar' else 'Language' if lang == 'en' else 'Dil' if lang == 'tr' else 'Idioma' if lang == 'es' else 'Sprache' if lang == 'de' else 'Langue' if lang == 'fr' else 'Язык' if lang == 'ru' else '语言' if lang == 'zh' else 'भाषा' }}</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'en' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('en', event)">
+                                <span class="flag-emoji mr-2">🇺🇸</span>EN
+                            </a>
+                            <a href="?lang=tr" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'tr' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('tr', event)">
+                                <span class="flag-emoji mr-2">🇹🇷</span>TR
+                            </a>
+                            <a href="?lang=es" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'es' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('es', event)">
+                                <span class="flag-emoji mr-2">🇪🇸</span>ES
+                            </a>
+                            <a href="?lang=de" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'de' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('de', event)">
+                                <span class="flag-emoji mr-2">🇩🇪</span>DE
+                            </a>
+                            <a href="?lang=fr" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'fr' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('fr', event)">
+                                <span class="flag-emoji mr-2">🇫🇷</span>FR
+                            </a>
+                            <a href="?lang=ar" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'ar' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('ar', event)">
+                                <span class="flag-emoji mr-2">🇸🇦</span>AR
+                            </a>
+                            <a href="?lang=ru" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'ru' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('ru', event)">
+                                <span class="flag-emoji mr-2">🇷🇺</span>RU
+                            </a>
+                            <a href="?lang=zh" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'zh' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('zh', event)">
+                                <span class="flag-emoji mr-2">🇨🇳</span>ZH
+                            </a>
+                            <a href="?lang=hi" class="{{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'hi' else 'bg-gray-800/50 text-gray-300 border-gray-700 hover:text-white hover:bg-gray-700/50' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" onclick="changeLanguage('hi', event)">
+                                <span class="flag-emoji mr-2">🇮🇳</span>HI
+                            </a>
+                        </div>
+                    </div>
+                </div>
             </div>
         </div>
-    </div>
+    </nav>
 
-    <!-- Navigation Links -->
-    <div class="fixed top-6 left-6 z-50" style="{{ 'right: 6px; left: auto;' if lang == 'ar' else '' }}">
-        <div class="flex space-x-3" style="{{ 'flex-direction: row-reverse; space-x-reverse: 0;' if lang == 'ar' else '' }}">
-            <a href="{{ url_for('index') }}?lang={{ lang }}" 
-               class="px-4 py-3 rounded-xl glass-card text-white text-sm font-medium hover-glow transition-all duration-300">
-                JPG → PNG
-            </a>
-            <span class="px-4 py-3 rounded-xl glass-card text-cyan-400 text-sm font-semibold neon-blue">
-                PNG → JPG
-            </span>
-        </div>
-    </div>
-
-    <div class="compact-container mx-auto py-6">
+    <div class="compact-container mx-auto py-6 mt-4">
         <!-- Header -->
         <header class="text-center compact-header animate-fadeIn">
             <h1 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 mb-4 orbitron" id="main-heading">
@@ -770,17 +845,54 @@
             });
         }
 
-        // Language switch
-        document.querySelectorAll('.dropdown-content a').forEach(link => {
-            link.addEventListener('click', function(e) {
-                if (e && e.preventDefault) {
-                    e.preventDefault();
-                }
-                const lang = this.href.split('lang=')[1];
-                if (lang) {
-                    changeLanguage(lang, e);
+        // Mobile menu functionality
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const hamburgerIcon = document.getElementById('hamburger-icon');
+        const closeIcon = document.getElementById('close-icon');
+
+        if (mobileMenuButton && mobileMenu) {
+            mobileMenuButton.addEventListener('click', function() {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                
+                if (isHidden) {
+                    mobileMenu.classList.remove('hidden');
+                    hamburgerIcon.classList.add('hidden');
+                    closeIcon.classList.remove('hidden');
+                } else {
+                    mobileMenu.classList.add('hidden');
+                    hamburgerIcon.classList.remove('hidden');
+                    closeIcon.classList.add('hidden');
                 }
             });
+        }
+
+        // Language switch
+        document.querySelectorAll('.dropdown-content a').forEach(link => {
+            if (link.addEventListener) {
+                link.addEventListener('click', function(e) {
+                    if (e && e.preventDefault) {
+                        e.preventDefault();
+                    }
+                    const lang = this.href.split('lang=')[1];
+                    if (lang) {
+                        changeLanguage(lang, e);
+                    }
+                });
+            }
+        });
+
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(e) {
+            if (mobileMenu && mobileMenuButton && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
+                if (!mobileMenu.classList.contains('hidden')) {
+                    mobileMenu.classList.add('hidden');
+                    if (hamburgerIcon && closeIcon) {
+                        hamburgerIcon.classList.remove('hidden');
+                        closeIcon.classList.add('hidden');
+                    }
+                }
+            }
         });
     </script>
 </body>
