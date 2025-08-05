@@ -54,7 +54,7 @@
         </button>
     </div>
 
-    <!-- Navigation -->
+    <!-- Navigation Header -->
     <nav class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg border-b border-white/30 dark:border-gray-700/30 sticky top-0 z-40">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="flex justify-between items-center h-20">
@@ -80,13 +80,13 @@
         </div>
     </nav>
 
-    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10">
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <!-- Header -->
-        <div class="text-center mb-16 animate-fade-in">
-            <h2 class="text-5xl md:text-6xl font-extrabold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent mb-6">
+        <div class="text-center mb-12 animate-fade-in">
+            <h2 class="text-4xl md:text-5xl font-extrabold bg-gradient-to-r from-purple-400 via-pink-400 to-red-400 bg-clip-text text-transparent mb-4">
                 Sistem Yönetimi Paneli
             </h2>
-            <p class="text-white/80 text-xl md:text-2xl max-w-3xl mx-auto leading-relaxed">
+            <p class="text-white/80 text-lg md:text-xl max-w-2xl mx-auto leading-relaxed">
                 Uygulama ayarlarını düzenleyin ve detaylı kullanım istatistiklerini görüntüleyin
             </p>
         </div>
@@ -94,177 +94,327 @@
         <!-- Flash Messages -->
         {% with messages = get_flashed_messages(with_categories=true) %}
             {% if messages %}
-                {% for category, message in messages %}
-                    <div class="mb-8 p-6 rounded-2xl backdrop-blur-sm {% if category == 'error' %}bg-red-500/20 border border-red-400/40 text-red-100{% else %}bg-green-500/20 border border-green-400/40 text-green-100{% endif %} animate-slide-in">
-                        <div class="flex items-center">
-                            <div class="w-7 h-7 mr-4">
-                                {% if category == 'error' %}
-                                <svg class="w-7 h-7 text-red-300" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                                </svg>
-                                {% else %}
-                                <svg class="w-7 h-7 text-green-300" fill="currentColor" viewBox="0 0 20 20">
-                                    <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
-                                </svg>
-                                {% endif %}
+                <div class="mb-8">
+                    {% for category, message in messages %}
+                        <div class="p-4 rounded-xl backdrop-blur-sm {% if category == 'error' %}bg-red-500/20 border border-red-400/40 text-red-100{% else %}bg-green-500/20 border border-green-400/40 text-green-100{% endif %} animate-slide-in mb-4">
+                            <div class="flex items-center">
+                                <div class="w-6 h-6 mr-3">
+                                    {% if category == 'error' %}
+                                    <svg class="w-6 h-6 text-red-300" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                    </svg>
+                                    {% else %}
+                                    <svg class="w-6 h-6 text-green-300" fill="currentColor" viewBox="0 0 20 20">
+                                        <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                    </svg>
+                                    {% endif %}
+                                </div>
+                                <span class="font-bold">{{ message }}</span>
                             </div>
-                            <span class="font-bold text-lg">{{ message }}</span>
                         </div>
-                    </div>
-                {% endfor %}
+                    {% endfor %}
+                </div>
             {% endif %}
         {% endwith %}
 
-        <!-- Statistics Cards -->
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 mb-16 animate-fade-in">
-            <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/20 backdrop-blur-lg rounded-3xl p-8 border border-blue-400/40 hover:from-blue-500/30 hover:to-blue-600/30 transition-all duration-300 hover:scale-105">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-blue-200 text-lg font-bold">Toplam Dönüştürme</p>
-                        <p class="text-4xl font-extrabold text-white">{{ stats.total_conversions }}</p>
+        <!-- Navigation Tabs -->
+        <div class="mb-8 animate-fade-in">
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-2">
+                <nav class="flex flex-wrap gap-2">
+                    <button 
+                        onclick="showTab('dashboard')" 
+                        id="tab-dashboard"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 bg-gradient-to-r from-purple-600 to-pink-600 text-white shadow-lg"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Dashboard</span>
+                    </button>
+                    <button 
+                        onclick="showTab('errors')" 
+                        id="tab-errors"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Hata Logları</span>
+                    </button>
+                    <button 
+                        onclick="showTab('visitors')" 
+                        id="tab-visitors"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">IP Logları</span>
+                    </button>
+                    <button 
+                        onclick="showTab('settings')" 
+                        id="tab-settings"
+                        class="tab-button flex-1 min-w-0 flex items-center justify-center px-4 py-3 text-sm font-bold rounded-xl transition-all duration-300 text-white/70 hover:text-white hover:bg-white/10"
+                    >
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="hidden sm:inline">Ayarlar</span>
+                    </button>
+                </nav>
+            </div>
+        </div>
+
+        <!-- Tab Contents -->
+        
+        <!-- Dashboard Tab -->
+        <div id="content-dashboard" class="tab-content">
+            <!-- Statistics Cards -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-12 animate-fade-in">
+                <div class="bg-gradient-to-br from-blue-500/20 to-blue-600/20 backdrop-blur-lg rounded-2xl p-6 border border-blue-400/40 hover:from-blue-500/30 hover:to-blue-600/30 transition-all duration-300 hover:scale-105">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-blue-200 font-bold mb-2">Toplam Dönüştürme</p>
+                            <p class="text-3xl font-extrabold text-white">{{ stats.total_conversions }}</p>
+                        </div>
+                        <div class="bg-blue-500/40 rounded-full p-3">
+                            <svg class="w-8 h-8 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                            </svg>
+                        </div>
                     </div>
-                    <div class="bg-blue-500/40 rounded-full p-4">
-                        <svg class="w-10 h-10 text-blue-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                </div>
+
+                <div class="bg-gradient-to-br from-green-500/20 to-green-600/20 backdrop-blur-lg rounded-2xl p-6 border border-green-400/40 hover:from-green-500/30 hover:to-green-600/30 transition-all duration-300 hover:scale-105">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-green-200 font-bold mb-2">Toplam Veri</p>
+                            <p class="text-3xl font-extrabold text-white">{{ stats.total_data_mb }} MB</p>
+                        </div>
+                        <div class="bg-green-500/40 rounded-full p-3">
+                            <svg class="w-8 h-8 text-green-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-purple-500/20 to-purple-600/20 backdrop-blur-lg rounded-2xl p-6 border border-purple-400/40 hover:from-purple-500/30 hover:to-purple-600/30 transition-all duration-300 hover:scale-105">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-purple-200 font-bold mb-2">Ortalama Boyut</p>
+                            <p class="text-3xl font-extrabold text-white">{{ stats.average_size_mb }} MB</p>
+                        </div>
+                        <div class="bg-purple-500/40 rounded-full p-3">
+                            <svg class="w-8 h-8 text-purple-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="bg-gradient-to-br from-orange-500/20 to-orange-600/20 backdrop-blur-lg rounded-2xl p-6 border border-orange-400/40 hover:from-orange-500/30 hover:to-orange-600/30 transition-all duration-300 hover:scale-105">
+                    <div class="flex items-center justify-between">
+                        <div>
+                            <p class="text-orange-200 font-bold mb-2">Disk Kullanımı</p>
+                            <p class="text-3xl font-extrabold text-white">{{ total_disk_usage }} MB</p>
+                            <p class="text-xs text-orange-200 mt-1">
+                                {% if total_disk_usage > 10240 %}
+                                <span class="text-red-300 font-bold">⚠️ 10 GB aşıldı!</span>
+                                {% else %}
+                                <span class="text-green-300">✅ Normal</span>
+                                {% endif %}
+                            </p>
+                        </div>
+                        <div class="bg-orange-500/40 rounded-full p-3">
+                            <svg class="w-8 h-8 text-orange-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Charts Section -->
+            <div class="grid grid-cols-1 xl:grid-cols-2 gap-8 mb-8">
+                <!-- Daily Conversion Chart -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-xl font-bold text-white mb-4 flex items-center">
+                        <svg class="w-6 h-6 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        Son 7 Gün Dönüştürme Grafiği
+                    </h3>
+                    <canvas id="dailyChart" width="400" height="200"></canvas>
+                </div>
+
+                <!-- Recent Conversions -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 overflow-hidden">
+                    <div class="px-6 py-4 border-b border-white/20 dark:border-gray-700/20">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <svg class="w-6 h-6 mr-2 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Son Dönüştürme İşlemleri
+                        </h3>
+                    </div>
+                    
+                    {% if stats.last_5_conversions %}
+                    <div class="divide-y divide-white/10 max-h-80 overflow-y-auto">
+                        {% for conversion in stats.last_5_conversions %}
+                        <div class="p-4 hover:bg-white/5 transition-colors duration-300">
+                            <div class="flex items-center justify-between">
+                                <div class="min-w-0 flex-1">
+                                    <p class="text-white font-medium truncate text-sm">
+                                        {{ conversion.original_filename }}
+                                    </p>
+                                    <p class="text-white/70 truncate text-xs">
+                                        → {{ conversion.converted_filename }}
+                                    </p>
+                                    <p class="text-white/50 text-xs mt-1">
+                                        {{ conversion.timestamp.split('T')[0] }} • {{ conversion.timestamp.split('T')[1].split('.')[0] }}
+                                    </p>
+                                </div>
+                                <div class="ml-4 flex-shrink-0">
+                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-bold bg-green-500/30 text-green-200">
+                                        {{ conversion.file_size_mb }} MB
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="px-6 py-12 text-center">
+                        <svg class="w-12 h-12 mx-auto text-white/40 mb-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                         </svg>
+                        <h3 class="text-lg font-bold text-white/80 mb-2">Henüz dönüştürme işlemi yok</h3>
+                        <p class="text-white/60">İlk dönüştürme işlemi yapıldığında burada görüntülenecek</p>
                     </div>
+                    {% endif %}
                 </div>
             </div>
 
-            <div class="bg-gradient-to-br from-green-500/20 to-green-600/20 backdrop-blur-lg rounded-3xl p-8 border border-green-400/40 hover:from-green-500/30 hover:to-green-600/30 transition-all duration-300 hover:scale-105">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-green-200 text-lg font-bold">Toplam Veri</p>
-                        <p class="text-4xl font-extrabold text-white">{{ stats.total_data_mb }} MB</p>
-                    </div>
-                    <div class="bg-green-500/40 rounded-full p-4">
-                        <svg class="w-10 h-10 text-green-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-gradient-to-br from-purple-500/20 to-purple-600/20 backdrop-blur-lg rounded-3xl p-8 border border-purple-400/40 hover:from-purple-500/30 hover:to-purple-600/30 transition-all duration-300 hover:scale-105">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-purple-200 text-lg font-bold">Ortalama Boyut</p>
-                        <p class="text-4xl font-extrabold text-white">{{ stats.average_size_mb }} MB</p>
-                    </div>
-                    <div class="bg-purple-500/40 rounded-full p-4">
-                        <svg class="w-10 h-10 text-purple-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-
-            <div class="bg-gradient-to-br from-orange-500/20 to-orange-600/20 backdrop-blur-lg rounded-3xl p-8 border border-orange-400/40 hover:from-orange-500/30 hover:to-orange-600/30 transition-all duration-300 hover:scale-105">
-                <div class="flex items-center justify-between">
-                    <div>
-                        <p class="text-orange-200 text-lg font-bold">Disk Kullanımı</p>
-                        <p class="text-4xl font-extrabold text-white">{{ total_disk_usage }} MB</p>
-                        <p class="text-sm text-orange-200 mt-1">
-                            {% if total_disk_usage > 10240 %}
-                            <span class="text-red-300 font-bold">⚠️ 10 GB aşıldı!</span>
-                            {% else %}
-                            <span class="text-green-300">✅ Normal</span>
-                            {% endif %}
-                        </p>
-                    </div>
-                    <div class="bg-orange-500/40 rounded-full p-4">
-                        <svg class="w-10 h-10 text-orange-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
-                        </svg>
-                    </div>
-                </div>
-            </div>
-        </div>
-
-        <!-- Error Monitoring -->
-        {% if error_logs %}
-        <div class="mb-16 bg-red-500/10 backdrop-blur-lg rounded-3xl border border-red-400/30 p-8 animate-fade-in">
-            <h3 class="text-2xl font-bold text-red-200 mb-6 flex items-center">
-                <svg class="w-7 h-7 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"/>
-                </svg>
-                Son Hatalar ({{ error_logs|length }})
-            </h3>
-            <div class="space-y-3">
-                {% for error in error_logs %}
-                <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4">
-                    <div class="flex items-start justify-between">
-                        <div class="flex-1">
-                            <p class="text-red-200 font-bold">{{ error.error_type }}</p>
-                            <p class="text-red-300 text-sm">{{ error.error_message }}</p>
-                            {% if error.filename %}
-                            <p class="text-red-400 text-xs">Dosya: {{ error.filename }}</p>
-                            {% endif %}
-                            {% if error.ip_address %}
-                            <p class="text-red-400 text-xs">IP: {{ error.ip_address }}</p>
-                            {% endif %}
-                        </div>
-                        <div class="text-red-400 text-xs">
-                            {{ error.timestamp.split('T')[0] }}<br>
-                            {{ error.timestamp.split('T')[1].split('.')[0] }}
-                        </div>
-                    </div>
-                </div>
-                {% endfor %}
-            </div>
-        </div>
-        {% endif %}
-        </div>
-
-        <!-- Charts Section -->
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-12 mb-16">
-            <!-- Daily Conversion Chart -->
-            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-3xl border border-white/30 dark:border-gray-700/30 p-8 animate-fade-in">
-                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
-                    <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+            <!-- Action Buttons -->
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a 
+                    href="/admin/istatistik-csv" 
+                    class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 group shadow-lg"
+                >
+                    <svg class="w-5 h-5 mr-2 group-hover:translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                     </svg>
-                    Son 7 Gün Dönüştürme Grafiği
-                </h3>
-                <canvas id="dailyChart" width="400" height="200"></canvas>
+                    İstatistikleri CSV Olarak İndir
+                </a>
+                <form action="/admin/istatistik-temizle" method="post" class="inline">
+                    <button 
+                        type="submit" 
+                        onclick="return confirm('⚠️ TÜM istatistikler kalıcı olarak silinecek. Bu işlem geri alınamaz. Emin misiniz?')"
+                        class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 group shadow-lg"
+                    >
+                        <svg class="w-5 h-5 mr-2 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                        </svg>
+                        Tüm İstatistikleri Temizle
+                    </button>
+                </form>
+                <button 
+                    onclick="location.reload()" 
+                    class="inline-flex items-center justify-center px-6 py-3 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 group shadow-lg"
+                >
+                    <svg class="w-5 h-5 mr-2 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                    </svg>
+                    Sayfayı Yenile
+                </button>
             </div>
+        </div>
 
-            <!-- Country Statistics -->
-            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-3xl border border-white/30 dark:border-gray-700/30 p-8 animate-fade-in">
+        <!-- Error Logs Tab -->
+        <div id="content-errors" class="tab-content hidden">
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                    <svg class="w-7 h-7 mr-3 text-red-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.732-.833-2.5 0L4.314 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                    </svg>
+                    Hata Logları ({{ error_logs|length if error_logs else 0 }})
+                </h3>
+                
+                {% if error_logs %}
+                <div class="space-y-4 max-h-96 overflow-y-auto">
+                    {% for error in error_logs %}
+                    <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4">
+                        <div class="flex items-start justify-between">
+                            <div class="flex-1">
+                                <p class="text-red-200 font-bold text-lg">{{ error.error_type }}</p>
+                                <p class="text-red-300 text-sm mt-1">{{ error.error_message }}</p>
+                                {% if error.filename %}
+                                <p class="text-red-400 text-xs mt-1">Dosya: {{ error.filename }}</p>
+                                {% endif %}
+                                {% if error.ip_address %}
+                                <p class="text-red-400 text-xs">IP: {{ error.ip_address }}</p>
+                                {% endif %}
+                            </div>
+                            <div class="text-red-400 text-xs text-right">
+                                {{ error.timestamp.split('T')[0] }}<br>
+                                {{ error.timestamp.split('T')[1].split('.')[0] }}
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-16">
+                    <svg class="w-16 h-16 mx-auto text-white/40 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                    </svg>
+                    <p class="text-white/70 text-lg">Henüz hata kaydı bulunmuyor</p>
+                    <p class="text-white/50">Bu harika bir haber!</p>
+                </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Visitors/IP Logs Tab -->
+        <div id="content-visitors" class="tab-content hidden">
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
                 <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
                     <svg class="w-7 h-7 mr-3 text-green-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
                     Ülkelere Göre Ziyaretçiler
                 </h3>
+                
                 {% if country_stats %}
                 <div class="space-y-4">
                     {% for country in country_stats %}
-                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl">
+                    <div class="flex items-center justify-between p-4 bg-white/5 rounded-xl hover:bg-white/10 transition-colors duration-300">
                         <div class="flex items-center">
-                            <div class="w-8 h-8 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
-                                <span class="text-white font-bold text-sm">{{ loop.index }}</span>
+                            <div class="w-10 h-10 bg-gradient-to-r from-green-500 to-blue-500 rounded-full flex items-center justify-center mr-4">
+                                <span class="text-white font-bold">{{ loop.index }}</span>
                             </div>
-                            <span class="text-white font-medium">{{ country.country }}</span>
+                            <span class="text-white font-medium text-lg">{{ country.country }}</span>
                         </div>
-                        <span class="text-green-300 font-bold">{{ country.count }} ziyaret</span>
+                        <span class="text-green-300 font-bold text-lg">{{ country.count }} ziyaret</span>
                     </div>
                     {% endfor %}
                 </div>
                 {% else %}
-                <div class="text-center py-8">
+                <div class="text-center py-16">
                     <svg class="w-16 h-16 mx-auto text-white/40 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3.055 11H5a2 2 0 012 2v1a2 2 0 002 2 2 2 0 012 2v2.945M8 3.935V5.5A2.5 2.5 0 0010.5 8h.5a2 2 0 012 2 2 2 0 104 0 2 2 0 012-2h1.064M15 20.488V18a2 2 0 012-2h3.064M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
                     </svg>
-                    <p class="text-white/70">Henüz ülke verisi yok</p>
+                    <p class="text-white/70 text-lg">Henüz ülke verisi yok</p>
                 </div>
                 {% endif %}
             </div>
         </div>
 
-        <div class="grid grid-cols-1 xl:grid-cols-2 gap-12">
-            <!-- Settings Panel -->
-            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-3xl border border-white/30 dark:border-gray-700/30 p-10 animate-fade-in">
+        <!-- Settings Tab -->
+        <div id="content-settings" class="tab-content hidden">
+            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-8">
                 <div class="flex items-center mb-8">
                     <svg class="w-8 h-8 text-purple-400 mr-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
@@ -273,36 +423,38 @@
                     <h3 class="text-2xl font-bold text-white">Sistem Ayarları</h3>
                 </div>
 
-                <form action="/admin/kaydet" method="post" class="space-y-8">
-                    <div>
-                        <label for="max_upload_size_mb" class="block text-lg font-bold text-white/90 mb-3">
-                            Maksimum Dosya Boyutu (MB)
-                        </label>
-                        <input 
-                            type="number" 
-                            name="max_upload_size_mb" 
-                            id="max_upload_size_mb" 
-                            value="{{ config.max_upload_size_mb }}"
-                            min="1"
-                            max="100"
-                            step="0.5"
-                            class="w-full px-6 py-4 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-lg font-medium"
-                        >
-                    </div>
+                <form action="/admin/kaydet" method="post" class="space-y-6">
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                        <div>
+                            <label for="max_upload_size_mb" class="block text-lg font-bold text-white/90 mb-3">
+                                Maksimum Dosya Boyutu (MB)
+                            </label>
+                            <input 
+                                type="number" 
+                                name="max_upload_size_mb" 
+                                id="max_upload_size_mb" 
+                                value="{{ config.max_upload_size_mb }}"
+                                min="1"
+                                max="100"
+                                step="0.5"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
+                            >
+                        </div>
 
-                    <div>
-                        <label for="delete_after_hours" class="block text-lg font-bold text-white/90 mb-3">
-                            Dosya Silme Süresi (Saat)
-                        </label>
-                        <input 
-                            type="number" 
-                            name="delete_after_hours" 
-                            id="delete_after_hours" 
-                            value="{{ config.delete_after_hours }}"
-                            min="1"
-                            max="720"
-                            class="w-full px-6 py-4 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-lg font-medium"
-                        >
+                        <div>
+                            <label for="delete_after_hours" class="block text-lg font-bold text-white/90 mb-3">
+                                Dosya Silme Süresi (Saat)
+                            </label>
+                            <input 
+                                type="number" 
+                                name="delete_after_hours" 
+                                id="delete_after_hours" 
+                                value="{{ config.delete_after_hours }}"
+                                min="1"
+                                max="720"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
+                            >
+                        </div>
                     </div>
 
                     <div>
@@ -312,9 +464,9 @@
                         <textarea 
                             name="ads_code" 
                             id="ads_code" 
-                            rows="5"
+                            rows="4"
                             placeholder="AdSense reklam kodunuzu buraya yapıştırın..."
-                            class="w-full px-6 py-4 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-lg font-medium"
+                            class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
                         >{{ config.ads_code }}</textarea>
                     </div>
 
@@ -326,13 +478,13 @@
                             name="success_message" 
                             id="success_message" 
                             rows="3"
-                            class="w-full px-6 py-4 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent text-lg font-medium"
+                            class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white placeholder-white/60 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent font-medium"
                         >{{ config.success_message }}</textarea>
                     </div>
 
                     <button 
                         type="submit" 
-                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-5 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 text-lg shadow-lg"
+                        class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-4 px-8 rounded-xl transition-all duration-300 transform hover:scale-105 text-lg shadow-lg"
                     >
                         <span class="flex items-center justify-center">
                             <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -343,87 +495,6 @@
                     </button>
                 </form>
             </div>
-
-            <!-- Recent Conversions -->
-            <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-3xl border border-white/30 dark:border-gray-700/30 overflow-hidden animate-fade-in">
-                <div class="px-8 py-6 border-b border-white/20 dark:border-gray-700/20">
-                    <h3 class="text-2xl font-bold text-white flex items-center">
-                        <svg class="w-7 h-7 mr-3 text-blue-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                        </svg>
-                        Son Dönüştürme İşlemleri
-                    </h3>
-                </div>
-                
-                {% if stats.last_5_conversions %}
-                <div class="divide-y divide-white/10">
-                    {% for conversion in stats.last_5_conversions %}
-                    <div class="p-8 hover:bg-white/5 transition-colors duration-300">
-                        <div class="flex items-center justify-between">
-                            <div class="min-w-0 flex-1">
-                                <p class="text-lg font-bold text-white truncate">
-                                    {{ conversion.original_filename }}
-                                </p>
-                                <p class="text-md text-white/70 truncate">
-                                    → {{ conversion.converted_filename }}
-                                </p>
-                                <p class="text-sm text-white/50 mt-1">
-                                    {{ conversion.timestamp.split('T')[0] }} • {{ conversion.timestamp.split('T')[1].split('.')[0] }}
-                                </p>
-                            </div>
-                            <div class="ml-6 flex-shrink-0">
-                                <span class="inline-flex items-center px-4 py-2 rounded-full text-sm font-bold bg-green-500/30 text-green-200">
-                                    {{ conversion.file_size_mb }} MB
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-                    {% endfor %}
-                </div>
-                {% else %}
-                <div class="px-8 py-16 text-center">
-                    <svg class="w-20 h-20 mx-auto text-white/40 mb-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                    </svg>
-                    <h3 class="text-xl font-bold text-white/80 mb-3">Henüz dönüştürme işlemi yok</h3>
-                    <p class="text-white/60 text-lg">İlk dönüştürme işlemi yapıldığında burada görüntülenecek</p>
-                </div>
-                {% endif %}
-            </div>
-        </div>
-
-        <!-- Action Buttons -->
-        <div class="mt-16 flex flex-col sm:flex-row gap-6 justify-center animate-fade-in">
-            <a 
-                href="/admin/istatistik-csv" 
-                class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-green-600 to-emerald-600 hover:from-green-700 hover:to-emerald-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 group text-lg shadow-lg"
-            >
-                <svg class="w-6 h-6 mr-3 group-hover:translate-y-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                </svg>
-                İstatistikleri CSV Olarak İndir
-            </a>
-            <form action="/admin/istatistik-temizle" method="post" class="inline">
-                <button 
-                    type="submit" 
-                    onclick="return confirm('⚠️ TÜM istatistikler kalıcı olarak silinecek. Bu işlem geri alınamaz. Emin misiniz?')"
-                    class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-red-600 to-pink-600 hover:from-red-700 hover:to-pink-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 group text-lg shadow-lg"
-                >
-                    <svg class="w-6 h-6 mr-3 group-hover:rotate-12 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
-                    </svg>
-                    Tüm İstatistikleri Temizle
-                </button>
-            </form>
-            <button 
-                onclick="location.reload()" 
-                class="inline-flex items-center justify-center px-8 py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold rounded-xl transition-all duration-300 transform hover:scale-105 group text-lg shadow-lg"
-            >
-                <svg class="w-6 h-6 mr-3 group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                </svg>
-                Sayfayı Yenile
-            </button>
         </div>
     </main>
 
@@ -441,7 +512,30 @@
             }
         }
 
-        // Initialize theme
+        function showTab(tabName) {
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => {
+                content.classList.add('hidden');
+            });
+
+            // Remove active class from all tab buttons
+            const tabButtons = document.querySelectorAll('.tab-button');
+            tabButtons.forEach(button => {
+                button.classList.remove('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white', 'shadow-lg');
+                button.classList.add('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+            });
+
+            // Show selected tab content
+            document.getElementById('content-' + tabName).classList.remove('hidden');
+
+            // Add active class to selected tab button
+            const activeButton = document.getElementById('tab-' + tabName);
+            activeButton.classList.remove('text-white/70', 'hover:text-white', 'hover:bg-white/10');
+            activeButton.classList.add('bg-gradient-to-r', 'from-purple-600', 'to-pink-600', 'text-white', 'shadow-lg');
+        }
+
+        // Initialize theme and chart
         document.addEventListener('DOMContentLoaded', function() {
             const savedTheme = localStorage.getItem('theme');
             const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
