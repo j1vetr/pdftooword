@@ -1,0 +1,84 @@
+
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JPG'den PNG'ye Dönüştürücü</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 min-h-screen py-8">
+    <div class="container mx-auto px-4">
+        <div class="max-w-md mx-auto bg-white rounded-lg shadow-lg p-6">
+            <h1 class="text-2xl font-bold text-center text-gray-800 mb-6">
+                JPG'den PNG'ye Dönüştürücü
+            </h1>
+            
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="mb-4 p-4 rounded-lg {% if category == 'error' %}bg-red-100 border border-red-400 text-red-700{% else %}bg-green-100 border border-green-400 text-green-700{% endif %}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <!-- Upload Form -->
+            <form action="/upload" method="post" enctype="multipart/form-data" class="space-y-4">
+                <div>
+                    <label for="file" class="block text-sm font-medium text-gray-700 mb-2">
+                        JPG/JPEG Dosyası Seçin:
+                    </label>
+                    <input 
+                        type="file" 
+                        name="file" 
+                        id="file" 
+                        accept=".jpg,.jpeg"
+                        required
+                        class="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100"
+                    >
+                </div>
+                
+                <button 
+                    type="submit" 
+                    class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200"
+                >
+                    PNG'ye Dönüştür
+                </button>
+            </form>
+            
+            <!-- Download Section -->
+            {% if converted_file %}
+                <div class="mt-6 p-4 bg-green-50 border border-green-200 rounded-lg">
+                    <h3 class="text-lg font-semibold text-green-800 mb-2">
+                        Dönüştürme Tamamlandı!
+                    </h3>
+                    <p class="text-green-700 mb-3">
+                        Dosyanız başarıyla PNG formatına dönüştürüldü.
+                    </p>
+                    <a 
+                        href="/download/{{ converted_file }}" 
+                        class="inline-block bg-green-600 hover:bg-green-700 text-white font-bold py-2 px-4 rounded-lg transition duration-200"
+                    >
+                        PNG Dosyasını İndir
+                    </a>
+                </div>
+            {% endif %}
+            
+            <!-- Instructions -->
+            <div class="mt-6 p-4 bg-blue-50 border border-blue-200 rounded-lg">
+                <h3 class="text-lg font-semibold text-blue-800 mb-2">
+                    Nasıl Kullanılır:
+                </h3>
+                <ul class="text-blue-700 text-sm space-y-1">
+                    <li>• Sadece JPG veya JPEG dosyaları kabul edilir</li>
+                    <li>• Dosyanızı seçin ve "PNG'ye Dönüştür" butonuna tıklayın</li>
+                    <li>• Dönüştürme tamamlandığında indirme bağlantısı görünecek</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
