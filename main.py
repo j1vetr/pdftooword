@@ -72,7 +72,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Converting...',
         'converting_files': 'Converting files...',
-        'per_file': 'per file'
+        'per_file': 'per file',
+        # Quality settings
+        'quality_setting': 'Quality Setting',
+        'quality_high': 'High',
+        'quality_medium': 'Medium',
+        'quality_low': 'Low',
+        'quality_description': 'High: Best quality, larger files • Medium: Balanced • Low: Smaller files, faster upload',
+        'quality_used': 'Quality used:'
     },
     'tr': {
         'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
@@ -126,7 +133,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Dönüştürülüyor...',
         'converting_files': 'Dosyalar dönüştürülüyor...',
-        'per_file': 'her dosya'
+        'per_file': 'her dosya',
+        # Quality settings
+        'quality_setting': 'Kalite Ayarı',
+        'quality_high': 'Yüksek',
+        'quality_medium': 'Orta',
+        'quality_low': 'Düşük',
+        'quality_description': 'Yüksek: En iyi kalite, büyük dosyalar • Orta: Dengeli • Düşük: Küçük dosyalar, hızlı yükleme',
+        'quality_used': 'Kullanılan kalite:'
     },
     'es': {
         'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
@@ -180,7 +194,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Convirtiendo...',
         'converting_files': 'Convirtiendo archivos...',
-        'per_file': 'por archivo'
+        'per_file': 'por archivo',
+        # Quality settings
+        'quality_setting': 'Configuración de Calidad',
+        'quality_high': 'Alta',
+        'quality_medium': 'Media',
+        'quality_low': 'Baja',
+        'quality_description': 'Alta: Mejor calidad, archivos más grandes • Media: Equilibrado • Baja: Archivos más pequeños, carga rápida',
+        'quality_used': 'Calidad utilizada:'
     },
     'de': {
         'title': 'JPG zu PNG Konverter - Kostenloses Online-Tool',
@@ -234,7 +255,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Konvertiere...',
         'converting_files': 'Konvertiere Dateien...',
-        'per_file': 'pro Datei'
+        'per_file': 'pro Datei',
+        # Quality settings
+        'quality_setting': 'Qualitätseinstellung',
+        'quality_high': 'Hoch',
+        'quality_medium': 'Mittel',
+        'quality_low': 'Niedrig',
+        'quality_description': 'Hoch: Beste Qualität, größere Dateien • Mittel: Ausgewogen • Niedrig: Kleinere Dateien, schneller Upload',
+        'quality_used': 'Verwendete Qualität:'
     },
     'fr': {
         'title': 'Convertisseur JPG vers PNG - Outil en Ligne Gratuit',
@@ -288,7 +316,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Conversion...',
         'converting_files': 'Conversion des fichiers...',
-        'per_file': 'par fichier'
+        'per_file': 'par fichier',
+        # Quality settings
+        'quality_setting': 'Paramètre de Qualité',
+        'quality_high': 'Élevée',
+        'quality_medium': 'Moyenne',
+        'quality_low': 'Faible',
+        'quality_description': 'Élevée: Meilleure qualité, fichiers plus volumineux • Moyenne: Équilibré • Faible: Fichiers plus petits, téléchargement rapide',
+        'quality_used': 'Qualité utilisée:'
     },
     'ar': {
         'title': 'محول JPG إلى PNG - أداة مجانية عبر الإنترنت',
@@ -342,7 +377,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'جاري التحويل...',
         'converting_files': 'جاري تحويل الملفات...',
-        'per_file': 'لكل ملف'
+        'per_file': 'لكل ملف',
+        # Quality settings
+        'quality_setting': 'إعداد الجودة',
+        'quality_high': 'عالية',
+        'quality_medium': 'متوسطة',
+        'quality_low': 'منخفضة',
+        'quality_description': 'عالية: أفضل جودة، ملفات أكبر • متوسطة: متوازن • منخفضة: ملفات أصغر، رفع سريع',
+        'quality_used': 'الجودة المستخدمة:'
     },
     'ru': {
         'title': 'Конвертер JPG в PNG - Бесплатный Онлайн Инструмент',
@@ -396,7 +438,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Конвертация...',
         'converting_files': 'Конвертация файлов...',
-        'per_file': 'на файл'
+        'per_file': 'на файл',
+        # Quality settings
+        'quality_setting': 'Настройка Качества',
+        'quality_high': 'Высокое',
+        'quality_medium': 'Среднее',
+        'quality_low': 'Низкое',
+        'quality_description': 'Высокое: Лучшее качество, большие файлы • Среднее: Сбалансированно • Низкое: Меньшие файлы, быстрая загрузка',
+        'quality_used': 'Использованное качество:'
     },
     'zh': {
         'title': 'JPG转PNG转换器 - 免费在线工具',
@@ -450,7 +499,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': '转换中...',
         'converting_files': '转换文件中...',
-        'per_file': '每个文件'
+        'per_file': '每个文件',
+        # Quality settings
+        'quality_setting': '质量设置',
+        'quality_high': '高',
+        'quality_medium': '中',
+        'quality_low': '低',
+        'quality_description': '高：最佳质量，较大文件 • 中：平衡 • 低：较小文件，快速上传',
+        'quality_used': '使用的质量:'
     },
     'hi': {
         'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
@@ -504,7 +560,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'रूपांतरित हो रहा है...',
         'converting_files': 'फाइलें रूपांतरित हो रही हैं...',
-        'per_file': 'प्रति फाइल'
+        'per_file': 'प्रति फाइल',
+        # Quality settings
+        'quality_setting': 'गुणवत्ता सेटिंग',
+        'quality_high': 'उच्च',
+        'quality_medium': 'मध्यम',
+        'quality_low': 'निम्न',
+        'quality_description': 'उच्च: सर्वोत्तम गुणवत्ता, बड़ी फाइलें • मध्यम: संतुलित • निम्न: छोटी फाइलें, तेज़ अपलोड',
+        'quality_used': 'उपयोग की गई गुणवत्ता:'
     }
 }
 
@@ -1565,6 +1628,7 @@ def handle_single_upload(config, settings, ip_address):
 
     try:
         file = request.files.get('file')
+        quality = request.form.get('quality', 'high')  # Get quality setting
         
         # Get the admin-defined maximum size limit
         max_size_mb = config.get('max_upload_size_mb', 10)
@@ -1647,8 +1711,11 @@ def handle_single_upload(config, settings, ip_address):
         output_filename = f"converted-{conversion_number}.png"
         output_path = os.path.join(CONVERTED_FOLDER, output_filename)
 
-        # Save as PNG
-        img.save(output_path, 'PNG', optimize=True)
+        # Set compression level based on quality setting
+        compress_level = {'high': 0, 'medium': 5, 'low': 9}.get(quality, 0)
+        
+        # Save as PNG with quality setting
+        img.save(output_path, 'PNG', optimize=True, compress_level=compress_level)
 
         # Calculate file size in MB
         file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
@@ -1664,6 +1731,7 @@ def handle_single_upload(config, settings, ip_address):
         return render_template('index.html', 
                              converted_file=output_filename,
                              original_filename=original_name,
+                             quality_used=quality,
                              config=config,
                              settings=settings,
                              lang=lang,
@@ -1684,6 +1752,7 @@ def handle_batch_upload(config, settings, ip_address):
 
     try:
         files = request.files.getlist('files')
+        quality = request.form.get('quality', 'high')  # Get quality setting
         max_batch_files = settings.get('max_batch_files', 20)
 
         if not files or len(files) == 0:
@@ -1750,8 +1819,11 @@ def handle_batch_upload(config, settings, ip_address):
                 output_filename = f"converted-{conversion_number}.png"
                 output_path = os.path.join(batch_folder, output_filename)
 
-                # Save as PNG
-                img.save(output_path, 'PNG', optimize=True)
+                # Set compression level based on quality setting
+                compress_level = {'high': 0, 'medium': 5, 'low': 9}.get(quality, 0)
+                
+                # Save as PNG with quality setting
+                img.save(output_path, 'PNG', optimize=True, compress_level=compress_level)
 
                 # Calculate file size in MB
                 file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
@@ -1801,6 +1873,7 @@ def handle_batch_upload(config, settings, ip_address):
                                  'total_size_mb': round(total_size_mb, 2),
                                  'files': converted_files
                              },
+                             quality_used=quality,
                              config=config,
                              settings=settings,
                              lang=lang,

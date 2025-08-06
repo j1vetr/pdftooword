@@ -435,6 +435,43 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(0, 255, 255, 0.5);
         }
+
+        /* Quality Selector Styles */
+        .quality-selector {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            margin-top: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .quality-option {
+            padding: 0.75rem 1.5rem;
+            border-radius: 0.75rem;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+            border: 1px solid rgba(75, 85, 99, 0.5);
+        }
+
+        .quality-option.active {
+            background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            border-color: rgba(0, 255, 255, 0.8);
+        }
+
+        .quality-option:hover {
+            background: rgba(0, 255, 255, 0.1);
+            color: #00ffff;
+        }
+
+        .quality-option.active:hover {
+            background: linear-gradient(135deg, #00cccc 0%, #0066cc 100%);
+            color: #000;
+        }
+
     </style>
 </head>
 <body dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
@@ -638,6 +675,7 @@
 
                     <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
                         <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
+                        <input type="hidden" name="quality" id="qualityInput" value="high"> 
 
                         <div class="space-y-6">
                             <div class="text-center">
@@ -704,6 +742,22 @@
                                 </div>
                             </div>
 
+                            <!-- Quality Selector -->
+                            <div class="quality-selector">
+                                <label for="quality-low" class="quality-option {{ 'active bg-gradient-to-r from-cyan-500 to-blue-500 text-black' if quality == 'low' else '' }}" id="quality-low-label">
+                                    <input type="radio" name="quality" id="quality-low" value="low" class="hidden" {% if quality == 'low' %}checked{% endif %}>
+                                    <span data-translate="quality_low">{{ texts.quality_low if texts.quality_low else 'Low' }}</span>
+                                </label>
+                                <label for="quality-medium" class="quality-option {{ 'active bg-gradient-to-r from-cyan-500 to-blue-500 text-black' if quality == 'medium' else '' }}" id="quality-medium-label">
+                                    <input type="radio" name="quality" id="quality-medium" value="medium" class="hidden" {% if quality == 'medium' %}checked{% endif %}>
+                                    <span data-translate="quality_medium">{{ texts.quality_medium if texts.quality_medium else 'Medium' }}</span>
+                                </label>
+                                <label for="quality-high" class="quality-option {{ 'active bg-gradient-to-r from-cyan-500 to-blue-500 text-black' if quality == 'high' else '' }}" id="quality-high-label">
+                                    <input type="radio" name="quality" id="quality-high" value="high" class="hidden" {% if quality == 'high' %}checked{% endif %}>
+                                    <span data-translate="quality_high">{{ texts.quality_high if texts.quality_high else 'High' }}</span>
+                                </label>
+                            </div>
+
                             <button 
                                 type="submit" 
                                 class="w-full btn-primary compact-button rounded-xl font-semibold"
@@ -732,6 +786,9 @@
                             <h3 class="text-2xl font-bold text-white mb-3 orbitron" id="conversion-success-title">{{ texts.conversion_completed }}</h3>
                             <p class="text-gray-300 compact-text" id="conversion-success-message">
                                 <strong class="text-cyan-400">{{ original_filename }}</strong> {{ texts.file_converted_successfully }}
+                                {% if conversion_quality %}
+                                <br><span data-translate="quality_level">{{ texts.quality_level if texts.quality_level else 'Quality Level' }}:</span> <strong class="text-cyan-400">{{ conversion_quality.capitalize() }}</strong>
+                                {% endif %}
                             </p>
                         </div>
 
@@ -882,7 +939,7 @@
             </div>
         </section>
 
-        
+
 
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
@@ -1298,7 +1355,7 @@
 
             if (input && input.files && input.files.length > 0) {
                 const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
-                
+
                 // Check file count limit
                 if (input.files.length > maxBatchFiles) {
                     alert(`Maximum ${maxBatchFiles} files can be selected`);
@@ -1338,6 +1395,27 @@
                 if (batchFileInfo) batchFileInfo.classList.add('hidden');
             }
         }
+
+        // Quality Selector Event Listeners
+        document.querySelectorAll('input[name="quality"]').forEach(radio => {
+            radio.addEventListener('change', function() {
+                // Update the hidden input value
+                document.getElementById('qualityInput').value = this.value;
+
+                // Remove active class from all labels
+                document.querySelectorAll('.quality-option').forEach(label => {
+                    label.classList.remove('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-500', 'text-black');
+                    label.classList.add('text-gray-300', 'hover:text-white', 'hover:bg-gray-800/50');
+                });
+
+                // Add active class to the selected label's parent
+                const selectedLabel = document.querySelector(`label[for="${this.id}"]`);
+                if (selectedLabel) {
+                    selectedLabel.classList.add('active', 'bg-gradient-to-r', 'from-cyan-500', 'to-blue-500', 'text-black');
+                    selectedLabel.classList.remove('text-gray-300', 'hover:text-white', 'hover:bg-gray-800/50');
+                }
+            });
+        });
 
         // Form validation and loading state
         const uploadForm = document.getElementById('uploadForm');
