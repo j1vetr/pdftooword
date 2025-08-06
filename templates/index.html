@@ -392,20 +392,42 @@
             border: 1px solid rgba(0, 255, 255, 0.2);
             border-radius: 16px;
             padding: 4px;
+            display: flex;
         }
 
         .mode-btn {
-            padding: 12px 24px;
+            padding: 8px 16px;
             border-radius: 12px;
             font-weight: 600;
             transition: all 0.3s ease;
             color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .mode-btn.active {
             background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
             color: #000;
             box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 640px) {
+            .mode-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+                min-height: 36px;
+            }
+            
+            .mode-toggle {
+                border-radius: 12px;
+                padding: 3px;
+            }
         }
 
         /* RTL support for Arabic */
@@ -618,20 +640,20 @@
                 {% if not converted_file and not converted_zip %}
                     <!-- Mode Toggle -->
                     <div class="flex justify-center mb-6">
-                        <div class="mode-toggle">
+                        <div class="mode-toggle w-full max-w-xs sm:max-w-sm">
                             <button 
                                 onclick="toggleUploadMode(false)" 
                                 id="singleModeBtn"
-                                class="mode-btn active compact-button"
+                                class="mode-btn active compact-button w-1/2"
                             >
-                                <span data-translate="single_mode">{{ texts.single_mode }}</span>
+                                <span data-translate="single_mode" class="text-xs sm:text-sm">{{ texts.single_mode }}</span>
                             </button>
                             <button 
                                 onclick="toggleUploadMode(true)" 
                                 id="batchModeBtn"
-                                class="mode-btn compact-button"
+                                class="mode-btn compact-button w-1/2"
                             >
-                                <span data-translate="batch_mode">{{ texts.batch_mode }}</span>
+                                <span data-translate="batch_mode" class="text-xs sm:text-sm">{{ texts.batch_mode }}</span>
                             </button>
                         </div>
                     </div>
