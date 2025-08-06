@@ -939,6 +939,10 @@ FAQ_DATA = {
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 
+# Set Flask's max content length based on config (with some overhead for form data)
+# This will be updated when config is loaded
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # Default 16MB, will be updated
+
 # Paths
 DATA_FOLDER = 'data'
 UPLOAD_FOLDER = 'uploads'
@@ -1564,16 +1568,11 @@ def handle_single_upload(config, settings, ip_address):
         
         # Get the admin-defined maximum size limit
         max_size_mb = config.get('max_upload_size_mb', 10)
+        max_size_bytes = max_size_mb * 1024 * 1024
 
-        # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
-
-        if not validation_result['valid']:
-            # Log the error with detailed information
-            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
-            log_error('upload_validation_failed', error_details, file.filename if file else None, ip_address)
-
-            # Return immediately with user-friendly error on same page
+        # CRITICAL: First check if file exists
+        if not file or file.filename == '':
+            error_msg = texts.get('please_select_file', 'Please select a file')
             return render_template('index.html',
                                  config=config,
                                  settings=settings,
@@ -1583,11 +1582,52 @@ def handle_single_upload(config, settings, ip_address):
                                  all_languages=LANGUAGES,
                                  faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
                                  meta_description=get_meta_description(lang, 'jpg_to_png'),
-                                 upload_error=validation_result['error_message'],
-                                 error_type=validation_result['error_type'],
+                                 upload_error=error_msg,
+                                 error_type='no_file',
                                  FAQ_DATA=FAQ_DATA)
 
-        # Only proceed if validation passes
+        # CRITICAL: Check file size IMMEDIATELY before ANY other processing
+        file.stream.seek(0, 2)  # Seek to end
+        file_size = file.stream.tell()  # Get size
+        file.stream.seek(0)  # Reset to beginning
+
+        if file_size > max_size_bytes:
+            error_msg = f"File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file."
+            log_error('file_size_exceeded', f"File {file.filename} size {file_size} bytes exceeds limit {max_size_bytes} bytes", file.filename, ip_address)
+            
+            return render_template('index.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
+                                 meta_description=get_meta_description(lang, 'jpg_to_png'),
+                                 upload_error=error_msg,
+                                 error_type='file_too_large',
+                                 FAQ_DATA=FAQ_DATA)
+
+        # Check file extension after size validation
+        file_ext = get_file_extension(file.filename)
+        if file_ext not in ALLOWED_EXTENSIONS_JPG_TO_PNG:
+            error_msg = f"Only JPG and JPEG files are allowed. You uploaded a .{file_ext.upper()} file."
+            log_error('invalid_file_type', f"File {file.filename} has invalid extension {file_ext}", file.filename, ip_address)
+            
+            return render_template('index.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
+                                 meta_description=get_meta_description(lang, 'jpg_to_png'),
+                                 upload_error=error_msg,
+                                 error_type='invalid_extension',
+                                 FAQ_DATA=FAQ_DATA)
+
+        # Only proceed if ALL validation passes
         # Sanitize Turkish characters in filename after validation passes
         sanitized_filename = sanitize_turkish_filename(file.filename)
         
@@ -1668,20 +1708,28 @@ def handle_batch_upload(config, settings, ip_address):
 
             # Get the admin-defined maximum size limit
             max_size_mb = config.get('max_upload_size_mb', 10)
+            max_size_bytes = max_size_mb * 1024 * 1024
             
-            # STRICT VALIDATION: Check each file size before ANY processing
-            validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
-            
-            if not validation_result['valid']:
-                # Log detailed error information
-                error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
-                log_error('batch_upload_validation_failed', error_details, file.filename, ip_address)
-                
-                # Show user-friendly error message
-                flash(f'{file.filename}: {validation_result["error_message"]}', 'error')
+            # CRITICAL: Check file size IMMEDIATELY before ANY processing
+            file.stream.seek(0, 2)  # Seek to end
+            file_size = file.stream.tell()  # Get size
+            file.stream.seek(0)  # Reset to beginning
+
+            if file_size > max_size_bytes:
+                error_msg = f"File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB"
+                log_error('batch_file_size_exceeded', f"File {file.filename} size {file_size} bytes exceeds limit {max_size_bytes} bytes", file.filename, ip_address)
+                flash(f'{file.filename}: {error_msg}', 'error')
                 continue
 
-            # Only proceed if validation passes
+            # Check file extension after size validation
+            file_ext = get_file_extension(file.filename)
+            if file_ext not in ALLOWED_EXTENSIONS_JPG_TO_PNG:
+                error_msg = f"Only JPG and JPEG files are allowed. You uploaded a .{file_ext.upper()} file."
+                log_error('batch_invalid_file_type', f"File {file.filename} has invalid extension {file_ext}", file.filename, ip_address)
+                flash(f'{file.filename}: {error_msg}', 'error')
+                continue
+
+            # Only proceed if ALL validation passes
             # Sanitize Turkish characters in filename after validation passes
             sanitized_filename = sanitize_turkish_filename(file.filename)
 
@@ -1830,35 +1878,30 @@ def upload_png_to_jpg():
         
         # Get the admin-defined maximum size limit
         max_size_mb = config.get('max_upload_size_mb', 10)
+        max_size_bytes = max_size_mb * 1024 * 1024
 
-        # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
+        # Create PNG to JPG specific texts for error response
+        png_to_jpg_texts = LANGUAGES[lang].copy()
+        if lang == 'tr':
+            png_to_jpg_texts.update({
+                'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
+                'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
+                'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
+                'supported_formats': 'Desteklenen format: PNG',
+                'download_button': 'JPG Dosyasını İndir'
+            })
+        else:
+            png_to_jpg_texts.update({
+                'title': 'PNG to JPG Converter - Free Online Tool',
+                'main_heading': 'PNG to JPG Converter',
+                'subtitle': 'Convert your PNG files to JPG format',
+                'supported_formats': 'Supported format: PNG',
+                'download_button': 'Download JPG File'
+            })
 
-        if not validation_result['valid']:
-            # Log detailed error information
-            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
-            log_error('png_upload_validation_failed', error_details, file.filename if file else None, ip_address)
-
-            # Create PNG to JPG specific texts for error response
-            png_to_jpg_texts = LANGUAGES[lang].copy()
-            if lang == 'tr':
-                png_to_jpg_texts.update({
-                    'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
-                    'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
-                    'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
-                    'supported_formats': 'Desteklenen format: PNG',
-                    'download_button': 'JPG Dosyasını İndir'
-                })
-            else:
-                png_to_jpg_texts.update({
-                    'title': 'PNG to JPG Converter - Free Online Tool',
-                    'main_heading': 'PNG to JPG Converter',
-                    'subtitle': 'Convert your PNG files to JPG format',
-                    'supported_formats': 'Supported format: PNG',
-                    'download_button': 'Download JPG File'
-                })
-
-            # Return to png_to_jpg page with inline error
+        # CRITICAL: First check if file exists
+        if not file or file.filename == '':
+            error_msg = texts.get('please_select_file', 'Please select a file')
             return render_template('png_to_jpg.html',
                                  config=config,
                                  settings=settings,
@@ -1867,8 +1910,47 @@ def upload_png_to_jpg():
                                  language_names=LANGUAGE_NAMES,
                                  all_languages=LANGUAGES,
                                  meta_description=get_meta_description(lang, 'png_to_jpg'),
-                                 upload_error=validation_result['error_message'],
-                                 error_type=validation_result['error_type'],
+                                 upload_error=error_msg,
+                                 error_type='no_file',
+                                 FAQ_DATA=FAQ_DATA)
+
+        # CRITICAL: Check file size IMMEDIATELY before ANY other processing
+        file.stream.seek(0, 2)  # Seek to end
+        file_size = file.stream.tell()  # Get size
+        file.stream.seek(0)  # Reset to beginning
+
+        if file_size > max_size_bytes:
+            error_msg = f"File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file."
+            log_error('png_file_size_exceeded', f"File {file.filename} size {file_size} bytes exceeds limit {max_size_bytes} bytes", file.filename, ip_address)
+            
+            return render_template('png_to_jpg.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=png_to_jpg_texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 meta_description=get_meta_description(lang, 'png_to_jpg'),
+                                 upload_error=error_msg,
+                                 error_type='file_too_large',
+                                 FAQ_DATA=FAQ_DATA)
+
+        # Check file extension after size validation
+        file_ext = get_file_extension(file.filename)
+        if file_ext not in ALLOWED_EXTENSIONS_PNG_TO_JPG:
+            error_msg = f"Only PNG files are allowed. You uploaded a .{file_ext.upper()} file."
+            log_error('png_invalid_file_type', f"File {file.filename} has invalid extension {file_ext}", file.filename, ip_address)
+            
+            return render_template('png_to_jpg.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=png_to_jpg_texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 meta_description=get_meta_description(lang, 'png_to_jpg'),
+                                 upload_error=error_msg,
+                                 error_type='invalid_extension',
                                  FAQ_DATA=FAQ_DATA)
 
         # Reset file stream position before reading
@@ -2099,6 +2181,11 @@ def save_admin_config():
         }
 
         save_config(config)
+        
+        # Update Flask's max content length immediately when config changes
+        max_size_mb = config.get('max_upload_size_mb', 10)
+        app.config['MAX_CONTENT_LENGTH'] = int(max_size_mb * 1024 * 1024 * 1.5)  # 1.5x for overhead
+        
         flash('Ayarlar başarıyla kaydedildi!', 'success')
     except Exception as e:
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
@@ -2333,6 +2420,30 @@ def clear_stats():
     return redirect(url_for('admin_panel'))
 
 # Error handlers
+@app.errorhandler(413)
+def request_entity_too_large(error):
+    """Handle file too large error at Flask level"""
+    config = load_config()
+    settings = load_settings()
+    lang = session.get('language', 'en')
+    texts = LANGUAGES.get(lang, LANGUAGES['en'])
+    max_size_mb = config.get('max_upload_size_mb', 10)
+    
+    error_msg = f"File size exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file."
+    
+    return render_template('index.html',
+                         config=config,
+                         settings=settings,
+                         lang=lang,
+                         texts=texts,
+                         language_names=LANGUAGE_NAMES,
+                         all_languages=LANGUAGES,
+                         faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
+                         meta_description=get_meta_description(lang, 'jpg_to_png'),
+                         upload_error=error_msg,
+                         error_type='file_too_large',
+                         FAQ_DATA=FAQ_DATA), 413
+
 @app.errorhandler(404)
 def not_found_error(error):
     lang = session.get('language', 'en')
@@ -2355,5 +2466,11 @@ if __name__ == '__main__':
         save_users(DEFAULT_USERS)
     if not os.path.exists(SETTINGS_FILE):
         save_settings(DEFAULT_SETTINGS)
+
+    # Update Flask's max content length based on config
+    config = load_config()
+    max_size_mb = config.get('max_upload_size_mb', 10)
+    # Add overhead for form data and multiple files in batch upload
+    app.config['MAX_CONTENT_LENGTH'] = int(max_size_mb * 1024 * 1024 * 1.5)  # 1.5x for overhead
 
     app.run(host='0.0.0.0', port=5000, debug=True)
