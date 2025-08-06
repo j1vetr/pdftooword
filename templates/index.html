@@ -317,7 +317,7 @@
             margin-top: 8px;
         }
 
-        .dropdown:hover .dropdown-content {
+        .dropdown-content.show {
             display: block;
         }
 
@@ -470,16 +470,16 @@
                     <!-- Language Selector (Right) -->
                     <div class="flex-shrink-0 ml-8">
                         <div class="relative dropdown">
-                            <button class="flex items-center px-4 py-2 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+                            <button id="language-dropdown-btn" class="flex items-center px-4 py-2 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
                                 <span class="flag-emoji mr-2">
                                     {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
                                 </span>
                                 <span id="current-language" class="text-sm font-medium">{{ language_names[lang] }}</span>
-                                <svg class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg id="language-dropdown-arrow" class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </button>
-                            <div class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
+                            <div id="language-dropdown-content" class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
                                 <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('en', event)">
                                     <span class="flag-emoji mr-3">🇺🇸</span>English
                                 </a>
@@ -1385,8 +1385,47 @@
             });
         }
 
-        // Close mobile menu when clicking outside
+        // Language dropdown functionality
+        const languageDropdownBtn = document.getElementById('language-dropdown-btn');
+        const languageDropdownContent = document.getElementById('language-dropdown-content');
+        const languageDropdownArrow = document.getElementById('language-dropdown-arrow');
+
+        if (languageDropdownBtn && languageDropdownContent) {
+            // Toggle dropdown on button click
+            languageDropdownBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isOpen = languageDropdownContent.classList.contains('show');
+                
+                if (isOpen) {
+                    languageDropdownContent.classList.remove('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
+                } else {
+                    languageDropdownContent.classList.add('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(180deg)';
+                }
+            });
+
+            // Close dropdown when clicking on language option
+            languageDropdownContent.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    languageDropdownContent.classList.remove('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
+
+        // Close dropdowns and mobile menu when clicking outside
         document.addEventListener('click', function(e) {
+            // Close language dropdown
+            if (languageDropdownContent && languageDropdownBtn && 
+                !languageDropdownContent.contains(e.target) && !languageDropdownBtn.contains(e.target)) {
+                if (languageDropdownContent.classList.contains('show')) {
+                    languageDropdownContent.classList.remove('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            // Close mobile menu
             if (mobileMenu && mobileMenuButton && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
                 if (!mobileMenu.classList.contains('hidden')) {
                     mobileMenu.classList.add('hidden');
