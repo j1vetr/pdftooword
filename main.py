@@ -1695,6 +1695,9 @@ def handle_single_upload(config, settings, ip_address):
         # Sanitize Turkish characters in filename after validation passes
         sanitized_filename = sanitize_turkish_filename(file.filename)
         
+        # Store original file size for comparison
+        original_file_size_mb = file_size / (1024 * 1024)
+        
         # Reset file stream position before reading
         file.stream.seek(0)
         
@@ -1717,11 +1720,16 @@ def handle_single_upload(config, settings, ip_address):
         # Save as PNG with quality setting
         img.save(output_path, 'PNG', optimize=True, compress_level=compress_level)
 
-        # Calculate file size in MB
-        file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+        # Calculate converted file size in MB
+        converted_file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+        
+        # Calculate size reduction percentage
+        size_reduction_percent = 0
+        if original_file_size_mb > 0:
+            size_reduction_percent = ((original_file_size_mb - converted_file_size_mb) / original_file_size_mb) * 100
 
         # Update statistics
-        update_stats(original_name, output_filename, file_size_mb)
+        update_stats(original_name, output_filename, converted_file_size_mb)
 
         lang = session.get('language', 'en')
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
@@ -1732,6 +1740,9 @@ def handle_single_upload(config, settings, ip_address):
                              converted_file=output_filename,
                              original_filename=original_name,
                              quality_used=quality,
+                             original_size_mb=round(original_file_size_mb, 2),
+                             converted_size_mb=round(converted_file_size_mb, 2),
+                             size_reduction_percent=round(size_reduction_percent, 1),
                              config=config,
                              settings=settings,
                              lang=lang,
@@ -1789,6 +1800,9 @@ def handle_batch_upload(config, settings, ip_address):
                 log_error('batch_file_size_exceeded', f"File {file.filename} size {file_size} bytes exceeds limit {max_size_bytes} bytes", file.filename, ip_address)
                 flash(f'{file.filename}: {error_msg}', 'error')
                 continue
+                
+            # Store original file size for comparison
+            original_file_size_mb = file_size / (1024 * 1024)
 
             # Check file extension after size validation
             file_ext = get_file_extension(file.filename)
@@ -1825,18 +1839,25 @@ def handle_batch_upload(config, settings, ip_address):
                 # Save as PNG with quality setting
                 img.save(output_path, 'PNG', optimize=True, compress_level=compress_level)
 
-                # Calculate file size in MB
-                file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
-                total_size_mb += file_size_mb
+                # Calculate converted file size in MB
+                converted_file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+                total_size_mb += converted_file_size_mb
+                
+                # Calculate size reduction percentage
+                size_reduction_percent = 0
+                if original_file_size_mb > 0:
+                    size_reduction_percent = ((original_file_size_mb - converted_file_size_mb) / original_file_size_mb) * 100
 
                 converted_files.append({
                     'original': original_name,
                     'converted': output_filename,
-                    'size_mb': file_size_mb
+                    'original_size_mb': round(original_file_size_mb, 2),
+                    'converted_size_mb': round(converted_file_size_mb, 2),
+                    'size_reduction_percent': round(size_reduction_percent, 1)
                 })
 
                 # Update statistics for each file
-                update_stats(original_name, output_filename, file_size_mb)
+                update_stats(original_name, output_filename, converted_file_size_mb)
 
             except Exception as e:
                 flash(f'{sanitized_filename}: {texts["conversion_error_for_file"]} - {str(e)}', 'error')
