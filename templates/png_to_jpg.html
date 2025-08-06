@@ -571,7 +571,7 @@
                                             <div>
                                                 <p class="text-xl font-semibold text-white mb-2" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
                                                 <p class="text-gray-400 compact-text" data-translate="supported_formats">{{ texts.supported_formats }}</p>
-                                                <p class="text-sm text-gray-500 mt-2" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
+                                                <p class="text-sm text-gray-500 mt-2" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> 10 MB</p>
                                             </div>
                                         </div>
                                     </label>
@@ -839,7 +839,7 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 const fileExt = file.name.split('.').pop().toLowerCase();
-                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                const maxSize = 10 * 1024 * 1024; // Strict 10MB limit
                 
                 // Hide any existing error
                 const existingError = document.getElementById('clientUploadError');
@@ -861,7 +861,7 @@
                 // Check file size
                 if (!hasError && file.size > maxSize) {
                     hasError = true;
-                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of 10 MB`;
                     errorHint = 'Try compressing your image or select a smaller file.';
                 }
                 

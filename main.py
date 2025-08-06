@@ -1394,11 +1394,12 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
         file.stream.seek(current_pos)
         result['file_size'] = file_size
         
-        # Strict file size validation - check immediately
-        max_size_bytes = max_size_mb * 1024 * 1024
-        if file_size > max_size_bytes:
+        # STRICT 10MB LIMIT - ALWAYS ENFORCED, regardless of admin settings
+        STRICT_MAX_SIZE_MB = 10
+        strict_max_size_bytes = STRICT_MAX_SIZE_MB * 1024 * 1024
+        if file_size > strict_max_size_bytes:
             result['error_type'] = 'file_too_large'
-            result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file.'
+            result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {STRICT_MAX_SIZE_MB} MB. Please choose a smaller file.'
             return result
             
         # Also check for zero-size files
@@ -1562,11 +1563,11 @@ def handle_single_upload(config, settings, ip_address):
     try:
         file = request.files.get('file')
         
-        # Get the admin-defined maximum size limit
-        max_size_mb = config.get('max_upload_size_mb', 10)
+        # STRICT 10MB LIMIT - Always enforced regardless of admin settings
+        STRICT_MAX_SIZE_MB = 10
 
         # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
+        validation_result = validate_file_upload(file, 'jpg_to_png', STRICT_MAX_SIZE_MB)
 
         if not validation_result['valid']:
             # Log the error with detailed information
@@ -1666,11 +1667,11 @@ def handle_batch_upload(config, settings, ip_address):
             if file.filename == '':
                 continue
 
-            # Get the admin-defined maximum size limit
-            max_size_mb = config.get('max_upload_size_mb', 10)
+            # STRICT 10MB LIMIT - Always enforced regardless of admin settings
+            STRICT_MAX_SIZE_MB = 10
             
             # STRICT VALIDATION: Check each file size before ANY processing
-            validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
+            validation_result = validate_file_upload(file, 'jpg_to_png', STRICT_MAX_SIZE_MB)
             
             if not validation_result['valid']:
                 # Log detailed error information
@@ -1828,11 +1829,11 @@ def upload_png_to_jpg():
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
         file = request.files.get('file')
         
-        # Get the admin-defined maximum size limit
-        max_size_mb = config.get('max_upload_size_mb', 10)
+        # STRICT 10MB LIMIT - Always enforced regardless of admin settings
+        STRICT_MAX_SIZE_MB = 10
 
         # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
+        validation_result = validate_file_upload(file, 'png_to_jpg', STRICT_MAX_SIZE_MB)
 
         if not validation_result['valid']:
             # Log detailed error information

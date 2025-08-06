@@ -882,7 +882,7 @@
             </div>
         </section>
 
-        
+
 
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
@@ -1032,15 +1032,16 @@
         // Update dynamic content based on language
         function updateDynamicContent(lang) {
             const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
-            const maxSize = {{ config.max_upload_size_mb }};
+            // This maxSize is for UI text, the actual validation is done in handleFileSelect and handleBatchFileSelect
+            const maxSizeMB = 10; 
 
             // Update limit text
             const limitText = document.getElementById('limitText');
             if (limitText) {
                 if (isBatchMode) {
-                    limitText.innerHTML = getTranslation('max_files', lang) + ' ' + maxBatchFiles + ' • ' + getTranslation('max_size', lang) + ' ' + maxSize + ' MB (' + getTranslation('per_file', lang) + ')';
+                    limitText.innerHTML = getTranslation('max_files', lang) + ' ' + maxBatchFiles + ' • ' + getTranslation('max_size', lang) + ' ' + maxSizeMB + ' MB (' + getTranslation('per_file', lang) + ')';
                 } else {
-                    limitText.innerHTML = getTranslation('max_size', lang) + ' ' + maxSize + ' MB';
+                    limitText.innerHTML = getTranslation('max_size', lang) + ' ' + maxSizeMB + ' MB';
                 }
             }
 
@@ -1162,7 +1163,7 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 const fileExt = file.name.split('.').pop().toLowerCase();
-                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                const maxSize = 10 * 1024 * 1024; // Strict 10MB limit
 
                 // Hide any existing error
                 const existingError = document.getElementById('clientUploadError');
@@ -1177,8 +1178,8 @@
                 // STRICT SIZE CHECK FIRST - matches server validation
                 if (file.size > maxSize) {
                     hasError = true;
-                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
-                    errorHint = 'Please choose a smaller file or compress your image before uploading.';
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of 10 MB`;
+                    errorHint = 'Try compressing your image or select a smaller file.';
                 }
 
                 // Check for empty files
@@ -1297,8 +1298,8 @@
             const batchFileList = document.getElementById('batchFileList');
 
             if (input && input.files && input.files.length > 0) {
-                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
-                
+                const maxSizeBytes = 10 * 1024 * 1024; // Strict 10MB limit
+
                 // Check file count limit
                 if (input.files.length > maxBatchFiles) {
                     alert(`Maximum ${maxBatchFiles} files can be selected`);
@@ -1311,13 +1312,14 @@
                 let invalidFiles = [];
                 for (let i = 0; i < input.files.length; i++) {
                     const file = input.files[i];
-                    if (file.size > maxSize) {
+                    if (file.size > maxSizeBytes) {
                         invalidFiles.push(`${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`);
+                        continue;
                     }
                 }
 
                 if (invalidFiles.length > 0) {
-                    alert(`The following files exceed the {{ config.max_upload_size_mb }} MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
+                    alert(`The following files exceed the 10 MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
                     input.value = '';
                     if (batchFileInfo) batchFileInfo.classList.add('hidden');
                     return;
@@ -1395,7 +1397,7 @@
             languageDropdownBtn.addEventListener('click', function(e) {
                 e.stopPropagation();
                 const isOpen = languageDropdownContent.classList.contains('show');
-                
+
                 if (isOpen) {
                     languageDropdownContent.classList.remove('show');
                     if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
