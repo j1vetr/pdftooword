@@ -1174,18 +1174,25 @@
                 let errorMessage = '';
                 let errorHint = '';
 
-                // Check file extension
-                if (!['jpg', 'jpeg'].includes(fileExt)) {
+                // STRICT SIZE CHECK FIRST - matches server validation
+                if (file.size > maxSize) {
+                    hasError = true;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
+                    errorHint = 'Please choose a smaller file or compress your image before uploading.';
+                }
+
+                // Check for empty files
+                if (!hasError && file.size === 0) {
+                    hasError = true;
+                    errorMessage = 'The selected file is empty.';
+                    errorHint = 'Please choose a valid image file.';
+                }
+
+                // Check file extension only if size is valid
+                if (!hasError && !['jpg', 'jpeg'].includes(fileExt)) {
                     hasError = true;
                     errorMessage = `Only JPG and JPEG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
                     errorHint = 'Please select a JPG or JPEG file and try again.';
-                }
-
-                // Check file size
-                if (!hasError && file.size > maxSize) {
-                    hasError = true;
-                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
-                    errorHint = 'Try compressing your image or select a smaller file.';
                 }
 
                 if (hasError) {
@@ -1290,8 +1297,27 @@
             const batchFileList = document.getElementById('batchFileList');
 
             if (input && input.files && input.files.length > 0) {
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                
+                // Check file count limit
                 if (input.files.length > maxBatchFiles) {
-                    alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
+                    alert(`Maximum ${maxBatchFiles} files can be selected`);
+                    input.value = '';
+                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
+                    return;
+                }
+
+                // STRICT SIZE VALIDATION for each file
+                let invalidFiles = [];
+                for (let i = 0; i < input.files.length; i++) {
+                    const file = input.files[i];
+                    if (file.size > maxSize) {
+                        invalidFiles.push(`${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`);
+                    }
+                }
+
+                if (invalidFiles.length > 0) {
+                    alert(`The following files exceed the ${{{ config.max_upload_size_mb }}} MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
                     input.value = '';
                     if (batchFileInfo) batchFileInfo.classList.add('hidden');
                     return;

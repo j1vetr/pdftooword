@@ -1383,7 +1383,36 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
         result['error_message'] = 'Please select a file'
         return result
 
-    # Check file extension
+    # CRITICAL: Check file size FIRST before any other operations
+    try:
+        # Get current position
+        current_pos = file.stream.tell()
+        # Seek to end to get size
+        file.stream.seek(0, 2)
+        file_size = file.stream.tell()
+        # Reset to original position
+        file.stream.seek(current_pos)
+        result['file_size'] = file_size
+        
+        # Strict file size validation - check immediately
+        max_size_bytes = max_size_mb * 1024 * 1024
+        if file_size > max_size_bytes:
+            result['error_type'] = 'file_too_large'
+            result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file.'
+            return result
+            
+        # Also check for zero-size files
+        if file_size == 0:
+            result['error_type'] = 'empty_file'
+            result['error_message'] = 'The selected file is empty. Please choose a valid file.'
+            return result
+            
+    except Exception as e:
+        result['error_type'] = 'file_read_error'
+        result['error_message'] = f'Unable to read file: {str(e)}'
+        return result
+
+    # Check file extension after size validation
     file_ext = get_file_extension(file.filename)
     if not file_ext:
         result['error_type'] = 'no_extension'
@@ -1400,17 +1429,6 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
     if file_ext not in allowed_exts:
         result['error_type'] = 'invalid_extension'
         result['error_message'] = f'Only {allowed_ext_str} files are allowed. You uploaded a .{file_ext.upper()} file.'
-        return result
-
-    # Check file size
-    file.stream.seek(0, 2)  # Seek to end
-    file_size = file.stream.tell()
-    file.stream.seek(0)  # Reset to beginning
-    result['file_size'] = file_size
-
-    if file_size > (max_size_mb * 1024 * 1024):
-        result['error_type'] = 'file_too_large'
-        result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB'
         return result
 
     result['valid'] = True
@@ -1543,15 +1561,19 @@ def handle_single_upload(config, settings, ip_address):
 
     try:
         file = request.files.get('file')
+        
+        # Get the admin-defined maximum size limit
         max_size_mb = config.get('max_upload_size_mb', 10)
 
-        # Validate file upload first (before sanitizing filename)
+        # STRICT VALIDATION: Check file size and type BEFORE any processing
         validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
 
         if not validation_result['valid']:
-            log_error('upload_error', validation_result['error_message'], file.filename if file else None, ip_address)
+            # Log the error with detailed information
+            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
+            log_error('upload_validation_failed', error_details, file.filename if file else None, ip_address)
 
-            # Return to index with inline error
+            # Return immediately with user-friendly error on same page
             return render_template('index.html',
                                  config=config,
                                  settings=settings,
@@ -1565,8 +1587,12 @@ def handle_single_upload(config, settings, ip_address):
                                  error_type=validation_result['error_type'],
                                  FAQ_DATA=FAQ_DATA)
 
+        # Only proceed if validation passes
         # Sanitize Turkish characters in filename after validation passes
         sanitized_filename = sanitize_turkish_filename(file.filename)
+        
+        # Reset file stream position before reading
+        file.stream.seek(0)
         
         # Open and convert the image
         img = Image.open(file.stream)
@@ -1640,20 +1666,29 @@ def handle_batch_upload(config, settings, ip_address):
             if file.filename == '':
                 continue
 
-            # Get max size from config
+            # Get the admin-defined maximum size limit
             max_size_mb = config.get('max_upload_size_mb', 10)
             
-            # Validate each file before processing
+            # STRICT VALIDATION: Check each file size before ANY processing
             validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
             
             if not validation_result['valid']:
+                # Log detailed error information
+                error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
+                log_error('batch_upload_validation_failed', error_details, file.filename, ip_address)
+                
+                # Show user-friendly error message
                 flash(f'{file.filename}: {validation_result["error_message"]}', 'error')
                 continue
 
+            # Only proceed if validation passes
             # Sanitize Turkish characters in filename after validation passes
             sanitized_filename = sanitize_turkish_filename(file.filename)
 
             try:
+                # Reset file stream position before reading
+                file.stream.seek(0)
+                
                 # Open and convert the image
                 img = Image.open(file.stream)
 
@@ -1792,13 +1827,17 @@ def upload_png_to_jpg():
         lang = session.get('language', 'en')
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
         file = request.files.get('file')
+        
+        # Get the admin-defined maximum size limit
         max_size_mb = config.get('max_upload_size_mb', 10)
 
-        # Validate file upload first
+        # STRICT VALIDATION: Check file size and type BEFORE any processing
         validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
 
         if not validation_result['valid']:
-            log_error('upload_error', validation_result['error_message'], file.filename if file else None, ip_address)
+            # Log detailed error information
+            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
+            log_error('png_upload_validation_failed', error_details, file.filename if file else None, ip_address)
 
             # Create PNG to JPG specific texts for error response
             png_to_jpg_texts = LANGUAGES[lang].copy()
@@ -1832,6 +1871,9 @@ def upload_png_to_jpg():
                                  error_type=validation_result['error_type'],
                                  FAQ_DATA=FAQ_DATA)
 
+        # Reset file stream position before reading
+        file.stream.seek(0)
+        
         # Open and convert the image
         img = Image.open(file.stream)
 
