@@ -1317,7 +1317,7 @@
                 }
 
                 if (invalidFiles.length > 0) {
-                    alert(`The following files exceed the ${{{ config.max_upload_size_mb }}} MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
+                    alert(`The following files exceed the {{ config.max_upload_size_mb }} MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
                     input.value = '';
                     if (batchFileInfo) batchFileInfo.classList.add('hidden');
                     return;
