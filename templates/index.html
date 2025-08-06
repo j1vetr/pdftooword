@@ -1163,7 +1163,7 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 const fileExt = file.name.split('.').pop().toLowerCase();
-                const maxSize = 10 * 1024 * 1024; // Strict 10MB limit
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
 
                 // Hide any existing error
                 const existingError = document.getElementById('clientUploadError');
@@ -1178,7 +1178,7 @@
                 // STRICT SIZE CHECK FIRST - matches server validation
                 if (file.size > maxSize) {
                     hasError = true;
-                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of 10 MB`;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
                     errorHint = 'Try compressing your image or select a smaller file.';
                 }
 
@@ -1298,7 +1298,7 @@
             const batchFileList = document.getElementById('batchFileList');
 
             if (input && input.files && input.files.length > 0) {
-                const maxSizeBytes = 10 * 1024 * 1024; // Strict 10MB limit
+                const maxSizeBytes = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
 
                 // Check file count limit
                 if (input.files.length > maxBatchFiles) {
@@ -1319,7 +1319,7 @@
                 }
 
                 if (invalidFiles.length > 0) {
-                    alert(`The following files exceed the 10 MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
+                    alert(`The following files exceed the {{ config.max_upload_size_mb }} MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
                     input.value = '';
                     if (batchFileInfo) batchFileInfo.classList.add('hidden');
                     return;
