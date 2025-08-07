@@ -796,6 +796,39 @@
                             </a>
                         </div>
 
+                        <!-- Other Tools Section -->
+                        <div class="mt-6 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="other-tools-success-title">
+                                    {{ 'Try Our Other Tools' if lang == 'en' else
+                                       'Diğer Araçlarımızı Deneyin' if lang == 'tr' else
+                                       'Prueba Nuestras Otras Herramientas' if lang == 'es' else
+                                       'Probieren Sie unsere anderen Tools' if lang == 'de' else
+                                       'Essayez nos autres outils' if lang == 'fr' else
+                                       'جرب أدواتنا الأخرى' if lang == 'ar' else
+                                       'Попробуйте наши другие инструменты' if lang == 'ru' else
+                                       '试试我们的其他工具' if lang == 'zh' else
+                                       'हमारे अन्य उपकरण आज़माएं' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center">
+                                <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
+                                    <span class="text-xl mr-2">📄</span>
+                                    <span class="font-medium">
+                                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                                           'PDF a JPG / PNG' if lang == 'es' else
+                                           'PDF zu JPG / PNG' if lang == 'de' else
+                                           'PDF vers JPG / PNG' if lang == 'fr' else
+                                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                                           'PDF в JPG / PNG' if lang == 'ru' else
+                                           'PDF转JPG / PNG' if lang == 'zh' else
+                                           'PDF से JPG / PNG' }}
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+
                         <!-- Social Media Sharing -->
                         <div class="mt-6 pt-6 border-t border-gray-700">
                             <div class="text-center mb-4">
@@ -883,6 +916,39 @@
                                 </svg>
                                 Yeni Dönüştürme
                             </a>
+                        </div>
+
+                        <!-- Other Tools Section -->
+                        <div class="mt-8 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="other-tools-batch-title">
+                                    {{ 'Try Our Other Tools' if lang == 'en' else
+                                       'Diğer Araçlarımızı Deneyin' if lang == 'tr' else
+                                       'Prueba Nuestras Otras Herramientas' if lang == 'es' else
+                                       'Probieren Sie unsere anderen Tools' if lang == 'de' else
+                                       'Essayez nos autres outils' if lang == 'fr' else
+                                       'جرب أدواتنا الأخرى' if lang == 'ar' else
+                                       'Попробуйте наши другие инструменты' if lang == 'ru' else
+                                       '试试我们的其他工具' if lang == 'zh' else
+                                       'हमारे अन्य उपकरण आज़माएं' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center">
+                                <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
+                                    <span class="text-xl mr-2">📄</span>
+                                    <span class="font-medium">
+                                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                                           'PDF a JPG / PNG' if lang == 'es' else
+                                           'PDF zu JPG / PNG' if lang == 'de' else
+                                           'PDF vers JPG / PNG' if lang == 'fr' else
+                                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                                           'PDF в JPG / PNG' if lang == 'ru' else
+                                           'PDF转JPG / PNG' if lang == 'zh' else
+                                           'PDF से JPG / PNG' }}
+                                    </span>
+                                </a>
+                            </div>
                         </div>
 
                         <!-- Social Media Sharing -->
@@ -973,9 +1039,76 @@
             </div>
         </div>
 
+        <!-- Other Tools Section -->
+        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron" id="other-tools-title">
+                    {{ 'Other Tools' if lang == 'en' else
+                       'Diğer Araçlar' if lang == 'tr' else
+                       'Otras Herramientas' if lang == 'es' else
+                       'Andere Tools' if lang == 'de' else
+                       'Autres Outils' if lang == 'fr' else
+                       'أدوات أخرى' if lang == 'ar' else
+                       'Другие Инструменты' if lang == 'ru' else
+                       '其他工具' if lang == 'zh' else
+                       'अन्य उपकरण' }}
+                </h2>
+                <p class="text-gray-400 compact-text" id="other-tools-subtitle">
+                    {{ 'More conversion tools for your needs' if lang == 'en' else
+                       'İhtiyaçlarınız için daha fazla dönüştürme aracı' if lang == 'tr' else
+                       'Más herramientas de conversión para tus necesidades' if lang == 'es' else
+                       'Weitere Konvertierungstools für Ihre Bedürfnisse' if lang == 'de' else
+                       'Plus d\'outils de conversion pour vos besoins' if lang == 'fr' else
+                       'المزيد من أدوات التحويل لاحتياجاتك' if lang == 'ar' else
+                       'Больше инструментов конвертации для ваших нужд' if lang == 'ru' else
+                       '满足您需求的更多转换工具' if lang == 'zh' else
+                       'आपकी आवश्यकताओं के लिए अधिक रूपांतरण उपकरण' }}
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-300 border-l-4 border-pink-400 group">
+                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📄</div>
+                    <h3 class="text-lg font-bold text-white mb-2 orbitron" id="pdf-tool-title">
+                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                           'PDF a JPG / PNG' if lang == 'es' else
+                           'PDF zu JPG / PNG' if lang == 'de' else
+                           'PDF vers JPG / PNG' if lang == 'fr' else
+                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                           'PDF в JPG / PNG' if lang == 'ru' else
+                           'PDF转JPG / PNG' if lang == 'zh' else
+                           'PDF से JPG / PNG' }}
+                    </h3>
+                    <p class="text-gray-400 compact-text" id="pdf-tool-desc">
+                        {{ 'Convert PDF files to images' if lang == 'en' else
+                           'PDF dosyalarını görüntülere dönüştürün' if lang == 'tr' else
+                           'Convierte archivos PDF a imágenes' if lang == 'es' else
+                           'PDF-Dateien in Bilder konvertieren' if lang == 'de' else
+                           'Convertir les fichiers PDF en images' if lang == 'fr' else
+                           'تحويل ملفات PDF إلى صور' if lang == 'ar' else
+                           'Конвертировать PDF файлы в изображения' if lang == 'ru' else
+                           '将PDF文件转换为图像' if lang == 'zh' else
+                           'PDF फाइलों को छवियों में बदलें' }}
+                    </p>
+                    <div class="mt-3 text-pink-400 text-sm font-medium group-hover:text-pink-300 transition-colors duration-200">
+                        {{ 'Try it now →' if lang == 'en' else
+                           'Şimdi deneyin →' if lang == 'tr' else
+                           'Pruébalo ahora →' if lang == 'es' else
+                           'Jetzt ausprobieren →' if lang == 'de' else
+                           'Essayez maintenant →' if lang == 'fr' else
+                           'جربه الآن →' if lang == 'ar' else
+                           'Попробовать сейчас →' if lang == 'ru' else
+                           '立即尝试 →' if lang == 'zh' else
+                           'अभी कोशिश करें →' }}
+                    </div>
+                </a>
+            </div>
+        </section>
+
         <!-- FAQ Section - Only show on initial landing page -->
         {% if not converted_file and not converted_zip %}
-        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
+        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.4s;">
             <div class="text-center mb-8">
                 <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4 orbitron" data-translate="faq_title">{{ texts.faq_title }}</h2>
                 <p class="text-gray-400 compact-text" id="faq-subtitle">
