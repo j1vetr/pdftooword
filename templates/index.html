@@ -472,37 +472,37 @@
     <!-- Top Navigation Bar -->
     <nav class="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-cyan-400/20 shadow-lg">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between items-center h-16">
+            <div class="flex justify-between items-center h-18 md:h-20 lg:h-22">
                 <!-- Site Logo/Name -->
                 <div class="flex-shrink-0">
                     {% if settings.logo_url %}
-                    <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-8 md:h-10 w-auto max-w-[200px] md:max-w-[250px] object-contain">
+                    <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-10 md:h-14 lg:h-16 w-auto max-w-[250px] md:max-w-[350px] lg:max-w-[400px] object-contain">
                     {% else %}
-                    <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 font-montserrat">
+                    <h1 class="text-xl md:text-2xl lg:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 font-montserrat">
                         Image Converter
                     </h1>
                     {% endif %}
                 </div>
 
                 <!-- Desktop Navigation (Center & Right) -->
-                <div class="hidden md:flex items-center justify-between flex-1 ml-8">
+                <div class="hidden md:flex items-center justify-between flex-1 ml-10 lg:ml-12">
                     <!-- Conversion Toggle Buttons (Center) -->
                     <div class="flex items-center justify-center flex-1">
-                        <div class="flex bg-gray-900/80 rounded-xl p-1 border border-cyan-400/20">
-                            <button class="px-6 py-2 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-sm transition-all duration-300 shadow-lg">
+                        <div class="flex bg-gray-900/80 rounded-xl p-1.5 border border-cyan-400/20">
+                            <button class="px-7 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base transition-all duration-300 shadow-lg">
                                 JPG → PNG
                             </button>
                             <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
-                               class="px-6 py-2 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800/50 font-medium text-sm transition-all duration-300">
+                               class="px-7 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800/50 font-medium text-base transition-all duration-300">
                                 PNG → JPG
                             </a>
                         </div>
                     </div>
 
                     <!-- Language Selector (Right) -->
-                    <div class="flex-shrink-0 ml-8">
+                    <div class="flex-shrink-0 ml-10 lg:ml-12">
                         <div class="relative dropdown">
-                            <button id="language-dropdown-btn" class="flex items-center px-4 py-2 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+                            <button id="language-dropdown-btn" class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
                                 <span class="flag-emoji mr-2">
                                     {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
                                 </span>
@@ -559,12 +559,12 @@
             <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700/50">
                 <div class="px-2 pt-4 pb-6 space-y-4">
                     <!-- Mobile Conversion Buttons -->
-                    <div class="space-y-2">
-                        <button class="w-full px-4 py-3 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold rounded-lg shadow-lg">
+                    <div class="space-y-3">
+                        <button class="w-full px-5 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base rounded-lg shadow-lg">
                             JPG → PNG
                         </button>
                         <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
-                           class="block w-full px-4 py-3 bg-gray-800/50 text-gray-300 font-medium rounded-lg border border-gray-700 hover:text-white hover:bg-gray-700/50 transition-all duration-200 text-center">
+                           class="block w-full px-5 py-4 bg-gray-800/50 text-gray-300 font-medium text-base rounded-lg border border-gray-700 hover:text-white hover:bg-gray-700/50 transition-all duration-200 text-center">
                             PNG → JPG
                         </a>
                     </div>
