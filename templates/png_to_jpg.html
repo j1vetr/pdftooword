@@ -347,6 +347,50 @@
             }
         }
 
+        /* Mode Toggle */
+        .mode-toggle {
+            background: rgba(15, 15, 35, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 4px;
+            display: flex;
+        }
+
+        .mode-btn {
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 640px) {
+            .mode-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+                min-height: 36px;
+            }
+
+            .mode-toggle {
+                border-radius: 12px;
+                padding: 3px;
+            }
+        }
+
         /* RTL support for Arabic */
         [dir="rtl"] {
             text-align: right;
@@ -559,11 +603,34 @@
 
             <!-- Upload Form -->
             <div class="glass-card rounded-2xl compact-form compact-section hover-lift transition-all duration-300 animate-slideUp">
-                {% if not converted_file %}
+                {% if not converted_file and not converted_zip %}
+                    <!-- Mode Toggle -->
+                    <div class="flex justify-center mb-6">
+                        <div class="mode-toggle w-full max-w-xs sm:max-w-sm">
+                            <button 
+                                onclick="toggleUploadMode(false)" 
+                                id="singleModeBtn"
+                                class="mode-btn active compact-button w-1/2"
+                            >
+                                <span data-translate="single_mode" class="text-xs sm:text-sm">{{ texts.single_mode }}</span>
+                            </button>
+                            <button 
+                                onclick="toggleUploadMode(true)" 
+                                id="batchModeBtn"
+                                class="mode-btn compact-button w-1/2"
+                            >
+                                <span data-translate="batch_mode" class="text-xs sm:text-sm">{{ texts.batch_mode }}</span>
+                            </button>
+                        </div>
+                    </div>
+
                     <form action="/upload-png-to-jpg" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
+
                         <div class="space-y-6">
                             <div class="text-center">
                                 <div class="relative group">
+                                    <!-- Single File Input -->
                                     <input 
                                         type="file" 
                                         name="file" 
@@ -572,6 +639,17 @@
                                         required 
                                         class="hidden"
                                         onchange="handleFileSelect(this)"
+                                    >
+
+                                    <!-- Multiple Files Input -->
+                                    <input 
+                                        type="file" 
+                                        name="files" 
+                                        id="filesInput" 
+                                        accept=".png" 
+                                        multiple
+                                        class="hidden"
+                                        onchange="handleBatchFileSelect(this)"
                                     >
 
                                     <label 
@@ -623,6 +701,16 @@
                                         </p>
                                     </div>
                                 </div>
+
+                                <div id="batchFileInfo" class="mt-4 hidden">
+                                    <div class="glass-card rounded-xl p-3">
+                                        <p class="text-gray-300 mb-2 compact-text">
+                                            <span class="font-medium text-cyan-400" id="selected-files-label">{{ texts.selected_files }}</span> 
+                                            <span id="batchFileCount" class="text-white">0</span> <span id="files-label">{{ texts.files }}</span>
+                                        </p>
+                                        <div id="batchFileList" class="text-sm text-gray-400 max-h-24 overflow-y-auto space-y-1"></div>
+                                    </div>
+                                </div>
                             </div>
 
                             <button 
@@ -640,8 +728,8 @@
                         </div>
                     </form>
 
-                {% else %}
-                    <!-- Success State -->
+                {% elif converted_file %}
+                    <!-- Single File Success State -->
                     <div class="text-center space-y-6">
                         <div class="w-20 h-20 mx-auto bg-gradient-to-r from-green-400 to-cyan-500 rounded-full flex items-center justify-center neon-green">
                             <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -725,6 +813,108 @@
                                     </svg>
                                     LinkedIn
                                 </a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Batch Conversion Success State -->
+                    <div class="text-center space-y-8">
+                        <div class="w-24 h-24 mx-auto bg-gradient-to-r from-green-400 to-cyan-500 rounded-full flex items-center justify-center neon-green">
+                            <svg class="w-12 h-12 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3 class="text-3xl font-bold text-white mb-4 orbitron" id="batch-success-title">{{ texts.batch_conversion_completed }}</h3>
+                            <p class="text-gray-300 text-lg" id="batch-success-message">
+                                <strong class="text-cyan-400">{{ batch_info.file_count }}</strong> {{ texts.files_converted_successfully }}
+                                <br><span id="total-size-label">{{ texts.total_size }}</span> <strong class="text-cyan-400">{{ batch_info.total_size_mb }} MB</strong>
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a 
+                                href="/download/{{ converted_zip }}" 
+                                class="inline-flex items-center justify-center btn-primary py-4 px-8 rounded-2xl text-lg font-semibold"
+                            >
+                                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V4"/>
+                                </svg>
+                                ZIP Dosyasını İndir
+                            </a>
+
+                            <a 
+                                href="/png-to-jpg" 
+                                class="inline-flex items-center justify-center btn-secondary py-4 px-8 rounded-2xl text-lg font-medium"
+                            >
+                                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                Yeni Dönüştürme
+                            </a>
+                        </div>
+
+                        <!-- Social Media Sharing -->
+                        <div class="mt-8 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="share-title-batch">
+                                    {{ 'Share this converter' if lang == 'en' else
+                                       'Bu dönüştürücüyü paylaş' if lang == 'tr' else
+                                       'Compartir este convertidor' if lang == 'es' else
+                                       'Diesen Konverter teilen' if lang == 'de' else
+                                       'Partager ce convertisseur' if lang == 'fr' else
+                                       'شارك هذا المحول' if lang == 'ar' else
+                                       'Поделиться этим конвертером' if lang == 'ru' else
+                                       '分享此转换器' if lang == 'zh' else
+                                       'इस कन्वर्टर को साझा करें' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center gap-3 flex-wrap">
+                                <!-- WhatsApp -->
+                                <a href="#" onclick="shareWhatsApp()" class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.251"/>
+                                    </svg>
+                                    WhatsApp
+                                </a>
+
+                                <!-- Facebook -->
+                                <a href="#" onclick="shareFacebook()" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                    </svg>
+                                    Facebook
+                                </a>
+
+                                <!-- Twitter -->
+                                <a href="#" onclick="shareTwitter()" class="inline-flex items-center px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.244H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                    </svg>
+                                    Twitter
+                                </a>
+
+                                <!-- LinkedIn -->
+                                <a href="#" onclick="shareLinkedIn()" class="inline-flex items-center px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                    LinkedIn
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- File List -->
+                        <div class="mt-8 glass-card rounded-2xl p-6">
+                            <h4 class="text-xl font-semibold text-cyan-400 mb-4 orbitron" id="converted-files-title">{{ texts.converted_files }}</h4>
+                            <div class="space-y-3 max-h-40 overflow-y-auto">
+                                {% for file in batch_info.files %}
+                                <div class="flex justify-between items-center text-sm bg-black/20 rounded-xl px-4 py-3 border border-gray-700">
+                                    <span class="text-gray-300">{{ file.original }}</span>
+                                    <span class="text-green-400 font-semibold">{{ file.size_mb|round(2) }} MB</span>
+                                </div>
+                                {% endfor %}
                             </div>
                         </div>
                     </div>
@@ -1281,17 +1471,175 @@
             const dt = e.dataTransfer;
             const files = dt.files;
 
-            if (files.length > 0) {
-                fileInput.files = files;
-                handleFileSelect(fileInput);
+            if (files && files.length > 0) {
+                if (isBatchMode) {
+                    if (files.length > maxBatchFiles) {
+                        alert(`Maximum ${maxBatchFiles} files can be selected`);
+                        return;
+                    }
+                    const filesInput = document.getElementById('filesInput');
+                    if (filesInput) {
+                        filesInput.files = files;
+                        handleBatchFileSelect(filesInput);
+                    }
+                } else {
+                    if (files.length > 1) {
+                        alert('Single mode only allows one file');
+                        return;
+                    }
+                    const fileInput = document.getElementById('fileInput');
+                    if (fileInput) {
+                        fileInput.files = files;
+                        handleFileSelect(fileInput);
+                    }
+                }
             }
+        }
+
+        // Batch upload mode toggle
+        let isBatchMode = false;
+        const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+
+        function toggleUploadMode(batchMode) {
+            isBatchMode = batchMode;
+            const singleBtn = document.getElementById('singleModeBtn');
+            const batchBtn = document.getElementById('batchModeBtn');
+            const dropZoneLabel = document.getElementById('dropZone');
+            const batchModeInput = document.getElementById('batchModeInput');
+            const fileInput = document.getElementById('fileInput');
+            const filesInput = document.getElementById('filesInput');
+
+            if (batchMode) {
+                // Switch to batch mode
+                if (singleBtn) singleBtn.classList.remove('active');
+                if (batchBtn) batchBtn.classList.add('active');
+
+                if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'filesInput');
+                if (batchModeInput) batchModeInput.value = 'true';
+
+                if (fileInput) fileInput.removeAttribute('required');
+                if (filesInput) filesInput.setAttribute('required', 'required');
+            } else {
+                // Switch to single mode
+                if (batchBtn) batchBtn.classList.remove('active');
+                if (singleBtn) singleBtn.classList.add('active');
+
+                if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'fileInput');
+                if (batchModeInput) batchModeInput.value = 'false';
+
+                if (filesInput) filesInput.removeAttribute('required');
+                if (fileInput) fileInput.setAttribute('required', 'required');
+            }
+
+            // Update dynamic content
+            updateDynamicContent(currentLanguage);
+
+            // Clear file selections
+            if (fileInput) fileInput.value = '';
+            if (filesInput) filesInput.value = '';
+            const fileInfoDiv = document.getElementById('fileInfo');
+            if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
+            const batchFileInfoDiv = document.getElementById('batchFileInfo');
+            if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
         }
 
         // Update dynamic content based on language
         function updateDynamicContent(lang) {
-            const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
-            // This maxSize is for UI text, the actual validation is done in handleFileSelect and handleBatchFileSelect
             const maxSizeMB = {{ config.max_upload_size_mb }};
+
+            // Update limit text
+            const limitText = document.getElementById('limitText');
+            if (limitText) {
+                if (isBatchMode) {
+                    limitText.innerHTML = getTranslation('max_files', lang) + ' ' + maxBatchFiles + ' • ' + getTranslation('max_size', lang) + ' ' + maxSizeMB + ' MB (' + getTranslation('per_file', lang) + ')';
+                } else {
+                    limitText.innerHTML = getTranslation('max_size', lang) + ' ' + maxSizeMB + ' MB';
+                }
+            }
+
+            // Update drop zone text
+            const dropZoneText = document.getElementById('dropZoneText');
+            if (dropZoneText) {
+                dropZoneText.textContent = isBatchMode ? getTranslation('drag_drop_batch', lang) : getTranslation('drag_drop', lang);
+            }
+
+            // Update submit button text
+            const submitBtnText = document.getElementById('submitBtnText');
+            if (submitBtnText) {
+                submitBtnText.textContent = isBatchMode ? getTranslation('batch_upload_button', lang) : getTranslation('upload_button', lang);
+            }
+
+            // Update file selection labels
+            const selectedFileLabel = document.getElementById('selected-file-label');
+            if (selectedFileLabel) {
+                selectedFileLabel.textContent = getTranslation('selected_file', lang);
+            }
+
+            const selectedFilesLabel = document.getElementById('selected-files-label');
+            if (selectedFilesLabel) {
+                selectedFilesLabel.textContent = getTranslation('selected_files', lang);
+            }
+
+            const filesLabel = document.getElementById('files-label');
+            if (filesLabel) {
+                filesLabel.textContent = getTranslation('files', lang);
+            }
+        }
+
+        function handleBatchFileSelect(input) {
+            const batchFileInfo = document.getElementById('batchFileInfo');
+            const batchFileCount = document.getElementById('batchFileCount');
+            const batchFileList = document.getElementById('batchFileList');
+
+            if (input && input.files && input.files.length > 0) {
+                const maxSizeBytes = {{ config.max_upload_size_mb }} * 1024 * 1024;
+
+                // Check file count limit
+                if (input.files.length > maxBatchFiles) {
+                    alert(`Maximum ${maxBatchFiles} files can be selected`);
+                    input.value = '';
+                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
+                    return;
+                }
+
+                // Validate each file
+                let invalidFiles = [];
+                for (let i = 0; i < input.files.length; i++) {
+                    const file = input.files[i];
+                    const fileExt = file.name.split('.').pop().toLowerCase();
+                    
+                    if (fileExt !== 'png') {
+                        invalidFiles.push(`${file.name} (invalid format)`);
+                        continue;
+                    }
+                    
+                    if (file.size > maxSizeBytes) {
+                        invalidFiles.push(`${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`);
+                        continue;
+                    }
+                }
+
+                if (invalidFiles.length > 0) {
+                    alert(`The following files have issues:\n\n${invalidFiles.join('\n')}\n\nPlease select only PNG files under {{ config.max_upload_size_mb }} MB.`);
+                    input.value = '';
+                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
+                    return;
+                }
+
+                if (batchFileCount) batchFileCount.textContent = input.files.length;
+                if (batchFileList) batchFileList.innerHTML = '';
+
+                for (let i = 0; i < input.files.length; i++) {
+                    const fileDiv = document.createElement('div');
+                    fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
+                    fileDiv.textContent = `${i + 1}. ${input.files[i].name}`;
+                    if (batchFileList) batchFileList.appendChild(fileDiv);
+                }
+
+                if (batchFileInfo) batchFileInfo.classList.remove('hidden');
+            } else {
+                if (batchFileInfo) batchFileInfo.classList.add('hidden');
+            }
         }
 
         function handleFileSelect(input) {
@@ -1363,8 +1711,9 @@
             uploadForm.addEventListener('submit', function(e) {
                 const submitButton = this.querySelector('button[type="submit"]');
                 if (submitButton) {
-                    const loadingText = (translations[currentLanguage] && translations[currentLanguage]['converting']) ? 
-                        translations[currentLanguage]['converting'] : 'Converting...';
+                    const loadingText = isBatchMode ? 
+                        (translations[currentLanguage] && translations[currentLanguage]['converting_files'] ? translations[currentLanguage]['converting_files'] : 'Converting files...') : 
+                        (translations[currentLanguage] && translations[currentLanguage]['converting'] ? translations[currentLanguage]['converting'] : 'Converting...');
 
                     submitButton.innerHTML = `
                         <span class="flex items-center justify-center">

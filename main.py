@@ -532,9 +532,9 @@ LANGUAGES = {
         'language_selector': 'भाषा',
         # Post-conversion messages
         'conversion_completed': 'रूपांतरण पूरा हुआ! 🎉',
-        'file_converted_successfully': 'सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई है।',
+        'file_converted_successfully': 'सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई है。',
         'batch_conversion_completed': 'बैच रूपांतरण पूरा हुआ! 🎉',
-        'files_converted_successfully': 'फाइलें सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई हैं।',
+        'files_converted_successfully': 'फाइलें सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई हैं。',
         'total_size': 'कुल आकार:',
         'new_conversion': 'नया रूपांतरण',
         'download_zip': 'ZIP फाइल डाउनलोड करें',
@@ -547,7 +547,7 @@ LANGUAGES = {
         'no_file_selected': 'कोई फाइल चयनित नहीं',
         'only_jpg_jpeg_accepted': ' केवल JPG और JPEG फाइलें स्वीकार की जाती हैं',
         'file_too_large': 'फाइल बहुत बड़ी है। अधिकतम',
-        'can_upload': 'MB अपलोड किया जा सकता है।',
+        'can_upload': 'MB अपलोड किया जा सकता है。',
         'conversion_error': 'रूपांतरण के दौरान त्रुटि हुई:',
         'batch_conversion_error': 'बैच रूपांतरण के दौरान त्रुटि हुई:',
         'no_files_converted': 'कोई फाइल परिवर्तित नहीं हो सकी',
@@ -1874,109 +1874,263 @@ def upload_png_to_jpg():
 
     try:
         lang = session.get('language', 'en')
-        texts = LANGUAGES.get(lang, LANGUAGES['en'])
-        file = request.files.get('file')
+        batch_mode = request.form.get('batch_mode', 'false') == 'true'
 
-        # Use dynamic max size from admin config
-        max_size_mb = config.get('max_upload_size_mb', 10)
+        if batch_mode:
+            # Handle batch upload
+            if 'files' not in request.files:
+                flash(LANGUAGES[lang]['no_file_selected'], 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
 
-        # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'png_to_jpg', max_size_mb)
+            files = request.files.getlist('files')
 
-        if not validation_result['valid']:
-            # Log detailed error information
-            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
-            log_error('png_upload_validation_failed', error_details, file.filename if file else None, ip_address)
+            if not files or all(f.filename == '' for f in files):
+                flash(LANGUAGES[lang]['no_file_selected'], 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
 
-            # Create PNG to JPG specific texts for error response
-            png_to_jpg_texts = LANGUAGES[lang].copy()
-            png_to_jpg_texts.update({
-                'title': LANGUAGES[lang].get('png_to_jpg_title', LANGUAGES['en']['png_to_jpg_title']),
-                'main_heading': LANGUAGES[lang].get('png_to_jpg_main_heading', LANGUAGES['en']['png_to_jpg_main_heading']),
-                'subtitle': LANGUAGES[lang].get('png_to_jpg_subtitle', LANGUAGES['en']['png_to_jpg_subtitle']),
-                'supported_formats': LANGUAGES[lang].get('png_to_jpg_supported_formats', LANGUAGES['en']['png_to_jpg_supported_formats']),
-                'download_button': LANGUAGES[lang].get('png_to_jpg_download_button', LANGUAGES['en']['png_to_jpg_download_button']),
-                'total_converted_data': LANGUAGES[lang].get('total_converted_data', LANGUAGES['en']['total_converted_data'])
-            })
+            # Check file count limit
+            max_files = settings.get('max_batch_files', 20)
+            if len(files) > max_files:
+                flash(f"Maximum {max_files} files are allowed for batch conversion.", 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
 
-            # Return to png_to_jpg page with inline error
-            return render_template('png_to_jpg.html',
-                                 config=config,
-                                 settings=settings,
-                                 lang=lang,
-                                 texts=png_to_jpg_texts,
-                                 language_names=LANGUAGE_NAMES,
-                                 all_languages=LANGUAGES,
-                                 meta_description=get_meta_description(lang, 'png_to_jpg'),
-                                 upload_error=validation_result['error_message'],
-                                 error_type=validation_result['error_type'],
-                                 FAQ_DATA=PNG_TO_JPG_FAQ_DATA)
+            converted_files = []
+            total_size_mb = 0
 
-        # Reset file stream position before reading
-        file.stream.seek(0)
+            # Create uploads and converted directories
+            os.makedirs('uploads', exist_ok=True)
+            os.makedirs('converted', exist_ok=True)
 
-        # Open and convert the image
-        img = Image.open(file.stream)
+            try:
+                for file in files:
+                    if file.filename == '':
+                        continue
 
-        # Convert RGBA to RGB if necessary
-        if img.mode == 'RGBA':
-            # Create a white background
-            rgb_img = Image.new('RGB', img.size, (255, 255, 255))
-            rgb_img.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
-            img = rgb_img
-        elif img.mode not in ('RGB',):
-            img = img.convert('RGB')
+                    original_name = file.filename
+                    original_name_no_ext = os.path.splitext(original_name)[0]
 
-        # Generate SEO-friendly output filename
-        original_name = secure_filename(file.filename) # Use original filename here for display
-        sanitized_filename = sanitize_turkish_filename(original_name) # Sanitize for internal use
-        conversion_number = get_next_conversion_number()
-        output_filename = f"converted-{conversion_number}.jpg"
-        output_path = os.path.join(CONVERTED_FOLDER, output_filename)
+                    # Check file extension
+                    file_ext = original_name.split('.')[-1].lower()
+                    if file_ext not in ['png']:
+                        flash(f"File {original_name}: Only PNG files are allowed.", 'error')
+                        return redirect(url_for('png_to_jpg_page', lang=lang))
 
-        # Save as JPG with quality optimization
-        img.save(output_path, 'JPEG', quality=85, optimize=True)
+                    # Read file content
+                    file_content = file.read()
+                    file_size_mb = len(file_content) / (1024 * 1024)
 
-        # Calculate file size in MB
-        file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+                    # Check file size
+                    if file_size_mb > config['max_upload_size_mb']:
+                        flash(f"File {original_name} ({file_size_mb:.1f} MB) exceeds the maximum limit of {config['max_upload_size_mb']} MB", 'error')
+                        return redirect(url_for('png_to_jpg_page', lang=lang))
 
-        # Update statistics
-        update_stats(original_name, output_filename, file_size_mb)
+                    # Save uploaded file
+                    unique_filename = f"{uuid.uuid4().hex}_{original_name}"
+                    upload_path = os.path.join('uploads', unique_filename)
 
-        lang = session.get('language', 'en')
-        texts = LANGUAGES.get(lang, LANGUAGES['en'])
-        success_message = f"🎉 {original_name} {texts['file_converted_successfully'].replace('PNG', 'JPG')}"
-        flash(success_message, 'success')
+                    with open(upload_path, 'wb') as f:
+                        f.write(file_content)
 
-        # Create PNG to JPG specific texts for response
-        png_to_jpg_texts = LANGUAGES[lang].copy()
-        png_to_jpg_texts.update({
-            'title': LANGUAGES[lang].get('png_to_jpg_title', LANGUAGES['en']['png_to_jpg_title']),
-            'main_heading': LANGUAGES[lang].get('png_to_jpg_main_heading', LANGUAGES['en']['png_to_jpg_main_heading']),
-            'subtitle': LANGUAGES[lang].get('png_to_jpg_subtitle', LANGUAGES['en']['png_to_jpg_subtitle']),
-            'supported_formats': LANGUAGES[lang].get('png_to_jpg_supported_formats', LANGUAGES['en']['png_to_jpg_supported_formats']),
-            'download_button': LANGUAGES[lang].get('png_to_jpg_download_button', LANGUAGES['en']['png_to_jpg_download_button']),
-            'total_converted_data': LANGUAGES[lang].get('total_converted_data', LANGUAGES['en']['total_converted_data'])
-        })
+                    # Convert PNG to JPG
+                    with Image.open(upload_path) as img:
+                        # Convert RGBA to RGB (for transparency handling)
+                        if img.mode in ('RGBA', 'LA'):
+                            background = Image.new('RGB', img.size, (255, 255, 255))
+                            if img.mode == 'RGBA':
+                                background.paste(img, mask=img.split()[-1])
+                            else:
+                                background.paste(img)
+                            img = background
+                        elif img.mode != 'RGB':
+                            img = img.convert('RGB')
 
-        return render_template('png_to_jpg.html',
-                             converted_file=output_filename,
-                             original_filename=original_name,
-                             config=config,
-                             settings=settings,
-                             stats=get_stats_summary(),
-                             lang=lang,
-                             texts=png_to_jpg_texts,
-                             language_names=LANGUAGE_NAMES,
-                             all_languages=LANGUAGES,
-                             meta_description=get_meta_description(lang, 'png_to_jpg'),
-                             FAQ_DATA=PNG_TO_JPG_FAQ_DATA)
+                        # Generate output filename
+                        output_filename = f"{uuid.uuid4().hex}_{original_name_no_ext}.jpg"
+                        output_path = os.path.join('converted', output_filename)
+
+                        # Save as JPG
+                        img.save(output_path, 'JPEG', quality=95, optimize=True)
+
+                        converted_files.append({
+                            'original': original_name,
+                            'converted': output_filename,
+                            'size_mb': file_size_mb
+                        })
+                        total_size_mb += file_size_mb
+
+                        # Update statistics
+                        update_stats(original_name, output_filename, file_size_mb)
+
+                    # Clean up uploaded file
+                    os.remove(upload_path)
+
+                # Create ZIP file
+                zip_filename = f"converted_jpg_files_{uuid.uuid4().hex}.zip"
+                zip_path = os.path.join('converted', zip_filename)
+
+                with zipfile.ZipFile(zip_path, 'w') as zipf:
+                    for converted_file in converted_files:
+                        file_path = os.path.join('converted', converted_file['converted'])
+                        zipf.write(file_path, converted_file['converted'])
+
+                # Clean up individual converted files
+                for converted_file in converted_files:
+                    file_path = os.path.join('converted', converted_file['converted'])
+                    if os.path.exists(file_path):
+                        os.remove(file_path)
+
+                batch_info = {
+                    'file_count': len(converted_files),
+                    'total_size_mb': round(total_size_mb, 2),
+                    'files': converted_files
+                }
+
+                success_message = f"{len(converted_files)} {LANGUAGES[lang]['files_converted_successfully']}"
+                flash(success_message, 'success')
+
+                return render_template('png_to_jpg.html',
+                                     converted_zip=zip_filename,
+                                     batch_info=batch_info,
+                                     config=config,
+                                     settings=settings,
+                                     stats=get_stats_summary(),
+                                     lang=lang,
+                                     texts=LANGUAGES[lang],
+                                     all_languages=LANGUAGES,
+                                     language_names=LANGUAGE_NAMES,
+                                     faq_data=FAQ_DATA,
+                                     meta_description=get_meta_description(lang, 'png_to_jpg'))
+
+            except Exception as e:
+                # Clean up any files that were created
+                for converted_file in converted_files:
+                    file_path = os.path.join('converted', converted_file['converted'])
+                    if os.path.exists(file_path):
+                        os.remove(file_path)
+                flash(f"{LANGUAGES[lang]['conversion_error']}: {str(e)}", 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
+
+        else:
+            # Handle single file upload (existing logic)
+            if 'file' not in request.files:
+                flash(LANGUAGES[lang]['no_file_selected'], 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
+
+            file = request.files['file']
+
+            if file.filename == '':
+                flash(LANGUAGES[lang]['no_file_selected'], 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
+
+            # Get original filename without extension
+            original_name = file.filename
+            original_name_no_ext = os.path.splitext(original_name)[0]
+
+            # Check file extension
+            file_ext = original_name.split('.')[-1].lower()
+            if file_ext not in ['png']:
+                error_message = f"Only PNG files are allowed. You uploaded a .{file_ext.upper()} file."
+                return render_template('png_to_jpg.html',
+                                     upload_error=error_message,
+                                     error_type='invalid_extension',
+                                     config=config,
+                                     settings=settings,
+                                     stats=get_stats_summary(),
+                                     lang=lang,
+                                     texts=LANGUAGES[lang],
+                                     all_languages=LANGUAGES,
+                                     language_names=LANGUAGE_NAMES,
+                                     faq_data=FAQ_DATA,
+                                     meta_description=get_meta_description(lang, 'png_to_jpg'))
+
+            # Read file content to check actual size
+            file_content = file.read()
+            file_size_mb = len(file_content) / (1024 * 1024)
+
+            # Check file size
+            if file_size_mb > config['max_upload_size_mb']:
+                error_message = f"File size ({file_size_mb:.1f} MB) exceeds the maximum limit of {config['max_upload_size_mb']} MB"
+                return render_template('png_to_jpg.html',
+                                     upload_error=error_message,
+                                     error_type='file_too_large',
+                                     config=config,
+                                     settings=settings,
+                                     stats=get_stats_summary(),
+                                     lang=lang,
+                                     texts=LANGUAGES[lang],
+                                     all_languages=LANGUAGES,
+                                     language_names=LANGUAGE_NAMES,
+                                     faq_data=FAQ_DATA,
+                                     meta_description=get_meta_description(lang, 'png_to_jpg'))
+
+            # Create uploads directory if it doesn't exist
+            os.makedirs('uploads', exist_ok=True)
+
+            # Save uploaded file
+            unique_filename = f"{uuid.uuid4().hex}_{original_name}"
+            upload_path = os.path.join('uploads', unique_filename)
+
+            # Write the file content we already read
+            with open(upload_path, 'wb') as f:
+                f.write(file_content)
+
+            # Convert PNG to JPG using PIL
+            try:
+                with Image.open(upload_path) as img:
+                    # Convert RGBA to RGB (for transparency handling)
+                    if img.mode in ('RGBA', 'LA'):
+                        # Create white background
+                        background = Image.new('RGB', img.size, (255, 255, 255))
+                        if img.mode == 'RGBA':
+                            background.paste(img, mask=img.split()[-1])  # Use alpha channel as mask
+                        else:
+                            background.paste(img)
+                        img = background
+                    elif img.mode != 'RGB':
+                        img = img.convert('RGB')
+
+                    # Create converted directory if it doesn't exist
+                    os.makedirs('converted', exist_ok=True)
+
+                    # Generate output filename
+                    output_filename = f"{uuid.uuid4().hex}_{original_name_no_ext}.jpg"
+                    output_path = os.path.join('converted', output_filename)
+
+                    # Save as JPG with high quality
+                    img.save(output_path, 'JPEG', quality=95, optimize=True)
+
+                    # Update statistics
+                    update_stats(original_name, output_filename, file_size_mb)
+
+                    # Clean up uploaded file
+                    os.remove(upload_path)
+
+                    success_message = f"{LANGUAGES[lang]['file_converted_successfully']}"
+                    flash(success_message, 'success')
+
+                    return render_template('png_to_jpg.html',
+                                         converted_file=output_filename,
+                                         original_filename=original_name,
+                                         config=config,
+                                         settings=settings,
+                                         stats=get_stats_summary(),
+                                         lang=lang,
+                                         texts=LANGUAGES[lang],
+                                         all_languages=LANGUAGES,
+                                         language_names=LANGUAGE_NAMES,
+                                         faq_data=FAQ_DATA,
+                                         meta_description=get_meta_description(lang, 'png_to_jpg'))
+
+            except Exception as e:
+                # Clean up uploaded file
+                if os.path.exists(upload_path):
+                    os.remove(upload_path)
+                flash(f"{LANGUAGES[lang]['conversion_error']}: {str(e)}", 'error')
+                return redirect(url_for('png_to_jpg_page', lang=lang))
 
     except Exception as e:
-        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
-        log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
-        flash(error_msg, 'error')
-        return redirect(url_for('png_to_jpg_page'))
+        flash(f"{LANGUAGES[lang]['conversion_error']}: {str(e)}", 'error')
+        return redirect(url_for('png_to_jpg_page', lang=lang))
 
 @app.route('/sitemap.xml')
 def sitemap():
