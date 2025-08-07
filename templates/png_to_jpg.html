@@ -895,8 +895,15 @@
                 'fr': '🇫🇷', 'ar': '🇸🇦', 'ru': '🇷🇺', 'zh': '🇨🇳', 'hi': '🇮🇳'
             };
 
-            document.querySelector('#current-language').textContent = languageNames[lang];
-            document.querySelector('.flag-emoji').textContent = flags[lang];
+            const currentLanguageElement = document.querySelector('#current-language');
+            const flagElement = document.querySelector('.flag-emoji');
+            
+            if (currentLanguageElement) {
+                currentLanguageElement.textContent = languageNames[lang];
+            }
+            if (flagElement) {
+                flagElement.textContent = flags[lang];
+            }
 
             // Update desktop dropdown active states
             document.querySelectorAll('.lang-option').forEach(option => {
@@ -932,29 +939,20 @@
                 translateElement(element, key, lang);
             });
 
-            // Update specific elements that don't use data-translate
-            if (document.getElementById('main-heading')) {
-                document.getElementById('main-heading').textContent = translations[lang]['main_heading'];
-            }
-            if (document.getElementById('subtitle')) {
-                document.getElementById('subtitle').textContent = translations[lang]['subtitle'];
-            }
+            // Update specific elements with multilingual content
+            updatePageTexts(lang);
+            updateFAQContent(lang);
 
             // Update meta description
             const metaDescription = document.querySelector('meta[name="description"]');
             if (metaDescription) {
-                metaDescription.setAttribute('content', translations[lang]['description']);
+                const pngToJpgDesc = getPNGToJPGMetaDescription(lang);
+                metaDescription.setAttribute('content', pngToJpgDesc);
             }
 
             // Update document title
-            document.title = translations[lang]['title'];
-            
-            // Update "Total converted data" text
-            const totalDataTextElement = document.getElementById('total-data-text');
-            if (totalDataTextElement) {
-                totalDataTextElement.textContent = getTranslation('Total data converted');
-            }
-
+            const titles = getPNGToJPGTitles(lang);
+            document.title = titles.title;
 
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
@@ -964,6 +962,238 @@
                 event.preventDefault();
             }
             return false;
+        }
+
+        // Update page-specific texts based on language
+        function updatePageTexts(lang) {
+            const titles = getPNGToJPGTitles(lang);
+            
+            // Update main heading
+            const mainHeading = document.getElementById('main-heading');
+            if (mainHeading) {
+                mainHeading.textContent = titles.main_heading;
+            }
+            
+            // Update subtitle
+            const subtitle = document.getElementById('subtitle');
+            if (subtitle) {
+                subtitle.textContent = titles.subtitle;
+            }
+            
+            // Update supported formats
+            const supportedFormats = document.querySelector('[data-translate="supported_formats"]');
+            if (supportedFormats) {
+                supportedFormats.textContent = titles.supported_formats;
+            }
+            
+            // Update download button text
+            const downloadBtn = document.querySelector('[data-translate="download_button"]');
+            if (downloadBtn) {
+                downloadBtn.textContent = titles.download_button;
+            }
+            
+            // Update total converted data text
+            const totalDataText = document.getElementById('total-data-text');
+            if (totalDataText) {
+                const totalDataLabel = getTotalDataConvertedText(lang);
+                // Keep only the label part, preserve the number
+                const existingContent = totalDataText.textContent;
+                const colonIndex = existingContent.indexOf(':');
+                if (colonIndex !== -1) {
+                    const numberPart = existingContent.substring(colonIndex);
+                    totalDataText.childNodes[0].textContent = totalDataLabel + numberPart;
+                } else {
+                    totalDataText.childNodes[0].textContent = totalDataLabel + ':';
+                }
+            }
+            
+            // Update FAQ subtitle
+            const faqSubtitle = document.getElementById('faq-subtitle');
+            if (faqSubtitle) {
+                faqSubtitle.textContent = getFAQSubtitle(lang);
+            }
+            
+            // Update share title
+            const shareTitle = document.getElementById('share-title-png');
+            if (shareTitle) {
+                shareTitle.textContent = getShareTitle(lang);
+            }
+            
+            // Update footer conversion stats text
+            const conversionStatsText = document.querySelector('.text-xs.text-gray-400');
+            if (conversionStatsText) {
+                conversionStatsText.textContent = getConversionStatsText(lang);
+            }
+        }
+
+        // Update FAQ content based on language
+        function updateFAQContent(lang) {
+            const faqContainer = document.getElementById('faq-container');
+            if (!faqContainer || !faqData[lang]) return;
+            
+            // Update FAQ questions and answers
+            faqData[lang].forEach((faq, index) => {
+                const questionElement = document.querySelector(`[data-faq-index="${index}"].faq-question`);
+                const answerElement = document.querySelector(`[data-faq-index="${index}"].faq-answer`);
+                
+                if (questionElement) {
+                    questionElement.textContent = faq.question;
+                }
+                if (answerElement) {
+                    answerElement.textContent = faq.answer;
+                }
+            });
+        }
+
+        // Get PNG to JPG specific titles for different languages
+        function getPNGToJPGTitles(lang) {
+            const titles = {
+                'en': {
+                    title: 'PNG to JPG Converter - Free Online Tool',
+                    main_heading: 'PNG to JPG Converter',
+                    subtitle: 'Convert your PNG files to JPG format',
+                    supported_formats: 'Supported format: PNG',
+                    download_button: 'Download JPG File'
+                },
+                'tr': {
+                    title: 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
+                    main_heading: 'PNG\'den JPG\'ye Dönüştürücü',
+                    subtitle: 'PNG dosyalarınızı JPG formatına dönüştürün',
+                    supported_formats: 'Desteklenen format: PNG',
+                    download_button: 'JPG Dosyasını İndir'
+                },
+                'es': {
+                    title: 'Conversor PNG a JPG - Herramienta Online Gratuita',
+                    main_heading: 'Conversor PNG a JPG',
+                    subtitle: 'Convierte tus archivos PNG a formato JPG',
+                    supported_formats: 'Formato compatible: PNG',
+                    download_button: 'Descargar Archivo JPG'
+                },
+                'de': {
+                    title: 'PNG zu JPG Konverter - Kostenloses Online-Tool',
+                    main_heading: 'PNG zu JPG Konverter',
+                    subtitle: 'Konvertieren Sie Ihre PNG-Dateien in JPG-Format',
+                    supported_formats: 'Unterstütztes Format: PNG',
+                    download_button: 'JPG-Datei Herunterladen'
+                },
+                'fr': {
+                    title: 'Convertisseur PNG vers JPG - Outil en Ligne Gratuit',
+                    main_heading: 'Convertisseur PNG vers JPG',
+                    subtitle: 'Convertissez vos fichiers PNG au format JPG',
+                    supported_formats: 'Format supporté: PNG',
+                    download_button: 'Télécharger le Fichier JPG'
+                },
+                'ar': {
+                    title: 'محول PNG إلى JPG - أداة مجانية عبر الإنترنت',
+                    main_heading: 'محول PNG إلى JPG',
+                    subtitle: 'قم بتحويل ملفات PNG إلى تنسيق JPG',
+                    supported_formats: 'التنسيق المدعوم: PNG',
+                    download_button: 'تحميل ملف JPG'
+                },
+                'ru': {
+                    title: 'Конвертер PNG в JPG - Бесплатный Онлайн Инструмент',
+                    main_heading: 'Конвертер PNG в JPG',
+                    subtitle: 'Конвертируйте ваши PNG файлы в JPG формат',
+                    supported_formats: 'Поддерживаемый формат: PNG',
+                    download_button: 'Скачать JPG Файл'
+                },
+                'zh': {
+                    title: 'PNG转JPG转换器 - 免费在线工具',
+                    main_heading: 'PNG转JPG转换器',
+                    subtitle: '将您的PNG文件转换为JPG格式',
+                    supported_formats: '支持的格式：PNG',
+                    download_button: '下载JPG文件'
+                },
+                'hi': {
+                    title: 'PNG से JPG कन्वर्टर - मुफ्त ऑनलाइन टूल',
+                    main_heading: 'PNG से JPG कन्वर्टर',
+                    subtitle: 'अपनी PNG फाइलों को JPG प्रारूप में कन्वर्ट करें',
+                    supported_formats: 'समर्थित प्रारूप: PNG',
+                    download_button: 'JPG फाइल डाउनलोड करें'
+                }
+            };
+            return titles[lang] || titles['en'];
+        }
+
+        // Get PNG to JPG meta description
+        function getPNGToJPGMetaDescription(lang) {
+            const descriptions = {
+                'en': 'Convert your PNG files to JPG format quickly and securely. Completely free with optimized quality.',
+                'tr': 'PNG dosyalarınızı JPG formatına hızlı ve güvenli bir şekilde dönüştürün. Optimize edilmiş kalite ile tamamen ücretsiz.',
+                'es': 'Convierte tus archivos PNG a formato JPG de forma rápida y segura. Completamente gratis con calidad optimizada.',
+                'de': 'Konvertieren Sie Ihre PNG-Dateien schnell und sicher in das JPG-Format. Völlig kostenlos mit optimierter Qualität.',
+                'fr': 'Convertissez vos fichiers PNG au format JPG rapidement et en toute sécurité. Entièrement gratuit avec qualité optimisée.',
+                'ar': 'قم بتحويل ملفات PNG إلى تنسيق JPG بسرعة وأمان. مجاني تماماً مع جودة محسنة.',
+                'ru': 'Конвертируйте ваши PNG файлы в JPG формат быстро и безопасно. Совершенно бесплатно с оптимизированным качеством.',
+                'zh': '快速安全地将您的PNG文件转换为JPG格式。完全免费，质量优化。',
+                'hi': 'अपनी PNG फाइलों को JPG प्रारूप में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। अनुकूलित गुणवत्ता के साथ बिल्कुल मुफ्त।'
+            };
+            return descriptions[lang] || descriptions['en'];
+        }
+
+        // Get total data converted text
+        function getTotalDataConvertedText(lang) {
+            const texts = {
+                'en': 'Total data converted',
+                'tr': 'Toplam dönüştürülen veri',
+                'es': 'Total de datos convertidos',
+                'de': 'Insgesamt konvertierte Daten',
+                'fr': 'Total des données converties',
+                'ar': 'إجمالي البيانات المحولة',
+                'ru': 'Всего преобразовано данных',
+                'zh': '总转换数据',
+                'hi': 'कुल रूपांतरित डेटा'
+            };
+            return texts[lang] || texts['en'];
+        }
+
+        // Get FAQ subtitle
+        function getFAQSubtitle(lang) {
+            const subtitles = {
+                'en': 'Frequently asked questions about PNG JPG conversion',
+                'tr': 'PNG JPG dönüştürme hakkında merak ettiğiniz sorular',
+                'es': 'Preguntas frecuentes sobre la conversión PNG JPG',
+                'de': 'Häufig gestellte Fragen zur PNG JPG Konvertierung',
+                'fr': 'Questions fréquemment posées sur la conversion PNG JPG',
+                'ar': 'الأسئلة الشائعة حول تحويل PNG JPG',
+                'ru': 'Часто задаваемые вопросы о конвертации PNG JPG',
+                'zh': '关于PNG JPG转换的常见问题',
+                'hi': 'PNG JPG रूपांतरण के बारे में अक्सर पूछे जाने वाले प्रश्न'
+            };
+            return subtitles[lang] || subtitles['en'];
+        }
+
+        // Get share title
+        function getShareTitle(lang) {
+            const titles = {
+                'en': 'Share this converter',
+                'tr': 'Bu dönüştürücüyü paylaş',
+                'es': 'Compartir este convertidor',
+                'de': 'Diesen Konverter teilen',
+                'fr': 'Partager ce convertisseur',
+                'ar': 'شارك هذا المحول',
+                'ru': 'Поделиться этим конвертером',
+                'zh': '分享此转换器',
+                'hi': 'इस कन्वर्टर को साझा करें'
+            };
+            return titles[lang] || titles['en'];
+        }
+
+        // Get conversion stats text
+        function getConversionStatsText(lang) {
+            // This would need to be updated based on the actual stats, but here's the template
+            const templates = {
+                'en': 'From {} conversions',
+                'tr': 'Toplam {} dönüştürme',
+                'es': 'De {} conversiones',
+                'de': 'Von {} Konvertierungen',
+                'fr': 'De {} conversions',
+                'ar': 'من {} تحويل',
+                'ru': 'Из {} конверсий',
+                'zh': '来自 {} 次转换',
+                'hi': '{} रूपांतरण से'
+            };
+            return templates[lang] || templates['en'];
         }
 
         // Load saved language preference
@@ -1128,19 +1358,38 @@
             });
         }
 
-        // Language switch
-        document.querySelectorAll('.dropdown-content a').forEach(link => {
-            if (link.addEventListener) {
-                link.addEventListener('click', function(e) {
-                    if (e && e.preventDefault) {
-                        e.preventDefault();
+        // Language switch handlers - Desktop dropdown
+        document.querySelectorAll('.dropdown-content a[data-lang]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lang = this.getAttribute('data-lang');
+                if (lang) {
+                    changeLanguage(lang, e);
+                }
+            });
+        });
+
+        // Language switch handlers - Mobile dropdown
+        document.querySelectorAll('.mobile-lang-option[data-lang]').forEach(link => {
+            link.addEventListener('click', function(e) {
+                e.preventDefault();
+                const lang = this.getAttribute('data-lang');
+                if (lang) {
+                    changeLanguage(lang, e);
+                    // Close mobile menu after selection
+                    const mobileMenu = document.getElementById('mobile-menu');
+                    const hamburgerIcon = document.getElementById('hamburger-icon');
+                    const closeIcon = document.getElementById('close-icon');
+                    
+                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
+                        mobileMenu.classList.add('hidden');
+                        if (hamburgerIcon && closeIcon) {
+                            hamburgerIcon.classList.remove('hidden');
+                            closeIcon.classList.add('hidden');
+                        }
                     }
-                    const lang = this.href.split('lang=')[1];
-                    if (lang) {
-                        changeLanguage(lang, e);
-                    }
-                });
-            }
+                }
+            });
         });
 
         // Close mobile menu when clicking outside

@@ -72,7 +72,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Converting...',
         'converting_files': 'Converting files...',
-        'per_file': 'per file'
+        'per_file': 'per file',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'PNG to JPG Converter - Free Online Tool',
+        'png_to_jpg_main_heading': 'PNG to JPG Converter',
+        'png_to_jpg_subtitle': 'Convert your PNG files to JPG format',
+        'png_to_jpg_supported_formats': 'Supported format: PNG',
+        'png_to_jpg_download_button': 'Download JPG File',
+        'total_converted_data': 'Total Converted Data'
     },
     'tr': {
         'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
@@ -126,7 +133,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Dönüştürülüyor...',
         'converting_files': 'Dosyalar dönüştürülüyor...',
-        'per_file': 'her dosya'
+        'per_file': 'her dosya',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
+        'png_to_jpg_main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
+        'png_to_jpg_subtitle': 'PNG dosyalarınızı JPG formatına dönüştürün',
+        'png_to_jpg_supported_formats': 'Desteklenen format: PNG',
+        'png_to_jpg_download_button': 'JPG Dosyasını İndir',
+        'total_converted_data': 'Toplam Dönüştürülen Veri'
     },
     'es': {
         'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
@@ -180,7 +194,13 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Convirtiendo...',
         'converting_files': 'Convirtiendo archivos...',
-        'per_file': 'por archivo'
+        'per_file': 'por archivo',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'Conversor PNG a JPG - Herramienta Online Gratuita',
+        'png_to_jpg_main_heading': 'Conversor PNG a JPG',
+        'png_to_jpg_subtitle': 'Convierte tus archivos PNG a formato JPG',
+        'png_to_jpg_supported_formats': 'Formato compatible: PNG',
+        'png_to_jpg_download_button': 'Descargar Archivo JPG'
     },
     'de': {
         'title': 'JPG zu PNG Konverter - Kostenloses Online-Tool',
@@ -234,7 +254,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Konvertiere...',
         'converting_files': 'Konvertiere Dateien...',
-        'per_file': 'pro Datei'
+        'per_file': 'pro Datei',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'PNG zu JPG Konverter - Kostenloses Online-Tool',
+        'png_to_jpg_main_heading': 'PNG zu JPG Konverter',
+        'png_to_jpg_subtitle': 'Konvertieren Sie Ihre PNG-Dateien in JPG-Format',
+        'png_to_jpg_supported_formats': 'Unterstütztes Format: PNG',
+        'png_to_jpg_download_button': 'JPG-Datei Herunterladen',
+        'total_converted_data': 'Insgesamt Konvertierte Daten'
     },
     'fr': {
         'title': 'Convertisseur JPG vers PNG - Outil en Ligne Gratuit',
@@ -288,7 +315,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Conversion...',
         'converting_files': 'Conversion des fichiers...',
-        'per_file': 'par fichier'
+        'per_file': 'par fichier',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'Convertisseur PNG vers JPG - Outil en Ligne Gratuit',
+        'png_to_jpg_main_heading': 'Convertisseur PNG vers JPG',
+        'png_to_jpg_subtitle': 'Convertissez vos fichiers PNG au format JPG',
+        'png_to_jpg_supported_formats': 'Format supporté: PNG',
+        'png_to_jpg_download_button': 'Télécharger le Fichier JPG',
+        'total_converted_data': 'Total des Données Converties'
     },
     'ar': {
         'title': 'محول JPG إلى PNG - أداة مجانية عبر الإنترنت',
@@ -342,7 +376,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'جاري التحويل...',
         'converting_files': 'جاري تحويل الملفات...',
-        'per_file': 'لكل ملف'
+        'per_file': 'لكل ملف',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'محول PNG إلى JPG - أداة مجانية عبر الإنترنت',
+        'png_to_jpg_main_heading': 'محول PNG إلى JPG',
+        'png_to_jpg_subtitle': 'قم بتحويل ملفات PNG إلى تنسيق JPG',
+        'png_to_jpg_supported_formats': 'التنسيق المدعوم: PNG',
+        'png_to_jpg_download_button': 'تحميل ملف JPG',
+        'total_converted_data': 'إجمالي البيانات المحولة'
     },
     'ru': {
         'title': 'Конвертер JPG в PNG - Бесплатный Онлайн Инструмент',
@@ -396,7 +437,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'Конвертация...',
         'converting_files': 'Конвертация файлов...',
-        'per_file': 'на файл'
+        'per_file': 'на файл',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'Конвертер PNG в JPG - Бесплатный Онлайн Инструмент',
+        'png_to_jpg_main_heading': 'Конвертер PNG в JPG',
+        'png_to_jpg_subtitle': 'Конвертируйте ваши PNG файлы в JPG формат',
+        'png_to_jpg_supported_formats': 'Поддерживаемый формат: PNG',
+        'png_to_jpg_download_button': 'Скачать JPG Файл',
+        'total_converted_data': 'Всего Конвертированных Данных'
     },
     'zh': {
         'title': 'JPG转PNG转换器 - 免费在线工具',
@@ -450,7 +498,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': '转换中...',
         'converting_files': '转换文件中...',
-        'per_file': '每个文件'
+        'per_file': '每个文件',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'PNG转JPG转换器 - 免费在线工具',
+        'png_to_jpg_main_heading': 'PNG转JPG转换器',
+        'png_to_jpg_subtitle': '将您的PNG文件转换为JPG格式',
+        'png_to_jpg_supported_formats': '支持的格式：PNG',
+        'png_to_jpg_download_button': '下载JPG文件',
+        'total_converted_data': '总转换数据'
     },
     'hi': {
         'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
@@ -504,7 +559,14 @@ LANGUAGES = {
         # Dynamic content
         'converting': 'रूपांतरित हो रहा है...',
         'converting_files': 'फाइलें रूपांतरित हो रही हैं...',
-        'per_file': 'प्रति फाइल'
+        'per_file': 'प्रति फाइल',
+        # PNG to JPG specific texts
+        'png_to_jpg_title': 'PNG से JPG कन्वर्टर - मुफ्त ऑनलाइन टूल',
+        'png_to_jpg_main_heading': 'PNG से JPG कन्वर्टर',
+        'png_to_jpg_subtitle': 'अपनी PNG फाइलों को JPG प्रारूप में कन्वर्ट करें',
+        'png_to_jpg_supported_formats': 'समर्थित प्रारूप: PNG',
+        'png_to_jpg_download_button': 'JPG फाइल डाउनलोड करें',
+        'total_converted_data': 'कुल रूपांतरित डेटा'
     }
 }
 
@@ -1300,18 +1362,17 @@ def get_meta_description(lang=None, conversion_type='jpg_to_png'):
         lang = detect_language()
 
     if conversion_type == 'png_to_jpg':
-        if lang == 'en':
-            return 'Convert your PNG files to JPG format quickly and securely. Completely free with optimized quality.'
-        else:
-            return 'PNG dosyalarınızı JPG formatına hızlı ve güvenli bir şekilde dönüştürün. Optimize edilmiş kalite ile tamamen ücretsiz.'
+        # Return the specific meta description for PNG to JPG conversion
+        return LANGUAGES.get(lang, LANGUAGES['en']).get('png_to_jpg_description', LANGUAGES['en']['description'])
     else:  # jpg_to_png
-        return LANGUAGES.get(lang, LANGUAGES['en']).get('description', 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün.')
+        return LANGUAGES.get(lang, LANGUAGES['en']).get('description', 'JPG and JPEG files to PNG format.')
+
 
 def cleanup_old_files():
     """Clean up old converted files based on config"""
     config = load_config()
     delete_after_hours = config.get('delete_after_hours', 48)
-    cutoff_time = datetime.now() - timedelta(hours=delete_after_hours)
+    cutoff_time = datetime.now() - timedelta(hours=delete_afterhours)
 
     for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
         if os.path.exists(folder):
@@ -1343,15 +1404,6 @@ def sanitize_turkish_filename(filename):
     filename = re.sub(r'[^\w\-_\.]', '_', filename)
     return filename
 
-def allowed_file(filename, conversion_type='jpg_to_png'):
-    if conversion_type == 'jpg_to_png':
-        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
-    else:  # png_to_jpg
-        allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
-
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in allowed_exts
-
 def get_file_extension(filename):
     """Get file extension from filename"""
     if '.' in filename:
@@ -1369,7 +1421,7 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
 
     if not file or file.filename == '':
         result['error_type'] = 'no_file'
-        result['error_message'] = 'Please select a file'
+        result['error_message'] = get_text('please_select_file')
         return result
 
     # CRITICAL: Check file size FIRST before any other operations
@@ -1387,13 +1439,13 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
         max_size_bytes = max_size_mb * 1024 * 1024
         if file_size > max_size_bytes:
             result['error_type'] = 'file_too_large'
-            result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file.'
+            result['error_message'] = f"{get_text('file_too_large')} {max_size_mb} {get_text('mb_per_file')}"
             return result
 
         # Also check for zero-size files
         if file_size == 0:
             result['error_type'] = 'empty_file'
-            result['error_message'] = 'The selected file is empty. Please choose a valid file.'
+            result['error_message'] = get_text('no_file_selected')
             return result
 
     except Exception as e:
@@ -1417,7 +1469,7 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
 
     if file_ext not in allowed_exts:
         result['error_type'] = 'invalid_extension'
-        result['error_message'] = f'Only {allowed_ext_str} files are allowed. You uploaded a .{file_ext.upper()} file.'
+        result['error_message'] = get_text('only_jpg_jpeg_accepted').replace('JPG and JPEG', allowed_ext_str)
         return result
 
     result['valid'] = True
@@ -1780,24 +1832,15 @@ def png_to_jpg_page():
 
     # Create PNG to JPG specific texts
     png_to_jpg_texts = LANGUAGES[lang].copy()
-    if lang == 'tr':
-        png_to_jpg_texts.update({
-            'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
-            'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
-            'subtitle': 'PNG dosyalarınızı JPG formatına dönüştürün',
-            'supported_formats': 'Desteklenen format: PNG',
-            'download_button': 'JPG Dosyasını İndir',
-            'total_converted_data': 'Toplam Dönüştürülen Veri'
-        })
-    else:
-        png_to_jpg_texts.update({
-            'title': 'PNG to JPG Converter - Free Online Tool',
-            'main_heading': 'PNG to JPG Converter',
-            'subtitle': 'Convert your PNG files to JPG format',
-            'supported_formats': 'Supported format: PNG',
-            'download_button': 'Download JPG File',
-            'total_converted_data': 'Total Converted Data'
-        })
+    png_to_jpg_texts.update({
+        'title': LANGUAGES[lang].get('png_to_jpg_title', LANGUAGES['en']['png_to_jpg_title']),
+        'main_heading': LANGUAGES[lang].get('png_to_jpg_main_heading', LANGUAGES['en']['png_to_jpg_main_heading']),
+        'subtitle': LANGUAGES[lang].get('png_to_jpg_subtitle', LANGUAGES['en']['png_to_jpg_subtitle']),
+        'supported_formats': LANGUAGES[lang].get('png_to_jpg_supported_formats', LANGUAGES['en']['png_to_jpg_supported_formats']),
+        'download_button': LANGUAGES[lang].get('png_to_jpg_download_button', LANGUAGES['en']['png_to_jpg_download_button']),
+        'total_converted_data': LANGUAGES[lang].get('total_converted_data', LANGUAGES['en']['total_converted_data'])
+    })
+
 
     return render_template('png_to_jpg.html',
                          config=config,
@@ -1837,24 +1880,14 @@ def upload_png_to_jpg():
 
             # Create PNG to JPG specific texts for error response
             png_to_jpg_texts = LANGUAGES[lang].copy()
-            if lang == 'tr':
-                png_to_jpg_texts.update({
-                    'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
-                    'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
-                    'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
-                    'supported_formats': 'Desteklenen format: PNG',
-                    'download_button': 'JPG Dosyasını İndir',
-                    'total_converted_data': 'Toplam Dönüştürülen Veri'
-                })
-            else:
-                png_to_jpg_texts.update({
-                    'title': 'PNG to JPG Converter - Free Online Tool',
-                    'main_heading': 'PNG to JPG Converter',
-                    'subtitle': 'Convert your PNG files to JPG format',
-                    'supported_formats': 'Supported format: PNG',
-                    'download_button': 'Download JPG File',
-                    'total_converted_data': 'Total Converted Data'
-                })
+            png_to_jpg_texts.update({
+                'title': LANGUAGES[lang].get('png_to_jpg_title', LANGUAGES['en']['png_to_jpg_title']),
+                'main_heading': LANGUAGES[lang].get('png_to_jpg_main_heading', LANGUAGES['en']['png_to_jpg_main_heading']),
+                'subtitle': LANGUAGES[lang].get('png_to_jpg_subtitle', LANGUAGES['en']['png_to_jpg_subtitle']),
+                'supported_formats': LANGUAGES[lang].get('png_to_jpg_supported_formats', LANGUAGES['en']['png_to_jpg_supported_formats']),
+                'download_button': LANGUAGES[lang].get('png_to_jpg_download_button', LANGUAGES['en']['png_to_jpg_download_button']),
+                'total_converted_data': LANGUAGES[lang].get('total_converted_data', LANGUAGES['en']['total_converted_data'])
+            })
 
             # Return to png_to_jpg page with inline error
             return render_template('png_to_jpg.html',
@@ -1907,24 +1940,14 @@ def upload_png_to_jpg():
 
         # Create PNG to JPG specific texts for response
         png_to_jpg_texts = LANGUAGES[lang].copy()
-        if lang == 'tr':
-            png_to_jpg_texts.update({
-                'title': 'PNG\'den JPG\'ye Dönüştürücü - Ücretsiz Online Araç',
-                'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
-                'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
-                'supported_formats': 'Desteklenen format: PNG',
-                'download_button': 'JPG Dosyasını İndir',
-                'total_converted_data': 'Toplam Dönüştürülen Veri'
-            })
-        else:
-            png_to_jpg_texts.update({
-                'title': 'PNG to JPG Converter - Free Online Tool',
-                'main_heading': 'PNG to JPG Converter',
-                'subtitle': 'Convert your PNG files to JPG format',
-                'supported_formats': 'Supported format: PNG',
-                'download_button': 'Download JPG File',
-                'total_converted_data': 'Total Converted Data'
-            })
+        png_to_jpg_texts.update({
+            'title': LANGUAGES[lang].get('png_to_jpg_title', LANGUAGES['en']['png_to_jpg_title']),
+            'main_heading': LANGUAGES[lang].get('png_to_jpg_main_heading', LANGUAGES['en']['png_to_jpg_main_heading']),
+            'subtitle': LANGUAGES[lang].get('png_to_jpg_subtitle', LANGUAGES['en']['png_to_jpg_subtitle']),
+            'supported_formats': LANGUAGES[lang].get('png_to_jpg_supported_formats', LANGUAGES['en']['png_to_jpg_supported_formats']),
+            'download_button': LANGUAGES[lang].get('png_to_jpg_download_button', LANGUAGES['en']['png_to_jpg_download_button']),
+            'total_converted_data': LANGUAGES[lang].get('total_converted_data', LANGUAGES['en']['total_converted_data'])
+        })
 
         return render_template('png_to_jpg.html',
                              converted_file=output_filename,
