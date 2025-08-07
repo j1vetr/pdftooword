@@ -418,6 +418,96 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(0, 255, 255, 0.5);
         }
+
+        /* Enhanced Other Tools Section Animations */
+        .other-tools-section {
+            position: relative;
+        }
+
+        .tool-card {
+            position: relative;
+            overflow: hidden;
+            transform: translateY(0);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 
+                0 0 40px rgba(147, 51, 234, 0.3),
+                0 0 80px rgba(219, 39, 119, 0.2),
+                0 20px 40px rgba(0, 0, 0, 0.4);
+        }
+
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .tool-card:hover::before {
+            left: 100%;
+        }
+
+        .tool-icon {
+            filter: drop-shadow(0 0 10px rgba(219, 39, 119, 0.3));
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tool-card:hover .tool-icon {
+            filter: drop-shadow(0 0 20px rgba(219, 39, 119, 0.6));
+        }
+
+        .tool-cta {
+            transition: all 0.3s ease;
+        }
+
+        .tool-card:hover .tool-cta {
+            animation: pulse-cta 2s infinite;
+        }
+
+        @keyframes pulse-cta {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        /* Staggered fade-in animation for tools */
+        .tool-card {
+            opacity: 0;
+            animation: staggerFadeIn 0.8s ease-out forwards;
+        }
+
+        @keyframes staggerFadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(30px) scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        /* Intersection Observer Animation Enhancement */
+        .other-tools-section.animate {
+            animation: sectionSlideUp 1s ease-out;
+        }
+
+        @keyframes sectionSlideUp {
+            from {
+                opacity: 0;
+                transform: translateY(40px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
     </style>
 </head>
 <body dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
@@ -1010,68 +1100,32 @@
         </div>
 
         <!-- Other Tools Section -->
-        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
+        <section class="max-w-3xl mx-auto compact-section animate-slideUp other-tools-section" style="animation-delay: 0.3s;">
             <div class="text-center mb-8">
-                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron" id="other-tools-title">
-                    {{ 'Other Tools' if lang == 'en' else
-                       'Diğer Araçlar' if lang == 'tr' else
-                       'Otras Herramientas' if lang == 'es' else
-                       'Andere Tools' if lang == 'de' else
-                       'Autres Outils' if lang == 'fr' else
-                       'أدوات أخرى' if lang == 'ar' else
-                       'Другие Инструменты' if lang == 'ru' else
-                       '其他工具' if lang == 'zh' else
-                       'अन्य उपकरण' }}
+                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron animate-fadeIn" id="other-tools-title" data-translate="other_tools_title">
+                    Other Tools
                 </h2>
-                <p class="text-gray-400 compact-text" id="other-tools-subtitle">
-                    {{ 'More conversion tools for your needs' if lang == 'en' else
-                       'İhtiyaçlarınız için daha fazla dönüştürme aracı' if lang == 'tr' else
-                       'Más herramientas de conversión para tus necesidades' if lang == 'es' else
-                       'Weitere Konvertierungstools für Ihre Bedürfnisse' if lang == 'de' else
-                       'Plus d\'outils de conversion pour vos besoins' if lang == 'fr' else
-                       'المزيد من أدوات التحويل لاحتياجاتك' if lang == 'ar' else
-                       'Больше инструментов конвертации для ваших нужд' if lang == 'ru' else
-                       '满足您需求的更多转换工具' if lang == 'zh' else
-                       'आपकी आवश्यकताओं के लिए अधिक रूपांतरण उपकरण' }}
+                <p class="text-gray-400 compact-text animate-fadeIn" id="other-tools-subtitle" data-translate="other_tools_subtitle" style="animation-delay: 0.1s;">
+                    More conversion tools for your needs
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-300 border-l-4 border-pink-400 group">
-                    <div class="text-4xl mb-4 group-hover:scale-110 transition-transform duration-300">📄</div>
-                    <h3 class="text-lg font-bold text-white mb-2 orbitron" id="pdf-tool-title">
-                        {{ 'PDF to JPG / PNG' if lang == 'en' else
-                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
-                           'PDF a JPG / PNG' if lang == 'es' else
-                           'PDF zu JPG / PNG' if lang == 'de' else
-                           'PDF vers JPG / PNG' if lang == 'fr' else
-                           'PDF إلى JPG / PNG' if lang == 'ar' else
-                           'PDF в JPG / PNG' if lang == 'ru' else
-                           'PDF转JPG / PNG' if lang == 'zh' else
-                           'PDF से JPG / PNG' }}
+                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-pink-400 group tool-card animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📄</div>
+                    <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-pink-300 transition-colors duration-300" id="pdf-tool-title" data-translate="pdf_tool_title">
+                        PDF to JPG / PNG
                     </h3>
-                    <p class="text-gray-400 compact-text" id="pdf-tool-desc">
-                        {{ 'Convert PDF files to images' if lang == 'en' else
-                           'PDF dosyalarını görüntülere dönüştürün' if lang == 'tr' else
-                           'Convierte archivos PDF a imágenes' if lang == 'es' else
-                           'PDF-Dateien in Bilder konvertieren' if lang == 'de' else
-                           'Convertir les fichiers PDF en images' if lang == 'fr' else
-                           'تحويل ملفات PDF إلى صور' if lang == 'ar' else
-                           'Конвертировать PDF файлы в изображения' if lang == 'ru' else
-                           '将PDF文件转换为图像' if lang == 'zh' else
-                           'PDF फाइलों को छवियों में बदलें' }}
+                    <p class="text-gray-400 compact-text group-hover:text-gray-300 transition-colors duration-300" id="pdf-tool-desc" data-translate="pdf_tool_desc">
+                        Convert PDF files to images
                     </p>
-                    <div class="mt-3 text-pink-400 text-sm font-medium group-hover:text-pink-300 transition-colors duration-200">
-                        {{ 'Try it now →' if lang == 'en' else
-                           'Şimdi deneyin →' if lang == 'tr' else
-                           'Pruébalo ahora →' if lang == 'es' else
-                           'Jetzt ausprobieren →' if lang == 'de' else
-                           'Essayez maintenant →' if lang == 'fr' else
-                           'جربه الآن →' if lang == 'ar' else
-                           'Попробовать сейчас →' if lang == 'ru' else
-                           '立即尝试 →' if lang == 'zh' else
-                           'अभी कोशिश करें →' }}
+                    <div class="mt-4 inline-flex items-center text-pink-400 text-sm font-medium group-hover:text-pink-300 transition-colors duration-300 tool-cta">
+                        <span class="mr-2" data-translate="try_now">Try it now</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
                     </div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/0 to-purple-500/0 group-hover:from-pink-500/5 group-hover:to-purple-500/5 rounded-xl transition-all duration-500 opacity-0 group-hover:opacity-100"></div>
                 </a>
             </div>
         </section>
@@ -1316,6 +1370,9 @@
                 downloadBtn.textContent = titles.download_button;
             }
 
+            // Update Other Tools section
+            updateOtherToolsTexts(lang);
+
             // Update total converted data text
             const totalDataText = document.getElementById('total-data-text');
             if (totalDataText) {
@@ -1368,6 +1425,106 @@
 
                 conversionsText.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
             }
+        }
+
+        // Update Other Tools section texts
+        function updateOtherToolsTexts(lang) {
+            const otherToolsTexts = getOtherToolsTexts(lang);
+
+            const otherToolsTitle = document.getElementById('other-tools-title');
+            if (otherToolsTitle) {
+                otherToolsTitle.textContent = otherToolsTexts.title;
+            }
+
+            const otherToolsSubtitle = document.getElementById('other-tools-subtitle');
+            if (otherToolsSubtitle) {
+                otherToolsSubtitle.textContent = otherToolsTexts.subtitle;
+            }
+
+            const pdfToolTitle = document.getElementById('pdf-tool-title');
+            if (pdfToolTitle) {
+                pdfToolTitle.textContent = otherToolsTexts.pdf_title;
+            }
+
+            const pdfToolDesc = document.getElementById('pdf-tool-desc');
+            if (pdfToolDesc) {
+                pdfToolDesc.textContent = otherToolsTexts.pdf_desc;
+            }
+
+            const tryNowElements = document.querySelectorAll('[data-translate="try_now"]');
+            tryNowElements.forEach(element => {
+                element.textContent = otherToolsTexts.try_now;
+            });
+        }
+
+        // Get Other Tools texts for different languages
+        function getOtherToolsTexts(lang) {
+            const texts = {
+                'en': {
+                    title: 'Other Tools',
+                    subtitle: 'More conversion tools for your needs',
+                    pdf_title: 'PDF to JPG / PNG',
+                    pdf_desc: 'Convert PDF files to images',
+                    try_now: 'Try it now'
+                },
+                'tr': {
+                    title: 'Diğer Araçlar',
+                    subtitle: 'İhtiyaçlarınız için daha fazla dönüştürme aracı',
+                    pdf_title: 'PDF\'den JPG / PNG\'ye',
+                    pdf_desc: 'PDF dosyalarını görüntülere dönüştürün',
+                    try_now: 'Şimdi deneyin'
+                },
+                'es': {
+                    title: 'Otras Herramientas',
+                    subtitle: 'Más herramientas de conversión para tus necesidades',
+                    pdf_title: 'PDF a JPG / PNG',
+                    pdf_desc: 'Convierte archivos PDF a imágenes',
+                    try_now: 'Pruébalo ahora'
+                },
+                'de': {
+                    title: 'Andere Tools',
+                    subtitle: 'Weitere Konvertierungstools für Ihre Bedürfnisse',
+                    pdf_title: 'PDF zu JPG / PNG',
+                    pdf_desc: 'PDF-Dateien in Bilder konvertieren',
+                    try_now: 'Jetzt ausprobieren'
+                },
+                'fr': {
+                    title: 'Autres Outils',
+                    subtitle: 'Plus d\'outils de conversion pour vos besoins',
+                    pdf_title: 'PDF vers JPG / PNG',
+                    pdf_desc: 'Convertir les fichiers PDF en images',
+                    try_now: 'Essayez maintenant'
+                },
+                'ar': {
+                    title: 'أدوات أخرى',
+                    subtitle: 'المزيد من أدوات التحويل لاحتياجاتك',
+                    pdf_title: 'PDF إلى JPG / PNG',
+                    pdf_desc: 'تحويل ملفات PDF إلى صور',
+                    try_now: 'جربه الآن'
+                },
+                'ru': {
+                    title: 'Другие Инструменты',
+                    subtitle: 'Больше инструментов конвертации для ваших нужд',
+                    pdf_title: 'PDF в JPG / PNG',
+                    pdf_desc: 'Конвертировать PDF файлы в изображения',
+                    try_now: 'Попробовать сейчас'
+                },
+                'zh': {
+                    title: '其他工具',
+                    subtitle: '满足您需求的更多转换工具',
+                    pdf_title: 'PDF转JPG / PNG',
+                    pdf_desc: '将PDF文件转换为图像',
+                    try_now: '立即尝试'
+                },
+                'hi': {
+                    title: 'अन्य उपकरण',
+                    subtitle: 'आपकी आवश्यकताओं के लिए अधिक रूपांतरण उपकरण',
+                    pdf_title: 'PDF से JPG / PNG',
+                    pdf_desc: 'PDF फाइलों को छवियों में बदलें',
+                    try_now: 'अभी कोशिश करें'
+                }
+            };
+            return texts[lang] || texts['en'];
         }
 
         // Update FAQ content based on language
@@ -1556,13 +1713,47 @@
             return templates[lang] || templates['en'];
         }
 
-        // Load saved language preference
+        // Load saved language preference and setup intersection observer
         document.addEventListener('DOMContentLoaded', function() {
             const savedLang = localStorage.getItem('preferredLanguage');
             if (savedLang && savedLang !== currentLanguage) {
                 changeLanguage(savedLang);
             }
+
+            // Setup Intersection Observer for enhanced animations
+            setupIntersectionObserver();
         });
+
+        // Setup Intersection Observer for Other Tools section
+        function setupIntersectionObserver() {
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('animate');
+                        
+                        // Staggered animation for tool cards
+                        const toolCards = entry.target.querySelectorAll('.tool-card');
+                        toolCards.forEach((card, index) => {
+                            setTimeout(() => {
+                                card.style.animationDelay = `${0.2 + (index * 0.1)}s`;
+                                card.style.opacity = '1';
+                            }, index * 100);
+                        });
+                    }
+                });
+            }, observerOptions);
+
+            // Observe Other Tools section
+            const otherToolsSection = document.querySelector('.other-tools-section');
+            if (otherToolsSection) {
+                observer.observe(otherToolsSection);
+            }
+        }
     </script>
 
     <script>

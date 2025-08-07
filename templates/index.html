@@ -1165,7 +1165,7 @@
                 <div class="mb-4 p-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
                     <div class="flex items-center justify-center gap-2">
                         <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
                         <span class="text-white font-semibold">
                             {{ 'Total data converted' if lang == 'en' else
@@ -1732,138 +1732,6 @@
                 if (batchFileInfo) batchFileInfo.classList.add('hidden');
             }
         }
-
-        // Language switch handlers (add mobile dropdown)
-        document.querySelectorAll('.lang-option[data-lang]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const lang = this.getAttribute('data-lang');
-                if (lang) {
-                    changeLanguage(lang, e);
-                }
-            });
-        });
-
-        // Language switch handlers - Mobile dropdown
-        document.querySelectorAll('.mobile-lang-option[data-lang]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const lang = this.getAttribute('data-lang');
-                if (lang) {
-                    changeLanguage(lang, e);
-                    // Close mobile menu after selection
-                    const mobileMenu = document.getElementById('mobile-menu');
-                    const hamburgerIcon = document.getElementById('hamburger-icon');
-                    const closeIcon = document.getElementById('close-icon');
-
-                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                        if (hamburgerIcon && closeIcon) {
-                            hamburgerIcon.classList.remove('hidden');
-                            closeIcon.classList.add('hidden');
-                        }
-                    }
-                }
-            });
-        });
-
-        // Form validation and loading state
-        const uploadForm = document.getElementById('uploadForm');
-        if (uploadForm) {
-            uploadForm.addEventListener('submit', function(e) {
-                const submitButton = this.querySelector('button[type="submit"]');
-                if (submitButton) {
-                    const loadingText = isBatchMode ? 
-                        (translations[currentLanguage] && translations[currentLanguage]['converting_files'] ? translations[currentLanguage]['converting_files'] : 'Converting files...') : 
-                        (translations[currentLanguage] && translations[currentLanguage]['converting'] ? translations[currentLanguage]['converting'] : 'Converting...');
-
-                    submitButton.innerHTML = `
-                        <span class="flex items-center justify-center">
-                            <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
-                                <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
-                            </svg>
-                            ${loadingText}
-                        </span>
-                    `;
-                    submitButton.disabled = true;
-                }
-            });
-        }
-
-        // Mobile menu functionality
-        const mobileMenuButton = document.getElementById('mobile-menu-button');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const hamburgerIcon = document.getElementById('hamburger-icon');
-        const closeIcon = document.getElementById('close-icon');
-
-        if (mobileMenuButton && mobileMenu) {
-            mobileMenuButton.addEventListener('click', function() {
-                const isHidden = mobileMenu.classList.contains('hidden');
-
-                if (isHidden) {
-                    mobileMenu.classList.remove('hidden');
-                    hamburgerIcon.classList.add('hidden');
-                    closeIcon.classList.remove('hidden');
-                } else {
-                    mobileMenu.classList.add('hidden');
-                    hamburgerIcon.classList.remove('hidden');
-                    closeIcon.classList.add('hidden');
-                }
-            });
-        }
-
-        // Language dropdown functionality
-        const languageDropdownBtn = document.getElementById('language-dropdown-btn');
-        const languageDropdownContent = document.getElementById('language-dropdown-content');
-        const languageDropdownArrow = document.getElementById('language-dropdown-arrow');
-
-        if (languageDropdownBtn && languageDropdownContent) {
-            // Toggle dropdown on button click
-            languageDropdownBtn.addEventListener('click', function(e) {
-                e.stopPropagation();
-                const isOpen = languageDropdownContent.classList.contains('show');
-
-                if (isOpen) {
-                    languageDropdownContent.classList.remove('show');
-                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
-                } else {
-                    languageDropdownContent.classList.add('show');
-                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(180deg)';
-                }
-            });
-
-            // Close dropdown when clicking on language option
-            languageDropdownContent.addEventListener('click', function(e) {
-                if (e.target.tagName === 'A') {
-                    languageDropdownContent.classList.remove('show');
-                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
-                }
-            });
-        }
-
-        // Close dropdowns and mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            // Close language dropdown
-            if (languageDropdownContent && languageDropdownBtn && 
-                !languageDropdownContent.contains(e.target) && !languageDropdownBtn.contains(e.target)) {
-                if (languageDropdownContent.classList.contains('show')) {
-                    languageDropdownContent.classList.remove('show');
-                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
-                }
-            }
-
-            // Close mobile menu
-            if (mobileMenu && mobileMenuButton && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
-                if (!mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.add('hidden');
-                    if (hamburgerIcon && closeIcon) {
-                        hamburgerIcon.classList.remove('hidden');
-                        closeIcon.classList.add('hidden');
-                    }
-                }
-            }
-        });
 
         // Social media sharing functions
         function shareWhatsApp() {
