@@ -1183,35 +1183,39 @@
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
-                <!-- Total Data Converted Counter (DIGITAL COUNTER WIDGET) -->
+                <!-- Total Data Converted Counter -->
                 <div class="mb-4 p-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
-                    <div class="flex items-center justify-center gap-2 mb-1">
-                        <svg class="w-6 h-6 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-25C6.373 3 3 6.373 3 12s3.373 9 7.5 9c1.657 0 3-.895 3-2s-1.343-2-3-2-3-.895-3-2 1.343-2 3-2m0-3C5.373 3 0 8.373 0 15s5.373 12 12 12 12-5.373 12-12S18.627 3 12 3z"></path>
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
-                        <span id="counter-title" class="text-white font-semibold text-lg md:text-xl">Total Data Converted</span>
+                        <span class="text-white font-semibold" id="total-data-text">
+                            {{ 'Total data converted' if lang == 'en' else
+                               'Toplam dönüştürülen veri' if lang == 'tr' else
+                               'Total de datos convertidos' if lang == 'es' else
+                               'Insgesamt konvertierte Daten' if lang == 'de' else
+                               'Total des données converties' if lang == 'fr' else
+                               'إجمالي البيانات المحولة' if lang == 'ar' else
+                               'Всего преобразовано данных' if lang == 'ru' else
+                               '总转换数据' if lang == 'zh' else
+                               'कुल रूपांतरित डेटा' }}
+                        </span>
+                        <span class="text-cyan-400 font-bold text-lg">
+                            {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
+                        </span>
                     </div>
-                    
-                    <!-- Animated Counter Display -->
-                    <div class="flex items-center justify-center gap-4 text-center">
-                        <div class="flex flex-col items-center">
-                            <span id="data-counter-display" class="text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-500 orbitron" data-target="{{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }}" style="text-shadow: 0 0 15px rgba(0,255,255,0.5);">
-                                0.00
-                            </span>
-                            <span class="text-sm md:text-base text-gray-400 mt-1">GB Converted</span>
-                        </div>
-
-                        <div class="flex flex-col items-center">
-                            <span id="conversions-counter-display" class="text-4xl md:text-5xl lg:text-6xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 orbitron" data-target="{{ stats.total_conversions if stats else 0 }}" style="text-shadow: 0 0 15px rgba(219,39,119,0.5);">
-                                0
-                            </span>
-                            <span id="conversions-label" class="text-sm md:text-base text-gray-400 mt-1">Conversions</span>
-                        </div>
+                    <div class="text-xs text-gray-400 mt-1">
+                        {{ 'From' if lang == 'en' else
+                           'Toplam' if lang == 'tr' else
+                           'De' if lang == 'es' else
+                           'Von' if lang == 'de' else
+                           'De' if lang == 'fr' else
+                           'من' if lang == 'ar' else
+                           'Из' if lang == 'ru' else
+                           '来自' if lang == 'zh' else
+                           'से' }} {{ (stats.total_conversions if stats else 0) }} {{ 'conversions' if lang == 'en' else 'dönüştürme' if lang == 'tr' else 'conversiones' if lang == 'es' else 'Konvertierungen' if lang == 'de' else 'conversions' if lang == 'fr' else 'تحويل' if lang == 'ar' else 'конверсий' if lang == 'ru' else '次转换' if lang == 'zh' else 'रूपांतरण' }}
                     </div>
-
-                    <div class="text-xs text-gray-400 mt-2" id="status-text">Live Statistics</div>
                 </div>
-
 
                 <p class="text-gray-400 compact-text" id="footer-text">
                     {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
@@ -1316,7 +1320,6 @@
             // Update specific elements with multilingual content
             updatePageTexts(lang);
             updateFAQContent(lang);
-            updateDigitalCounterTexts(lang); // Update digital counter texts
 
             // Update meta description
             const metaDescription = document.querySelector('meta[name="description"]');
@@ -1370,20 +1373,44 @@
             // Update Other Tools section
             updateOtherToolsTexts(lang);
 
-            // Update share title
-            const shareTitlePng = document.getElementById('share-title-png');
-            if (shareTitlePng) {
-                shareTitlePng.textContent = getShareTitle(lang);
-            }
-            const shareTitleBatch = document.getElementById('share-title-batch');
-            if (shareTitleBatch) {
-                shareTitleBatch.textContent = getShareTitle(lang);
+            // Update total converted data text
+            const totalDataText = document.getElementById('total-data-text');
+            if (totalDataText) {
+                const totalDataLabel = getTotalDataConvertedText(lang);
+                const spanElement = totalDataText.querySelector('span');
+                if (spanElement) {
+                    spanElement.textContent = totalDataLabel + ':';
+                }
             }
 
-            // Update conversion stats text
-            const conversionsTextElement = document.querySelector('.text-xs.text-gray-400.mt-2'); // Target the new status text element
-            if (conversionsTextElement) {
+            // Update FAQ subtitle
+            const faqSubtitle = document.getElementById('faq-subtitle');
+            if (faqSubtitle) {
+                faqSubtitle.textContent = getFAQSubtitle(lang);
+            }
+
+            // Update share title
+            const shareTitle = document.getElementById('share-title-png');
+            if (shareTitle) {
+                shareTitle.textContent = getShareTitle(lang);
+            }
+
+            // Update footer conversion stats
+            const conversionsText = document.querySelector('.text-xs.text-gray-400.mt-1');
+            if (conversionsText) {
                 const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
+                const fromText = {
+                    'en': 'From',
+                    'tr': 'Toplam',
+                    'es': 'De',
+                    'de': 'Von',
+                    'fr': 'De',
+                    'ar': 'من',
+                    'ru': 'Из',
+                    'zh': '来自',
+                    'hi': 'से'
+                }[lang] || 'From';
+
                 const conversionsWord = {
                     'en': 'conversions',
                     'tr': 'dönüştürme',
@@ -1395,13 +1422,8 @@
                     'zh': '次转换',
                     'hi': 'रूपांतरण'
                 }[lang] || 'conversions';
-                conversionsTextElement.textContent = `From ${statsInfo} ${conversionsWord}`;
-            }
 
-            // Update FAQ subtitle
-            const faqSubtitle = document.getElementById('faq-subtitle');
-            if (faqSubtitle) {
-                faqSubtitle.textContent = getFAQSubtitle(lang);
+                conversionsText.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
             }
         }
 
@@ -1610,6 +1632,38 @@
             return descriptions[lang] || descriptions['en'];
         }
 
+        // Get total data converted text
+        function getTotalDataConvertedText(lang) {
+            const texts = {
+                'en': 'Total data converted',
+                'tr': 'Toplam dönüştürülen veri',
+                'es': 'Total de datos convertidos',
+                'de': 'Insgesamt konvertierte Daten',
+                'fr': 'Total des données converties',
+                'ar': 'إجمالي البيانات المحولة',
+                'ru': 'Всего преобразовано данных',
+                'zh': '总转换数据',
+                'hi': 'कुल रूपांतरित डेटा'
+            };
+            return texts[lang] || texts['en'];
+        }
+
+        // Get conversion stats text
+        function getConversionStatsText(lang) {
+            const templates = {
+                'en': 'From {} conversions',
+                'tr': 'Toplam {} dönüştürme',
+                'es': 'De {} conversiones',
+                'de': 'Von {} Konvertierungen',
+                'fr': 'De {} conversions',
+                'ar': 'من {} تحويل',
+                'ru': 'Из {} конверсий',
+                'zh': '来自 {} 次转换',
+                'hi': '{} रूपांतरण से'
+            };
+            return templates[lang] || templates['en'];
+        }
+
         // Get FAQ subtitle
         function getFAQSubtitle(lang) {
             const subtitles = {
@@ -1642,117 +1696,25 @@
             return titles[lang] || titles['en'];
         }
 
-        // Digital Counter Animation
-        function animateCounter(elementId, targetValue, isDecimal = false) {
-            const element = document.getElementById(elementId);
-            if (!element) return;
-
-            const startValue = 0;
-            const duration = 2000; // 2 seconds
-            const startTime = performance.now();
-
-            function updateCounter(currentTime) {
-                const elapsed = currentTime - startTime;
-                const progress = Math.min(elapsed / duration, 1);
-
-                // Easing function for smooth animation
-                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
-                const currentValue = startValue + (targetValue - startValue) * easeOutQuart;
-
-                // Add counting class for flicker effect
-                element.classList.add('counting');
-                setTimeout(() => element.classList.remove('counting'), 100);
-
-                if (isDecimal) {
-                    element.textContent = currentValue.toFixed(2);
-                } else {
-                    element.textContent = Math.floor(currentValue);
-                }
-
-                if (progress < 1) {
-                    requestAnimationFrame(updateCounter);
-                }
-            }
-
-            requestAnimationFrame(updateCounter);
-        }
-
-        // Initialize digital counter
-        function initializeDigitalCounter() {
-            const dataCounterElement = document.getElementById('data-counter-display');
-            const conversionsCounterElement = document.getElementById('conversions-counter-display');
-
-            if (dataCounterElement) {
-                const targetData = parseFloat(dataCounterElement.getAttribute('data-target')) || 0;
-                animateCounter('data-counter-display', targetData, true);
-            }
-
-            if (conversionsCounterElement) {
-                const targetConversions = parseInt(conversionsCounterElement.getAttribute('data-target')) || 0;
-                animateCounter('conversions-counter-display', targetConversions, false);
-            }
-        }
-
-        // Update counter texts for different languages
-        function updateDigitalCounterTexts(lang) {
-            const counterTitle = document.getElementById('counter-title');
-            const conversionsLabel = document.getElementById('conversions-label');
-            const statusText = document.getElementById('status-text');
-
-            const counterTitleTexts = {
-                'en': 'Total Data Converted',
-                'tr': 'Toplam Dönüştürülen Veri',
-                'es': 'Total de Datos Convertidos',
-                'de': 'Insgesamt Konvertierte Daten',
-                'fr': 'Total des Données Converties',
-                'ar': 'إجمالي البيانات المحولة',
-                'ru': 'Всего Преобразовано Данных',
-                'zh': '总转换数据',
-                'hi': 'कुल रूपांतरित डेटा'
+        // Get conversion stats text
+        function getConversionStatsText(lang) {
+            // This would need to be updated based on the actual stats, but here's the template
+            const templates = {
+                'en': 'From {} conversions',
+                'tr': 'Toplam {} dönüştürme',
+                'es': 'De {} conversiones',
+                'de': 'Von {} Konvertierungen',
+                'fr': 'De {} conversions',
+                'ar': 'من {} تحويل',
+                'ru': 'Из {} конверсий',
+                'zh': '来自 {} 次转换',
+                'hi': '{} रूपांतरण से'
             };
-
-            const conversionsLabelTexts = {
-                'en': 'Conversions',
-                'tr': 'Dönüştürme',
-                'es': 'Conversiones',
-                'de': 'Konvertierungen',
-                'fr': 'Conversions',
-                'ar': 'تحويل',
-                'ru': 'Конверсий',
-                'zh': '转换',
-                'hi': 'रूपांतरण'
-            };
-
-            const statusTexts = {
-                'en': 'Live Statistics',
-                'tr': 'Canlı İstatistikler',
-                'es': 'Estadísticas en Vivo',
-                'de': 'Live-Statistiken',
-                'fr': 'Statistiques en Direct',
-                'ar': 'إحصائيات مباشرة',
-                'ru': 'Живая Статистика',
-                'zh': '实时统计',
-                'hi': 'लाइव आंकड़े'
-            };
-
-            if (counterTitle) {
-                counterTitle.textContent = counterTitleTexts[lang] || counterTitleTexts['en'];
-            }
-
-            if (conversionsLabel) {
-                conversionsLabel.textContent = conversionsLabelTexts[lang] || conversionsLabelTexts['en'];
-            }
-
-            if (statusText) {
-                statusText.textContent = statusTexts[lang] || statusTexts['en'];
-            }
+            return templates[lang] || templates['en'];
         }
 
         // Load saved language preference and setup intersection observer
         document.addEventListener('DOMContentLoaded', function() {
-            // Initialize digital counter animation
-            setTimeout(initializeDigitalCounter, 500);
-
             const savedLang = localStorage.getItem('preferredLanguage');
             if (savedLang && savedLang !== currentLanguage) {
                 changeLanguage(savedLang);

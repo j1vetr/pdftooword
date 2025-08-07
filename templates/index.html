@@ -1,0 +1,1963 @@
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ texts['title'] }}</title>
+    <meta name="description" content="{{ meta_description }}">
+    <meta name="keywords" content="jpg png converter, jpeg png converter, online image converter, free format converter, image conversion tool">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="{{ request.url }}">
+
+    <!-- Hreflang Tags -->
+    {% if hreflang_tags %}
+    {% for hreflang in hreflang_tags %}
+    <link rel="alternate" hreflang="{{ hreflang.lang }}" href="{{ hreflang.url }}">
+    {% endfor %}
+    {% endif %}
+
+    <!-- Preload Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Dynamic Favicon -->
+    {% if settings.favicon_url %}
+    <link rel="icon" type="image/x-icon" href="{{ settings.favicon_url }}">
+    <link rel="shortcut icon" href="{{ settings.favicon_url }}">
+    {% endif %}
+
+    <!-- Open Graph Meta Tags -->
+    <meta property="og:title" content="{{ texts.title }}">
+    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="{{ request.url }}">
+    {% if settings.og_image_url %}
+    <meta property="og:image" content="{{ request.url_root.rstrip('/') }}{{ settings.og_image_url }}">
+    <meta property="og:image:width" content="{{ settings.og_image_width if settings.og_image_width else '1200' }}">
+    <meta property="og:image:height" content="{{ settings.og_image_height if settings.og_image_height else '630' }}">
+    <meta property="og:image:alt" content="{{ texts.title }}">
+    {% endif %}
+
+    <!-- Twitter Card Meta Tags -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ texts.title }}">
+    <meta name="twitter:description" content="{{ meta_description }}">
+    {% if settings.og_image_url %}
+    <meta name="twitter:image" content="{{ request.url_root.rstrip('/') }}{{ settings.og_image_url }}">
+    {% endif %}
+
+    <!-- Google Analytics 4 -->
+    {% if settings.google_analytics_id %}
+    <script async src="https://www.googletagmanager.com/gtag/js?id={{ settings.google_analytics_id }}"></script>
+    <script>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+      gtag('config', '{{ settings.google_analytics_id }}');
+    </script>
+    {% endif %}
+
+    <!-- Google Search Console -->
+    {% if settings.google_search_console_id %}
+    <meta name="google-site-verification" content="{{ settings.google_search_console_id }}">
+    {% endif %}
+
+    <!-- Custom Structured Data for Software Application -->
+    {% if structured_data_software %}
+    <script type="application/ld+json">
+    {{ structured_data_software|tojson }}
+    </script>
+    {% else %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "SoftwareApplication",
+        "name": "{{ texts.title }}",
+        "description": "{{ meta_description }}",
+        "url": "{{ request.url }}",
+        "applicationCategory": "UtilitiesApplication",
+        "operatingSystem": "Web",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "featureList": ["JPG to PNG conversion", "Batch processing", "No quality loss", "Free to use"],
+        "screenshot": "{{ request.url_root }}static/app-screenshot.jpg"
+    }
+    </script>
+    {% endif %}
+
+    <!-- Custom Structured Data for FAQ -->
+    {% if structured_data_faq %}
+    <script type="application/ld+json">
+    {{ structured_data_faq|tojson }}
+    </script>
+    {% else %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {% for faq in faq_data %}
+            {
+                "@type": "Question",
+                "name": "{{ faq.question }}",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "{{ faq.answer }}"
+                }
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
+    }
+    </script>
+    {% endif %}
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Montserrat', Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', sans-serif;
+            font-weight: 500;
+            background: #000000;
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Apply Montserrat Medium to all text elements */
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        input, textarea, select, button {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        p, span, div, a, label {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        /* Animated Background */
+        .animated-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -2;
+            background: 
+                radial-gradient(circle at 25% 25%, #1a0033 0%, transparent 50%),
+                radial-gradient(circle at 75% 75%, #001a33 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, #0d1421 0%, #000000 100%);
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(-10px, -15px) scale(1.02); }
+            66% { transform: translate(15px, -10px) scale(0.98); }
+        }
+
+        /* Geometric Pattern Overlay */
+        .geometric-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background-image: 
+                linear-gradient(45deg, rgba(0, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(-45deg, rgba(147, 51, 234, 0.02) 1px, transparent 1px),
+                radial-gradient(circle at 20% 80%, rgba(0, 255, 128, 0.05) 1px, transparent 2px),
+                radial-gradient(circle at 80% 20%, rgba(255, 0, 128, 0.05) 1px, transparent 2px);
+            background-size: 30px 30px, 30px 30px, 60px 60px, 60px 60px;
+            animation: geometricFloat 15s linear infinite;
+        }
+
+        @keyframes geometricFloat {
+            0% { transform: translateX(0) translateY(0); }
+            25% { transform: translateX(-5px) translateY(-10px); }
+            50% { transform: translateX(5px) translateY(-5px); }
+            75% { transform: translateX(-3px) translateY(-15px); }
+            100% { transform: translateX(0) translateY(0); }
+        }
+
+        .orbitron {
+            font-family: 'Orbitron', monospace;
+        }
+
+        /* Glassmorphism Effects */
+        .glass-card {
+            background: rgba(10, 10, 25, 0.9);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .glass-nav {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(30px);
+            border-bottom: 1px solid rgba(0, 255, 255, 0.2);
+        }
+
+        /* Compact Layout Styles */
+        .compact-container {
+            max-width: 900px;
+            padding: 1rem;
+        }
+
+        .compact-header {
+            margin-bottom: 2rem;
+        }
+
+        .compact-section {
+            margin-bottom: 2rem;
+        }
+
+        .compact-form {
+            padding: 1.5rem;
+        }
+
+        .compact-input {
+            padding: 0.75rem 1rem;
+            font-size: 0.9rem;
+        }
+
+        .compact-button {
+            padding: 0.875rem 1.5rem;
+            font-size: 1rem;
+        }
+
+        .compact-text {
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        /* Neon Glow Effects */
+        .neon-blue {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+            border: 1px solid rgba(0, 255, 255, 0.5);
+        }
+
+        .neon-green {
+            box-shadow: 0 0 20px rgba(0, 255, 128, 0.3);
+            border: 1px solid rgba(0, 255, 128, 0.5);
+        }
+
+        .neon-purple {
+            box-shadow: 0 0 20px rgba(147, 51, 234, 0.4);
+            border: 1px solid rgba(147, 51, 234, 0.6);
+        }
+
+        /* Hover Effects */
+        .hover-glow:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 30px rgba(0, 255, 255, 0.5);
+            border-color: rgba(0, 255, 255, 0.8);
+        }
+
+        .hover-lift:hover {
+            transform: translateY(-4px);
+        }
+
+        /* Button Styles */
+        .btn-primary {
+            background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+            color: #000;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border-radius: 0.75rem;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #00cccc 0%, #0066cc 100%);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(0, 255, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(10, 10, 25, 0.9);
+            border: 1px solid rgba(0, 255, 255, 0.4);
+            color: #00ffff;
+            transition: all 0.3s ease;
+            border-radius: 0.75rem;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(0, 255, 255, 0.15);
+            border-color: rgba(0, 255, 255, 0.7);
+        }
+
+        /* Navigation Dropdown Styles */
+        .dropdown {
+            position: relative;
+            display: inline-block;
+        }
+
+        .dropdown-content {
+            display: none;
+            position: absolute;
+            right: 0;
+            background: rgba(17, 24, 39, 0.95);
+            backdrop-filter: blur(20px);
+            min-width: 200px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            border-radius: 12px;
+            border: 1px solid rgba(75, 85, 99, 0.5);
+            overflow: hidden;
+            margin-top: 8px;
+        }
+
+        .dropdown-content.show {
+            display: block;
+        }
+
+        .flag-emoji {
+            font-size: 16px;
+        }
+
+        /* Language option hover styles - only apply to non-active items */
+        .lang-option:not(.bg-cyan-500\/20):hover {
+            background-color: rgba(55, 65, 81, 0.5) !important;
+            color: white !important;
+        }
+
+        /* Mobile language option hover styles */
+        .mobile-lang-option:not(.bg-cyan-500\/20):hover {
+            background-color: rgba(75, 85, 99, 0.5) !important;
+            color: white !important;
+            border-color: rgba(107, 114, 128, 0.7) !important;
+        }
+
+        /* Mobile Menu Styles */
+        #mobile-menu {
+            background: rgba(0, 0, 0, 0.95);
+            backdrop-filter: blur(20px);
+        }
+
+        /* Font family for navigation */
+        nav, nav * {
+            font-family: 'Montserrat', sans-serif;
+            font-weight: 500;
+        }
+
+        nav h1 {
+            font-weight: 600;
+        }
+
+        nav button, nav a {
+            font-weight: 500;
+        }
+
+        /* Drag and Drop Styles */
+        .drag-zone {
+            border: 2px dashed rgba(0, 255, 255, 0.4);
+            background: rgba(10, 10, 25, 0.6);
+            transition: all 0.3s ease;
+            padding: 2rem !important;
+            border-radius: 1rem;
+        }
+
+        .drag-zone:hover,
+        .drag-over {
+            border-color: #00ffff;
+            background: rgba(0, 255, 255, 0.08);
+            box-shadow: 0 0 25px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Animation Classes */
+        .animate-fadeIn {
+            animation: fadeIn 0.8s ease-out;
+        }
+
+        .animate-slideUp {
+            animation: slideUp 0.6s ease-out;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* Mode Toggle */
+        .mode-toggle {
+            background: rgba(15, 15, 35, 0.8);
+            border: 1px solid rgba(0, 255, 255, 0.2);
+            border-radius: 16px;
+            padding: 4px;
+            display: flex;
+        }
+
+        .mode-btn {
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 40px;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .mode-btn.active {
+            background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+            color: #000;
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3);
+        }
+
+        /* Mobile-specific adjustments */
+        @media (max-width: 640px) {
+            .mode-btn {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+                min-height: 36px;
+            }
+
+            .mode-toggle {
+                border-radius: 12px;
+                padding: 3px;
+            }
+        }
+
+        /* RTL support for Arabic */
+        [dir="rtl"] {
+            text-align: right;
+        }
+
+        [dir="rtl"] .dropdown-content {
+            left: 0;
+            right: auto;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 15, 35, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 255, 0.5);
+        }
+    </style>
+</head>
+<body dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
+    <!-- Animated Background -->
+    <div class="animated-bg"></div>
+    <div class="geometric-overlay"></div>
+    <!-- Top Navigation Bar -->
+    <nav class="sticky top-0 z-50 bg-black/95 backdrop-blur-md border-b border-cyan-400/20 shadow-lg">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-24 md:h-20 lg:h-22">
+                <!-- Site Logo/Name -->
+                <div class="flex-shrink-0 flex items-center justify-center md:justify-start px-4 md:px-0">
+                    {% if settings.logo_url %}
+                    <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-20 md:h-14 lg:h-16 w-auto max-w-[400px] md:max-w-[350px] lg:max-w-[400px] object-contain mx-auto md:mx-0">
+                    {% else %}
+                    <h1 class="text-2xl md:text-2xl lg:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 font-montserrat text-center md:text-left">
+                        Image Converter
+                    </h1>
+                    {% endif %}
+                </div>
+
+                <!-- Desktop Navigation (Center & Right) -->
+                <div class="hidden md:flex items-center justify-between flex-1 ml-10 lg:ml-12">
+                    <!-- Conversion Toggle Buttons (Center) -->
+                    <div class="flex items-center justify-center flex-1">
+                        <div class="flex bg-gray-900/80 rounded-xl p-1.5 border border-cyan-400/20">
+                            <button class="px-7 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base transition-all duration-300 shadow-lg">
+                                JPG → PNG
+                            </button>
+                            <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
+                               class="px-7 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800/50 font-medium text-base transition-all duration-300">
+                                PNG → JPG
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Language Selector (Right) -->
+                    <div class="flex-shrink-0 ml-10 lg:ml-12">
+                        <div class="relative dropdown">
+                            <button id="language-dropdown-btn" class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+                                <span class="flag-emoji mr-2">
+                                    {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
+                                </span>
+                                <span id="current-language" class="text-sm font-medium">{{ language_names[lang] }}</span>
+                                <svg id="language-dropdown-arrow" class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
+                                </svg>
+                            </button>
+                            <div id="language-dropdown-content" class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
+                                <a href="?lang=en" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300' }}" data-lang="en" onclick="changeLanguage('en', event)">
+                                    <span class="flag-emoji mr-3">🇺🇸</span>English
+                                </a>
+                                <a href="?lang=tr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300' }}" data-lang="tr" onclick="changeLanguage('tr', event)">
+                                    <span class="flag-emoji mr-3">🇹🇷</span>Türkçe
+                                </a>
+                                <a href="?lang=es" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300' }}" data-lang="es" onclick="changeLanguage('es', event)">
+                                    <span class="flag-emoji mr-3">🇪🇸</span>Español
+                                </a>
+                                <a href="?lang=de" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300' }}" data-lang="de" onclick="changeLanguage('de', event)">
+                                    <span class="flag-emoji mr-3">🇩🇪</span>Deutsch
+                                </a>
+                                <a href="?lang=fr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300' }}" data-lang="fr" onclick="changeLanguage('fr', event)">
+                                    <span class="flag-emoji mr-3">🇫🇷</span>Français
+                                </a>
+                                <a href="?lang=ar" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300' }}" data-lang="ar" onclick="changeLanguage('ar', event)">
+                                    <span class="flag-emoji mr-3">🇸🇦</span>العربية
+                                </a>
+                                <a href="?lang=ru" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300' }}" data-lang="ru" onclick="changeLanguage('ru', event)">
+                                    <span class="flag-emoji mr-3">🇷🇺</span>Русский
+                                </a>
+                                <a href="?lang=zh" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300' }}" data-lang="zh" onclick="changeLanguage('zh', event)">
+                                    <span class="flag-emoji mr-3">🇨🇳</span>中文
+                                </a>
+                                <a href="?lang=hi" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300' }}" data-lang="hi" onclick="changeLanguage('hi', event)">
+                                    <span class="flag-emoji mr-3">🇮🇳</span>हिन्दी
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Mobile Menu Button -->
+                <div class="md:hidden">
+                    <button id="mobile-menu-button" class="p-2 text-gray-300 hover:text-white hover:bg-gray-800/50 rounded-lg transition-colors duration-200">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path id="hamburger-icon" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                            <path id="close-icon" class="hidden" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Mobile Menu -->
+            <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700/50">
+                <div class="px-2 pt-4 pb-6 space-y-4">
+                    <!-- Mobile Conversion Buttons -->
+                    <div class="space-y-3">
+                        <button class="w-full px-5 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base rounded-lg shadow-lg">
+                            JPG → PNG
+                        </button>
+                        <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
+                           class="block w-full px-5 py-4 bg-gray-800/50 text-gray-300 font-medium text-base rounded-lg border border-gray-700 hover:text-white hover:bg-gray-700/50 transition-all duration-200 text-center">
+                            PNG → JPG
+                        </a>
+                    </div>
+
+                    <!-- Mobile Language Selector -->
+                    <div class="pt-2">
+                        <div class="text-gray-400 text-sm font-medium mb-2 px-2">{{ 'اللغة' if lang == 'ar' else 'Language' if lang == 'en' else 'Dil' if lang == 'tr' else 'Idioma' if lang == 'es' else 'Sprache' if lang == 'de' else 'Langue' if lang == 'fr' else 'Язык' if lang == 'ru' else '语言' if lang == 'zh' else 'भाषा' }}</div>
+                        <div class="grid grid-cols-2 gap-2">
+                            <a href="?lang=en" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'en' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="en" onclick="changeLanguage('en', event)">
+                                <span class="flag-emoji mr-2">🇺🇸</span>EN
+                            </a>
+                            <a href="?lang=tr" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'tr' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="tr" onclick="changeLanguage('tr', event)">
+                                <span class="flag-emoji mr-2">🇹🇷</span>TR
+                            </a>
+                            <a href="?lang=es" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'es' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="es" onclick="changeLanguage('es', event)">
+                                <span class="flag-emoji mr-2">🇪🇸</span>ES
+                            </a>
+                            <a href="?lang=de" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'de' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="de" onclick="changeLanguage('de', event)">
+                                <span class="flag-emoji mr-2">🇩🇪</span>DE
+                            </a>
+                            <a href="?lang=fr" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'fr' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="fr" onclick="changeLanguage('fr', event)">
+                                <span class="flag-emoji mr-2">🇫🇷</span>FR
+                            </a>
+                            <a href="?lang=ar" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'ar' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="ar" onclick="changeLanguage('ar', event)">
+                                <span class="flag-emoji mr-2">🇸🇦</span>AR
+                            </a>
+                            <a href="?lang=ru" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'ru' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="ru" onclick="changeLanguage('ru', event)">
+                                <span class="flag-emoji mr-2">🇷🇺</span>RU
+                            </a>
+                            <a href="?lang=zh" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'zh' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="zh" onclick="changeLanguage('zh', event)">
+                                <span class="flag-emoji mr-2">🇨🇳</span>ZH
+                            </a>
+                            <a href="?lang=hi" class="mobile-lang-option {{ 'bg-cyan-500/20 text-cyan-400 border-cyan-500/50' if lang == 'hi' else 'bg-gray-800/50 text-gray-300 border-gray-700' }} flex items-center px-3 py-2 rounded-lg border text-sm transition-all duration-200" data-lang="hi" onclick="changeLanguage('hi', event)">
+                                <span class="flag-emoji mr-2">🇮🇳</span>HI
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <div class="compact-container mx-auto py-6 mt-4">
+        <!-- Header -->
+        <header class="text-center compact-header animate-fadeIn">
+            <h1 class="text-3xl md:text-5xl font-black text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-purple-600 mb-4 orbitron" id="main-heading">
+                {{ texts.main_heading }}
+            </h1>
+            <p class="text-lg text-gray-300 font-light max-w-xl mx-auto compact-text" id="subtitle">{{ texts.subtitle }}</p>
+        </header>
+
+        <!-- Main Converter -->
+        <div class="max-w-2xl mx-auto">
+            <!-- Flash Messages -->
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    <div class="mb-4 animate-slideUp">
+                        {% for category, message in messages %}
+                            <div class="glass-card rounded-xl p-4 mb-3 border-l-4 
+                                      {{ 'border-green-400 neon-green' if category == 'success' else 'border-red-400' }}">
+                                <div class="flex items-center">
+                                    <div class="w-5 h-5 mr-3">
+                                        {% if category == 'error' %}
+                                        <svg class="w-5 h-5 text-red-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                        </svg>
+                                        {% else %}
+                                        <svg class="w-5 h-5 text-green-400" fill="currentColor" viewBox="0 0 20 20">
+                                            <path fill-rule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clip-rule="evenodd"/>
+                                        </svg>
+                                        {% endif %}
+                                    </div>
+                                    <span class="text-white font-medium compact-text">{{ message }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                {% endif %}
+            {% endwith %}
+
+            <!-- Upload Form -->
+            <div class="glass-card rounded-2xl compact-form compact-section hover-lift transition-all duration-300 animate-slideUp">
+                {% if not converted_file and not converted_zip %}
+                    <!-- Mode Toggle -->
+                    <div class="flex justify-center mb-6">
+                        <div class="mode-toggle w-full max-w-xs sm:max-w-sm">
+                            <button 
+                                onclick="toggleUploadMode(false)" 
+                                id="singleModeBtn"
+                                class="mode-btn active compact-button w-1/2"
+                            >
+                                <span data-translate="single_mode" class="text-xs sm:text-sm">{{ texts.single_mode }}</span>
+                            </button>
+                            <button 
+                                onclick="toggleUploadMode(true)" 
+                                id="batchModeBtn"
+                                class="mode-btn compact-button w-1/2"
+                            >
+                                <span data-translate="batch_mode" class="text-xs sm:text-sm">{{ texts.batch_mode }}</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                        <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
+
+                        <div class="space-y-6">
+                            <div class="text-center">
+                                <div class="relative group">
+                                    <!-- Single File Input -->
+                                    <input 
+                                        type="file" 
+                                        name="file" 
+                                        id="fileInput" 
+                                        accept=".jpg,.jpeg,image/jpeg" 
+                                        required 
+                                        class="hidden"
+                                        onchange="handleFileSelect(this)"
+                                    >
+
+                                    <!-- Multiple Files Input -->
+                                    <input 
+                                        type="file" 
+                                        name="files" 
+                                        id="filesInput" 
+                                        accept=".jpg,.jpeg,image/jpeg" 
+                                        multiple
+                                        class="hidden"
+                                        onchange="handleBatchFileSelect(this)"
+                                    >
+
+                                    <label 
+                                        for="fileInput" 
+                                        class="cursor-pointer block w-full drag-zone transition-all duration-300"
+                                        id="dropZone"
+                                    >
+                                        <div class="space-y-4">
+                                            <div class="w-16 h-16 mx-auto text-cyan-400">
+                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                                </svg>
+                                            </div>
+                                            <div>
+                                                <p class="text-xl font-semibold text-white mb-2" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
+                                                <p class="text-gray-400 compact-text" data-translate="supported_formats">{{ texts.supported_formats }}</p>
+                                                <p class="text-sm text-gray-500 mt-2" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
+                                            </div>
+                                        </div>
+                                    </label>
+                                </div>
+
+                                <div id="fileInfo" class="mt-4 hidden">
+                                    <div class="glass-card rounded-xl p-3">
+                                        <p class="text-gray-300 compact-text">
+                                            <span class="font-medium text-cyan-400" id="selected-file-label">{{ texts.selected_file }}</span> 
+                                            <span id="fileName" class="text-white"></span>
+                                        </p>
+                                    </div>
+                                </div>
+
+                                <div id="batchFileInfo" class="mt-4 hidden">
+                                    <div class="glass-card rounded-xl p-3">
+                                        <p class="text-gray-300 mb-2 compact-text">
+                                            <span class="font-medium text-cyan-400" id="selected-files-label">{{ texts.selected_files }}</span> 
+                                            <span id="batchFileCount" class="text-white">0</span> <span id="files-label">{{ texts.files }}</span>
+                                        </p>
+                                        <div id="batchFileList" class="text-sm text-gray-400 max-h-24 overflow-y-auto space-y-1"></div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <button 
+                                type="submit" 
+                                class="w-full btn-primary compact-button rounded-xl font-semibold"
+                                id="submitBtn"
+                            >
+                                <span class="flex items-center justify-center">
+                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                    </svg>
+                                    <span id="submitBtnText" data-translate="upload_button">{{ texts.upload_button }}</span>
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                {% elif converted_file %}
+                    <!-- Single File Success State -->
+                    <div class="text-center space-y-6">
+                        <div class="w-20 h-20 mx-auto bg-gradient-to-r from-green-400 to-cyan-500 rounded-full flex items-center justify-center neon-green">
+                            <svg class="w-10 h-10 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3 class="text-2xl font-bold text-white mb-3 orbitron" id="conversion-success-title">{{ texts.conversion_completed }}</h3>
+                            <p class="text-gray-300 compact-text" id="conversion-success-message">
+                                <strong class="text-cyan-400">{{ original_filename }}</strong> {{ texts.file_converted_successfully }}
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center">
+                            <a 
+                                href="/download/{{ converted_file }}" 
+                                class="inline-flex items-center justify-center btn-primary compact-button rounded-xl font-semibold"
+                            >
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V4"/>
+                                </svg>
+                                <span data-translate="download_button">{{ texts.download_button }}</span>
+                            </a>
+
+                            <a 
+                                href="/" 
+                                class="inline-flex items-center justify-center btn-secondary compact-button rounded-xl font-medium"
+                            >
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                Yeni Dönüştürme
+                            </a>
+                        </div>
+
+                        <!-- Other Tools Section -->
+                        <div class="mt-6 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="other-tools-success-title">
+                                    {{ 'Try Our Other Tools' if lang == 'en' else
+                                       'Diğer Araçlarımızı Deneyin' if lang == 'tr' else
+                                       'Prueba Nuestras Otras Herramientas' if lang == 'es' else
+                                       'Probieren Sie unsere anderen Tools' if lang == 'de' else
+                                       'Essayez nos autres outils' if lang == 'fr' else
+                                       'جرب أدواتنا الأخرى' if lang == 'ar' else
+                                       'Попробуйте наши другие инструменты' if lang == 'ru' else
+                                       '试试我们的其他工具' if lang == 'zh' else
+                                       'हमारे अन्य उपकरण आज़माएं' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center">
+                                <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
+                                    <span class="text-xl mr-2">📄</span>
+                                    <span class="font-medium" id="other-tools-link-text-success">
+                                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                                           'PDF a JPG / PNG' if lang == 'es' else
+                                           'PDF zu JPG / PNG' if lang == 'de' else
+                                           'PDF vers JPG / PNG' if lang == 'fr' else
+                                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                                           'PDF в JPG / PNG' if lang == 'ru' else
+                                           'PDF转JPG / PNG' if lang == 'zh' else
+                                           'PDF से JPG / PNG' }}
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Sharing -->
+                        <div class="mt-6 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="share-title">
+                                    {{ 'Share this converter' if lang == 'en' else
+                                       'Bu dönüştürücüyü paylaş' if lang == 'tr' else
+                                       'Compartir este convertidor' if lang == 'es' else
+                                       'Diesen Konverter teilen' if lang == 'de' else
+                                       'Partager ce convertisseur' if lang == 'fr' else
+                                       'شارك هذا المحول' if lang == 'ar' else
+                                       'Поделиться этим конвертером' if lang == 'ru' else
+                                       '分享此转换器' if lang == 'zh' else
+                                       'इस कन्वर्टर को साझा करें' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center gap-3 flex-wrap">
+                                <!-- WhatsApp -->
+                                <a href="#" onclick="shareWhatsApp()" class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.251"/>
+                                    </svg>
+                                    WhatsApp
+                                </a>
+
+                                <!-- Facebook -->
+                                <a href="#" onclick="shareFacebook()" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                    </svg>
+                                    Facebook
+                                </a>
+
+                                <!-- Twitter -->
+                                <a href="#" onclick="shareTwitter()" class="inline-flex items-center px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                    </svg>
+                                    Twitter
+                                </a>
+
+                                <!-- LinkedIn -->
+                                <a href="#" onclick="shareLinkedIn()" class="inline-flex items-center px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                    LinkedIn
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                {% else %}
+                    <!-- Batch Conversion Success State -->
+                    <div class="text-center space-y-8">
+                        <div class="w-24 h-24 mx-auto bg-gradient-to-r from-green-400 to-cyan-500 rounded-full flex items-center justify-center neon-green">
+                            <svg class="w-12 h-12 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                            </svg>
+                        </div>
+
+                        <div>
+                            <h3 class="text-3xl font-bold text-white mb-4 orbitron" id="batch-success-title">{{ texts.batch_conversion_completed }}</h3>
+                            <p class="text-gray-300 text-lg" id="batch-success-message">
+                                <strong class="text-cyan-400">{{ batch_info.file_count }}</strong> {{ texts.files_converted_successfully }}
+                                <br><span id="total-size-label">{{ texts.total_size }}</span> <strong class="text-cyan-400">{{ batch_info.total_size_mb }} MB</strong>
+                            </p>
+                        </div>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                            <a 
+                                href="/download/{{ converted_zip }}" 
+                                class="inline-flex items-center justify-center btn-primary py-4 px-8 rounded-2xl text-lg font-semibold"
+                            >
+                                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V4"/>
+                                </svg>
+                                ZIP Dosyasını İndir
+                            </a>
+
+                            <a 
+                                href="/" 
+                                class="inline-flex items-center justify-center btn-secondary py-4 px-8 rounded-2xl text-lg font-medium"
+                            >
+                                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                </svg>
+                                Yeni Dönüştürme
+                            </a>
+                        </div>
+
+                        <!-- Other Tools Section -->
+                        <div class="mt-8 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="other-tools-batch-title">
+                                    {{ 'Try Our Other Tools' if lang == 'en' else
+                                       'Diğer Araçlarımızı Deneyin' if lang == 'tr' else
+                                       'Prueba Nuestras Otras Herramientas' if lang == 'es' else
+                                       'Probieren Sie unsere anderen Tools' if lang == 'de' else
+                                       'Essayez nos autres outils' if lang == 'fr' else
+                                       'جرب أدواتنا الأخرى' if lang == 'ar' else
+                                       'Попробуйте наши другие инструменты' if lang == 'ru' else
+                                       '试试我们的其他工具' if lang == 'zh' else
+                                       'हमारे अन्य उपकरण आज़माएं' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center">
+                                <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
+                                    <span class="text-xl mr-2">📄</span>
+                                    <span class="font-medium" id="other-tools-link-text-batch">
+                                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                                           'PDF a JPG / PNG' if lang == 'es' else
+                                           'PDF zu JPG / PNG' if lang == 'de' else
+                                           'PDF vers JPG / PNG' if lang == 'fr' else
+                                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                                           'PDF в JPG / PNG' if lang == 'ru' else
+                                           'PDF转JPG / PNG' if lang == 'zh' else
+                                           'PDF से JPG / PNG' }}
+                                    </span>
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- Social Media Sharing -->
+                        <div class="mt-8 pt-6 border-t border-gray-700">
+                            <div class="text-center mb-4">
+                                <h4 class="text-white font-semibold mb-2" id="share-title-batch">
+                                    {{ 'Share this converter' if lang == 'en' else
+                                       'Bu dönüştürücüyü paylaş' if lang == 'tr' else
+                                       'Compartir este convertidor' if lang == 'es' else
+                                       'Diesen Konverter teilen' if lang == 'de' else
+                                       'Partager ce convertisseur' if lang == 'fr' else
+                                       'شارك هذا المحول' if lang == 'ar' else
+                                       'Поделиться этим конвертером' if lang == 'ru' else
+                                       '分享此转换器' if lang == 'zh' else
+                                       'इस कन्वर्टर को साझा करें' }}
+                                </h4>
+                            </div>
+                            <div class="flex justify-center gap-3 flex-wrap">
+                                <!-- WhatsApp -->
+                                <a href="#" onclick="shareWhatsApp()" class="inline-flex items-center px-4 py-2 bg-green-600 hover:bg-green-700 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893A11.821 11.821 0 0020.885 3.251"/>
+                                    </svg>
+                                    WhatsApp
+                                </a>
+
+                                <!-- Facebook -->
+                                <a href="#" onclick="shareFacebook()" class="inline-flex items-center px-4 py-2 bg-blue-600 hover:bg-blue-700 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                                    </svg>
+                                    Facebook
+                                </a>
+
+                                <!-- Twitter -->
+                                <a href="#" onclick="shareTwitter()" class="inline-flex items-center px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                    </svg>
+                                    Twitter
+                                </a>
+
+                                <!-- LinkedIn -->
+                                <a href="#" onclick="shareLinkedIn()" class="inline-flex items-center px-4 py-2 bg-blue-700 hover:bg-blue-800 text-white rounded-lg transition-colors duration-200">
+                                    <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
+                                        <path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/>
+                                    </svg>
+                                    LinkedIn
+                                </a>
+                            </div>
+                        </div>
+
+                        <!-- File List -->
+                        <div class="mt-8 glass-card rounded-2xl p-6">
+                            <h4 class="text-xl font-semibold text-cyan-400 mb-4 orbitron" id="converted-files-title">{{ texts.converted_files }}</h4>
+                            <div class="space-y-3 max-h-40 overflow-y-auto">
+                                {% for file in batch_info.files %}
+                                <div class="flex justify-between items-center text-sm bg-black/20 rounded-xl px-4 py-3 border border-gray-700">
+                                    <span class="text-gray-300">{{ file.original }}</span>
+                                    <span class="text-green-400 font-semibold">{{ file.size_mb|round(2) }} MB</span>
+                                </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+
+            <!-- Features Grid -->
+            <div class="compact-section grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-cyan-400">
+                    <div class="text-4xl mb-4">⚡</div>
+                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature1-title-main">{{ texts.feature1_title }}</h3>
+                    <p class="text-gray-400 compact-text" id="feature1-desc-main">{{ texts.feature1_desc }}</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-green-400" style="animation-delay: 0.1s;">
+                    <div class="text-4xl mb-4">🔒</div>
+                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature2-title-main">{{ texts.feature2_title }}</h3>
+                    <p class="text-gray-400 compact-text" id="feature2-desc-main">{{ texts.feature2_desc }}</p>
+                </div>
+
+                <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-purple-400" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4">💎</div>
+                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature3-title-main">{{ texts.feature3_title }}</h3>
+                    <p class="text-gray-400 compact-text" id="feature3-desc-main">{{ texts.feature3_desc }}</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Other Tools Section -->
+        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
+            <div class="text-center mb-8">
+                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron animate-fadeIn" id="other-tools-title" data-translate="other_tools_title">
+                    Other Tools
+                </h2>
+                <p class="text-gray-400 compact-text animate-fadeIn" id="other-tools-subtitle" data-translate="other_tools_subtitle" style="animation-delay: 0.1s;">
+                    More conversion tools for your needs
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-pink-400 group tool-card animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📄</div>
+                    <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-pink-300 transition-colors duration-300" id="pdf-tool-title" data-translate="pdf_tool_title">
+                        PDF to JPG / PNG
+                    </h3>
+                    <p class="text-gray-400 compact-text group-hover:text-gray-300 transition-colors duration-300" id="pdf-tool-desc" data-translate="pdf_tool_desc">
+                        Convert PDF files to images
+                    </p>
+                    <div class="mt-4 inline-flex items-center text-pink-400 text-sm font-medium group-hover:text-pink-300 transition-colors duration-300 tool-cta" id="try-now-text" data-translate="try_now">
+                        <span class="mr-2">Try it now</span>
+                        <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
+                        </svg>
+                    </div>
+                    <div class="absolute inset-0 bg-gradient-to-r from-pink-500/0 to-purple-500/0 group-hover:from-pink-500/5 group-hover:to-purple-500/5 rounded-xl transition-all duration-500 opacity-0 group-hover:opacity-100"></div>
+                </a>
+            </div>
+        </section>
+
+        <!-- FAQ Section - Only show on initial landing page -->
+        {% if not converted_file and not converted_zip %}
+        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.4s;">
+            <div class="text-center mb-8">
+                <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4 orbitron" data-translate="faq_title">{{ texts.faq_title }}</h2>
+                <p class="text-gray-400 compact-text" id="faq-subtitle">
+                    {{ 'Frequently asked questions about JPG PNG conversion' if lang == 'en' else
+                       'JPG PNG dönüştürme hakkında merak ettiğiniz sorular' if lang == 'tr' else
+                       'Preguntas frecuentes sobre la conversión JPG PNG' if lang == 'es' else
+                       'Häufig gestellte Fragen zur JPG PNG Konvertierung' if lang == 'de' else
+                       'Questions fréquemment posées sur la conversion JPG PNG' if lang == 'fr' else
+                       'الأسئلة الشائعة حول تحويل JPG PNG' if lang == 'ar' else
+                       'Часто задаваемые вопросы о конвертации JPG PNG' if lang == 'ru' else
+                       '关于JPG PNG转换的常见问题' if lang == 'zh' else
+                       'JPG PNG रूपांतरण के बारे में अक्सर पूछे जाने वाले प्रश्न' }}
+                </p>
+            </div>
+
+            <div class="space-y-3" id="faq-container">
+                {% for faq in faq_data %}
+                <div class="glass-card rounded-xl overflow-hidden hover-lift transition-all duration-300">
+                    <button 
+                        class="w-full text-left p-5 hover:bg-black/20 focus:outline-none focus:bg-black/20 transition-all duration-300"
+                        onclick="toggleFAQ({{ loop.index0 }})"
+                    >
+                        <div class="flex justify-between items-center">
+                            <h3 class="text-base font-semibold text-white pr-4 faq-question" data-faq-index="{{ loop.index0 }}">{{ faq.question }}</h3>
+                            <svg 
+                                class="w-5 h-5 text-cyan-400 transform transition-transform duration-300" 
+                                id="faq-icon-{{ loop.index0 }}"
+                                fill="none" 
+                                stroke="currentColor" 
+                                viewBox="0 0 24 24"
+                            >
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </button>
+                    <div 
+                        class="hidden px-5 pb-5"
+                        id="faq-answer-{{ loop.index0 }}"
+                    >
+                        <p class="text-gray-400 compact-text faq-answer" data-faq-index="{{ loop.index0 }}">{{ faq.answer }}</p>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+        {% endif %}
+
+
+
+        <!-- Footer -->
+        <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
+            <div class="glass-card rounded-xl p-5">
+                <!-- Total Data Converted Counter -->
+                <div class="mb-4 p-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
+                    <div class="flex items-center justify-center gap-2">
+                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span class="text-white font-semibold" id="total-data-label">
+                            {{ 'Total data converted' if lang == 'en' else
+                               'Toplam dönüştürülen veri' if lang == 'tr' else
+                               'Total de datos convertidos' if lang == 'es' else
+                               'Insgesamt konvertierte Daten' if lang == 'de' else
+                               'Total des données converties' if lang == 'fr' else
+                               'إجمالي البيانات المحولة' if lang == 'ar' else
+                               'Всего преобразовано данных' if lang == 'ru' else
+                               '总转换数据' if lang == 'zh' else
+                               'कुल रूपांतरित डेटा' }}:
+                        </span>
+                        <span class="text-cyan-400 font-bold text-lg">
+                            {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
+                        </span>
+                    </div>
+                    <div class="text-xs text-gray-400 mt-1" id="footer-stats">
+                        {{ 'From' if lang == 'en' else
+                           'Toplam' if lang == 'tr' else
+                           'De' if lang == 'es' else
+                           'Von' if lang == 'de' else
+                           'De' if lang == 'fr' else
+                           'من' if lang == 'ar' else
+                           'Из' if lang == 'ru' else
+                           '来自' if lang == 'zh' else
+                           'से' }} {{ (stats.total_conversions if stats else 0) }} {{ 'conversions' if lang == 'en' else 'dönüştürme' if lang == 'tr' else 'conversiones' if lang == 'es' else 'Konvertierungen' if lang == 'de' else 'conversions' if lang == 'fr' else 'تحويل' if lang == 'ar' else 'конверсий' if lang == 'ru' else '次转换' if lang == 'zh' else 'रूपांतरण' }}
+                    </div>
+                </div>
+
+                <p class="text-gray-400 compact-text" id="footer-text">
+                    {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
+                </p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Translations Data -->
+    <script>
+        // Store all translations and FAQ data for client-side use
+        const translations = {{ all_languages|tojson }};
+        const languageNames = {{ language_names|tojson }};
+        const faqData = {{ (FAQ_DATA or {})|tojson }};
+        let currentLanguage = '{{ lang }}';
+
+        // Safe translation function with fallbacks
+        function translateElement(element, key, lang) {
+            if (!element) return;
+
+            let text = '';
+            if (translations[lang] && translations[lang][key]) {
+                text = translations[lang][key];
+            } else if (translations['en'] && translations['en'][key]) {
+                text = translations['en'][key]; // Fallback to English
+            } else {
+                text = key; // Fallback to key itself
+            }
+
+            element.textContent = text;
+        }
+
+        // Safe get translation function
+        function getTranslation(key, lang = currentLanguage) {
+            if (translations[lang] && translations[lang][key]) {
+                return translations[lang][key];
+            } else if (translations['en'] && translations['en'][key]) {
+                return translations['en'][key]; // Fallback to English
+            } else {
+                return key; // Fallback to key itself
+            }
+        }
+
+        // Change language function
+        function changeLanguage(lang, event = null) {
+            currentLanguage = lang;
+
+            // Update page direction for RTL languages
+            document.body.dir = lang === 'ar' ? 'rtl' : 'ltr';
+            document.documentElement.lang = lang;
+
+            // Update current language display
+            const flags = {
+                'en': '🇺🇸', 'tr': '🇹🇷', 'es': '🇪🇸', 'de': '🇩🇪', 
+                'fr': '🇫🇷', 'ar': '🇸🇦', 'ru': '🇷🇺', 'zh': '🇨🇳', 'hi': '🇮🇳'
+            };
+
+            const currentLanguageSpan = document.querySelector('#current-language');
+            if (currentLanguageSpan) {
+                 currentLanguageSpan.textContent = languageNames[lang];
+            }
+            const flagEmojiSpan = document.querySelector('.flag-emoji');
+             if (flagEmojiSpan) {
+                flagEmojiSpan.textContent = flags[lang];
+             }
+
+            // Update desktop language dropdown active states
+            document.querySelectorAll('.lang-option').forEach(option => {
+                const optionLang = option.getAttribute('data-lang');
+                option.classList.remove('bg-cyan-500/20', 'text-cyan-400');
+                option.classList.add('text-gray-300');
+
+                if (optionLang === lang) {
+                    option.classList.remove('text-gray-300');
+                    option.classList.add('bg-cyan-500/20', 'text-cyan-400');
+                }
+            });
+
+            // Update mobile language dropdown active states
+            document.querySelectorAll('.mobile-lang-option').forEach(option => {
+                const optionLang = option.getAttribute('data-lang');
+                if (optionLang) {
+                    option.classList.remove('bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500/50');
+                    option.classList.add('bg-gray-800/50', 'text-gray-300', 'border-gray-700');
+
+                    if (optionLang === lang) {
+                        option.classList.remove('bg-gray-800/50', 'text-gray-300', 'border-gray-700');
+                        option.classList.add('bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500/50');
+                    }
+                }
+            });
+
+            // Update all translatable elements
+            document.querySelectorAll('[data-translate]').forEach(element => {
+                const key = element.getAttribute('data-translate');
+                translateElement(element, key, lang);
+            });
+
+            // Update specific elements that don't use data-translate
+            const mainHeading = document.getElementById('main-heading');
+            if (mainHeading) {
+                mainHeading.textContent = translations[lang]['main_heading'];
+            }
+            const subtitle = document.getElementById('subtitle');
+            if (subtitle) {
+                subtitle.textContent = translations[lang]['subtitle'];
+            }
+
+            // Update FAQ subtitle
+            const faqSubtitle = document.getElementById('faq-subtitle');
+            if (faqSubtitle) {
+                const faqSubtitles = {
+                    'en': 'Frequently asked questions about JPG PNG conversion',
+                    'tr': 'JPG PNG dönüştürme hakkında merak ettiğiniz sorular',
+                    'es': 'Preguntas frecuentes sobre la conversión JPG PNG',
+                    'de': 'Häufig gestellte Fragen zur JPG PNG Konvertierung',
+                    'fr': 'Questions fréquemment posées sur la conversion JPG PNG',
+                    'ar': 'الأسئلة الشائعة حول تحويل JPG PNG',
+                    'ru': 'Часто задаваемые вопросы о конвертации JPG PNG',
+                    'zh': '关于JPG PNG转换的常见问题',
+                    'hi': 'JPG PNG रूपांतरण के बारे में अक्सर पूछे जाने वाले प्रश्न'
+                };
+                faqSubtitle.textContent = faqSubtitles[lang];
+            }
+
+            // Update FAQ content
+            updateFAQContent(lang);
+
+            // Update meta description
+            const metaDescription = document.querySelector('meta[name="description"]');
+            if (metaDescription) {
+                metaDescription.setAttribute('content', translations[lang]['description']);
+            }
+
+            // Update document title
+            document.title = translations[lang]['title'];
+
+            // Update form placeholders and dynamic content
+            updateDynamicContent(lang);
+
+            // Update Other Tools section
+            updateOtherToolsTexts(lang);
+
+            // Save language preference
+            localStorage.setItem('preferredLanguage', lang);
+
+            // Prevent default link behavior if event is provided
+            if (event && event.preventDefault) {
+                event.preventDefault();
+            }
+            return false;
+        }
+
+        // Update FAQ content based on selected language
+        function updateFAQContent(lang) {
+            if (faqData[lang]) {
+                // Update questions
+                document.querySelectorAll('.faq-question').forEach((element, index) => {
+                    if (faqData[lang][index]) {
+                        element.textContent = faqData[lang][index].question;
+                    }
+                });
+
+                // Update answers
+                document.querySelectorAll('.faq-answer').forEach((element, index) => {
+                    if (faqData[lang][index]) {
+                        element.textContent = faqData[lang][index].answer;
+                    }
+                });
+            }
+        }
+
+        // Update Other Tools section texts
+        function updateOtherToolsTexts(lang) {
+            const otherToolsSuccessTitle = document.getElementById('other-tools-success-title');
+            if (otherToolsSuccessTitle) {
+                otherToolsSuccessTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsLinkTextSuccess = document.getElementById('other-tools-link-text-success');
+            if (otherToolsLinkTextSuccess) {
+                otherToolsLinkTextSuccess.textContent = getTranslation('pdf_tool_title', lang);
+            }
+
+            const otherToolsBatchTitle = document.getElementById('other-tools-batch-title');
+            if (otherToolsBatchTitle) {
+                otherToolsBatchTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsLinkTextBatch = document.getElementById('other-tools-link-text-batch');
+            if (otherToolsLinkTextBatch) {
+                otherToolsLinkTextBatch.textContent = getTranslation('pdf_tool_title', lang);
+            }
+
+            const otherToolsTitle = document.getElementById('other-tools-title');
+            if (otherToolsTitle) {
+                otherToolsTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsSubtitle = document.getElementById('other-tools-subtitle');
+            if (otherToolsSubtitle) {
+                otherToolsSubtitle.textContent = getTranslation('other_tools_subtitle', lang);
+            }
+
+            const pdfToolTitle = document.getElementById('pdf-tool-title');
+            if (pdfToolTitle) {
+                pdfToolTitle.textContent = getTranslation('pdf_tool_title', lang);
+            }
+
+            const pdfToolDesc = document.getElementById('pdf-tool-desc');
+            if (pdfToolDesc) {
+                pdfToolDesc.textContent = getTranslation('pdf_tool_desc', lang);
+            }
+        }
+
+
+        // Update dynamic content based on language
+        function updateDynamicContent(lang) {
+            const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+            // This maxSize is for UI text, the actual validation is done in handleFileSelect and handleBatchFileSelect
+            const maxSizeMB = {{ config.max_upload_size_mb }}; 
+
+            // Update limit text
+            const limitText = document.getElementById('limitText');
+            if (limitText) {
+                if (isBatchMode) {
+                    limitText.innerHTML = getTranslation('max_files', lang) + ' ' + maxBatchFiles + ' • ' + getTranslation('max_size', lang) + ' ' + maxSizeMB + ' MB (' + getTranslation('per_file', lang) + ')';
+                } else {
+                    limitText.innerHTML = getTranslation('max_size', lang) + ' ' + maxSizeMB + ' MB';
+                }
+            }
+
+            // Update drop zone text
+            const dropZoneText = document.getElementById('dropZoneText');
+            if (dropZoneText) {
+                dropZoneText.textContent = isBatchMode ? getTranslation('drag_drop_batch', lang) : getTranslation('drag_drop', lang);
+            }
+
+            // Update submit button text
+            const submitBtnText = document.getElementById('submitBtnText');
+            if (submitBtnText) {
+                submitBtnText.textContent = isBatchMode ? getTranslation('batch_upload_button', lang) : getTranslation('upload_button', lang);
+            }
+
+            // Update file selection labels
+            const selectedFileLabel = document.getElementById('selected-file-label');
+            if (selectedFileLabel) {
+                selectedFileLabel.textContent = getTranslation('selected_file', lang);
+            }
+
+            const selectedFilesLabel = document.getElementById('selected-files-label');
+            if (selectedFilesLabel) {
+                selectedFilesLabel.textContent = getTranslation('selected_files', lang);
+            }
+
+            const filesLabel = document.getElementById('files-label');
+            if (filesLabel) {
+                filesLabel.textContent = getTranslation('files', lang);
+            }
+
+            // Update social media share titles
+            const shareTitle = document.getElementById('share-title');
+            if (shareTitle) {
+                shareTitle.textContent = getTranslation('share_title', lang);
+            }
+            const shareTitleBatch = document.getElementById('share-title-batch');
+            if (shareTitleBatch) {
+                shareTitleBatch.textContent = getTranslation('share_title', lang);
+            }
+
+            // Update feature titles and descriptions
+            const feature1Title = document.getElementById('feature1-title-main');
+            if (feature1Title) {
+                feature1Title.textContent = getTranslation('feature1_title', lang);
+            }
+            const feature1Desc = document.getElementById('feature1-desc-main');
+            if (feature1Desc) {
+                feature1Desc.textContent = getTranslation('feature1_desc', lang);
+            }
+
+            const feature2Title = document.getElementById('feature2-title-main');
+            if (feature2Title) {
+                feature2Title.textContent = getTranslation('feature2_title', lang);
+            }
+            const feature2Desc = document.getElementById('feature2-desc-main');
+            if (feature2Desc) {
+                feature2Desc.textContent = getTranslation('feature2_desc', lang);
+            }
+
+            const feature3Title = document.getElementById('feature3-title-main');
+            if (feature3Title) {
+                feature3Title.textContent = getTranslation('feature3_title', lang);
+            }
+            const feature3Desc = document.getElementById('feature3-desc-main');
+            if (feature3Desc) {
+                feature3Desc.textContent = getTranslation('feature3_desc', lang);
+            }
+
+            // Update converted files title
+            const convertedFilesTitle = document.getElementById('converted-files-title');
+            if (convertedFilesTitle) {
+                convertedFilesTitle.textContent = getTranslation('converted_files', lang);
+            }
+
+            // Update success titles
+            const conversionSuccessTitle = document.getElementById('conversion-success-title');
+            if (conversionSuccessTitle) {
+                conversionSuccessTitle.textContent = getTranslation('conversion_completed', lang);
+            }
+            const batchSuccessTitle = document.getElementById('batch-success-title');
+            if (batchSuccessTitle) {
+                batchSuccessTitle.textContent = getTranslation('batch_conversion_completed', lang);
+            }
+
+            // Update success messages
+            const conversionSuccessMessage = document.getElementById('conversion-success-message');
+            if (conversionSuccessMessage) {
+                const originalFilename = conversionSuccessMessage.querySelector('strong').textContent;
+                conversionSuccessMessage.innerHTML = `<strong class="text-cyan-400">${originalFilename}</strong> ${getTranslation('file_converted_successfully', lang)}`;
+            }
+            const batchSuccessMessage = document.getElementById('batch-success-message');
+            if (batchSuccessMessage) {
+                const fileCount = batchSuccessMessage.querySelector('strong').textContent;
+                const totalSizeLabel = document.getElementById('total-size-label').textContent;
+                batchSuccessMessage.innerHTML = `<strong class="text-cyan-400">${fileCount}</strong> ${getTranslation('files_converted_successfully', lang)}<br>${totalSizeLabel} <strong class="text-cyan-400">${document.querySelector('#total-size-label + .text-cyan-400').textContent}</strong>`;
+            }
+
+            // Update button texts
+            const downloadButton = document.querySelector('a[href^="/download"] span[data-translate="download_button"]');
+            if (downloadButton) {
+                downloadButton.textContent = getTranslation('download_button', lang);
+            }
+
+            // Update total data converted counter text
+            updateTotalDataCounterText(lang);
+        }
+
+        // Update total data counter text
+        function updateTotalDataCounterText(lang) {
+            const totalDataLabel = {
+                'en': 'Total data converted',
+                'tr': 'Toplam dönüştürülen veri',
+                'es': 'Total de datos convertidos',
+                'de': 'Insgesamt konvertierte Daten',
+                'fr': 'Total des données converties',
+                'ar': 'إجمالي البيانات المحولة',
+                'ru': 'Всего преобразовано данных',
+                'zh': '总转换数据',
+                'hi': 'कुल रूपांतरित डेटा'
+            }[lang] || 'Total data converted';
+
+            const fromText = {
+                'en': 'From',
+                'tr': 'Toplam',
+                'es': 'De',
+                'de': 'Von',
+                'fr': 'De',
+                'ar': 'من',
+                'ru': 'Из',
+                'zh': '来自',
+                'hi': 'से'
+            }[lang] || 'From';
+
+            const conversionsWord = {
+                'en': 'conversions',
+                'tr': 'dönüştürme',
+                'es': 'conversiones',
+                'de': 'Konvertierungen',
+                'fr': 'conversions',
+                'ar': 'تحويل',
+                'ru': 'конверсий',
+                'zh': '次转换',
+                'hi': 'रूपांतरण'
+            }[lang] || 'conversions';
+
+            // Update main counter text
+            const totalDataSpan = document.querySelector('#total-data-label');
+            if (totalDataSpan && totalDataSpan.textContent.includes(':')) {
+                const parts = totalDataSpan.textContent.split(':');
+                if (parts.length >= 2) {
+                    totalDataSpan.innerHTML = totalDataLabel + ':' + parts[1];
+                }
+            }
+
+            // Update footer stats text
+            const footerStatsDiv = document.getElementById('footer-stats');
+            if (footerStatsDiv) {
+                const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
+                footerStatsDiv.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
+            }
+        }
+
+        // Language dropdown functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropdownBtn = document.getElementById('language-dropdown-btn');
+            const dropdownContent = document.getElementById('language-dropdown-content');
+            const dropdownArrow = document.getElementById('language-dropdown-arrow');
+            const mobileMenuBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            // Desktop dropdown toggle
+            if (dropdownBtn && dropdownContent) {
+                dropdownBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+
+                    const isVisible = dropdownContent.classList.contains('show');
+                    if (isVisible) {
+                        dropdownContent.classList.remove('show');
+                        if (dropdownArrow) {
+                            dropdownArrow.style.transform = 'rotate(0deg)';
+                        }
+                    } else {
+                        dropdownContent.classList.add('show');
+                        if (dropdownArrow) {
+                            dropdownArrow.style.transform = 'rotate(180deg)';
+                        }
+                    }
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
+                        dropdownContent.classList.remove('show');
+                        if (dropdownArrow) {
+                            dropdownArrow.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                });
+            }
+
+            // Mobile menu toggle
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
+                        if (closeIcon) closeIcon.classList.remove('hidden');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+                        if (closeIcon) closeIcon.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Load saved language preference
+            const savedLang = localStorage.getItem('preferredLanguage');
+            if (savedLang && savedLang !== currentLanguage) {
+                changeLanguage(savedLang);
+            }
+        });
+    </script>
+
+    <script>
+        // Drag and drop functionality
+        const dropZone = document.getElementById('dropZone');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const fileName = document.getElementById('fileName');
+
+        ['dragenter', 'dragover', 'dragleave', 'drop'].forEach(eventName => {
+            if (dropZone) {
+                dropZone.addEventListener(eventName, preventDefaults, false);
+            }
+            document.body.addEventListener(eventName, preventDefaults, false);
+        });
+
+        ['dragenter', 'dragover'].forEach(eventName => {
+            if (dropZone) {
+                dropZone.addEventListener(eventName, highlight, false);
+            }
+        });
+
+        ['dragleave', 'drop'].forEach(eventName => {
+            if (dropZone) {
+                dropZone.addEventListener(eventName, unhighlight, false);
+            }
+        });
+
+        if (dropZone) {
+            dropZone.addEventListener('drop', handleDrop, false);
+        }
+
+        function preventDefaults(e) {
+            e.preventDefault();
+            e.stopPropagation();
+        }
+
+        function highlight(e) {
+            if (dropZone) {
+                dropZone.classList.add('drag-over');
+            }
+        }
+
+        function unhighlight(e) {
+            if (dropZone) {
+                dropZone.classList.remove('drag-over');
+            }
+        }
+
+        function handleDrop(e) {
+            const dt = e.dataTransfer;
+            const files = dt.files;
+
+            if (files && files.length > 0) {
+                if (isBatchMode) {
+                    if (files.length > maxBatchFiles) {
+                        alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
+                        return;
+                    }
+                    const filesInput = document.getElementById('filesInput');
+                    if (filesInput) {
+                         filesInput.files = files;
+                         handleBatchFileSelect(filesInput);
+                    }
+                } else {
+                    if (files.length > 1) {
+                        alert('Tekli modda sadece bir dosya seçebilirsiniz');
+                        return;
+                    }
+                    const fileInput = document.getElementById('fileInput');
+                    if (fileInput) {
+                        fileInput.files = files;
+                        handleFileSelect(fileInput);
+                    }
+                }
+            }
+        }
+
+        function handleFileSelect(input) {
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const fileExt = file.name.split('.').pop().toLowerCase();
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
+
+                // Hide any existing error
+                const existingError = document.getElementById('clientUploadError');
+                if (existingError) {
+                    existingError.remove();
+                }
+
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
+
+                // Check file size
+                if (file.size > maxSize) {
+                    hasError = true;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
+                    errorHint = 'Try compressing your image or select a smaller file.';
+                }
+
+                // Check for empty files
+                if (!hasError && file.size === 0) {
+                    hasError = true;
+                    errorMessage = 'The selected file is empty.';
+                    errorHint = 'Please choose a valid image file.';
+                }
+
+                // Check file extension only if size is valid
+                if (!hasError && !['jpg', 'jpeg'].includes(fileExt)) {
+                    hasError = true;
+                    errorMessage = `Only JPG and JPEG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
+                    errorHint = 'Please select a JPG or JPEG file and try again.';
+                }
+
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+
+                    // Clear the file input
+                    input.value = '';
+                    fileInfo.classList.add('hidden');
+                } else {
+                    // Show file info if valid
+                    fileName.textContent = file.name;
+                    fileInfo.classList.remove('hidden');
+                }
+            }
+        }
+
+        // FAQ functionality
+        function toggleFAQ(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+
+            if (answer && icon) {
+                 if (answer.classList.contains('hidden')) {
+                    answer.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+        }
+
+        // Batch upload mode toggle
+        let isBatchMode = false;
+        const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+
+        function toggleUploadMode(batchMode) {
+            isBatchMode = batchMode;
+            const singleBtn = document.getElementById('singleModeBtn');
+            const batchBtn = document.getElementById('batchModeBtn');
+            const dropZoneLabel = document.getElementById('dropZone');
+            const batchModeInput = document.getElementById('batchModeInput');
+            const fileInput = document.getElementById('fileInput');
+            const filesInput = document.getElementById('filesInput');
+
+            if (batchMode) {
+                // Switch to batch mode
+                if (singleBtn) singleBtn.classList.remove('active');
+                if (batchBtn) batchBtn.classList.add('active');
+
+                if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'filesInput');
+                if (batchModeInput) batchModeInput.value = 'true';
+
+                if (fileInput) fileInput.removeAttribute('required');
+                if (filesInput) filesInput.setAttribute('required', 'required');
+            } else {
+                // Switch to single mode
+                if (batchBtn) batchBtn.classList.remove('active');
+                if (singleBtn) singleBtn.classList.add('active');
+
+                if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'fileInput');
+                if (batchModeInput) batchModeInput.value = 'false';
+
+                if (filesInput) filesInput.removeAttribute('required');
+                if (fileInput) fileInput.setAttribute('required', 'required');
+            }
+
+            // Update dynamic content
+            updateDynamicContent(currentLanguage);
+
+            // Clear file selections
+            if (fileInput) fileInput.value = '';
+            if (filesInput) filesInput.value = '';
+            const fileInfoDiv = document.getElementById('fileInfo');
+            if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
+            const batchFileInfoDiv = document.getElementById('batchFileInfo');
+            if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
+        }
+
+        function handleBatchFileSelect(input) {
+            if (input.files && input.files.length > 0) {
+                const files = Array.from(input.files);
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                const maxFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+
+                // Hide any existing error
+                const existingError = document.getElementById('clientUploadError');
+                if (existingError) {
+                    existingError.remove();
+                }
+
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
+
+                // Check file count first
+                if (files.length > maxFiles) {
+                    hasError = true;
+                    errorMessage = `Too many files selected. Maximum ${maxFiles} files allowed, but you selected ${files.length} files.`;
+                    errorHint = `Please select ${maxFiles} files or fewer.`;
+                }
+
+                // Check each file
+                if (!hasError) {
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        const fileExt = file.name.split('.').pop().toLowerCase();
+
+                        // Check file size
+                        if (file.size > maxSize) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is too large (${(file.size / (1024*1024)).toFixed(1)} MB). Maximum size is {{ config.max_upload_size_mb }} MB per file.`;
+                            errorHint = 'Please compress the file or select a smaller one.';
+                            break;
+                        }
+
+                        // Check for empty files
+                        if (file.size === 0) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is empty.`;
+                            errorHint = 'Please select valid image files.';
+                            break;
+                        }
+
+                        // MIME type validation (primary check)
+                        if (!['image/jpeg', 'image/jpg'].includes(file.type)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPEG files are allowed.`;
+                            errorHint = 'Please select only JPG or JPEG files.';
+                            break;
+                        }
+
+                        // Fallback file extension check if MIME type is missing or generic
+                        if ((!file.type || file.type === 'application/octet-stream') && !['jpg', 'jpeg'].includes(fileExt)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG and JPEG files are allowed.`;
+                            errorHint = 'Please select only JPG or JPEG files.';
+                            break;
+                        }
+                    }
+                }
+
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+
+                    // Clear the file input
+                    input.value = '';
+                    const batchFileInfoDiv = document.getElementById('batchFileInfo');
+                    if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
+                } else {
+                    // If no errors, proceed to show file info
+                    const batchFileInfo = document.getElementById('batchFileInfo');
+                    const batchFileCount = document.getElementById('batchFileCount');
+                    const batchFileList = document.getElementById('batchFileList');
+
+                    if (batchFileCount) batchFileCount.textContent = files.length;
+                    if (batchFileList) batchFileList.innerHTML = '';
+
+                    for (let i = 0; i < files.length; i++) {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
+                        fileDiv.textContent = `${i + 1}. ${files[i].name}`;
+                        if (batchFileList) batchFileList.appendChild(fileDiv);
+                    }
+
+                    if (batchFileInfo) batchFileInfo.classList.remove('hidden');
+                }
+            }
+        }
+
+        // Social media sharing functions
+        function shareWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getTranslation('main_heading') + ' - ' + getTranslation('subtitle'));
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getTranslation('main_heading') + ' - ' + getTranslation('subtitle'));
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+        }
+
+        function shareLinkedIn() {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(getTranslation('main_heading'));
+            const summary = encodeURIComponent(getTranslation('subtitle'));
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
+        }
+    </script>
+</body>
+</html>
