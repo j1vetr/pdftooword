@@ -85,7 +85,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'More conversion tools for your needs',
         'pdf_tool_title': 'PDF to JPG / PNG',
         'pdf_tool_desc': 'Convert PDF files to images',
-        'share_title': 'Share this converter'
+        'share_title': 'Share this converter',
+        'try_now': 'Try it now'
     },
     'tr': {
         'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
@@ -152,7 +153,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'İhtiyaçlarınız için daha fazla dönüştürme aracı',
         'pdf_tool_title': 'PDF\'den JPG / PNG\'ye',
         'pdf_tool_desc': 'PDF dosyalarını görüntülere dönüştürün',
-        'share_title': 'Bu dönüştürücüyü paylaş'
+        'share_title': 'Bu dönüştürücüyü paylaş',
+        'try_now': 'Şimdi deneyin'
     },
     'es': {
         'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
@@ -219,7 +221,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'Más herramientas de conversión para tus necesidades',
         'pdf_tool_title': 'PDF a JPG / PNG',
         'pdf_tool_desc': 'Convierte archivos PDF a imágenes',
-        'share_title': 'Compartir este convertidor'
+        'share_title': 'Compartir este convertidor',
+        'try_now': 'Pruébalo ahora'
     },
     'de': {
         'title': 'JPG zu PNG Konverter - Kostenloses Online-Tool',
@@ -286,7 +289,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'Weitere Konvertierungstools für Ihre Bedürfnisse',
         'pdf_tool_title': 'PDF zu JPG / PNG',
         'pdf_tool_desc': 'PDF-Dateien in Bilder konvertieren',
-        'share_title': 'Diesen Konverter teilen'
+        'share_title': 'Diesen Konverter teilen',
+        'try_now': 'Jetzt ausprobieren'
     },
     'fr': {
         'title': 'Convertisseur JPG vers PNG - Outil en Ligne Gratuit',
@@ -353,7 +357,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'Plus d\'outils de conversion pour vos besoins',
         'pdf_tool_title': 'PDF vers JPG / PNG',
         'pdf_tool_desc': 'Convertir les fichiers PDF en images',
-        'share_title': 'Partager ce convertisseur'
+        'share_title': 'Partager ce convertisseur',
+        'try_now': 'Essayez maintenant'
     },
     'ar': {
         'title': 'محول JPG إلى PNG - أداة مجانية عبر الإنترنت',
@@ -420,7 +425,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'المزيد من أدوات التحويل لاحتياجاتك',
         'pdf_tool_title': 'PDF إلى JPG / PNG',
         'pdf_tool_desc': 'تحويل ملفات PDF إلى صور',
-        'share_title': 'شارك هذا المحول'
+        'share_title': 'شارك هذا المحول',
+        'try_now': 'جربه الآن'
     },
     'ru': {
         'title': 'Конвертер JPG в PNG - Бесплатный Онлайн Инструмент',
@@ -487,7 +493,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'Больше инструментов конвертации для ваших нужд',
         'pdf_tool_title': 'PDF в JPG / PNG',
         'pdf_tool_desc': 'Конвертировать PDF файлы в изображения',
-        'share_title': 'Поделиться этим конвертером'
+        'share_title': 'Поделиться этим конвертером',
+        'try_now': 'Попробовать сейчас'
     },
     'zh': {
         'title': 'JPG转PNG转换器 - 免费在线工具',
@@ -554,7 +561,8 @@ LANGUAGES = {
         'other_tools_subtitle': '满足您需求的更多转换工具',
         'pdf_tool_title': 'PDF转JPG / PNG',
         'pdf_tool_desc': '将PDF文件转换为图像',
-        'share_title': '分享此转换器'
+        'share_title': '分享此转换器',
+        'try_now': '立即尝试'
     },
     'hi': {
         'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
@@ -621,7 +629,8 @@ LANGUAGES = {
         'other_tools_subtitle': 'आपकी आवश्यकताओं के लिए अधिक रूपांतरण उपकरण',
         'pdf_tool_title': 'PDF से JPG / PNG',
         'pdf_tool_desc': 'PDF फाइलों को छवियों में बदलें',
-        'share_title': 'इस कन्वर्टर को साझा करें'
+        'share_title': 'इस कन्वर्टर को साझा करें',
+        'try_now': 'अभी कोशिश करें'
     }
 }
 
