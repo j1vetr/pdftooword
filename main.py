@@ -1372,7 +1372,7 @@ def cleanup_old_files():
     """Clean up old converted files based on config"""
     config = load_config()
     delete_after_hours = config.get('delete_after_hours', 48)
-    cutoff_time = datetime.now() - timedelta(hours=delete_afterhours)
+    cutoff_time = datetime.now() - timedelta(hours=delete_after_hours)
 
     for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
         if os.path.exists(folder):
