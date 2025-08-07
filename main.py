@@ -722,216 +722,204 @@ FAQ_DATA = {
     ]
 }
 
-# Language names for dropdown
-LANGUAGE_NAMES = {
-    'en': 'English',
-    'tr': 'Türkçe',
-    'es': 'Español',
-    'de': 'Deutsch',
-    'fr': 'Français',
-    'ar': 'العربية',
-    'ru': 'Русский',
-    'zh': '中文',
-    'hi': 'हिन्दी'
-}
-
-FAQ_DATA = {
+# PNG to JPG specific FAQ data
+PNG_TO_JPG_FAQ_DATA = {
     'en': [
         {
-            'question': 'What is JPG to PNG conversion and why is it needed?',
-            'answer': 'JPG to PNG conversion is the process of converting JPEG format image files to PNG format. PNG format uses lossless compression and supports transparency, making it preferred for logo design, web graphics and high-quality printing. PNG files may be larger than JPEG but image quality is perfectly preserved.'
+            'question': 'What is PNG to JPG conversion and when should I use it?',
+            'answer': 'PNG to JPG conversion transforms PNG format images to JPEG format. This is useful when you need smaller file sizes for web uploads, email attachments, or storage optimization. JPG files are significantly smaller than PNG but use lossy compression.'
         },
         {
-            'question': 'Is the online JPG PNG converter safe?',
-            'answer': 'Yes, our JPG PNG converter is completely safe. Your uploaded files are protected with SSL encryption and automatically deleted from our servers after processing. No files are stored or shared with third parties. Your privacy is our priority.'
+            'question': 'Will I lose image quality when converting PNG to JPG?',
+            'answer': 'JPG uses lossy compression, so there will be some quality reduction. However, our converter optimizes the quality to 85% which provides an excellent balance between file size and visual quality. For most uses, the difference is barely noticeable.'
         },
         {
-            'question': 'How long does JPG PNG conversion take?',
-            'answer': 'JPG to PNG conversion usually takes between 1-5 seconds. Processing time may vary depending on file size and your internet speed. Thanks to our fast servers, even large files are processed quickly.'
+            'question': 'What happens to transparency when converting PNG to JPG?',
+            'answer': 'JPG format does not support transparency. When converting PNG files with transparent backgrounds, our converter automatically replaces transparent areas with a white background to ensure the image displays correctly.'
         },
         {
-            'question': 'What are the advantages of PNG format over JPG format?',
-            'answer': 'The main advantages of PNG format are: Perfect image quality with lossless compression, transparency support, better color depth, perfect compatibility in web browsers. PNG is ideal especially for logos, graphic design, screenshots and high-quality printing.'
+            'question': 'How much smaller will my file be after PNG to JPG conversion?',
+            'answer': 'Typically, JPG files are 50-80% smaller than equivalent PNG files. The exact reduction depends on image content - photos with many colors compress more than graphics with few colors. This makes JPG ideal for photographs and web images.'
         },
         {
-            'question': 'What is the maximum file size I can upload?',
-            'answer': 'With our JPG PNG converter, you can upload files up to 10 MB at once. This size is sufficient for most photo and image files. For larger files, you can compress your file first or reduce its size.'
+            'question': 'Is PNG to JPG conversion suitable for all types of images?',
+            'answer': 'PNG to JPG works best for photographs and images with many colors. For logos, graphics with text, or images requiring transparency, keeping the PNG format is recommended. JPG is perfect for reducing file sizes of photos and complex images.'
         }
     ],
     'tr': [
         {
-            'question': 'JPG\'den PNG\'ye dönüştürme nedir ve neden gereklidir?',
-            'answer': 'JPG\'den PNG\'ye dönüştürme, JPEG formatındaki görüntü dosyalarını PNG formatına çevirme işlemidir. PNG formatı kayıpsız sıkıştırma kullanır ve şeffaflık destekler, bu nedenle logo tasarımı, web grafikleri ve kaliteli baskı işleri için tercih edilir. PNG dosyaları JPEG\'e göre daha büyük boyutta olabilir ancak görüntü kalitesi mükemmel korunur.'
+            'question': 'PNG\'den JPG\'ye dönüştürme nedir ve ne zaman kullanmalıyım?',
+            'answer': 'PNG\'den JPG\'ye dönüştürme, PNG formatındaki görüntüleri JPEG formatına çevirir. Bu, web yüklemeleri, e-posta ekleri veya depolama optimizasyonu için daha küçük dosya boyutlarına ihtiyaç duyduğunuzda faydalıdır. JPG dosyaları PNG\'den önemli ölçüde küçüktür ancak kayıplı sıkıştırma kullanır.'
         },
         {
-            'question': 'Online JPG PNG dönüştürücü güvenli midir?',
-            'answer': 'Evet, JPG PNG dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
+            'question': 'PNG\'yi JPG\'ye dönüştürürken görüntü kalitesini kaybeder miyim?',
+            'answer': 'JPG kayıplı sıkıştırma kullandığı için bir miktar kalite kaybı olacaktır. Ancak dönüştürücümüz %85 kalite optimizasyonu yaparak dosya boyutu ve görsel kalite arasında mükemmel bir denge sağlar. Çoğu kullanım için fark zar zor fark edilir.'
         },
         {
-            'question': 'JPG PNG çevirme işlemi ne kadar sürer?',
-            'answer': 'JPG\'den PNG\'ye dönüştürme işlemi genellikle 1-5 saniye arasında tamamlanır. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
+            'question': 'PNG\'yi JPG\'ye dönüştürürken şeffaflığa ne olur?',
+            'answer': 'JPG formatı şeffaflığı desteklemez. Şeffaf arka planı olan PNG dosyalarını dönüştürürken, dönüştürücümüz şeffaf alanları otomatik olarak beyaz arka planla değiştirerek görüntünün doğru görüntülenmesini sağlar.'
         },
         {
-            'question': 'PNG formatının JPG formatına göre avantajları nelerdir?',
-            'answer': 'PNG formatının başlıca avantajları şunlardır: Kayıpsız sıkıştırma ile mükemmel görüntü kalitesi, şeffaflık desteği, daha iyi renk derinliği, web tarayıcılarında mükemmel uyumluluk. PNG özellikle logo, grafik tasarım, ekran görüntüleri ve kaliteli baskı işleri için ideal formattır.'
+            'question': 'PNG\'den JPG\'ye dönüştürmeden sonra dosyam ne kadar küçülür?',
+            'answer': 'Genellikle JPG dosyaları eşdeğer PNG dosyalarından %50-80 daha küçüktür. Kesin azalma görüntü içeriğine bağlıdır - çok renkli fotoğraflar az renkli grafiklerden daha fazla sıkışır. Bu JPG\'yi fotoğraflar ve web görüntüleri için ideal kılar.'
         },
         {
-            'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
-            'answer': 'JPG PNG dönüştürücümüz ile tek seferinde maksimum 10 MB boyutunda dosya yükleyebilirsiniz. Bu boyut çoğu fotoğraf ve görüntü dosyası için yeterlidir. Daha büyük dosyalar için dosyanızı önce sıkıştırabilir veya boyutunu küçültebilirsiniz.'
+            'question': 'PNG\'den JPG\'ye dönüştürme tüm görüntü türleri için uygun mudur?',
+            'answer': 'PNG\'den JPG\'ye dönüştürme fotoğraflar ve çok renkli görüntüler için en iyi sonucu verir. Logolar, metin içeren grafikler veya şeffaflık gerektiren görüntüler için PNG formatını korumak önerilir. JPG, fotoğrafların ve karmaşık görüntülerin dosya boyutlarını küçültmek için mükemmeldir.'
         }
     ],
     'es': [
         {
-            'question': '¿Qué es la conversión de JPG a PNG y por qué es necesaria?',
-            'answer': 'La conversión de JPG a PNG es el proceso de convertir archivos de imagen en formato JPEG a formato PNG. El formato PNG utiliza compresión sin pérdidas y admite transparencia, por lo que es preferido para el diseño de logotipos, gráficos web e impresión de alta calidad. Los archivos PNG pueden ser más grandes que JPEG pero la calidad de imagen se conserva perfectamente.'
+            'question': '¿Qué es la conversión de PNG a JPG y cuándo debo usarla?',
+            'answer': 'La conversión de PNG a JPG transforma imágenes en formato PNG a formato JPEG. Esto es útil cuando necesitas tamaños de archivo más pequeños para cargas web, archivos adjuntos de correo o optimización de almacenamiento. Los archivos JPG son significativamente más pequeños que PNG pero usan compresión con pérdida.'
         },
         {
-            'question': '¿Es seguro el convertidor en línea de JPG a PNG?',
-            'answer': 'Sí, nuestro convertidor de JPG a PNG es completamente seguro. Sus archivos cargados están protegidos con cifrado SSL y se eliminan automáticamente de nuestros servidores después del procesamiento. No se almacenan archivos ni se comparten con terceros. Su privacidad es nuestra prioridad.'
+            'question': '¿Perderé calidad de imagen al convertir PNG a JPG?',
+            'answer': 'JPG usa compresión con pérdida, por lo que habrá alguna reducción de calidad. Sin embargo, nuestro convertidor optimiza la calidad al 85% lo que proporciona un excelente equilibrio entre tamaño de archivo y calidad visual. Para la mayoría de usos, la diferencia es apenas perceptible.'
         },
         {
-            'question': '¿Cuánto tiempo tarda la conversión de JPG a PNG?',
-            'answer': 'La conversión de JPG a PNG generalmente toma entre 1-5 segundos. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet. Gracias a nuestros servidores rápidos, even los archivos grandes se procesan rápidamente.'
+            'question': '¿Qué pasa con la transparencia al convertir PNG a JPG?',
+            'answer': 'El formato JPG no admite transparencia. Al convertir archivos PNG con fondos transparentes, nuestro convertidor reemplaza automáticamente las áreas transparentes con un fondo blanco para asegurar que la imagen se muestre correctamente.'
         },
         {
-            'question': '¿Cuáles son las ventajas del formato PNG sobre el formato JPG?',
-            'answer': 'Las principales ventajas del formato PNG son: Calidad de imagen perfecta con compresión sin pérdidas, soporte de transparencia, mejor profundidad de color, compatibilidad perfecta en navegadores web. PNG es ideal especialmente para logotipos, diseño gráfico, capturas de pantalla e impresión de alta calidad.'
+            'question': '¿Cuánto más pequeño será mi archivo después de la conversión PNG a JPG?',
+            'answer': 'Típicamente, los archivos JPG son 50-80% más pequeños que archivos PNG equivalentes. La reducción exacta depende del contenido de la imagen - las fotos con muchos colores se comprimen más que los gráficos con pocos colores. Esto hace que JPG sea ideal para fotografías e imágenes web.'
         },
         {
-            'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
-            'answer': 'Con nuestro convertidor de JPG a PNG, puede cargar archivos de hasta 10 MB de una vez. Este tamaño es suficiente para la mayoría de archivos de fotos e imágenes. Para archivos más grandes, puede comprimir su archivo primero o reducir su tamaño.'
+            'question': '¿Es la conversión PNG a JPG adecuada para todos los tipos de imágenes?',
+            'answer': 'PNG a JPG funciona mejor para fotografías e imágenes con muchos colores. Para logos, gráficos con texto, o imágenes que requieren transparencia, se recomienda mantener el formato PNG. JPG es perfecto para reducir tamaños de archivo de fotos e imágenes complejas.'
         }
     ],
     'de': [
         {
-            'question': 'Was ist JPG zu PNG Konvertierung und warum wird sie benötigt?',
-            'answer': 'JPG zu PNG Konvertierung ist der Prozess der Umwandlung von JPEG-Format Bilddateien in PNG-Format. PNG-Format verwendet verlustfreie Komprimierung und unterstützt Transparenz, wodurch es für Logo-Design, Web-Grafiken und hochwertigen Druck bevorzugt wird. PNG-Dateien können größer als JPEG sein, aber die Bildqualität bleibt perfekt erhalten.'
+            'question': 'Was ist PNG zu JPG Konvertierung und wann sollte ich sie verwenden?',
+            'answer': 'PNG zu JPG Konvertierung wandelt PNG-Format Bilder in JPEG-Format um. Dies ist nützlich, wenn Sie kleinere Dateigrößen für Web-Uploads, E-Mail-Anhänge oder Speicher-Optimierung benötigen. JPG-Dateien sind deutlich kleiner als PNG, verwenden aber verlustbehaftete Kompression.'
         },
         {
-            'question': 'Ist der Online JPG PNG Konverter sicher?',
-            'answer': 'Ja, unser JPG PNG Konverter ist völlig sicher. Ihre hochgeladenen Dateien sind mit SSL-Verschlüsselung geschützt und werden nach der Verarbeitung automatisch von unseren Servern gelöscht. Keine Dateien werden gespeichert oder mit Dritten geteilt. Ihr Datenschutz ist unsere Priorität.'
+            'question': 'Verliere ich Bildqualität beim Konvertieren von PNG zu JPG?',
+            'answer': 'JPG verwendet verlustbehaftete Kompression, daher wird es eine gewisse Qualitätsreduzierung geben. Unser Konverter optimiert jedoch die Qualität auf 85%, was eine ausgezeichnete Balance zwischen Dateigröße und visueller Qualität bietet. Für die meisten Anwendungen ist der Unterschied kaum wahrnehmbar.'
         },
         {
-            'question': 'Wie lange dauert die JPG PNG Konvertierung?',
-            'answer': 'Die JPG zu PNG Konvertierung dauert normalerweise zwischen 1-5 Sekunden. Die Verarbeitungszeit kann je nach Dateigröße und Ihrer Internetgeschwindigkeit variieren. Dank unserer schnellen Server werden sogar große Dateien schnell verarbeitet.'
+            'question': 'Was passiert mit der Transparenz beim Konvertieren von PNG zu JPG?',
+            'answer': 'JPG-Format unterstützt keine Transparenz. Beim Konvertieren von PNG-Dateien mit transparentem Hintergrund ersetzt unser Konverter automatisch transparente Bereiche mit einem weißen Hintergrund, um sicherzustellen, dass das Bild korrekt angezeigt wird.'
         },
         {
-            'question': 'Was sind die Vorteile des PNG-Formats gegenüber dem JPG-Format?',
-            'answer': 'Die Hauptvorteile des PNG-Formats sind: Perfekte Bildqualität mit verlustfreier Komprimierung, Transparenzunterstützung, bessere Farbtiefe, perfekte Kompatibilität in Webbrowsern. PNG ist ideal besonders für Logos, Grafikdesign, Screenshots und hochwertigen Druck.'
+            'question': 'Wie viel kleiner wird meine Datei nach der PNG zu JPG Konvertierung?',
+            'answer': 'Typischerweise sind JPG-Dateien 50-80% kleiner als entsprechende PNG-Dateien. Die genaue Reduzierung hängt vom Bildinhalt ab - Fotos mit vielen Farben komprimieren mehr als Grafiken mit wenigen Farben. Dies macht JPG ideal für Fotografien und Web-Bilder.'
         },
         {
-            'question': 'Wie groß darf die Datei sein, die ich hochladen kann?',
-            'answer': 'Mit unserem JPG PNG Konverter können Sie Dateien bis zu 10 MB auf einmal hochladen. Diese Größe ist für die meisten Foto- und Bilddateien ausreichend. Für größere Dateien können Sie Ihre Datei zuerst komprimieren oder ihre Größe reduzieren.'
+            'question': 'Ist PNG zu JPG Konvertierung für alle Bildtypen geeignet?',
+            'answer': 'PNG zu JPG funktioniert am besten für Fotografien und Bilder mit vielen Farben. Für Logos, Grafiken mit Text oder Bilder, die Transparenz erfordern, wird empfohlen, das PNG-Format beizubehalten. JPG ist perfekt zum Reduzieren von Dateigrößen von Fotos und komplexen Bildern.'
         }
     ],
     'fr': [
         {
-            'question': 'Qu\'est-ce que la conversion JPG vers PNG et pourquoi est-elle nécessaire?',
-            'answer': 'La conversion JPG vers PNG est le processus de conversion des fichiers d\'image au format JPEG vers le format PNG. Le format PNG utilise une compression sans perte et prend en charge la transparence, ce qui le rend préféré pour la conception de logos, les graphiques web et l\'impression de haute qualité. Les fichiers PNG peuvent être plus volumineux que JPEG mais la qualité d\'image est parfaitement préservée.'
+            'question': 'Qu\'est-ce que la conversion PNG vers JPG et quand dois-je l\'utiliser?',
+            'answer': 'La conversion PNG vers JPG transforme les images au format PNG vers le format JPEG. C\'est utile lorsque vous avez besoin de tailles de fichier plus petites pour les téléchargements web, les pièces jointes d\'email ou l\'optimisation de stockage. Les fichiers JPG sont significativement plus petits que PNG mais utilisent une compression avec perte.'
         },
         {
-            'question': 'Le convertisseur en ligne JPG PNG est-il sûr?',
-            'answer': 'Oui, notre convertisseur JPG PNG est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et supprimés automatiquement de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
+            'question': 'Vais-je perdre la qualité d\'image en convertissant PNG vers JPG?',
+            'answer': 'JPG utilise une compression avec perte, il y aura donc une certaine réduction de qualité. Cependant, notre convertisseur optimise la qualité à 85% ce qui fournit un excellent équilibre entre taille de fichier et qualité visuelle. Pour la plupart des utilisations, la différence est à peine perceptible.'
         },
         {
-            'question': 'Combien de temps prend la conversion JPG PNG?',
-            'answer': 'La conversion JPG vers PNG prend généralement entre 1-5 secondes. Le temps de traitement peut varier en fonction de la taille du fichier et de votre vitesse Internet. Grâce à nos serveurs rapides, même les gros fichiers sont traités rapidement.'
+            'question': 'Que se passe-t-il avec la transparence lors de la conversion PNG vers JPG?',
+            'answer': 'Le format JPG ne supporte pas la transparence. Lors de la conversion de fichiers PNG avec des arrière-plans transparents, notre convertisseur remplace automatiquement les zones transparentes par un arrière-plan blanc pour s\'assurer que l\'image s\'affiche correctement.'
         },
         {
-            'question': 'Quels sont les avantages du format PNG par rapport au format JPG?',
-            'answer': 'Les principaux avantages du format PNG sont: Qualité d\'image parfaite avec compression sans perte, support de transparence, meilleure profondeur de couleur, compatibilité parfaite dans les navigateurs web. PNG est idéal surtout pour les logos, la conception graphique, les captures d\'écran et l\'impression de haute qualité.'
+            'question': 'De combien mon fichier sera-t-il plus petit après la conversion PNG vers JPG?',
+            'answer': 'Typiquement, les fichiers JPG sont 50-80% plus petits que les fichiers PNG équivalents. La réduction exacte dépend du contenu de l\'image - les photos avec beaucoup de couleurs se compressent plus que les graphiques avec peu de couleurs. Cela rend JPG idéal pour les photographies et les images web.'
         },
         {
-            'question': 'Quelle est la taille maximale de fichier que je peux télécharger?',
-            'answer': 'Avec notre convertisseur JPG PNG, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois. Cette taille est suffisante pour la plupart des fichiers de photos et d\'images. Pour des fichiers plus volumineux, vous pouvez d\'abord comprimer votre fichier ou réduire sa taille.'
+            'question': 'La conversion PNG vers JPG convient-elle à tous les types d\'images?',
+            'answer': 'PNG vers JPG fonctionne mieux pour les photographies et les images avec beaucoup de couleurs. Pour les logos, les graphiques avec du texte, ou les images nécessitant la transparence, il est recommandé de garder le format PNG. JPG est parfait pour réduire les tailles de fichier des photos et images complexes.'
         }
     ],
     'ar': [
         {
-            'question': 'ما هو تحويل JPG إلى PNG ولماذا هو مطلوب؟',
-            'answer': 'تحويل JPG إلى PNG هو عملية تحويل ملفات الصور بتنسيق JPEG إلى تنسيق PNG. يستخدم تنسيق PNG ضغطًا بدون فقدان ويدعم الشفافية، مما يجعله مفضلاً لتصميم الشعارات والرسوم البيانية للويب والطباعة عالية الجودة. قد تكون ملفات PNG أكبر من JPEG ولكن جودة الصورة محفوظة بشكل مثالي.'
+            'question': 'ما هو تحويل PNG إلى JPG ومتى يجب أن أستخدمه؟',
+            'answer': 'تحويل PNG إلى JPG يحول الصور بتنسيق PNG إلى تنسيق JPEG. هذا مفيد عندما تحتاج إلى أحجام ملفات أصغر للتحميل على الويب أو مرفقات البريد الإلكتروني أو تحسين التخزين. ملفات JPG أصغر بكثير من PNG لكنها تستخدم ضغطًا مع فقدان.'
         },
         {
-            'question': 'هل محول JPG PNG عبر الإنترنت آمن؟',
-            'answer': 'نعم، محول JPG PNG الخاص بنا آمن تمامًا. ملفاتك المرفوعة محمية بتشفير SSL ويتم حذفها تلقائيًا من خوادمنا بعد المعالجة. لا يتم تخزين ملفات أو مشاركتها مع أطراف ثالثة. خصوصيتك هي أولويتنا.'
+            'question': 'هل سأفقد جودة الصورة عند تحويل PNG إلى JPG؟',
+            'answer': 'JPG يستخدم ضغطًا مع فقدان، لذا سيكون هناك بعض تقليل الجودة. ومع ذلك، يحسن محولنا الجودة إلى 85% مما يوفر توازنًا ممتازًا بين حجم الملف والجودة البصرية. لمعظم الاستخدامات، الفرق بالكاد يُلاحظ.'
         },
         {
-            'question': 'كم من الوقت يستغرق تحويل JPG PNG؟',
-            'answer': 'يستغرق تحويل JPG إلى PNG عادة بين 1-5 ثواني. قد يختلف وقت المعالجة حسب حجم الملف وسرعة الإنترنت لديك. بفضل خوادمنا السريعة، حتى الملفات الكبيرة تتم معالجتها بسرعة.'
+            'question': 'ماذا يحدث للشفافية عند تحويل PNG إلى JPG؟',
+            'answer': 'تنسيق JPG لا يدعم الشفافية. عند تحويل ملفات PNG ذات خلفيات شفافة، يستبدل محولنا تلقائيًا المناطق الشفافة بخلفية بيضاء لضمان عرض الصورة بشكل صحيح.'
         },
         {
-            'question': 'ما هي مزايا تنسيق PNG مقارنة بتنسيق JPG؟',
-            'answer': 'المزايا الرئيسية لتنسيق PNG هي: جودة صورة مثالية مع ضغط بدون فقدان، دعم الشفافية، عمق لوني أفضل، توافق مثالي في متصفحات الويب. PNG مثالي خاصة للشعارات والتصميم الجرافيكي ولقطات الشاشة والطباعة عالية الجودة.'
+            'question': 'كم سيكون ملفي أصغر بعد تحويل PNG إلى JPG؟',
+            'answer': 'عادة، ملفات JPG أصغر بنسبة 50-80% من ملفات PNG المكافئة. التقليل الدقيق يعتمد على محتوى الصورة - الصور ذات الألوان الكثيرة تنضغط أكثر من الرسوم البيانية ذات الألوان القليلة. هذا يجعل JPG مثاليًا للصور الفوتوغرافية وصور الويب.'
         },
         {
-            'question': 'ما هو الحد الأقصى لحجم الملف الذي يمكنني رفعه؟',
-            'answer': 'مع محول JPG PNG الخاص بنا، يمكنك رفع ملفات تصل إلى 10 ميجابايت في المرة الواحدة. هذا الحجم كافٍ لمعظم ملفات الصور والرسوم. للملفات الأكبر، يمكنك ضغط ملفك أولاً أو تقليل حجمه.'
+            'question': 'هل تحويل PNG إلى JPG مناسب لجميع أنواع الصور؟',
+            'answer': 'PNG إلى JPG يعمل بشكل أفضل للصور الفوتوغرافية والصور ذات الألوان الكثيرة. للشعارات والرسوم البيانية مع النصوص أو الصور التي تتطلب شفافية، يُنصح بالاحتفاظ بتنسيق PNG. JPG مثالي لتقليل أحجام ملفات الصور والصور المعقدة.'
         }
     ],
     'ru': [
         {
-            'question': 'Что такое конвертация JPG в PNG и зачем она нужна?',
-            'answer': 'Конвертация JPG в PNG - это процесс преобразования файлов изображений формата JPEG в формат PNG. Формат PNG использует сжатие без потерь и поддерживает прозрачность, что делает его предпочтительным для дизайна логотипов, веб-графики и высококачественной печати. Файлы PNG могут быть больше чем JPEG, но качество изображения сохраняется идеально.'
+            'question': 'Что такое конвертация PNG в JPG и когда мне следует её использовать?',
+            'answer': 'Конвертация PNG в JPG преобразует изображения формата PNG в формат JPEG. Это полезно, когда вам нужны меньшие размеры файлов для веб-загрузок, вложений электронной почты или оптимизации хранения. Файлы JPG значительно меньше PNG, но используют сжатие с потерями.'
         },
         {
-            'question': 'Безопасен ли онлайн конвертер JPG PNG?',
-            'answer': 'Да, наш конвертер JPG PNG полностью безопасен. Ваши загруженные файлы защищены SSL-шифрованием и автоматически удаляются с наших серверов после обработки. Никакие файлы не сохраняются и не передаются третьим лицам. Ваша конфиденциальность - наш приоритет.'
+            'question': 'Потеряю ли я качество изображения при конвертации PNG в JPG?',
+            'answer': 'JPG использует сжатие с потерями, поэтому будет некоторое снижение качества. Однако наш конвертер оптимизирует качество до 85%, что обеспечивает отличный баланс между размером файла и визуальным качеством. Для большинства применений разница едва заметна.'
         },
         {
-            'question': 'Сколько времени занимает конвертация JPG PNG?',
-            'answer': 'Конвертация JPG в PNG обычно занимает от 1 до 5 секунд. Время обработки может варьироваться в зависимости от размера файла и скорости вашего интернета. Благодаря нашим быстрым серверам, даже большие файлы обрабатываются быстро.'
+            'question': 'Что происходит с прозрачностью при конвертации PNG в JPG?',
+            'answer': 'Формат JPG не поддерживает прозрачность. При конвертации PNG файлов с прозрачным фоном наш конвертер автоматически заменяет прозрачные области белым фоном для обеспечения корректного отображения изображения.'
         },
         {
-            'question': 'Каковы преимущества формата PNG перед форматом JPG?',
-            'answer': 'Основные преимущества формата PNG: Идеальное качество изображения со сжатием без потерь, поддержка прозрачности, лучшая глубина цвета, идеальная совместимость в веб-браузерах. PNG идеален особенно для логотипов, графического дизайна, скриншотов и высококачественной печати.'
+            'question': 'Насколько меньше будет мой файл после конвертации PNG в JPG?',
+            'answer': 'Обычно файлы JPG на 50-80% меньше эквивалентных файлов PNG. Точное уменьшение зависит от содержимого изображения - фотографии с множеством цветов сжимаются больше чем графика с небольшим количеством цветов. Это делает JPG идеальным для фотографий и веб-изображений.'
         },
         {
-            'question': 'Какой максимальный размер файла я могу загрузить?',
-            'answer': 'С нашим конвертером JPG PNG вы можете загружать файлы размером до 10 МБ за раз. Этого размера достаточно для большинства фото и изображений. Для более крупных файлов вы можете сначала сжать ваш файл или уменьшить его размер.'
+            'question': 'Подходит ли конвертация PNG в JPG для всех типов изображений?',
+            'answer': 'PNG в JPG работает лучше всего для фотографий и изображений с множеством цветов. Для логотипов, графики с текстом или изображений, требующих прозрачности, рекомендуется сохранить формат PNG. JPG идеален для уменьшения размеров файлов фотографий и сложных изображений.'
         }
     ],
     'zh': [
         {
-            'question': '什么是JPG转PNG转换，为什么需要它？',
-            'answer': 'JPG转PNG转换是将JPEG格式图像文件转换为PNG格式的过程。PNG格式使用无损压缩并支持透明度，使其成为徽标设计、网络图形和高质量打印的首选。PNG文件可能比JPEG更大，但图像质量完美保存。'
+            'question': '什么是PNG转JPG转换，我什么时候应该使用它？',
+            'answer': 'PNG转JPG转换将PNG格式图像转换为JPEG格式。当您需要较小的文件大小用于网络上传、电子邮件附件或存储优化时，这很有用。JPG文件比PNG显著更小，但使用有损压缩。'
         },
         {
-            'question': '在线JPG PNG转换器安全吗？',
-            'answer': '是的，我们的JPG PNG转换器完全安全。您上传的文件受SSL加密保护，处理后会自动从我们的服务器中删除。不会存储文件或与第三方共享。您的隐私是我们的优先考虑。'
+            'question': '将PNG转换为JPG时会丢失图像质量吗？',
+            'answer': 'JPG使用有损压缩，因此会有一些质量降低。但是，我们的转换器将质量优化到85%，在文件大小和视觉质量之间提供了出色的平衡。对于大多数用途，差异几乎不可察觉。'
         },
         {
-            'question': 'JPG PNG转换需要多长时间？',
-            'answer': 'JPG转PNG转换通常需要1-5秒。处理时间可能因文件大小和您的网络速度而有所不同。由于我们的快速服务器，即使是大文件也能快速处理。'
+            'question': '将PNG转换为JPG时透明度会怎么样？',
+            'answer': 'JPG格式不支持透明度。在转换具有透明背景的PNG文件时，我们的转换器会自动用白色背景替换透明区域，以确保图像正确显示。'
         },
         {
-            'question': 'PNG格式相比JPG格式有什么优势？',
-            'answer': 'PNG格式的主要优势是：无损压缩的完美图像质量，透明度支持，更好的色彩深度，在网络浏览器中的完美兼容性。PNG特别适合徽标、图形设计、屏幕截图和高质量打印。'
+            'question': 'PNG转JPG转换后我的文件会小多少？',
+            'answer': '通常，JPG文件比等效的PNG文件小50-80%。确切的减少取决于图像内容 - 具有许多颜色的照片比具有少数颜色的图形压缩更多。这使JPG成为照片和网络图像的理想选择。'
         },
         {
-            'question': '我可以上传的最大文件大小是多少？',
-            'answer': '使用我们的JPG PNG转换器，您可以一次上传最大10 MB的文件。这个大小对于大多数照片和图像文件来说是足够的。对于更大的文件，您可以先压缩文件或减小其大小。'
+            'question': 'PNG转JPG转换适合所有类型的图像吗？',
+            'answer': 'PNG转JPG对照片和具有许多颜色的图像效果最佳。对于徽标、带文本的图形或需要透明度的图像，建议保持PNG格式。JPG非常适合减少照片和复杂图像的文件大小。'
         }
     ],
     'hi': [
         {
-            'question': 'JPG से PNG रूपांतरण क्या है और यह क्यों आवश्यक है?',
-            'answer': 'JPG से PNG रूपांतरण JPEG प्रारूप की छवि फ़ाइलों को PNG प्रारूप में परिवर्तित करने की प्रक्रिया है। PNG प्रारूप हानिरहित संपीड़न का उपयोग करता है और पारदर्शिता का समर्थन करता है, जो इसे लोगो डिज़ाइन, वेब ग्राफिक्स और उच्च-गुणवत्ता मुद्रण के लिए पसंदीदा बनाता है। PNG फ़ाइलें JPEG से बड़ी हो सकती हैं लेकिन छवि गुणवत्ता पूर्ण रूप से संरक्षित रहती है।'
+            'question': 'PNG से JPG रूपांतरण क्या है और मुझे इसका उपयोग कब करना चाहिए?',
+            'answer': 'PNG से JPG रूपांतरण PNG प्रारूप की छवियों को JPEG प्रारूप में बदलता है। यह तब उपयोगी है जब आपको वेब अपलोड, ईमेल अटैचमेंट या स्टोरेज ऑप्टिमाइज़ेशन के लिए छोटे फ़ाइल आकार की आवश्यकता होती है। JPG फ़ाइलें PNG से काफी छोटी होती हैं लेकिन लॉसी कम्प्रेशन का उपयोग करती हैं।'
         },
         {
-            'question': 'क्या ऑनलाइन JPG PNG कन्वर्टर सुरक्षित है?',
-            'answer': 'हां, हमारा JPG PNG कन्वर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फ़ाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं। कोई फ़ाइलें संग्रहीत नहीं की जातीं या तीसरे पक्ष के साथ साझा नहीं की जातीं। आपकी गोपनीयता हमारी प्राथमिकता है।'
+            'question': 'क्या PNG को JPG में कनवर्ट करते समय मैं इमेज क्वालिटी खो दूंगा?',
+            'answer': 'JPG लॉसी कम्प्रेशन का उपयोग करता है, इसलिए कुछ गुणवत्ता में कमी होगी। हालांकि, हमारा कन्वर्टर 85% गुणवत्ता को अनुकूलित करता है जो फ़ाइल साइज़ और विज़ुअल गुणवत्ता के बीच एक उत्कृष्ट संतुलन प्रदान करता है। अधिकांश उपयोगों के लिए, अंतर मुश्किल से ध्यान देने योग्य है।'
         },
         {
-            'question': 'JPG PNG रूपांतरण में कितना समय लगता है?',
-            'answer': 'JPG से PNG रूपांतरण आमतौर पर 1-5 सेकंड के बीच पूरा होता है। प्रसंस्करण का समय फ़ाइल के आकार और आपकी इंटरनेट की गति के आधार पर भिन्न हो सकता है। हमारे तेज़ सर्वर की बदौलत, बड़ी फ़ाइलें भी जल्दी प्रोसेस हो जाती हैं।'
+            'question': 'PNG को JPG में कनवर्ट करते समय पारदर्शिता का क्या होता है?',
+            'answer': 'JPG प्रारूप पारदर्शिता का समर्थन नहीं करता है। पारदर्शी पृष्ठभूमि वाली PNG फ़ाइलों को कनवर्ट करते समय, हमारा कन्वर्टर स्वचालित रूप से पारदर्शी क्षेत्रों को सफ़ेद पृष्ठभूमि से बदल देता है ताकि छवि सही तरीके से प्रदर्शित हो।'
         },
         {
-            'question': 'JPG प्रारूप की तुलना में PNG प्रारूप के क्या फायदे हैं?',
-            'answer': 'PNG प्रारूप के मुख्य फायदे हैं: हानिरहित संपीड़न के साथ पूर्ण छवि गुणवत्ता, पारदर्शिता समर्थन, बेहतर रंग गहराई, वेब ब्राउज़र में पूर्ण संगतता। PNG विशेष रूप से लोगो, ग्राफिक डिज़ाइन, स्क्रीनशॉट और उच्च-गुणवत्ता मुद्रण के लिए आदर्श है।'
+            'question': 'PNG से JPG रूपांतरण के बाद मेरी फ़ाइल कितनी छोटी होगी?',
+            'answer': 'आमतौर पर, JPG फ़ाइलें समकक्ष PNG फ़ाइलों से 50-80% छोटी होती हैं। सटीक कमी छवि सामग्री पर निर्भर करती है - कई रंगों वाली तस्वीरें कम रंगों वाले ग्राफिक्स से अधिक संपीड़ित होती हैं। यह JPG को तस्वीरों और वेब छवियों के लिए आदर्श बनाता है।'
         },
         {
-            'question': 'मैं कितने MB तक की फ़ाइल अपलोड कर सकता हूं?',
-            'answer': 'हमारे JPG PNG कन्वर्टर के साथ, आप एक बार में 10 MB तक की फ़ाइलें अपलोड कर सकते हैं। यह आकार अधिकांश फोटो और छवि फ़ाइलों के लिए पर्याप्त है। बड़ी फ़ाइलों के लिए, आप पहले अपनी फ़ाइल को संपीड़ित कर सकते हैं या इसका आकार कम कर सकते हैं।'
+            'question': 'क्या PNG से JPG रूपांतरण सभी प्रकार की छवियों के लिए उपयुक्त है?',
+            'answer': 'PNG से JPG तस्वीरों और कई रंगों वाली छवियों के लिए सबसे अच्छा काम करता है। लोगो, टेक्स्ट वाले ग्राफिक्स, या पारदर्शिता की आवश्यकता वाली छवियों के लिए, PNG प्रारूप को बनाए रखने की सिफारिश की जाती है। JPG तस्वीरों और जटिल छवियों के फ़ाइल आकार को कम करने के लिए बिल्कुल सही है.'
         }
     ]
 }
@@ -1519,8 +1507,8 @@ def index():
         except:
             structured_data_faq = ""
 
-    return render_template('index.html', 
-                         config=config, 
+    return render_template('index.html',
+                         config=config,
                          settings=settings,
                          stats=get_stats_summary(),
                          lang=lang,
@@ -1623,7 +1611,7 @@ def handle_single_upload(config, settings, ip_address):
         success_message = f"🎉 {original_name} {texts['file_converted_successfully']}"
         flash(success_message, 'success')
 
-        return render_template('index.html', 
+        return render_template('index.html',
                              converted_file=output_filename,
                              original_filename=original_name,
                              config=config,
@@ -1749,7 +1737,7 @@ def handle_batch_upload(config, settings, ip_address):
         success_message = f'🎉 {len(converted_files)} {texts["files_converted_successfully"]} {texts["download_zip"]}!'
         flash(success_message, 'success')
 
-        return render_template('index.html', 
+        return render_template('index.html',
                              converted_zip=zip_filename,
                              batch_info={
                                  'file_count': len(converted_files),
@@ -1809,8 +1797,8 @@ def png_to_jpg_page():
             'download_button': 'Download JPG File'
         })
 
-    return render_template('png_to_jpg.html', 
-                         config=config, 
+    return render_template('png_to_jpg.html',
+                         config=config,
                          settings=settings,
                          stats=get_stats_summary(),
                          lang=lang,
@@ -1818,7 +1806,7 @@ def png_to_jpg_page():
                          language_names=LANGUAGE_NAMES,
                          all_languages=LANGUAGES,
                          meta_description=get_meta_description(lang, 'png_to_jpg'),
-                         FAQ_DATA=FAQ_DATA)
+                         FAQ_DATA=PNG_TO_JPG_FAQ_DATA)
 
 @app.route('/upload-png-to-jpg', methods=['POST'])
 def upload_png_to_jpg():
@@ -1874,7 +1862,7 @@ def upload_png_to_jpg():
                                  meta_description=get_meta_description(lang, 'png_to_jpg'),
                                  upload_error=validation_result['error_message'],
                                  error_type=validation_result['error_type'],
-                                 FAQ_DATA=FAQ_DATA)
+                                 FAQ_DATA=PNG_TO_JPG_FAQ_DATA)
 
         # Reset file stream position before reading
         file.stream.seek(0)
@@ -1931,7 +1919,7 @@ def upload_png_to_jpg():
                 'download_button': 'Download JPG File'
             })
 
-        return render_template('png_to_jpg.html', 
+        return render_template('png_to_jpg.html',
                              converted_file=output_filename,
                              original_filename=original_name,
                              config=config,
@@ -1942,7 +1930,7 @@ def upload_png_to_jpg():
                              language_names=LANGUAGE_NAMES,
                              all_languages=LANGUAGES,
                              meta_description=get_meta_description(lang, 'png_to_jpg'),
-                             FAQ_DATA=FAQ_DATA)
+                             FAQ_DATA=PNG_TO_JPG_FAQ_DATA)
 
     except Exception as e:
         error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
@@ -2078,8 +2066,8 @@ def admin_panel():
     # Get country statistics
     country_stats = get_country_stats()
 
-    return render_template('admin.html', 
-                         config=config, 
+    return render_template('admin.html',
+                         config=config,
                          stats=stats,
                          settings=settings,
                          users=users_data['users'],

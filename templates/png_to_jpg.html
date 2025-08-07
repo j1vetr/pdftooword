@@ -63,6 +63,28 @@
     <meta name="google-site-verification" content="{{ settings.google_search_console_id }}">
     {% endif %}
 
+    <!-- FAQ Structured Data for PNG to JPG -->
+    {% if not converted_file and png_to_jpg_faq_data %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+            {% for faq in png_to_jpg_faq_data %}
+            {
+                "@type": "Question",
+                "name": "{{ faq.question }}",
+                "acceptedAnswer": {
+                    "@type": "Answer",
+                    "text": "{{ faq.answer }}"
+                }
+            }{% if not loop.last %},{% endif %}
+            {% endfor %}
+        ]
+    }
+    </script>
+    {% endif %}
+
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -772,7 +794,7 @@
             </div>
 
             <div class="space-y-3" id="faq-container">
-                {% for faq in faq_data %}
+                {% for faq in png_to_jpg_faq_data %}
                 <div class="glass-card rounded-xl overflow-hidden hover-lift transition-all duration-300">
                     <button 
                         class="w-full text-left p-5 hover:bg-black/20 focus:outline-none focus:bg-black/20 transition-all duration-300"
@@ -852,7 +874,7 @@
         // Store all translations for client-side use
         const translations = {{ all_languages|tojson }};
         const languageNames = {{ language_names|tojson }};
-        const faqData = {{ (FAQ_DATA or {})|tojson }};
+        const faqData = {{ (PNG_TO_JPG_FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
 
         // Safe translation function with fallbacks
