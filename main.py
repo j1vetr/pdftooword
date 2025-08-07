@@ -1621,7 +1621,7 @@ def handle_single_upload(config, settings, ip_address):
                              texts=LANGUAGES[lang],
                              language_names=LANGUAGE_NAMES,
                              all_languages=LANGUAGES,
-                             faq_data=FAQ_DATA)
+                             faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']))
 
     except Exception as e:
         error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
@@ -1751,7 +1751,7 @@ def handle_batch_upload(config, settings, ip_address):
                              texts=LANGUAGES[lang],
                              language_names=LANGUAGE_NAMES,
                              all_languages=LANGUAGES,
-                             faq_data=FAQ_DATA)
+                             faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']))
 
     except Exception as e:
         error_msg = f'Toplu dönüştürme sırasında hata oluştu: {str(e)}'
@@ -1786,7 +1786,8 @@ def png_to_jpg_page():
             'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
             'subtitle': 'PNG dosyalarınızı JPG formatına dönüştürün',
             'supported_formats': 'Desteklenen format: PNG',
-            'download_button': 'JPG Dosyasını İndir'
+            'download_button': 'JPG Dosyasını İndir',
+            'total_converted_data': 'Toplam Dönüştürülen Veri'
         })
     else:
         png_to_jpg_texts.update({
@@ -1794,7 +1795,8 @@ def png_to_jpg_page():
             'main_heading': 'PNG to JPG Converter',
             'subtitle': 'Convert your PNG files to JPG format',
             'supported_formats': 'Supported format: PNG',
-            'download_button': 'Download JPG File'
+            'download_button': 'Download JPG File',
+            'total_converted_data': 'Total Converted Data'
         })
 
     return render_template('png_to_jpg.html',
@@ -1803,6 +1805,7 @@ def png_to_jpg_page():
                          stats=get_stats_summary(),
                          lang=lang,
                          texts=png_to_jpg_texts,
+                         faq_data=PNG_TO_JPG_FAQ_DATA.get(lang, PNG_TO_JPG_FAQ_DATA['en']),
                          language_names=LANGUAGE_NAMES,
                          all_languages=LANGUAGES,
                          meta_description=get_meta_description(lang, 'png_to_jpg'),
@@ -1840,7 +1843,8 @@ def upload_png_to_jpg():
                     'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
                     'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
                     'supported_formats': 'Desteklenen format: PNG',
-                    'download_button': 'JPG Dosyasını İndir'
+                    'download_button': 'JPG Dosyasını İndir',
+                    'total_converted_data': 'Toplam Dönüştürülen Veri'
                 })
             else:
                 png_to_jpg_texts.update({
@@ -1848,7 +1852,8 @@ def upload_png_to_jpg():
                     'main_heading': 'PNG to JPG Converter',
                     'subtitle': 'Convert your PNG files to JPG format',
                     'supported_formats': 'Supported format: PNG',
-                    'download_button': 'Download JPG File'
+                    'download_button': 'Download JPG File',
+                    'total_converted_data': 'Total Converted Data'
                 })
 
             # Return to png_to_jpg page with inline error
@@ -1908,7 +1913,8 @@ def upload_png_to_jpg():
                 'main_heading': 'PNG\'den JPG\'ye Dönüştürücü',
                 'subtitle': 'PNG dosylarınızı JPG formatına dönüştürün',
                 'supported_formats': 'Desteklenen format: PNG',
-                'download_button': 'JPG Dosyasını İndir'
+                'download_button': 'JPG Dosyasını İndir',
+                'total_converted_data': 'Toplam Dönüştürülen Veri'
             })
         else:
             png_to_jpg_texts.update({
@@ -1916,7 +1922,8 @@ def upload_png_to_jpg():
                 'main_heading': 'PNG to JPG Converter',
                 'subtitle': 'Convert your PNG files to JPG format',
                 'supported_formats': 'Supported format: PNG',
-                'download_button': 'Download JPG File'
+                'download_button': 'Download JPG File',
+                'total_converted_data': 'Total Converted Data'
             })
 
         return render_template('png_to_jpg.html',

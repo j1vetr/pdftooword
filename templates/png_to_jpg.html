@@ -63,28 +63,6 @@
     <meta name="google-site-verification" content="{{ settings.google_search_console_id }}">
     {% endif %}
 
-    <!-- FAQ Structured Data for PNG to JPG -->
-    {% if not converted_file and png_to_jpg_faq_data %}
-    <script type="application/ld+json">
-    {
-        "@context": "https://schema.org",
-        "@type": "FAQPage",
-        "mainEntity": [
-            {% for faq in png_to_jpg_faq_data %}
-            {
-                "@type": "Question",
-                "name": "{{ faq.question }}",
-                "acceptedAnswer": {
-                    "@type": "Answer",
-                    "text": "{{ faq.answer }}"
-                }
-            }{% if not loop.last %},{% endif %}
-            {% endfor %}
-        ]
-    }
-    </script>
-    {% endif %}
-
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -446,31 +424,31 @@
                                 </svg>
                             </button>
                             <div class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
-                                <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('en', event)">
+                                <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="en" onclick="changeLanguage('en', event)">
                                     <span class="flag-emoji mr-3">🇺🇸</span>English
                                 </a>
-                                <a href="?lang=tr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('tr', event)">
+                                <a href="?lang=tr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="tr" onclick="changeLanguage('tr', event)">
                                     <span class="flag-emoji mr-3">🇹🇷</span>Türkçe
                                 </a>
-                                <a href="?lang=es" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('es', event)">
+                                <a href="?lang=es" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="es" onclick="changeLanguage('es', event)">
                                     <span class="flag-emoji mr-3">🇪🇸</span>Español
                                 </a>
-                                <a href="?lang=de" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('de', event)">
+                                <a href="?lang=de" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="de" onclick="changeLanguage('de', event)">
                                     <span class="flag-emoji mr-3">🇩🇪</span>Deutsch
                                 </a>
-                                <a href="?lang=fr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('fr', event)">
+                                <a href="?lang=fr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="fr" onclick="changeLanguage('fr', event)">
                                     <span class="flag-emoji mr-3">🇫🇷</span>Français
                                 </a>
-                                <a href="?lang=ar" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('ar', event)">
+                                <a href="?lang=ar" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="ar" onclick="changeLanguage('ar', event)">
                                     <span class="flag-emoji mr-3">🇸🇦</span>العربية
                                 </a>
-                                <a href="?lang=ru" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('ru', event)">
+                                <a href="?lang=ru" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="ru" onclick="changeLanguage('ru', event)">
                                     <span class="flag-emoji mr-3">🇷🇺</span>Русский
                                 </a>
-                                <a href="?lang=zh" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('zh', event)">
+                                <a href="?lang=zh" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="zh" onclick="changeLanguage('zh', event)">
                                     <span class="flag-emoji mr-3">🇨🇳</span>中文
                                 </a>
-                                <a href="?lang=hi" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('hi', event)">
+                                <a href="?lang=hi" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="hi" onclick="changeLanguage('hi', event)">
                                     <span class="flag-emoji mr-3">🇮🇳</span>हिन्दी
                                 </a>
                             </div>
@@ -794,7 +772,7 @@
             </div>
 
             <div class="space-y-3" id="faq-container">
-                {% for faq in png_to_jpg_faq_data %}
+                {% for faq in faq_data %}
                 <div class="glass-card rounded-xl overflow-hidden hover-lift transition-all duration-300">
                     <button 
                         class="w-full text-left p-5 hover:bg-black/20 focus:outline-none focus:bg-black/20 transition-all duration-300"
@@ -834,7 +812,7 @@
                         <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
-                        <span class="text-white font-semibold">
+                        <span class="text-white font-semibold" id="total-data-text">
                             {{ 'Total data converted' if lang == 'en' else
                                'Toplam dönüştürülen veri' if lang == 'tr' else
                                'Total de datos convertidos' if lang == 'es' else
@@ -843,8 +821,7 @@
                                'إجمالي البيانات المحولة' if lang == 'ar' else
                                'Всего преобразовано данных' if lang == 'ru' else
                                '总转换数据' if lang == 'zh' else
-                               'कुल रूपांतरित डेटा' }}:
-                        </span>
+                               'कुल रूपांतरित डेटा' }}:</span>
                         <span class="text-cyan-400 font-bold text-lg">
                             {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
                         </span>
@@ -874,7 +851,7 @@
         // Store all translations for client-side use
         const translations = {{ all_languages|tojson }};
         const languageNames = {{ language_names|tojson }};
-        const faqData = {{ (PNG_TO_JPG_FAQ_DATA or {})|tojson }};
+        const faqData = {{ (FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
 
         // Safe translation function with fallbacks
@@ -927,7 +904,7 @@
                 if (optionLang) {
                     option.classList.remove('bg-cyan-500/20', 'text-cyan-400');
                     option.classList.add('text-gray-300');
-                    
+
                     if (optionLang === lang) {
                         option.classList.remove('text-gray-300');
                         option.classList.add('bg-cyan-500/20', 'text-cyan-400');
@@ -941,7 +918,7 @@
                 if (optionLang) {
                     option.classList.remove('bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500/50');
                     option.classList.add('bg-gray-800/50', 'text-gray-300', 'border-gray-700');
-                    
+
                     if (optionLang === lang) {
                         option.classList.remove('bg-gray-800/50', 'text-gray-300', 'border-gray-700');
                         option.classList.add('bg-cyan-500/20', 'text-cyan-400', 'border-cyan-500/50');
@@ -971,6 +948,13 @@
 
             // Update document title
             document.title = translations[lang]['title'];
+            
+            // Update "Total converted data" text
+            const totalDataTextElement = document.getElementById('total-data-text');
+            if (totalDataTextElement) {
+                totalDataTextElement.textContent = getTranslation('Total data converted');
+            }
+
 
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
@@ -1041,31 +1025,31 @@
                 const file = input.files[0];
                 const fileExt = file.name.split('.').pop().toLowerCase();
                 const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
-                
+
                 // Hide any existing error
                 const existingError = document.getElementById('clientUploadError');
                 if (existingError) {
                     existingError.remove();
                 }
-                
+
                 let hasError = false;
                 let errorMessage = '';
                 let errorHint = '';
-                
+
                 // Check file extension
                 if (fileExt !== 'png') {
                     hasError = true;
                     errorMessage = `Only PNG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
                     errorHint = 'Please select a PNG file and try again.';
                 }
-                
+
                 // Check file size
                 if (!hasError && file.size > maxSize) {
                     hasError = true;
                     errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
                     errorHint = 'Try compressing your image or select a smaller file.';
                 }
-                
+
                 if (hasError) {
                     // Show error message
                     const errorDiv = document.createElement('div');
@@ -1084,10 +1068,10 @@
                             </div>
                         </div>
                     `;
-                    
+
                     const dropZone = document.getElementById('dropZone');
                     dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
-                    
+
                     // Clear the file input
                     input.value = '';
                     fileInfo.classList.add('hidden');
@@ -1112,7 +1096,7 @@
                         <span class="flex items-center justify-center">
                             <svg class="animate-spin -ml-1 mr-3 h-6 w-6 text-current" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
                                 <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
-                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 818-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                                <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
                             </svg>
                             ${loadingText}
                         </span>
@@ -1131,7 +1115,7 @@
         if (mobileMenuButton && mobileMenu) {
             mobileMenuButton.addEventListener('click', function() {
                 const isHidden = mobileMenu.classList.contains('hidden');
-                
+
                 if (isHidden) {
                     mobileMenu.classList.remove('hidden');
                     hamburgerIcon.classList.add('hidden');
@@ -1195,6 +1179,28 @@
             const title = encodeURIComponent(getTranslation('main_heading'));
             const summary = encodeURIComponent(getTranslation('subtitle'));
             window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
+        }
+        
+        // FAQ toggle functionality
+        function toggleFAQ(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (answer && icon) {
+                const isHidden = answer.classList.contains('hidden');
+                
+                // Hide all other answers and reset icons
+                document.querySelectorAll('.faq-answer').forEach((ans, i) => {
+                    if (i !== index && !ans.classList.contains('hidden')) {
+                        ans.classList.add('hidden');
+                        document.getElementById(`faq-icon-${i}`).classList.remove('rotate-180');
+                    }
+                });
+                
+                // Toggle current answer
+                answer.classList.toggle('hidden');
+                icon.classList.toggle('rotate-180');
+            }
         }
     </script>
 </body>
