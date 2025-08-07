@@ -1040,7 +1040,7 @@
         </div>
 
         <!-- Other Tools Section -->
-        <section class="max-w-3xl mx-auto compact-section animate-slideUp other-tools-section" style="animation-delay: 0.3s;">
+        <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
             <div class="text-center mb-8">
                 <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron animate-fadeIn" id="other-tools-title" data-translate="other_tools_title">
                     Other Tools
@@ -1707,7 +1707,7 @@
                 let errorMessage = '';
                 let errorHint = '';
 
-                // STRICT SIZE CHECK FIRST - matches server validation
+                // Check file size
                 if (file.size > maxSize) {
                     hasError = true;
                     errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
@@ -1825,51 +1825,112 @@
         }
 
         function handleBatchFileSelect(input) {
-            const batchFileInfo = document.getElementById('batchFileInfo');
-            const batchFileCount = document.getElementById('batchFileCount');
-            const batchFileList = document.getElementById('batchFileList');
+            if (input.files && input.files.length > 0) {
+                const files = Array.from(input.files);
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                const maxFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
 
-            if (input && input.files && input.files.length > 0) {
-                const maxSizeBytes = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
-
-                // Check file count limit
-                if (input.files.length > maxBatchFiles) {
-                    alert(`Maximum ${maxBatchFiles} files can be selected`);
-                    input.value = '';
-                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
-                    return;
+                // Hide any existing error
+                const existingError = document.getElementById('clientUploadError');
+                if (existingError) {
+                    existingError.remove();
                 }
 
-                // STRICT SIZE VALIDATION for each file
-                let invalidFiles = [];
-                for (let i = 0; i < input.files.length; i++) {
-                    const file = input.files[i];
-                    if (file.size > maxSizeBytes) {
-                        invalidFiles.push(`${file.name} (${(file.size / (1024*1024)).toFixed(1)} MB)`);
-                        continue;
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
+
+                // Check file count first
+                if (files.length > maxFiles) {
+                    hasError = true;
+                    errorMessage = `Too many files selected. Maximum ${maxFiles} files allowed, but you selected ${files.length} files.`;
+                    errorHint = `Please select ${maxFiles} files or fewer.`;
+                }
+
+                // Check each file
+                if (!hasError) {
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        const fileExt = file.name.split('.').pop().toLowerCase();
+
+                        // Check file size
+                        if (file.size > maxSize) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is too large (${(file.size / (1024*1024)).toFixed(1)} MB). Maximum size is {{ config.max_upload_size_mb }} MB per file.`;
+                            errorHint = 'Please compress the file or select a smaller one.';
+                            break;
+                        }
+
+                        // Check for empty files
+                        if (file.size === 0) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is empty.`;
+                            errorHint = 'Please select valid image files.';
+                            break;
+                        }
+
+                        // MIME type validation (primary check)
+                        if (!['image/jpeg', 'image/jpg'].includes(file.type)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPEG files are allowed.`;
+                            errorHint = 'Please select only JPG or JPEG files.';
+                            break;
+                        }
+
+                        // Fallback file extension check if MIME type is missing or generic
+                        if ((!file.type || file.type === 'application/octet-stream') && !['jpg', 'jpeg'].includes(fileExt)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG and JPEG files are allowed.`;
+                            errorHint = 'Please select only JPG or JPEG files.';
+                            break;
+                        }
                     }
                 }
 
-                if (invalidFiles.length > 0) {
-                    alert(`The following files exceed the {{ config.max_upload_size_mb }} MB limit:\n\n${invalidFiles.join('\n')}\n\nPlease choose smaller files.`);
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+
+                    // Clear the file input
                     input.value = '';
-                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
-                    return;
+                    const batchFileInfoDiv = document.getElementById('batchFileInfo');
+                    if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
+                } else {
+                    // If no errors, proceed to show file info
+                    const batchFileInfo = document.getElementById('batchFileInfo');
+                    const batchFileCount = document.getElementById('batchFileCount');
+                    const batchFileList = document.getElementById('batchFileList');
+
+                    if (batchFileCount) batchFileCount.textContent = files.length;
+                    if (batchFileList) batchFileList.innerHTML = '';
+
+                    for (let i = 0; i < files.length; i++) {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
+                        fileDiv.textContent = `${i + 1}. ${files[i].name}`;
+                        if (batchFileList) batchFileList.appendChild(fileDiv);
+                    }
+
+                    if (batchFileInfo) batchFileInfo.classList.remove('hidden');
                 }
-
-                if (batchFileCount) batchFileCount.textContent = input.files.length;
-                if (batchFileList) batchFileList.innerHTML = '';
-
-                for (let i = 0; i < input.files.length; i++) {
-                    const fileDiv = document.createElement('div');
-                    fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
-                    fileDiv.textContent = `${i + 1}. ${input.files[i].name}`;
-                    if (batchFileList) batchFileList.appendChild(fileDiv);
-                }
-
-                if (batchFileInfo) batchFileInfo.classList.remove('hidden');
-            } else {
-                if (batchFileInfo) batchFileInfo.classList.add('hidden');
             }
         }
 
