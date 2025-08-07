@@ -265,7 +265,7 @@
             margin-top: 8px;
         }
 
-        .dropdown:hover .dropdown-content {
+        .dropdown-content.show {
             display: block;
         }
 
@@ -414,41 +414,41 @@
                     <!-- Language Selector (Right) -->
                     <div class="flex-shrink-0 ml-10 lg:ml-12">
                         <div class="relative dropdown">
-                            <button class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+                            <button id="language-dropdown-btn" class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
                                 <span class="flag-emoji mr-2">
                                     {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
                                 </span>
                                 <span id="current-language" class="text-sm font-medium">{{ language_names[lang] }}</span>
-                                <svg class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg id="language-dropdown-arrow" class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
                                 </svg>
                             </button>
-                            <div class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
-                                <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="en" onclick="changeLanguage('en', event)">
+                            <div id="language-dropdown-content" class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
+                                <a href="?lang=en" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300' }}" data-lang="en" onclick="changeLanguage('en', event)">
                                     <span class="flag-emoji mr-3">🇺🇸</span>English
                                 </a>
-                                <a href="?lang=tr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="tr" onclick="changeLanguage('tr', event)">
+                                <a href="?lang=tr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300' }}" data-lang="tr" onclick="changeLanguage('tr', event)">
                                     <span class="flag-emoji mr-3">🇹🇷</span>Türkçe
                                 </a>
-                                <a href="?lang=es" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="es" onclick="changeLanguage('es', event)">
+                                <a href="?lang=es" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300' }}" data-lang="es" onclick="changeLanguage('es', event)">
                                     <span class="flag-emoji mr-3">🇪🇸</span>Español
                                 </a>
-                                <a href="?lang=de" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="de" onclick="changeLanguage('de', event)">
+                                <a href="?lang=de" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300' }}" data-lang="de" onclick="changeLanguage('de', event)">
                                     <span class="flag-emoji mr-3">🇩🇪</span>Deutsch
                                 </a>
-                                <a href="?lang=fr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="fr" onclick="changeLanguage('fr', event)">
+                                <a href="?lang=fr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300' }}" data-lang="fr" onclick="changeLanguage('fr', event)">
                                     <span class="flag-emoji mr-3">🇫🇷</span>Français
                                 </a>
-                                <a href="?lang=ar" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="ar" onclick="changeLanguage('ar', event)">
+                                <a href="?lang=ar" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300' }}" data-lang="ar" onclick="changeLanguage('ar', event)">
                                     <span class="flag-emoji mr-3">🇸🇦</span>العربية
                                 </a>
-                                <a href="?lang=ru" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="ru" onclick="changeLanguage('ru', event)">
+                                <a href="?lang=ru" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300' }}" data-lang="ru" onclick="changeLanguage('ru', event)">
                                     <span class="flag-emoji mr-3">🇷🇺</span>Русский
                                 </a>
-                                <a href="?lang=zh" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="zh" onclick="changeLanguage('zh', event)">
+                                <a href="?lang=zh" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300' }}" data-lang="zh" onclick="changeLanguage('zh', event)">
                                     <span class="flag-emoji mr-3">🇨🇳</span>中文
                                 </a>
-                                <a href="?lang=hi" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" data-lang="hi" onclick="changeLanguage('hi', event)">
+                                <a href="?lang=hi" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300' }}" data-lang="hi" onclick="changeLanguage('hi', event)">
                                     <span class="flag-emoji mr-3">🇮🇳</span>हिन्दी
                                 </a>
                             </div>
@@ -1358,16 +1358,34 @@
             });
         }
 
-        // Language switch handlers - Desktop dropdown
-        document.querySelectorAll('.dropdown-content a[data-lang]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const lang = this.getAttribute('data-lang');
-                if (lang) {
-                    changeLanguage(lang, e);
+        // Language dropdown functionality
+        const languageDropdownBtn = document.getElementById('language-dropdown-btn');
+        const languageDropdownContent = document.getElementById('language-dropdown-content');
+        const languageDropdownArrow = document.getElementById('language-dropdown-arrow');
+
+        if (languageDropdownBtn && languageDropdownContent) {
+            // Toggle dropdown on button click
+            languageDropdownBtn.addEventListener('click', function(e) {
+                e.stopPropagation();
+                const isOpen = languageDropdownContent.classList.contains('show');
+
+                if (isOpen) {
+                    languageDropdownContent.classList.remove('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
+                } else {
+                    languageDropdownContent.classList.add('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(180deg)';
                 }
             });
-        });
+
+            // Close dropdown when clicking on language option
+            languageDropdownContent.addEventListener('click', function(e) {
+                if (e.target.tagName === 'A') {
+                    languageDropdownContent.classList.remove('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
+                }
+            });
+        }
 
         // Language switch handlers - Mobile dropdown
         document.querySelectorAll('.mobile-lang-option[data-lang]').forEach(link => {
@@ -1392,8 +1410,18 @@
             });
         });
 
-        // Close mobile menu when clicking outside
+        // Close dropdowns and mobile menu when clicking outside
         document.addEventListener('click', function(e) {
+            // Close language dropdown
+            if (languageDropdownContent && languageDropdownBtn && 
+                !languageDropdownContent.contains(e.target) && !languageDropdownBtn.contains(e.target)) {
+                if (languageDropdownContent.classList.contains('show')) {
+                    languageDropdownContent.classList.remove('show');
+                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
+                }
+            }
+
+            // Close mobile menu
             if (mobileMenu && mobileMenuButton && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
                 if (!mobileMenu.classList.contains('hidden')) {
                     mobileMenu.classList.add('hidden');
