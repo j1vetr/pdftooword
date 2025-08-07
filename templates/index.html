@@ -1466,8 +1466,64 @@
             }
         }
 
-        // Load saved language preference
+        // Language dropdown functionality
         document.addEventListener('DOMContentLoaded', function() {
+            const dropdownBtn = document.getElementById('language-dropdown-btn');
+            const dropdownContent = document.getElementById('language-dropdown-content');
+            const dropdownArrow = document.getElementById('language-dropdown-arrow');
+            const mobileMenuBtn = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            // Desktop dropdown toggle
+            if (dropdownBtn && dropdownContent) {
+                dropdownBtn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    
+                    const isVisible = dropdownContent.classList.contains('show');
+                    if (isVisible) {
+                        dropdownContent.classList.remove('show');
+                        if (dropdownArrow) {
+                            dropdownArrow.style.transform = 'rotate(0deg)';
+                        }
+                    } else {
+                        dropdownContent.classList.add('show');
+                        if (dropdownArrow) {
+                            dropdownArrow.style.transform = 'rotate(180deg)';
+                        }
+                    }
+                });
+
+                // Close dropdown when clicking outside
+                document.addEventListener('click', function(e) {
+                    if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
+                        dropdownContent.classList.remove('show');
+                        if (dropdownArrow) {
+                            dropdownArrow.style.transform = 'rotate(0deg)';
+                        }
+                    }
+                });
+            }
+
+            // Mobile menu toggle
+            if (mobileMenuBtn && mobileMenu) {
+                mobileMenuBtn.addEventListener('click', function() {
+                    const isHidden = mobileMenu.classList.contains('hidden');
+                    if (isHidden) {
+                        mobileMenu.classList.remove('hidden');
+                        if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
+                        if (closeIcon) closeIcon.classList.remove('hidden');
+                    } else {
+                        mobileMenu.classList.add('hidden');
+                        if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
+                        if (closeIcon) closeIcon.classList.add('hidden');
+                    }
+                });
+            }
+
+            // Load saved language preference
             const savedLang = localStorage.getItem('preferredLanguage');
             if (savedLang && savedLang !== currentLanguage) {
                 changeLanguage(savedLang);
