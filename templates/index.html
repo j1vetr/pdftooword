@@ -1234,7 +1234,7 @@
         function updateDynamicContent(lang) {
             const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
             // This maxSize is for UI text, the actual validation is done in handleFileSelect and handleBatchFileSelect
-            const maxSizeMB = 10; 
+            const maxSizeMB = {{ config.max_upload_size_mb }}; 
 
             // Update limit text
             const limitText = document.getElementById('limitText');

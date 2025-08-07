@@ -713,7 +713,7 @@
                                 <!-- Twitter -->
                                 <a href="#" onclick="shareTwitter()" class="inline-flex items-center px-4 py-2 bg-black hover:bg-gray-800 text-white rounded-lg transition-colors duration-200">
                                     <svg class="w-5 h-5 mr-2" fill="currentColor" viewBox="0 0 24 24">
-                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                                        <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.244H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
                                     </svg>
                                     Twitter
                                 </a>
@@ -821,7 +821,8 @@
                                'إجمالي البيانات المحولة' if lang == 'ar' else
                                'Всего преобразовано данных' if lang == 'ru' else
                                '总转换数据' if lang == 'zh' else
-                               'कुल रूपांतरित डेटा' }}:</span>
+                               'कुल रूपांतरित डेटा' }}
+                        </span>
                         <span class="text-cyan-400 font-bold text-lg">
                             {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
                         </span>
@@ -897,7 +898,7 @@
 
             const currentLanguageElement = document.querySelector('#current-language');
             const flagElement = document.querySelector('.flag-emoji');
-            
+
             if (currentLanguageElement) {
                 currentLanguageElement.textContent = languageNames[lang];
             }
@@ -967,31 +968,31 @@
         // Update page-specific texts based on language
         function updatePageTexts(lang) {
             const titles = getPNGToJPGTitles(lang);
-            
+
             // Update main heading
             const mainHeading = document.getElementById('main-heading');
             if (mainHeading) {
                 mainHeading.textContent = titles.main_heading;
             }
-            
+
             // Update subtitle
             const subtitle = document.getElementById('subtitle');
             if (subtitle) {
                 subtitle.textContent = titles.subtitle;
             }
-            
+
             // Update supported formats
             const supportedFormats = document.querySelector('[data-translate="supported_formats"]');
             if (supportedFormats) {
                 supportedFormats.textContent = titles.supported_formats;
             }
-            
+
             // Update download button text
             const downloadBtn = document.querySelector('[data-translate="download_button"]');
             if (downloadBtn) {
                 downloadBtn.textContent = titles.download_button;
             }
-            
+
             // Update total converted data text
             const totalDataText = document.getElementById('total-data-text');
             if (totalDataText) {
@@ -1001,19 +1002,19 @@
                     spanElement.textContent = totalDataLabel + ':';
                 }
             }
-            
+
             // Update FAQ subtitle
             const faqSubtitle = document.getElementById('faq-subtitle');
             if (faqSubtitle) {
                 faqSubtitle.textContent = getFAQSubtitle(lang);
             }
-            
+
             // Update share title
             const shareTitle = document.getElementById('share-title-png');
             if (shareTitle) {
                 shareTitle.textContent = getShareTitle(lang);
             }
-            
+
             // Update footer conversion stats
             const conversionsText = document.querySelector('.text-xs.text-gray-400.mt-1');
             if (conversionsText) {
@@ -1029,7 +1030,7 @@
                     'zh': '来自',
                     'hi': 'से'
                 }[lang] || 'From';
-                
+
                 const conversionsWord = {
                     'en': 'conversions',
                     'tr': 'dönüştürme',
@@ -1041,7 +1042,7 @@
                     'zh': '次转换',
                     'hi': 'रूपांतरण'
                 }[lang] || 'conversions';
-                
+
                 conversionsText.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
             }
         }
@@ -1050,12 +1051,12 @@
         function updateFAQContent(lang) {
             const faqContainer = document.getElementById('faq-container');
             if (!faqContainer || !faqData[lang]) return;
-            
+
             // Update FAQ questions and answers
             faqData[lang].forEach((faq, index) => {
                 const questionElement = document.querySelector(`[data-faq-index="${index}"].faq-question`);
                 const answerElement = document.querySelector(`[data-faq-index="${index}"].faq-answer`);
-                
+
                 if (questionElement) {
                     questionElement.textContent = faq.question;
                 }
@@ -1286,6 +1287,13 @@
             }
         }
 
+        // Update dynamic content based on language
+        function updateDynamicContent(lang) {
+            const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+            // This maxSize is for UI text, the actual validation is done in handleFileSelect and handleBatchFileSelect
+            const maxSizeMB = {{ config.max_upload_size_mb }};
+        }
+
         function handleFileSelect(input) {
             if (input.files && input.files[0]) {
                 const file = input.files[0];
@@ -1434,7 +1442,7 @@
                     const mobileMenu = document.getElementById('mobile-menu');
                     const hamburgerIcon = document.getElementById('hamburger-icon');
                     const closeIcon = document.getElementById('close-icon');
-                    
+
                     if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
                         mobileMenu.classList.add('hidden');
                         if (hamburgerIcon && closeIcon) {
@@ -1493,15 +1501,15 @@
             const summary = encodeURIComponent(getTranslation('subtitle'));
             window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
         }
-        
+
         // FAQ toggle functionality
         function toggleFAQ(index) {
             const answer = document.getElementById(`faq-answer-${index}`);
             const icon = document.getElementById(`faq-icon-${index}`);
-            
+
             if (answer && icon) {
                 const isHidden = answer.classList.contains('hidden');
-                
+
                 // Hide all other answers and reset icons
                 document.querySelectorAll('.faq-answer').forEach((ans, i) => {
                     if (i !== index && !ans.classList.contains('hidden')) {
@@ -1509,7 +1517,7 @@
                         document.getElementById(`faq-icon-${i}`).classList.remove('rotate-180');
                     }
                 });
-                
+
                 // Toggle current answer
                 answer.classList.toggle('hidden');
                 icon.classList.toggle('rotate-180');
