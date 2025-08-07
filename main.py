@@ -490,7 +490,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'कृपया एक फाइल चुनें',
         'no_file_selected': 'कोई फाइल चयनित नहीं',
-        'only_jpg_jpeg_accepted': 'केवल JPG और JPEG फाइलें स्वीकार की जाती हैं',
+        'only_jpg_jpeg_accepted': ' केवल JPG और JPEG फाइलें स्वीकार की जाती हैं',
         'file_too_large': 'फाइल बहुत बड़ी है। अधिकतम',
         'can_upload': 'MB अपलोड किया जा सकता है।',
         'conversion_error': 'रूपांतरण के दौरान त्रुटि हुई:',
@@ -1019,7 +1019,8 @@ DEFAULT_SETTINGS = {
     "favicon_url": "",
     "og_image_url": "",
     "og_image_width": "1200",
-    "og_image_height": "630"
+    "og_image_height": "630",
+    "logo_url": ""
 }
 
 def hash_password(password):
@@ -1393,20 +1394,20 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
         # Reset to original position
         file.stream.seek(current_pos)
         result['file_size'] = file_size
-        
+
         # Use dynamic max size from admin settings
         max_size_bytes = max_size_mb * 1024 * 1024
         if file_size > max_size_bytes:
             result['error_type'] = 'file_too_large'
             result['error_message'] = f'File size ({file_size / (1024*1024):.1f} MB) exceeds the maximum limit of {max_size_mb} MB. Please choose a smaller file.'
             return result
-            
+
         # Also check for zero-size files
         if file_size == 0:
             result['error_type'] = 'empty_file'
             result['error_message'] = 'The selected file is empty. Please choose a valid file.'
             return result
-            
+
     except Exception as e:
         result['error_type'] = 'file_read_error'
         result['error_message'] = f'Unable to read file: {str(e)}'
@@ -1561,7 +1562,7 @@ def handle_single_upload(config, settings, ip_address):
 
     try:
         file = request.files.get('file')
-        
+
         # Use dynamic max size from admin config
         max_size_mb = config.get('max_upload_size_mb', 10)
 
@@ -1590,10 +1591,10 @@ def handle_single_upload(config, settings, ip_address):
         # Only proceed if validation passes
         # Sanitize Turkish characters in filename after validation passes
         sanitized_filename = sanitize_turkish_filename(file.filename)
-        
+
         # Reset file stream position before reading
         file.stream.seek(0)
-        
+
         # Open and convert the image
         img = Image.open(file.stream)
 
@@ -1668,15 +1669,15 @@ def handle_batch_upload(config, settings, ip_address):
 
             # Use dynamic max size from admin config
             max_size_mb = config.get('max_upload_size_mb', 10)
-            
+
             # STRICT VALIDATION: Check each file size before ANY processing
             validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
-            
+
             if not validation_result['valid']:
                 # Log detailed error information
                 error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
                 log_error('batch_upload_validation_failed', error_details, file.filename, ip_address)
-                
+
                 # Show user-friendly error message
                 flash(f'{file.filename}: {validation_result["error_message"]}', 'error')
                 continue
@@ -1688,7 +1689,7 @@ def handle_batch_upload(config, settings, ip_address):
             try:
                 # Reset file stream position before reading
                 file.stream.seek(0)
-                
+
                 # Open and convert the image
                 img = Image.open(file.stream)
 
@@ -1827,7 +1828,7 @@ def upload_png_to_jpg():
         lang = session.get('language', 'en')
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
         file = request.files.get('file')
-        
+
         # Use dynamic max size from admin config
         max_size_mb = config.get('max_upload_size_mb', 10)
 
@@ -1873,7 +1874,7 @@ def upload_png_to_jpg():
 
         # Reset file stream position before reading
         file.stream.seek(0)
-        
+
         # Open and convert the image
         img = Image.open(file.stream)
 
@@ -2059,7 +2060,7 @@ def admin_panel():
         with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
             error_logs = json.load(f)[-10:]  # Last 10 errors
 
-    
+
 
     # Get disk usage
     uploads_size_mb = get_folder_size(UPLOAD_FOLDER)
@@ -2240,10 +2241,26 @@ def upload_images():
     try:
         settings = load_settings()
 
+        # Handle logo upload
+        if 'logo' in request.files:
+            logo_file = request.files['logo']
+            if logo_file and logo_file.filename:
+                logo_url = save_uploaded_image(logo_file, 'logo')
+                if logo_url:
+                    # Remove old logo if exists
+                    if settings.get('logo_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['logo_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['logo_url'] = logo_url
+                    flash('Logo başarıyla yüklendi!', 'success')
+                else:
+                    flash('Logo yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
         # Handle favicon upload
         if 'favicon' in request.files:
             favicon_file = request.files['favicon']
-            if favicon_file.filename:
+            if favicon_file and favicon_file.filename:
                 favicon_url = save_uploaded_image(favicon_file, 'favicon')
                 if favicon_url:
                     # Remove old favicon if exists
@@ -2259,7 +2276,7 @@ def upload_images():
         # Handle OG image upload
         if 'og_image' in request.files:
             og_image_file = request.files['og_image']
-            if og_image_file.filename:
+            if og_image_file and og_image_file.filename:
                 og_image_url = save_uploaded_image(og_image_file, 'og_image')
                 if og_image_url:
                     # Remove old OG image if exists

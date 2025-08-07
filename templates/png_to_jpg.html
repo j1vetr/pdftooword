@@ -273,6 +273,12 @@
             font-size: 16px;
         }
 
+        /* Language option hover styles - only apply to non-active items */
+        .lang-option:not(.bg-cyan-500\/20):hover {
+            background-color: rgba(55, 65, 81, 0.5) !important;
+            color: white !important;
+        }
+
         /* Mobile Menu Styles */
         #mobile-menu {
             background: rgba(0, 0, 0, 0.95);
@@ -374,9 +380,13 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Site Logo/Name -->
                 <div class="flex-shrink-0">
+                    {% if settings.logo_url %}
+                    <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-8 md:h-10 w-auto max-w-[200px] md:max-w-[250px] object-contain">
+                    {% else %}
                     <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 font-montserrat">
                         Image Converter
                     </h1>
+                    {% endif %}
                 </div>
 
                 <!-- Desktop Navigation (Center & Right) -->

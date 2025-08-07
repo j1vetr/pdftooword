@@ -325,6 +325,12 @@
             font-size: 16px;
         }
 
+        /* Language option hover styles - only apply to non-active items */
+        .lang-option:not(.bg-cyan-500\/20):hover {
+            background-color: rgba(55, 65, 81, 0.5) !important;
+            color: white !important;
+        }
+
         /* Mobile Menu Styles */
         #mobile-menu {
             background: rgba(0, 0, 0, 0.95);
@@ -469,9 +475,13 @@
             <div class="flex justify-between items-center h-16">
                 <!-- Site Logo/Name -->
                 <div class="flex-shrink-0">
+                    {% if settings.logo_url %}
+                    <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-8 md:h-10 w-auto max-w-[200px] md:max-w-[250px] object-contain">
+                    {% else %}
                     <h1 class="text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 font-montserrat">
                         Image Converter
                     </h1>
+                    {% endif %}
                 </div>
 
                 <!-- Desktop Navigation (Center & Right) -->
@@ -502,31 +512,31 @@
                                 </svg>
                             </button>
                             <div id="language-dropdown-content" class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
-                                <a href="?lang=en" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('en', event)">
+                                <a href="?lang=en" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300' }}" data-lang="en" onclick="changeLanguage('en', event)">
                                     <span class="flag-emoji mr-3">🇺🇸</span>English
                                 </a>
-                                <a href="?lang=tr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('tr', event)">
+                                <a href="?lang=tr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300' }}" data-lang="tr" onclick="changeLanguage('tr', event)">
                                     <span class="flag-emoji mr-3">🇹🇷</span>Türkçe
                                 </a>
-                                <a href="?lang=es" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('es', event)">
+                                <a href="?lang=es" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300' }}" data-lang="es" onclick="changeLanguage('es', event)">
                                     <span class="flag-emoji mr-3">🇪🇸</span>Español
                                 </a>
-                                <a href="?lang=de" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('de', event)">
+                                <a href="?lang=de" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300' }}" data-lang="de" onclick="changeLanguage('de', event)">
                                     <span class="flag-emoji mr-3">🇩🇪</span>Deutsch
                                 </a>
-                                <a href="?lang=fr" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('fr', event)">
+                                <a href="?lang=fr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300' }}" data-lang="fr" onclick="changeLanguage('fr', event)">
                                     <span class="flag-emoji mr-3">🇫🇷</span>Français
                                 </a>
-                                <a href="?lang=ar" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('ar', event)">
+                                <a href="?lang=ar" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300' }}" data-lang="ar" onclick="changeLanguage('ar', event)">
                                     <span class="flag-emoji mr-3">🇸🇦</span>العربية
                                 </a>
-                                <a href="?lang=ru" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('ru', event)">
+                                <a href="?lang=ru" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300' }}" data-lang="ru" onclick="changeLanguage('ru', event)">
                                     <span class="flag-emoji mr-3">🇷🇺</span>Русский
                                 </a>
-                                <a href="?lang=zh" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('zh', event)">
+                                <a href="?lang=zh" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300' }}" data-lang="zh" onclick="changeLanguage('zh', event)">
                                     <span class="flag-emoji mr-3">🇨🇳</span>中文
                                 </a>
-                                <a href="?lang=hi" class="{{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300 hover:text-white hover:bg-gray-800/50' }} flex items-center px-4 py-3 text-sm transition-all duration-200" onclick="changeLanguage('hi', event)">
+                                <a href="?lang=hi" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300' }}" data-lang="hi" onclick="changeLanguage('hi', event)">
                                     <span class="flag-emoji mr-3">🇮🇳</span>हिन्दी
                                 </a>
                             </div>
@@ -973,6 +983,18 @@
              if (flagEmojiSpan) {
                 flagEmojiSpan.textContent = flags[lang];
              }
+
+            // Update dropdown active states
+            document.querySelectorAll('.lang-option').forEach(option => {
+                const optionLang = option.getAttribute('data-lang');
+                option.classList.remove('bg-cyan-500/20', 'text-cyan-400');
+                option.classList.add('text-gray-300');
+                
+                if (optionLang === lang) {
+                    option.classList.remove('text-gray-300');
+                    option.classList.add('bg-cyan-500/20', 'text-cyan-400');
+                }
+            });
 
             // Update all translatable elements
             document.querySelectorAll('[data-translate]').forEach(element => {

@@ -894,7 +894,43 @@
 
         <!-- Images Tab -->
         <div id="content-images" class="tab-content hidden">
-            <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
+            <div class="grid grid-cols-1 xl:grid-cols-3 gap-8">
+                <!-- Logo Upload -->
+                <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
+                    <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                        <svg class="w-7 h-7 mr-3 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        Site Logosu
+                    </h3>
+                    
+                    <form action="/admin/upload-images" method="post" enctype="multipart/form-data" class="space-y-6">
+                        <div>
+                            <label class="block text-lg font-bold text-white/90 mb-3">Logo Dosyası</label>
+                            <input 
+                                type="file" 
+                                name="logo" 
+                                accept=".png,.jpg,.jpeg,.svg"
+                                class="w-full px-4 py-3 bg-white/10 border border-white/30 rounded-xl text-white file:mr-4 file:py-2 file:px-4 file:rounded-lg file:border-0 file:text-white file:bg-purple-600 hover:file:bg-purple-700 file:cursor-pointer focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent"
+                            >
+                            <p class="text-sm text-white/60 mt-2">Önerilen boyut: 1000x450px, Desteklenen formatlar: PNG, JPG, JPEG, SVG</p>
+                            {% if settings.logo_url %}
+                            <div class="mt-4 p-3 bg-white/5 rounded-lg">
+                                <p class="text-green-300 text-sm">✅ Mevcut logo: {{ settings.logo_url }}</p>
+                                <img src="{{ settings.logo_url }}" alt="Current Logo" class="w-32 h-16 mt-2 rounded object-contain bg-white/10">
+                            </div>
+                            {% endif %}
+                        </div>
+                        
+                        <button 
+                            type="submit" 
+                            class="w-full bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-700 hover:to-pink-700 text-white font-bold py-3 px-4 rounded-xl transition-all duration-300"
+                        >
+                            Logo Yükle
+                        </button>
+                    </form>
+                </div>
+                
                 <!-- Favicon Upload -->
                 <div class="bg-white/10 dark:bg-gray-800/10 backdrop-blur-lg rounded-2xl border border-white/30 dark:border-gray-700/30 p-6">
                     <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
@@ -1001,7 +1037,27 @@
                     Mevcut Resimler
                 </h3>
                 
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="bg-white/5 rounded-xl p-4">
+                        <h4 class="text-white font-bold mb-3">Logo Önizleme</h4>
+                        {% if settings.logo_url %}
+                        <div>
+                            <img src="{{ settings.logo_url }}" alt="Logo" class="w-full h-20 object-contain bg-white/10 rounded mb-3">
+                            <div>
+                                <p class="text-green-300 text-sm">✅ Aktif</p>
+                                <p class="text-white/60 text-xs">{{ settings.logo_url }}</p>
+                            </div>
+                        </div>
+                        {% else %}
+                        <div class="text-center py-8">
+                            <svg class="w-12 h-12 mx-auto text-white/40 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                            </svg>
+                            <p class="text-white/60">Logo yüklenmemiş</p>
+                        </div>
+                        {% endif %}
+                    </div>
+                    
                     <div class="bg-white/5 rounded-xl p-4">
                         <h4 class="text-white font-bold mb-3">Favicon Önizleme</h4>
                         {% if settings.favicon_url %}
