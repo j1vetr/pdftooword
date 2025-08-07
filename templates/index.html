@@ -470,6 +470,38 @@
         ::-webkit-scrollbar-thumb:hover {
             background: rgba(0, 255, 255, 0.5);
         }
+
+        /* Digital Counter Styles */
+        .digital-counter-card {
+            background: rgba(10, 10, 25, 0.9);
+            backdrop-filter: blur(25px);
+            border: 1px solid rgba(0, 255, 255, 0.15);
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.08);
+        }
+
+        .digital-counter-display {
+            font-family: 'Orbitron', monospace;
+            font-size: 2.5rem; /* Larger font size for prominence */
+            font-weight: 700;
+            color: #00ffff; /* Neon blue color */
+            text-shadow: 0 0 15px rgba(0, 255, 255, 0.7), 0 0 25px rgba(0, 255, 255, 0.5);
+            animation: flicker 2s infinite alternate; /* Subtle flicker effect */
+            transition: all 0.3s ease;
+        }
+
+        /* Flicker animation for digital display */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; }
+            40% { opacity: 0.9; }
+            60% { opacity: 0.95; }
+        }
+
+        /* Counting animation class */
+        .digital-counter-display.counting {
+            animation: none; /* Remove flicker during counting */
+        }
     </style>
 </head>
 <body dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
@@ -1125,37 +1157,21 @@
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
-                <!-- Total Data Converted Counter -->
-                <div class="mb-4 p-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
-                    <div class="flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                        </svg>
-                        <span class="text-white font-semibold" id="total-data-label">
-                            {{ 'Total data converted' if lang == 'en' else
-                               'Toplam dönüştürülen veri' if lang == 'tr' else
-                               'Total de datos convertidos' if lang == 'es' else
-                               'Insgesamt konvertierte Daten' if lang == 'de' else
-                               'Total des données converties' if lang == 'fr' else
-                               'إجمالي البيانات المحولة' if lang == 'ar' else
-                               'Всего преобразовано данных' if lang == 'ru' else
-                               '总转换数据' if lang == 'zh' else
-                               'कुल रूपांतरित डेटा' }}:
-                        </span>
-                        <span class="text-cyan-400 font-bold text-lg">
-                            {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
-                        </span>
+                <!-- Modified Digital Counter Widget -->
+                <div class="digital-counter-card glass-card rounded-xl p-6 mb-6 text-center animate-fadeIn">
+                    <div class="text-center mb-4">
+                        <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-2 orbitron" id="counter-title">
+                            Total Data Converted
+                        </h2>
+                        <p class="text-gray-400 compact-text" id="status-text">Live Statistics</p>
                     </div>
-                    <div class="text-xs text-gray-400 mt-1" id="footer-stats">
-                        {{ 'From' if lang == 'en' else
-                           'Toplam' if lang == 'tr' else
-                           'De' if lang == 'es' else
-                           'Von' if lang == 'de' else
-                           'De' if lang == 'fr' else
-                           'من' if lang == 'ar' else
-                           'Из' if lang == 'ru' else
-                           '来自' if lang == 'zh' else
-                           'से' }} {{ (stats.total_conversions if stats else 0) }} {{ 'conversions' if lang == 'en' else 'dönüştürme' if lang == 'tr' else 'conversiones' if lang == 'es' else 'Konvertierungen' if lang == 'de' else 'conversions' if lang == 'fr' else 'تحويل' if lang == 'ar' else 'конверсий' if lang == 'ru' else '次转换' if lang == 'zh' else 'रूपांतरण' }}
+                    <div class="flex flex-col sm:flex-row justify-center items-center gap-6">
+                        <div class="text-center">
+                            <div id="data-counter-display" class="digital-counter-display" data-target="{{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }}">
+                                {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
+                            </div>
+                            <p class="text-gray-400 text-sm font-medium mt-2" id="conversions-label">Conversions</p>
+                        </div>
                     </div>
                 </div>
 
@@ -1300,6 +1316,9 @@
 
             // Update Other Tools section
             updateOtherToolsTexts(lang);
+
+            // Update digital counter texts
+            updateDigitalCounterTexts(lang);
 
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
@@ -1498,116 +1517,110 @@
         // Update total data counter text
         function updateTotalDataCounterText(lang) {
             const totalDataLabel = {
-                'en': 'Total data converted',
-                'tr': 'Toplam dönüştürülen veri',
-                'es': 'Total de datos convertidos',
-                'de': 'Insgesamt konvertierte Daten',
-                'fr': 'Total des données converties',
+                'en': 'Total Data Converted',
+                'tr': 'Toplam Dönüştürülen Veri',
+                'es': 'Total de Datos Convertidos',
+                'de': 'Insgesamt Konvertierte Daten',
+                'fr': 'Total des Données Converties',
                 'ar': 'إجمالي البيانات المحولة',
-                'ru': 'Всего преобразовано данных',
+                'ru': 'Всего Преобразовано Данных',
                 'zh': '总转换数据',
                 'hi': 'कुल रूपांतरित डेटा'
-            }[lang] || 'Total data converted';
-
-            const fromText = {
-                'en': 'From',
-                'tr': 'Toplam',
-                'es': 'De',
-                'de': 'Von',
-                'fr': 'De',
-                'ar': 'من',
-                'ru': 'Из',
-                'zh': '来自',
-                'hi': 'से'
-            }[lang] || 'From';
+            }[lang] || 'Total Data Converted';
 
             const conversionsWord = {
-                'en': 'conversions',
-                'tr': 'dönüştürme',
-                'es': 'conversiones',
+                'en': 'Conversions',
+                'tr': 'Dönüştürme',
+                'es': 'Conversiones',
                 'de': 'Konvertierungen',
-                'fr': 'conversions',
+                'fr': 'Conversions',
                 'ar': 'تحويل',
-                'ru': 'конверсий',
-                'zh': '次转换',
+                'ru': 'Конверсий',
+                'zh': '转换',
                 'hi': 'रूपांतरण'
-            }[lang] || 'conversions';
+            }[lang] || 'Conversions';
 
             // Update main counter text
-            const totalDataSpan = document.querySelector('#total-data-label');
-            if (totalDataSpan && totalDataSpan.textContent.includes(':')) {
-                const parts = totalDataSpan.textContent.split(':');
-                if (parts.length >= 2) {
-                    totalDataSpan.innerHTML = totalDataLabel + ':' + parts[1];
+            const totalDataSpan = document.getElementById('counter-title');
+            if (totalDataSpan) {
+                totalDataSpan.textContent = totalDataLabel;
+            }
+
+            // Update conversions label
+            const conversionsLabel = document.getElementById('conversions-label');
+            if (conversionsLabel) {
+                conversionsLabel.textContent = conversionsWord;
+            }
+        }
+
+        // Digital Counter Animation
+        function animateCounter(elementId, targetValue, isDecimal = false) {
+            const element = document.getElementById(elementId);
+            if (!element) return;
+
+            const startValue = 0;
+            const duration = 2000; // 2 seconds
+            const startTime = performance.now();
+
+            function updateCounter(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+
+                // Easing function for smooth animation
+                const easeOutQuart = 1 - Math.pow(1 - progress, 4);
+                const currentValue = startValue + (targetValue - startValue) * easeOutQuart;
+
+                // Add counting class for flicker effect
+                element.classList.add('counting');
+                setTimeout(() => element.classList.remove('counting'), 100);
+
+                if (isDecimal) {
+                    element.textContent = currentValue.toFixed(2);
+                } else {
+                    element.textContent = Math.floor(currentValue);
+                }
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCounter);
+                } else {
+                    // Ensure the final value is set precisely
+                    if (isDecimal) {
+                        element.textContent = targetValue.toFixed(2);
+                    } else {
+                        element.textContent = Math.floor(targetValue);
+                    }
+                    element.classList.remove('counting'); // Remove counting class after animation
                 }
             }
 
-            // Update footer stats text
-            const footerStatsDiv = document.getElementById('footer-stats');
-            if (footerStatsDiv) {
-                const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
-                footerStatsDiv.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
+            // Ensure the counter starts at 0 before animating
+            element.textContent = startValue;
+            requestAnimationFrame(updateCounter);
+        }
+
+        // Initialize digital counter
+        function initializeDigitalCounter() {
+            const dataCounterElement = document.getElementById('data-counter-display');
+            // const conversionsCounterElement = document.getElementById('conversions-counter-display'); // This element is not present in the template
+
+            if (dataCounterElement) {
+                const targetData = parseFloat(dataCounterElement.getAttribute('data-target')) || 0;
+                animateCounter('data-counter-display', targetData, true);
             }
+
+            // If there was a conversions counter, it would be initialized here:
+            // if (conversionsCounterElement) {
+            //     const targetConversions = parseInt(conversionsCounterElement.getAttribute('data-target')) || 0;
+            //     animateCounter('conversions-counter-display', targetConversions, false);
+            // }
         }
 
         // Language dropdown functionality
         document.addEventListener('DOMContentLoaded', function() {
-            const dropdownBtn = document.getElementById('language-dropdown-btn');
-            const dropdownContent = document.getElementById('language-dropdown-content');
-            const dropdownArrow = document.getElementById('language-dropdown-arrow');
-            const mobileMenuBtn = document.getElementById('mobile-menu-button');
-            const mobileMenu = document.getElementById('mobile-menu');
-            const hamburgerIcon = document.getElementById('hamburger-icon');
-            const closeIcon = document.getElementById('close-icon');
+            // Initialize digital counter animation
+            // Use setTimeout to ensure data-target is populated before animation starts
+            setTimeout(initializeDigitalCounter, 500);
 
-            // Desktop dropdown toggle
-            if (dropdownBtn && dropdownContent) {
-                dropdownBtn.addEventListener('click', function(e) {
-                    e.preventDefault();
-                    e.stopPropagation();
-
-                    const isVisible = dropdownContent.classList.contains('show');
-                    if (isVisible) {
-                        dropdownContent.classList.remove('show');
-                        if (dropdownArrow) {
-                            dropdownArrow.style.transform = 'rotate(0deg)';
-                        }
-                    } else {
-                        dropdownContent.classList.add('show');
-                        if (dropdownArrow) {
-                            dropdownArrow.style.transform = 'rotate(180deg)';
-                        }
-                    }
-                });
-
-                // Close dropdown when clicking outside
-                document.addEventListener('click', function(e) {
-                    if (!dropdownBtn.contains(e.target) && !dropdownContent.contains(e.target)) {
-                        dropdownContent.classList.remove('show');
-                        if (dropdownArrow) {
-                            dropdownArrow.style.transform = 'rotate(0deg)';
-                        }
-                    }
-                });
-            }
-
-            // Mobile menu toggle
-            if (mobileMenuBtn && mobileMenu) {
-                mobileMenuBtn.addEventListener('click', function() {
-                    const isHidden = mobileMenu.classList.contains('hidden');
-                    if (isHidden) {
-                        mobileMenu.classList.remove('hidden');
-                        if (hamburgerIcon) hamburgerIcon.classList.add('hidden');
-                        if (closeIcon) closeIcon.classList.remove('hidden');
-                    } else {
-                        mobileMenu.classList.add('hidden');
-                        if (hamburgerIcon) hamburgerIcon.classList.remove('hidden');
-                        if (closeIcon) closeIcon.classList.add('hidden');
-                    }
-                });
-            }
-
-            // Load saved language preference
             const savedLang = localStorage.getItem('preferredLanguage');
             if (savedLang && savedLang !== currentLanguage) {
                 changeLanguage(savedLang);
