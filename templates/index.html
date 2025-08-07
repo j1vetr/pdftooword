@@ -1252,6 +1252,64 @@
             if (filesLabel) {
                 filesLabel.textContent = getTranslation('files', lang);
             }
+
+            // Update total data converted counter text
+            updateTotalDataCounterText(lang);
+        }
+
+        // Update total data counter text
+        function updateTotalDataCounterText(lang) {
+            const totalDataLabel = {
+                'en': 'Total data converted',
+                'tr': 'Toplam dönüştürülen veri',
+                'es': 'Total de datos convertidos',
+                'de': 'Insgesamt konvertierte Daten',
+                'fr': 'Total des données converties',
+                'ar': 'إجمالي البيانات المحولة',
+                'ru': 'Всего преобразовано данных',
+                'zh': '总转换数据',
+                'hi': 'कुल रूपांतरित डेटा'
+            }[lang] || 'Total data converted';
+
+            const fromText = {
+                'en': 'From',
+                'tr': 'Toplam',
+                'es': 'De',
+                'de': 'Von',
+                'fr': 'De',
+                'ar': 'من',
+                'ru': 'Из',
+                'zh': '来自',
+                'hi': 'से'
+            }[lang] || 'From';
+
+            const conversionsWord = {
+                'en': 'conversions',
+                'tr': 'dönüştürme',
+                'es': 'conversiones',
+                'de': 'Konvertierungen',
+                'fr': 'conversions',
+                'ar': 'تحويل',
+                'ru': 'конверсий',
+                'zh': '次转换',
+                'hi': 'रूपांतरण'
+            }[lang] || 'conversions';
+
+            // Update main counter text
+            const totalDataSpan = document.querySelector('.text-white.font-semibold');
+            if (totalDataSpan && totalDataSpan.textContent.includes(':')) {
+                const parts = totalDataSpan.textContent.split(':');
+                if (parts.length >= 2) {
+                    totalDataSpan.innerHTML = totalDataLabel + ':' + parts[1];
+                }
+            }
+
+            // Update footer stats text
+            const footerStatsDiv = document.querySelector('.text-xs.text-gray-400.mt-1');
+            if (footerStatsDiv) {
+                const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
+                footerStatsDiv.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
+            }
         }
 
         // Load saved language preference

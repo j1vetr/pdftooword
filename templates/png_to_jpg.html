@@ -996,14 +996,9 @@
             const totalDataText = document.getElementById('total-data-text');
             if (totalDataText) {
                 const totalDataLabel = getTotalDataConvertedText(lang);
-                // Keep only the label part, preserve the number
-                const existingContent = totalDataText.textContent;
-                const colonIndex = existingContent.indexOf(':');
-                if (colonIndex !== -1) {
-                    const numberPart = existingContent.substring(colonIndex);
-                    totalDataText.childNodes[0].textContent = totalDataLabel + numberPart;
-                } else {
-                    totalDataText.childNodes[0].textContent = totalDataLabel + ':';
+                const spanElement = totalDataText.querySelector('span');
+                if (spanElement) {
+                    spanElement.textContent = totalDataLabel + ':';
                 }
             }
             
@@ -1019,10 +1014,35 @@
                 shareTitle.textContent = getShareTitle(lang);
             }
             
-            // Update footer conversion stats text
-            const conversionStatsText = document.querySelector('.text-xs.text-gray-400');
-            if (conversionStatsText) {
-                conversionStatsText.textContent = getConversionStatsText(lang);
+            // Update footer conversion stats
+            const conversionsText = document.querySelector('.text-xs.text-gray-400.mt-1');
+            if (conversionsText) {
+                const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
+                const fromText = {
+                    'en': 'From',
+                    'tr': 'Toplam',
+                    'es': 'De',
+                    'de': 'Von',
+                    'fr': 'De',
+                    'ar': 'من',
+                    'ru': 'Из',
+                    'zh': '来自',
+                    'hi': 'से'
+                }[lang] || 'From';
+                
+                const conversionsWord = {
+                    'en': 'conversions',
+                    'tr': 'dönüştürme',
+                    'es': 'conversiones',
+                    'de': 'Konvertierungen',
+                    'fr': 'conversions',
+                    'ar': 'تحويل',
+                    'ru': 'конверсий',
+                    'zh': '次转换',
+                    'hi': 'रूपांतरण'
+                }[lang] || 'conversions';
+                
+                conversionsText.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
             }
         }
 
@@ -1145,6 +1165,22 @@
                 'hi': 'कुल रूपांतरित डेटा'
             };
             return texts[lang] || texts['en'];
+        }
+
+        // Get conversion stats text
+        function getConversionStatsText(lang) {
+            const templates = {
+                'en': 'From {} conversions',
+                'tr': 'Toplam {} dönüştürme',
+                'es': 'De {} conversiones',
+                'de': 'Von {} Konvertierungen',
+                'fr': 'De {} conversions',
+                'ar': 'من {} تحويل',
+                'ru': 'Из {} конверсий',
+                'zh': '来自 {} 次转换',
+                'hi': '{} रूपांतरण से'
+            };
+            return templates[lang] || templates['en'];
         }
 
         // Get FAQ subtitle

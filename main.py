@@ -1841,6 +1841,15 @@ def png_to_jpg_page():
         'total_converted_data': LANGUAGES[lang].get('total_converted_data', LANGUAGES['en']['total_converted_data'])
     })
 
+    # Generate hreflang tags
+    hreflang_tags = []
+    if settings.get('enable_hreflang', True):
+        base_url = request.url_root.rstrip('/')
+        for lang_code in LANGUAGES.keys():
+            hreflang_tags.append({
+                'lang': lang_code,
+                'url': f"{base_url}/png-to-jpg?lang={lang_code}"
+            })
 
     return render_template('png_to_jpg.html',
                          config=config,
@@ -1852,6 +1861,7 @@ def png_to_jpg_page():
                          language_names=LANGUAGE_NAMES,
                          all_languages=LANGUAGES,
                          meta_description=get_meta_description(lang, 'png_to_jpg'),
+                         hreflang_tags=hreflang_tags,
                          FAQ_DATA=PNG_TO_JPG_FAQ_DATA)
 
 @app.route('/upload-png-to-jpg', methods=['POST'])
