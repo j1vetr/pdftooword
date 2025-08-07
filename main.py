@@ -79,7 +79,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'Convert your PNG files to JPG format',
         'png_to_jpg_supported_formats': 'Supported format: PNG',
         'png_to_jpg_download_button': 'Download JPG File',
-        'total_converted_data': 'Total Converted Data'
+        'total_converted_data': 'Total Converted Data',
+        # Other Tools section
+        'other_tools_title': 'Other Tools',
+        'other_tools_subtitle': 'More conversion tools for your needs',
+        'pdf_tool_title': 'PDF to JPG / PNG',
+        'pdf_tool_desc': 'Convert PDF files to images',
+        'share_title': 'Share this converter'
     },
     'tr': {
         'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
@@ -140,7 +146,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'PNG dosyalarınızı JPG formatına dönüştürün',
         'png_to_jpg_supported_formats': 'Desteklenen format: PNG',
         'png_to_jpg_download_button': 'JPG Dosyasını İndir',
-        'total_converted_data': 'Toplam Dönüştürülen Veri'
+        'total_converted_data': 'Toplam Dönüştürülen Veri',
+        # Other Tools section
+        'other_tools_title': 'Diğer Araçlar',
+        'other_tools_subtitle': 'İhtiyaçlarınız için daha fazla dönüştürme aracı',
+        'pdf_tool_title': 'PDF\'den JPG / PNG\'ye',
+        'pdf_tool_desc': 'PDF dosyalarını görüntülere dönüştürün',
+        'share_title': 'Bu dönüştürücüyü paylaş'
     },
     'es': {
         'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
@@ -200,7 +212,14 @@ LANGUAGES = {
         'png_to_jpg_main_heading': 'Conversor PNG a JPG',
         'png_to_jpg_subtitle': 'Convierte tus archivos PNG a formato JPG',
         'png_to_jpg_supported_formats': 'Formato compatible: PNG',
-        'png_to_jpg_download_button': 'Descargar Archivo JPG'
+        'png_to_jpg_download_button': 'Descargar Archivo JPG',
+        'total_converted_data': 'Total de Datos Convertidos',
+        # Other Tools section
+        'other_tools_title': 'Otras Herramientas',
+        'other_tools_subtitle': 'Más herramientas de conversión para tus necesidades',
+        'pdf_tool_title': 'PDF a JPG / PNG',
+        'pdf_tool_desc': 'Convierte archivos PDF a imágenes',
+        'share_title': 'Compartir este convertidor'
     },
     'de': {
         'title': 'JPG zu PNG Konverter - Kostenloses Online-Tool',
@@ -261,7 +280,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'Konvertieren Sie Ihre PNG-Dateien in JPG-Format',
         'png_to_jpg_supported_formats': 'Unterstütztes Format: PNG',
         'png_to_jpg_download_button': 'JPG-Datei Herunterladen',
-        'total_converted_data': 'Insgesamt Konvertierte Daten'
+        'total_converted_data': 'Insgesamt Konvertierte Daten',
+        # Other Tools section
+        'other_tools_title': 'Andere Tools',
+        'other_tools_subtitle': 'Weitere Konvertierungstools für Ihre Bedürfnisse',
+        'pdf_tool_title': 'PDF zu JPG / PNG',
+        'pdf_tool_desc': 'PDF-Dateien in Bilder konvertieren',
+        'share_title': 'Diesen Konverter teilen'
     },
     'fr': {
         'title': 'Convertisseur JPG vers PNG - Outil en Ligne Gratuit',
@@ -322,7 +347,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'Convertissez vos fichiers PNG au format JPG',
         'png_to_jpg_supported_formats': 'Format supporté: PNG',
         'png_to_jpg_download_button': 'Télécharger le Fichier JPG',
-        'total_converted_data': 'Total des Données Converties'
+        'total_converted_data': 'Total des Données Converties',
+        # Other Tools section
+        'other_tools_title': 'Autres Outils',
+        'other_tools_subtitle': 'Plus d\'outils de conversion pour vos besoins',
+        'pdf_tool_title': 'PDF vers JPG / PNG',
+        'pdf_tool_desc': 'Convertir les fichiers PDF en images',
+        'share_title': 'Partager ce convertisseur'
     },
     'ar': {
         'title': 'محول JPG إلى PNG - أداة مجانية عبر الإنترنت',
@@ -383,7 +414,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'قم بتحويل ملفات PNG إلى تنسيق JPG',
         'png_to_jpg_supported_formats': 'التنسيق المدعوم: PNG',
         'png_to_jpg_download_button': 'تحميل ملف JPG',
-        'total_converted_data': 'إجمالي البيانات المحولة'
+        'total_converted_data': 'إجمالي البيانات المحولة',
+        # Other Tools section
+        'other_tools_title': 'أدوات أخرى',
+        'other_tools_subtitle': 'المزيد من أدوات التحويل لاحتياجاتك',
+        'pdf_tool_title': 'PDF إلى JPG / PNG',
+        'pdf_tool_desc': 'تحويل ملفات PDF إلى صور',
+        'share_title': 'شارك هذا المحول'
     },
     'ru': {
         'title': 'Конвертер JPG в PNG - Бесплатный Онлайн Инструмент',
@@ -444,7 +481,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'Конвертируйте ваши PNG файлы в JPG формат',
         'png_to_jpg_supported_formats': 'Поддерживаемый формат: PNG',
         'png_to_jpg_download_button': 'Скачать JPG Файл',
-        'total_converted_data': 'Всего Конвертированных Данных'
+        'total_converted_data': 'Всего Конвертированных Данных',
+        # Other Tools section
+        'other_tools_title': 'Другие Инструменты',
+        'other_tools_subtitle': 'Больше инструментов конвертации для ваших нужд',
+        'pdf_tool_title': 'PDF в JPG / PNG',
+        'pdf_tool_desc': 'Конвертировать PDF файлы в изображения',
+        'share_title': 'Поделиться этим конвертером'
     },
     'zh': {
         'title': 'JPG转PNG转换器 - 免费在线工具',
@@ -505,7 +548,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': '将您的PNG文件转换为JPG格式',
         'png_to_jpg_supported_formats': '支持的格式：PNG',
         'png_to_jpg_download_button': '下载JPG文件',
-        'total_converted_data': '总转换数据'
+        'total_converted_data': '总转换数据',
+        # Other Tools section
+        'other_tools_title': '其他工具',
+        'other_tools_subtitle': '满足您需求的更多转换工具',
+        'pdf_tool_title': 'PDF转JPG / PNG',
+        'pdf_tool_desc': '将PDF文件转换为图像',
+        'share_title': '分享此转换器'
     },
     'hi': {
         'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
@@ -566,7 +615,13 @@ LANGUAGES = {
         'png_to_jpg_subtitle': 'अपनी PNG फाइलों को JPG प्रारूप में कन्वर्ट करें',
         'png_to_jpg_supported_formats': 'समर्थित प्रारूप: PNG',
         'png_to_jpg_download_button': 'JPG फाइल डाउनलोड करें',
-        'total_converted_data': 'कुल रूपांतरित डेटा'
+        'total_converted_data': 'कुल रूपांतरित डेटा',
+        # Other Tools section
+        'other_tools_title': 'अन्य उपकरण',
+        'other_tools_subtitle': 'आपकी आवश्यकताओं के लिए अधिक रूपांतरण उपकरण',
+        'pdf_tool_title': 'PDF से JPG / PNG',
+        'pdf_tool_desc': 'PDF फाइलों को छवियों में बदलें',
+        'share_title': 'इस कन्वर्टर को साझा करें'
     }
 }
 
