@@ -814,7 +814,7 @@
                             <div class="flex justify-center">
                                 <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
                                     <span class="text-xl mr-2">📄</span>
-                                    <span class="font-medium">
+                                    <span class="font-medium" id="other-tools-link-text-success">
                                         {{ 'PDF to JPG / PNG' if lang == 'en' else
                                            'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
                                            'PDF a JPG / PNG' if lang == 'es' else
@@ -936,7 +936,7 @@
                             <div class="flex justify-center">
                                 <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
                                     <span class="text-xl mr-2">📄</span>
-                                    <span class="font-medium">
+                                    <span class="font-medium" id="other-tools-link-text-batch">
                                         {{ 'PDF to JPG / PNG' if lang == 'en' else
                                            'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
                                            'PDF a JPG / PNG' if lang == 'es' else
@@ -1021,20 +1021,20 @@
             <div class="compact-section grid grid-cols-1 md:grid-cols-3 gap-4">
                 <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-cyan-400">
                     <div class="text-4xl mb-4">⚡</div>
-                    <h3 class="text-lg font-bold text-white mb-3 orbitron" data-translate="feature1_title">{{ texts.feature1_title.split(' ', 1)[1] }}</h3>
-                    <p class="text-gray-400 compact-text" data-translate="feature1_desc">{{ texts.feature1_desc }}</p>
+                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature1-title-main">{{ texts.feature1_title }}</h3>
+                    <p class="text-gray-400 compact-text" id="feature1-desc-main">{{ texts.feature1_desc }}</p>
                 </div>
 
                 <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-green-400" style="animation-delay: 0.1s;">
                     <div class="text-4xl mb-4">🔒</div>
-                    <h3 class="text-lg font-bold text-white mb-3 orbitron" data-translate="feature2_title">{{ texts.feature2_title.split(' ', 1)[1] }}</h3>
-                    <p class="text-gray-400 compact-text" data-translate="feature2_desc">{{ texts.feature2_desc }}</p>
+                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature2-title-main">{{ texts.feature2_title }}</h3>
+                    <p class="text-gray-400 compact-text" id="feature2-desc-main">{{ texts.feature2_desc }}</p>
                 </div>
 
                 <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-purple-400" style="animation-delay: 0.2s;">
                     <div class="text-4xl mb-4">💎</div>
-                    <h3 class="text-lg font-bold text-white mb-3 orbitron" data-translate="feature3_title">{{ texts.feature3_title.split(' ', 1)[1] }}</h3>
-                    <p class="text-gray-400 compact-text" data-translate="feature3_desc">{{ texts.feature3_desc }}</p>
+                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature3-title-main">{{ texts.feature3_title }}</h3>
+                    <p class="text-gray-400 compact-text" id="feature3-desc-main">{{ texts.feature3_desc }}</p>
                 </div>
             </div>
         </div>
@@ -1167,7 +1167,7 @@
                         <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
-                        <span class="text-white font-semibold">
+                        <span class="text-white font-semibold" id="total-data-label">
                             {{ 'Total data converted' if lang == 'en' else
                                'Toplam dönüştürülen veri' if lang == 'tr' else
                                'Total de datos convertidos' if lang == 'es' else
@@ -1182,7 +1182,7 @@
                             {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
                         </span>
                     </div>
-                    <div class="text-xs text-gray-400 mt-1">
+                    <div class="text-xs text-gray-400 mt-1" id="footer-stats">
                         {{ 'From' if lang == 'en' else
                            'Toplam' if lang == 'tr' else
                            'De' if lang == 'es' else
@@ -1334,6 +1334,9 @@
             // Update form placeholders and dynamic content
             updateDynamicContent(lang);
 
+            // Update Other Tools section
+            updateOtherToolsTexts(lang);
+
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
 
@@ -1362,6 +1365,50 @@
                 });
             }
         }
+
+        // Update Other Tools section texts
+        function updateOtherToolsTexts(lang) {
+            const otherToolsSuccessTitle = document.getElementById('other-tools-success-title');
+            if (otherToolsSuccessTitle) {
+                otherToolsSuccessTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsLinkTextSuccess = document.getElementById('other-tools-link-text-success');
+            if (otherToolsLinkTextSuccess) {
+                otherToolsLinkTextSuccess.textContent = getTranslation('pdf_tool_title', lang);
+            }
+
+            const otherToolsBatchTitle = document.getElementById('other-tools-batch-title');
+            if (otherToolsBatchTitle) {
+                otherToolsBatchTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsLinkTextBatch = document.getElementById('other-tools-link-text-batch');
+            if (otherToolsLinkTextBatch) {
+                otherToolsLinkTextBatch.textContent = getTranslation('pdf_tool_title', lang);
+            }
+
+            const otherToolsTitle = document.getElementById('other-tools-title');
+            if (otherToolsTitle) {
+                otherToolsTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsSubtitle = document.getElementById('other-tools-subtitle');
+            if (otherToolsSubtitle) {
+                otherToolsSubtitle.textContent = getTranslation('other_tools_subtitle', lang);
+            }
+
+            const pdfToolTitle = document.getElementById('pdf-tool-title');
+            if (pdfToolTitle) {
+                pdfToolTitle.textContent = getTranslation('pdf_tool_title', lang);
+            }
+
+            const pdfToolDesc = document.getElementById('pdf-tool-desc');
+            if (pdfToolDesc) {
+                pdfToolDesc.textContent = getTranslation('pdf_tool_desc', lang);
+            }
+        }
+
 
         // Update dynamic content based on language
         function updateDynamicContent(lang) {
@@ -1407,6 +1454,79 @@
                 filesLabel.textContent = getTranslation('files', lang);
             }
 
+            // Update social media share titles
+            const shareTitle = document.getElementById('share-title');
+            if (shareTitle) {
+                shareTitle.textContent = getTranslation('share_title', lang);
+            }
+            const shareTitleBatch = document.getElementById('share-title-batch');
+            if (shareTitleBatch) {
+                shareTitleBatch.textContent = getTranslation('share_title', lang);
+            }
+
+            // Update feature titles and descriptions
+            const feature1Title = document.getElementById('feature1-title-main');
+            if (feature1Title) {
+                feature1Title.textContent = getTranslation('feature1_title', lang);
+            }
+            const feature1Desc = document.getElementById('feature1-desc-main');
+            if (feature1Desc) {
+                feature1Desc.textContent = getTranslation('feature1_desc', lang);
+            }
+
+            const feature2Title = document.getElementById('feature2-title-main');
+            if (feature2Title) {
+                feature2Title.textContent = getTranslation('feature2_title', lang);
+            }
+            const feature2Desc = document.getElementById('feature2-desc-main');
+            if (feature2Desc) {
+                feature2Desc.textContent = getTranslation('feature2_desc', lang);
+            }
+
+            const feature3Title = document.getElementById('feature3-title-main');
+            if (feature3Title) {
+                feature3Title.textContent = getTranslation('feature3_title', lang);
+            }
+            const feature3Desc = document.getElementById('feature3-desc-main');
+            if (feature3Desc) {
+                feature3Desc.textContent = getTranslation('feature3_desc', lang);
+            }
+
+            // Update converted files title
+            const convertedFilesTitle = document.getElementById('converted-files-title');
+            if (convertedFilesTitle) {
+                convertedFilesTitle.textContent = getTranslation('converted_files', lang);
+            }
+
+            // Update success titles
+            const conversionSuccessTitle = document.getElementById('conversion-success-title');
+            if (conversionSuccessTitle) {
+                conversionSuccessTitle.textContent = getTranslation('conversion_completed', lang);
+            }
+            const batchSuccessTitle = document.getElementById('batch-success-title');
+            if (batchSuccessTitle) {
+                batchSuccessTitle.textContent = getTranslation('batch_conversion_completed', lang);
+            }
+
+            // Update success messages
+            const conversionSuccessMessage = document.getElementById('conversion-success-message');
+            if (conversionSuccessMessage) {
+                const originalFilename = conversionSuccessMessage.querySelector('strong').textContent;
+                conversionSuccessMessage.innerHTML = `<strong class="text-cyan-400">${originalFilename}</strong> ${getTranslation('file_converted_successfully', lang)}`;
+            }
+            const batchSuccessMessage = document.getElementById('batch-success-message');
+            if (batchSuccessMessage) {
+                const fileCount = batchSuccessMessage.querySelector('strong').textContent;
+                const totalSizeLabel = document.getElementById('total-size-label').textContent;
+                batchSuccessMessage.innerHTML = `<strong class="text-cyan-400">${fileCount}</strong> ${getTranslation('files_converted_successfully', lang)}<br>${totalSizeLabel} <strong class="text-cyan-400">${document.querySelector('#total-size-label + .text-cyan-400').textContent}</strong>`;
+            }
+
+            // Update button texts
+            const downloadButton = document.querySelector('a[href^="/download"] span[data-translate="download_button"]');
+            if (downloadButton) {
+                downloadButton.textContent = getTranslation('download_button', lang);
+            }
+
             // Update total data converted counter text
             updateTotalDataCounterText(lang);
         }
@@ -1450,7 +1570,7 @@
             }[lang] || 'conversions';
 
             // Update main counter text
-            const totalDataSpan = document.querySelector('.text-white.font-semibold');
+            const totalDataSpan = document.querySelector('#total-data-label');
             if (totalDataSpan && totalDataSpan.textContent.includes(':')) {
                 const parts = totalDataSpan.textContent.split(':');
                 if (parts.length >= 2) {
@@ -1459,7 +1579,7 @@
             }
 
             // Update footer stats text
-            const footerStatsDiv = document.querySelector('.text-xs.text-gray-400.mt-1');
+            const footerStatsDiv = document.getElementById('footer-stats');
             if (footerStatsDiv) {
                 const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
                 footerStatsDiv.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
@@ -1481,7 +1601,7 @@
                 dropdownBtn.addEventListener('click', function(e) {
                     e.preventDefault();
                     e.stopPropagation();
-                    
+
                     const isVisible = dropdownContent.classList.contains('show');
                     if (isVisible) {
                         dropdownContent.classList.remove('show');
