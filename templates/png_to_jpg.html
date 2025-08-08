@@ -419,6 +419,141 @@
             background: rgba(0, 255, 255, 0.5);
         }
 
+        /* Digital Counter Styles */
+        .digital-counter-widget {
+            position: relative;
+            overflow: hidden;
+            max-width: 400px;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .digital-counter-widget:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .digital-counter-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .digital-display {
+            text-align: center;
+        }
+
+        .counter-label {
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            animation: labelGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes labelGlow {
+            from { text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+            to { text-shadow: 0 0 20px rgba(0, 255, 255, 0.8); }
+        }
+
+        .digital-number {
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.8),
+                0 0 10px rgba(0, 255, 255, 0.6),
+                0 0 15px rgba(0, 255, 255, 0.4);
+            background: linear-gradient(45deg, #ffffff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+            animation: numberPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .digital-unit {
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+            animation: unitFlicker 3s linear infinite;
+        }
+
+        @keyframes unitFlicker {
+            0%, 98% { opacity: 1; }
+            99% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .digital-icon svg {
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6));
+        }
+
+        .counter-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            margin: 8px 0;
+        }
+
+        .counter-subtitle {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .digital-counter-widget {
+                max-width: 350px;
+                padding: 1rem;
+            }
+            
+            .digital-number {
+                font-size: 2.5rem;
+            }
+            
+            .digital-unit {
+                font-size: 1.5rem;
+            }
+            
+            .digital-icon svg {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+        }
+
+        /* Animation for counter updates */
+        .counter-update {
+            animation: counterUpdate 0.8s ease-out;
+        }
+
+        @keyframes counterUpdate {
+            0% {
+                transform: scale(1.1);
+                text-shadow: 0 0 20px rgba(0, 255, 128, 0.8);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 25px rgba(0, 255, 128, 1);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 
+                    0 0 5px rgba(255, 255, 255, 0.8),
+                    0 0 10px rgba(0, 255, 255, 0.6),
+                    0 0 15px rgba(0, 255, 255, 0.4);
+            }
+        }
+
         /* Enhanced Other Tools Section Animations */
         .other-tools-section {
             position: relative;
@@ -660,6 +795,51 @@
                 {{ texts.main_heading }}
             </h1>
             <p class="text-lg text-gray-300 font-light max-w-xl mx-auto compact-text" id="subtitle">{{ texts.subtitle }}</p>
+            
+            <!-- Digital Counter Widget -->
+            <div class="mt-8 mb-4 flex justify-center">
+                <div class="digital-counter-widget glass-card rounded-2xl p-6 border-2 border-cyan-400/30 bg-gradient-to-br from-gray-900/80 to-black/90 backdrop-blur-md shadow-2xl">
+                    <div class="flex items-center justify-center space-x-4">
+                        <div class="digital-display">
+                            <div class="counter-label text-cyan-400 text-sm font-semibold mb-2 tracking-wider uppercase" id="counter-label">
+                                {{ 'Data Converted So Far' if lang == 'en' else
+                                   'Şimdiye Kadar Dönüştürülen Veri' if lang == 'tr' else
+                                   'Datos Convertidos Hasta Ahora' if lang == 'es' else
+                                   'Bisher Konvertierte Daten' if lang == 'de' else
+                                   'Données Converties à ce Jour' if lang == 'fr' else
+                                   'البيانات المحولة حتى الآن' if lang == 'ar' else
+                                   'Данных Преобразовано на Данный Момент' if lang == 'ru' else
+                                   '迄今为止转换的数据' if lang == 'zh' else
+                                   'अब तक रूपांतरित डेटा' }}
+                            </div>
+                            <div class="counter-display">
+                                <span class="digital-number text-4xl md:text-5xl font-bold text-white font-mono tracking-wider" id="dataCounter">
+                                    {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }}
+                                </span>
+                                <span class="digital-unit text-2xl md:text-3xl font-semibold text-cyan-300 ml-2">GB</span>
+                            </div>
+                            <div class="counter-subtitle text-gray-400 text-xs mt-2" id="counter-subtitle">
+                                {{ 'From' if lang == 'en' else
+                                   'Toplam' if lang == 'tr' else
+                                   'De' if lang == 'es' else
+                                   'Von' if lang == 'de' else
+                                   'De' if lang == 'fr' else
+                                   'من' if lang == 'ar' else
+                                   'Из' if lang == 'ru' else
+                                   '来自' if lang == 'zh' else
+                                   'से' }} 
+                                <span class="text-cyan-400 font-semibold" id="conversionCounter">{{ (stats.total_conversions if stats else 0) }}</span> 
+                                {{ 'conversions' if lang == 'en' else 'dönüştürme' if lang == 'tr' else 'conversiones' if lang == 'es' else 'Konvertierungen' if lang == 'de' else 'conversions' if lang == 'fr' else 'تحويل' if lang == 'ar' else 'конверсий' if lang == 'ru' else '次转换' if lang == 'zh' else 'रूपांतरण' }}
+                            </div>
+                        </div>
+                        <div class="digital-icon">
+                            <svg class="w-12 h-12 text-cyan-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
         </header>
 
         <!-- Main Converter -->
@@ -1391,6 +1571,9 @@
 
                 conversionsText.textContent = `${fromText} ${statsInfo} ${conversionsWord}`;
             }
+
+            // Update digital counter labels
+            updateDigitalCounterLabels(lang);
         }
 
         // Update Other Tools section texts
@@ -1677,6 +1860,77 @@
                 'hi': '{} रूपांतरण से'
             };
             return templates[lang] || templates['en'];
+        }
+
+        // Update digital counter labels for language changes
+        function updateDigitalCounterLabels(lang) {
+            const counterLabel = document.getElementById('counter-label');
+            const counterSubtitle = document.getElementById('counter-subtitle');
+            
+            const totalDataLabels = {
+                'en': 'Data Converted So Far',
+                'tr': 'Şimdiye Kadar Dönüştürülen Veri',
+                'es': 'Datos Convertidos Hasta Ahora',
+                'de': 'Bisher Konvertierte Daten',
+                'fr': 'Données Converties à ce Jour',
+                'ar': 'البيانات المحولة حتى الآن',
+                'ru': 'Данных Преобразовано на Данный Момент',
+                'zh': '迄今为止转换的数据',
+                'hi': 'अब तक रूपांतरित डेटा'
+            };
+
+            const fromTexts = {
+                'en': 'From',
+                'tr': 'Toplam',
+                'es': 'De',
+                'de': 'Von',
+                'fr': 'De',
+                'ar': 'من',
+                'ru': 'Из',
+                'zh': '来自',
+                'hi': 'से'
+            };
+
+            const conversionsWords = {
+                'en': 'conversions',
+                'tr': 'dönüştürme',
+                'es': 'conversiones',
+                'de': 'Konvertierungen',
+                'fr': 'conversions',
+                'ar': 'تحويل',
+                'ru': 'конверсий',
+                'zh': '次转换',
+                'hi': 'रूपांतरण'
+            };
+
+            if (counterLabel) {
+                counterLabel.textContent = totalDataLabels[lang] || totalDataLabels['en'];
+            }
+
+            if (counterSubtitle) {
+                const statsInfo = {{ (stats.total_conversions if stats else 0)|tojson }};
+                const fromText = fromTexts[lang] || fromTexts['en'];
+                const conversionsWord = conversionsWords[lang] || conversionsWords['en'];
+                counterSubtitle.innerHTML = `${fromText} <span class="text-cyan-400 font-semibold">${statsInfo}</span> ${conversionsWord}`;
+            }
+        }
+
+        // Animate counter update when new conversion happens
+        function animateCounterUpdate(newDataGB, newConversions) {
+            const dataCounter = document.getElementById('dataCounter');
+            const conversionCounter = document.getElementById('conversionCounter');
+            
+            if (dataCounter) {
+                dataCounter.classList.add('counter-update');
+                dataCounter.textContent = newDataGB.toFixed(2);
+                setTimeout(() => dataCounter.classList.remove('counter-update'), 800);
+            }
+            
+            if (conversionCounter) {
+                conversionCounter.classList.add('counter-update');
+                conversionCounter.textContent = newConversions;
+                setTimeout(() => conversionCounter.classList.remove('counter-update'), 800);
+            }
         }
 
         // Load saved language preference and setup intersection observer

@@ -763,15 +763,15 @@
                     <div class="flex items-center justify-center space-x-4">
                         <div class="digital-display">
                             <div class="counter-label text-cyan-400 text-sm font-semibold mb-2 tracking-wider uppercase" id="counter-label">
-                                {{ 'Total Data Converted' if lang == 'en' else
-                                   'Toplam Dönüştürülen Veri' if lang == 'tr' else
-                                   'Total de Datos Convertidos' if lang == 'es' else
-                                   'Insgesamt Konvertierte Daten' if lang == 'de' else
-                                   'Total des Données Converties' if lang == 'fr' else
-                                   'إجمالي البيانات المحولة' if lang == 'ar' else
-                                   'Всего Преобразовано Данных' if lang == 'ru' else
-                                   '总转换数据' if lang == 'zh' else
-                                   'कुल रूपांतरित डेटा' }}
+                                {{ 'Data Converted So Far' if lang == 'en' else
+                                   'Şimdiye Kadar Dönüştürülen Veri' if lang == 'tr' else
+                                   'Datos Convertidos Hasta Ahora' if lang == 'es' else
+                                   'Bisher Konvertierte Daten' if lang == 'de' else
+                                   'Données Converties à ce Jour' if lang == 'fr' else
+                                   'البيانات المحولة حتى الآن' if lang == 'ar' else
+                                   'Данных Преобразовано на Данный Момент' if lang == 'ru' else
+                                   '迄今为止转换的数据' if lang == 'zh' else
+                                   'अब तक रूपांतरित डेटा' }}
                             </div>
                             <div class="counter-display">
                                 <span class="digital-number text-4xl md:text-5xl font-bold text-white font-mono tracking-wider" id="dataCounter">
@@ -1707,15 +1707,15 @@
             const counterSubtitle = document.getElementById('counter-subtitle');
             
             const totalDataLabels = {
-                'en': 'Total Data Converted',
-                'tr': 'Toplam Dönüştürülen Veri',
-                'es': 'Total de Datos Convertidos',
-                'de': 'Insgesamt Konvertierte Daten',
-                'fr': 'Total des Données Converties',
-                'ar': 'إجمالي البيانات المحولة',
-                'ru': 'Всего Преобразовано Данных',
-                'zh': '总转换数据',
-                'hi': 'कुल रूपांतरित डेटा'
+                'en': 'Data Converted So Far',
+                'tr': 'Şimdiye Kadar Dönüştürülen Veri',
+                'es': 'Datos Convertidos Hasta Ahora',
+                'de': 'Bisher Konvertierte Daten',
+                'fr': 'Données Converties à ce Jour',
+                'ar': 'البيانات المحولة حتى الآن',
+                'ru': 'Данных Преобразовано на Данный Момент',
+                'zh': '迄今为止转换的数据',
+                'hi': 'अब तक रूपांतरित डेटा'
             };
 
             const fromTexts = {
