@@ -1716,11 +1716,11 @@ def handle_single_upload(config, settings, ip_address):
         # Save as PNG
         img.save(output_path, 'PNG', optimize=True)
 
-        # Calculate file size in MB
-        file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
+        # Calculate input file size in MB (from validation result)
+        input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
 
-        # Update statistics
-        update_stats(original_name, output_filename, file_size_mb)
+        # Update statistics with input file size
+        update_stats(original_name, output_filename, input_file_size_mb)
 
         lang = session.get('language', 'en')
         texts = LANGUAGES.get(lang, LANGUAGES['en'])
@@ -1812,18 +1812,18 @@ def handle_batch_upload(config, settings, ip_address):
                 # Save as PNG
                 img.save(output_path, 'PNG', optimize=True)
 
-                # Calculate file size in MB
-                file_size_mb = os.path.getsize(output_path) / (1024 * 1024)
-                total_size_mb += file_size_mb
+                # Calculate input file size in MB (from validation result)
+                input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
+                total_size_mb += input_file_size_mb
 
                 converted_files.append({
                     'original': original_name,
                     'converted': output_filename,
-                    'size_mb': file_size_mb
+                    'size_mb': input_file_size_mb
                 })
 
-                # Update statistics for each file
-                update_stats(original_name, output_filename, file_size_mb)
+                # Update statistics for each file with input size
+                update_stats(original_name, output_filename, input_file_size_mb)
 
             except Exception as e:
                 flash(f'{sanitized_filename}: {texts["conversion_error_for_file"]} - {str(e)}', 'error')
@@ -1981,11 +1981,11 @@ def upload_png_to_jpg():
 
                     # Read file content
                     file_content = file.read()
-                    file_size_mb = len(file_content) / (1024 * 1024)
+                    input_file_size_mb = len(file_content) / (1024 * 1024)
 
                     # Check file size
-                    if file_size_mb > config['max_upload_size_mb']:
-                        flash(f"File {original_name} ({file_size_mb:.1f} MB) exceeds the maximum limit of {config['max_upload_size_mb']} MB", 'error')
+                    if input_file_size_mb > config['max_upload_size_mb']:
+                        flash(f"File {original_name} ({input_file_size_mb:.1f} MB) exceeds the maximum limit of {config['max_upload_size_mb']} MB", 'error')
                         return redirect(url_for('png_to_jpg_page', lang=lang))
 
                     # Save uploaded file
@@ -2018,12 +2018,12 @@ def upload_png_to_jpg():
                         converted_files.append({
                             'original': original_name,
                             'converted': output_filename,
-                            'size_mb': file_size_mb
+                            'size_mb': input_file_size_mb
                         })
-                        total_size_mb += file_size_mb
+                        total_size_mb += input_file_size_mb
 
-                        # Update statistics
-                        update_stats(original_name, output_filename, file_size_mb)
+                        # Update statistics with input file size
+                        update_stats(original_name, output_filename, input_file_size_mb)
 
                     # Clean up uploaded file
                     os.remove(upload_path)
@@ -2109,11 +2109,11 @@ def upload_png_to_jpg():
 
             # Read file content to check actual size
             file_content = file.read()
-            file_size_mb = len(file_content) / (1024 * 1024)
+            input_file_size_mb = len(file_content) / (1024 * 1024)
 
             # Check file size
-            if file_size_mb > config['max_upload_size_mb']:
-                error_message = f"File size ({file_size_mb:.1f} MB) exceeds the maximum limit of {config['max_upload_size_mb']} MB"
+            if input_file_size_mb > config['max_upload_size_mb']:
+                error_message = f"File size ({input_file_size_mb:.1f} MB) exceeds the maximum limit of {config['max_upload_size_mb']} MB"
                 return render_template('png_to_jpg.html',
                                      upload_error=error_message,
                                      error_type='file_too_large',
@@ -2163,8 +2163,8 @@ def upload_png_to_jpg():
                     # Save as JPG with high quality
                     img.save(output_path, 'JPEG', quality=95, optimize=True)
 
-                    # Update statistics
-                    update_stats(original_name, output_filename, file_size_mb)
+                    # Update statistics with input file size
+                    update_stats(original_name, output_filename, input_file_size_mb)
 
                     # Clean up uploaded file
                     os.remove(upload_path)
