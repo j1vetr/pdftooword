@@ -1183,40 +1183,6 @@
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
-                <!-- Total Data Converted Counter -->
-                <div class="mb-4 p-4 bg-gradient-to-r from-cyan-500/20 to-purple-500/20 rounded-lg border border-cyan-400/30">
-                    <div class="flex items-center justify-center gap-2">
-                        <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                        </svg>
-                        <span class="text-white font-semibold" id="total-data-text">
-                            {{ 'Total data converted' if lang == 'en' else
-                               'Toplam dönüştürülen veri' if lang == 'tr' else
-                               'Total de datos convertidos' if lang == 'es' else
-                               'Insgesamt konvertierte Daten' if lang == 'de' else
-                               'Total des données converties' if lang == 'fr' else
-                               'إجمالي البيانات المحولة' if lang == 'ar' else
-                               'Всего преобразовано данных' if lang == 'ru' else
-                               '总转换数据' if lang == 'zh' else
-                               'कुल रूपांतरित डेटा' }}
-                        </span>
-                        <span class="text-cyan-400 font-bold text-lg">
-                            {{ "%.2f"|format((stats.total_data_mb if stats else 0) / 1024) }} GB
-                        </span>
-                    </div>
-                    <div class="text-xs text-gray-400 mt-1">
-                        {{ 'From' if lang == 'en' else
-                           'Toplam' if lang == 'tr' else
-                           'De' if lang == 'es' else
-                           'Von' if lang == 'de' else
-                           'De' if lang == 'fr' else
-                           'من' if lang == 'ar' else
-                           'Из' if lang == 'ru' else
-                           '来自' if lang == 'zh' else
-                           'से' }} {{ (stats.total_conversions if stats else 0) }} {{ 'conversions' if lang == 'en' else 'dönüştürme' if lang == 'tr' else 'conversiones' if lang == 'es' else 'Konvertierungen' if lang == 'de' else 'conversions' if lang == 'fr' else 'تحويل' if lang == 'ar' else 'конверсий' if lang == 'ru' else '次转换' if lang == 'zh' else 'रूपांतरण' }}
-                    </div>
-                </div>
-
                 <p class="text-gray-400 compact-text" id="footer-text">
                     {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
                 </p>
