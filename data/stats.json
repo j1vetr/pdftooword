@@ -1,6 +1,6 @@
 {
-  "total_conversions": 27,
-  "total_data_mb": 224.66,
+  "total_conversions": 24,
+  "total_data_mb": 224.12,
   "conversions": [
     {
       "timestamp": "2025-08-05T03:24:44.490281",
@@ -145,25 +145,7 @@
       "original_filename": "7d0ce713-46f4-42a4-8dc0-0132ad5a30ee.jpeg",
       "converted_filename": "converted-24.png",
       "file_size_mb": 0.09
-    },
-    {
-      "timestamp": "2025-08-09T01:59:50.946737",
-      "original_filename": "90a85199f7e8d9c97118253d0aaaefde-e1596100940328.jpg",
-      "converted_filename": "converted-25.png",
-      "file_size_mb": 0.05
-    },
-    {
-      "timestamp": "2025-08-09T02:08:25.336582",
-      "original_filename": "7d0ce713-46f4-42a4-8dc0-0132ad5a30ee.jpeg",
-      "converted_filename": "converted-26.png",
-      "file_size_mb": 0.09
-    },
-    {
-      "timestamp": "2025-08-09T04:02:11.964064",
-      "original_filename": "converted-25.png",
-      "converted_filename": "3d9abb3187ee4704b99434564fe72606_converted-25.jpg",
-      "file_size_mb": 0.4
     }
   ],
-  "last_updated": "2025-08-09T04:02:11.964087"
+  "last_updated": "2025-08-09T01:48:03.801459"
 }
