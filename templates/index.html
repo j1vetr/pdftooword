@@ -115,8 +115,7 @@
     </script>
     {% endif %}
 
-    <!-- Cropper.js CSS -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.css">
+    
     
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
@@ -1176,213 +1175,115 @@
                                     </div>
                                 </div>
 
-                                <!-- Image Preview and Editing Section -->
-                                <div id="imagePreviewSection" class="mt-6 hidden">
-                                    <div class="image-preview-container">
-                                        <!-- Image Info -->
-                                        <div class="p-4 border-b border-gray-700/50">
-                                            <h4 class="text-white font-semibold mb-3 flex items-center">
-                                                <svg class="w-5 h-5 mr-2 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                <!-- Editor Toggle -->
+                                <div id="editorToggleSection" class="mt-6 hidden">
+                                    <div class="flex items-center justify-center space-x-4 p-4 glass-card rounded-xl border border-cyan-400/30">
+                                        <label class="inline-flex items-center cursor-pointer">
+                                            <input type="checkbox" id="editorToggle" class="sr-only peer" onchange="toggleEditor()">
+                                            <div class="relative w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-cyan-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500"></div>
+                                            <span class="ml-3 text-sm font-medium text-gray-300" id="editorToggleLabel">
+                                                {{ 'Edit before convert' if lang == 'en' else 'Dönüştürmeden önce düzenle' }}
+                                            </span>
+                                        </label>
+                                        <div id="bulkEditHint" class="hidden text-sm text-yellow-400 italic">
+                                            {{ 'Editing is available for single images only.' if lang == 'en' else 'Tek görsellerde düzenleme yapılabilir.' }}
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- File Upload Buttons -->
+                                <div id="uploadButtonsSection" class="mt-6">
+                                    <div class="flex flex-col space-y-3">
+                                        <button 
+                                            type="button" 
+                                            id="uploadBtn"
+                                            onclick="triggerFileUpload()"
+                                            class="w-full btn-primary compact-button rounded-xl font-semibold"
+                                        >
+                                            <span class="flex items-center justify-center">
+                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
                                                 </svg>
-                                                <span id="image-preview-title">
-                                                    {{ 'Image Preview & Editor' if lang == 'en' else
-                                                       'Görüntü Önizleme & Düzenleyici' if lang == 'tr' else
-                                                       'Vista Previa y Editor de Imagen' if lang == 'es' else
-                                                       'Bildvorschau & Editor' if lang == 'de' else
-                                                       'Aperçu et Éditeur d\'Image' if lang == 'fr' else
-                                                       'معاينة وتحرير الصورة' if lang == 'ar' else
-                                                       'Предварительный просмотр и редактор изображений' if lang == 'ru' else
-                                                       '图像预览和编辑器' if lang == 'zh' else
-                                                       'छवि पूर्वावलोकन और संपादक' }}
+                                                <span id="uploadBtnText">
+                                                    {{ 'Upload' if lang == 'en' else 'Yükle' }}
                                                 </span>
-                                            </h4>
-                                            <div class="image-info">
-                                                <div class="info-item">
-                                                    <span class="info-label" id="file-name-label">
-                                                        {{ 'File Name:' if lang == 'en' else
-                                                           'Dosya Adı:' if lang == 'tr' else
-                                                           'Nombre del Archivo:' if lang == 'es' else
-                                                           'Dateiname:' if lang == 'de' else
-                                                           'Nom du Fichier:' if lang == 'fr' else
-                                                           'اسم الملف:' if lang == 'ar' else
-                                                           'Имя файла:' if lang == 'ru' else
-                                                           '文件名:' if lang == 'zh' else
-                                                           'फ़ाइल का नाम:' }}
+                                            </span>
+                                        </button>
+                                        
+                                        <div class="flex space-x-3">
+                                            <button 
+                                                type="button" 
+                                                id="editBtn"
+                                                onclick="openEditor()"
+                                                class="flex-1 btn-secondary compact-button rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                                                disabled
+                                            >
+                                                <span class="flex items-center justify-center">
+                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                    </svg>
+                                                    <span id="editBtnText">
+                                                        {{ 'Edit' if lang == 'en' else 'Düzenle' }}
                                                     </span>
-                                                    <span class="info-value" id="preview-filename">-</span>
-                                                </div>
-                                                <div class="info-item">
-                                                    <span class="info-label" id="file-size-label">
-                                                        {{ 'Size:' if lang == 'en' else
-                                                           'Boyut:' if lang == 'tr' else
-                                                           'Tamaño:' if lang == 'es' else
-                                                           'Größe:' if lang == 'de' else
-                                                           'Taille:' if lang == 'fr' else
-                                                           'الحجم:' if lang == 'ar' else
-                                                           'Размер:' if lang == 'ru' else
-                                                           '大小:' if lang == 'zh' else
-                                                           'आकार:' }}
+                                                </span>
+                                            </button>
+                                            
+                                            <button 
+                                                type="submit" 
+                                                id="convertBtn"
+                                                class="flex-1 btn-primary compact-button rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
+                                                disabled
+                                            >
+                                                <span class="flex items-center justify-center">
+                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                                    </svg>
+                                                    <span id="convertBtnText">
+                                                        {{ 'Convert' if lang == 'en' else 'Dönüştür' }}
                                                     </span>
-                                                    <span class="info-value" id="preview-filesize">-</span>
-                                                </div>
-                                                <div class="info-item">
-                                                    <span class="info-label" id="dimensions-label">
-                                                        {{ 'Dimensions:' if lang == 'en' else
-                                                           'Boyutlar:' if lang == 'tr' else
-                                                           'Dimensiones:' if lang == 'es' else
-                                                           'Abmessungen:' if lang == 'de' else
-                                                           'Dimensions:' if lang == 'fr' else
-                                                           'الأبعاد:' if lang == 'ar' else
-                                                           'Размеры:' if lang == 'ru' else
-                                                           '尺寸:' if lang == 'zh' else
-                                                           'आयाम:' }}
-                                                    </span>
-                                                    <span class="info-value" id="preview-dimensions">-</span>
-                                                </div>
+                                                </span>
+                                            </button>
+                                        </div>
+                                        
+                                        <!-- Status Chip -->
+                                        <div class="flex justify-center">
+                                            <div id="statusChip" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
+                                                <div class="w-2 h-2 bg-gray-400 rounded-full mr-2"></div>
+                                                <span id="statusText">
+                                                    {{ 'Ready' if lang == 'en' else 'Hazır' }}
+                                                </span>
                                             </div>
                                         </div>
+                                    </div>
+                                </div>
 
-                                        <!-- Image Preview Area -->
-                                        <div class="p-4">
-                                            <div class="relative bg-black/20 rounded-lg overflow-hidden" style="min-height: 300px;">
-                                                <img id="previewImage" class="image-preview" style="display: none;" alt="Preview">
-                                                <canvas id="editCanvas" style="display: none; max-width: 100%; height: auto;"></canvas>
+                                <!-- File Info Display -->
+                                <div id="fileInfoDisplay" class="mt-4 hidden">
+                                    <div class="glass-card rounded-xl p-3">
+                                        <div class="flex items-center justify-between">
+                                            <div class="flex items-center space-x-3">
+                                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 002 2z"/>
+                                                </svg>
+                                                <div>
+                                                    <p class="text-white font-medium text-sm" id="displayFilename"></p>
+                                                    <p class="text-gray-400 text-xs" id="displayFileSize"></p>
+                                                </div>
                                             </div>
-                                        </div>
-
-                                        <!-- Edit Controls -->
-                                        <div class="edit-controls p-4">
-                                            <div class="grid grid-cols-2 md:grid-cols-5 gap-3 mb-4">
-                                                <button type="button" class="edit-btn" onclick="startCrop()" id="crop-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10m0 0L7 7m10 10v-6a4 4 0 00-4-4H7"/>
-                                                    </svg>
-                                                    <span id="crop-text">
-                                                        {{ 'Crop' if lang == 'en' else
-                                                           'Kırp' if lang == 'tr' else
-                                                           'Recortar' if lang == 'es' else
-                                                           'Zuschneiden' if lang == 'de' else
-                                                           'Recadrer' if lang == 'fr' else
-                                                           'قص' if lang == 'ar' else
-                                                           'Обрезать' if lang == 'ru' else
-                                                           '裁剪' if lang == 'zh' else
-                                                           'काटना' }}
-                                                    </span>
-                                                </button>
-
-                                                <button type="button" class="edit-btn" onclick="rotateImage(-90)" id="rotate-left-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l0 6"/>
-                                                    </svg>
-                                                    <span id="rotate-left-text">
-                                                        {{ 'Rotate ↺' if lang == 'en' else
-                                                           'Döndür ↺' if lang == 'tr' else
-                                                           'Rotar ↺' if lang == 'es' else
-                                                           'Drehen ↺' if lang == 'de' else
-                                                           'Rotation ↺' if lang == 'fr' else
-                                                           'دوران ↺' if lang == 'ar' else
-                                                           'Поворот ↺' if lang == 'ru' else
-                                                           '旋转 ↺' if lang == 'zh' else
-                                                           'घुमाएं ↺' }}
-                                                    </span>
-                                                </button>
-
-                                                <button type="button" class="edit-btn" onclick="rotateImage(90)" id="rotate-right-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 14l2-2m0 0l2-2m-2 2l-2-2m2 2l0 6"/>
-                                                    </svg>
-                                                    <span id="rotate-right-text">
-                                                        {{ 'Rotate ↻' if lang == 'en' else
-                                                           'Döndür ↻' if lang == 'tr' else
-                                                           'Rotar ↻' if lang == 'es' else
-                                                           'Drehen ↻' if lang == 'de' else
-                                                           'Rotation ↻' if lang == 'fr' else
-                                                           'دوران ↻' if lang == 'ar' else
-                                                           'Поворот ↻' if lang == 'ru' else
-                                                           '旋转 ↻' if lang == 'zh' else
-                                                           'घुमाएं ↻' }}
-                                                    </span>
-                                                </button>
-
-                                                <button type="button" class="edit-btn" onclick="flipImage('horizontal')" id="flip-h-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v10l4-4-4-4M16 7v10"/>
-                                                    </svg>
-                                                    <span id="flip-h-text">
-                                                        {{ 'Flip H' if lang == 'en' else
-                                                           'Yatay Çevir' if lang == 'tr' else
-                                                           'Voltear H' if lang == 'es' else
-                                                           'Spiegeln H' if lang == 'de' else
-                                                           'Retourner H' if lang == 'fr' else
-                                                           'انعكاس أ' if lang == 'ar' else
-                                                           'Отразить Г' if lang == 'ru' else
-                                                           '水平翻转' if lang == 'zh' else
-                                                           'क्षैतिज पलटें' }}
-                                                    </span>
-                                                </button>
-
-                                                <button type="button" class="edit-btn" onclick="flipImage('vertical')" id="flip-v-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8H7l4 4 4-4zM17 16H7"/>
-                                                    </svg>
-                                                    <span id="flip-v-text">
-                                                        {{ 'Flip V' if lang == 'en' else
-                                                           'Dikey Çevir' if lang == 'tr' else
-                                                           'Voltear V' if lang == 'es' else
-                                                           'Spiegeln V' if lang == 'de' else
-                                                           'Retourner V' if lang == 'fr' else
-                                                           'انعكاس ع' if lang == 'ar' else
-                                                           'Отразить В' if lang == 'ru' else
-                                                           '垂直翻转' if lang == 'zh' else
-                                                           'लंबवत पलटें' }}
-                                                    </span>
-                                                </button>
-                                            </div>
-
-                                            <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
-                                                <button type="button" class="edit-btn" onclick="resetImage()" id="reset-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                                                    </svg>
-                                                    <span id="reset-text">
-                                                        {{ 'Reset to Original' if lang == 'en' else
-                                                           'Orijinale Geri Döndür' if lang == 'tr' else
-                                                           'Restablecer Original' if lang == 'es' else
-                                                           'Auf Original zurücksetzen' if lang == 'de' else
-                                                           'Réinitialiser à l\'Original' if lang == 'fr' else
-                                                           'إعادة تعيين إلى الأصل' if lang == 'ar' else
-                                                           'Сбросить к оригиналу' if lang == 'ru' else
-                                                           '重置为原始' if lang == 'zh' else
-                                                           'मूल पर रीसेट करें' }}
-                                                    </span>
-                                                </button>
-
-                                                <button type="button" class="edit-btn" onclick="applyEdits()" id="apply-btn">
-                                                    <svg class="w-4 h-4 inline mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
-                                                    </svg>
-                                                    <span id="apply-text">
-                                                        {{ 'Apply Changes' if lang == 'en' else
-                                                           'Değişiklikleri Uygula' if lang == 'tr' else
-                                                           'Aplicar Cambios' if lang == 'es' else
-                                                           'Änderungen Anwenden' if lang == 'de' else
-                                                           'Appliquer les Modifications' if lang == 'fr' else
-                                                           'تطبيق التغييرات' if lang == 'ar' else
-                                                           'Применить изменения' if lang == 'ru' else
-                                                           '应用更改' if lang == 'zh' else
-                                                           'परिवर्तन लागू करें' }}
-                                                    </span>
-                                                </button>
-                                            </div>
+                                            <button type="button" onclick="clearFile()" class="text-gray-400 hover:text-red-400 transition-colors">
+                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                                </svg>
+                                            </button>
                                         </div>
                                     </div>
                                 </div>
                             </div>
 
+                            <!-- Legacy submit button - hidden when new UI is active -->
                             <button 
                                 type="submit" 
-                                class="w-full btn-primary compact-button rounded-xl font-semibold"
+                                class="w-full btn-primary compact-button rounded-xl font-semibold hidden"
                                 id="submitBtn"
                             >
                                 <span class="flex items-center justify-center">
@@ -1759,6 +1660,113 @@
 
 
 
+        <!-- Editor Modal -->
+    <div id="editorModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden">
+        <div class="h-full flex flex-col md:p-6">
+            <!-- Modal Content -->
+            <div class="bg-gray-900/95 backdrop-blur-md h-full md:h-auto md:max-h-[90vh] md:mx-auto md:max-w-4xl md:rounded-2xl border border-gray-700/50 shadow-2xl flex flex-col">
+                <!-- Modal Header -->
+                <div class="flex items-center justify-between p-4 md:p-6 border-b border-gray-700/50 shrink-0">
+                    <h3 class="text-xl font-bold text-white" id="editorModalTitle">
+                        {{ 'Image Editor' if lang == 'en' else 'Görüntü Düzenleyici' }}
+                    </h3>
+                    <button type="button" onclick="closeEditor()" class="text-gray-400 hover:text-white transition-colors p-1">
+                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                        </svg>
+                    </button>
+                </div>
+
+                <!-- Modal Body -->
+                <div class="flex-1 flex flex-col min-h-0 p-4 md:p-6">
+                    <!-- Canvas Container -->
+                    <div class="flex-1 flex items-center justify-center bg-black/20 rounded-lg mb-4 min-h-[300px]">
+                        <canvas id="editorCanvas" class="max-w-full max-h-full object-contain"></canvas>
+                    </div>
+
+                    <!-- Editor Controls -->
+                    <div class="space-y-4 shrink-0">
+                        <!-- Primary Tools -->
+                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
+                            <button type="button" id="cropToolBtn" onclick="toggleCropTool()" class="edit-btn text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10m0 0L7 7m10 10v-6a4 4 0 00-4-4H7"/>
+                                </svg>
+                                <span>{{ 'Crop' if lang == 'en' else 'Kırp' }}</span>
+                            </button>
+                            
+                            <button type="button" onclick="rotateCanvas(90)" class="edit-btn text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9"/>
+                                </svg>
+                                <span>{{ 'Rotate' if lang == 'en' else 'Döndür' }}</span>
+                            </button>
+                            
+                            <button type="button" onclick="flipCanvas('horizontal')" class="edit-btn text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v10l4-4-4-4M16 7v10"/>
+                                </svg>
+                                <span>{{ 'Flip H' if lang == 'en' else 'Yatay' }}</span>
+                            </button>
+                            
+                            <button type="button" onclick="flipCanvas('vertical')" class="edit-btn text-sm">
+                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8H7l4 4 4-4zM17 16H7"/>
+                                </svg>
+                                <span>{{ 'Flip V' if lang == 'en' else 'Dikey' }}</span>
+                            </button>
+                        </div>
+
+                        <!-- Resize Controls -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-1">{{ 'Width:' if lang == 'en' else 'Genişlik:' }}</label>
+                                <input type="number" id="widthInput" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white text-sm" onchange="updateDimensions('width')">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-1">{{ 'Height:' if lang == 'en' else 'Yükseklik:' }}</label>
+                                <input type="number" id="heightInput" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white text-sm" onchange="updateDimensions('height')">
+                            </div>
+                        </div>
+
+                        <!-- Brightness/Contrast -->
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-1">{{ 'Brightness:' if lang == 'en' else 'Parlaklık:' }}</label>
+                                <input type="range" id="brightnessSlider" min="-100" max="100" value="0" class="w-full" onchange="applyFilters()">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-300 mb-1">{{ 'Contrast:' if lang == 'en' else 'Kontrast:' }}</label>
+                                <input type="range" id="contrastSlider" min="-100" max="100" value="0" class="w-full" onchange="applyFilters()">
+                            </div>
+                        </div>
+
+                        <!-- Reset Button -->
+                        <button type="button" onclick="resetEditor()" class="w-full btn-secondary text-sm py-2">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                            </svg>
+                            {{ 'Reset' if lang == 'en' else 'Sıfırla' }}
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Modal Footer -->
+                <div class="flex justify-end space-x-3 p-4 md:p-6 border-t border-gray-700/50 shrink-0">
+                    <button type="button" onclick="closeEditor()" class="btn-secondary px-6 py-2 text-sm rounded-lg">
+                        {{ 'Cancel' if lang == 'en' else 'İptal' }}
+                    </button>
+                    <button type="button" id="saveEditsBtn" onclick="saveEdits()" class="btn-primary px-6 py-2 text-sm rounded-lg">
+                        {{ 'Save' if lang == 'en' else 'Kaydet' }}
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Tooltip -->
+    <div id="tooltip" class="fixed z-50 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg shadow-lg border border-gray-700 pointer-events-none opacity-0 transition-opacity duration-200"></div>
+
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
@@ -1778,6 +1786,43 @@
         const languageNames = {{ language_names|tojson }};
         const faqData = {{ (FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
+
+        // Add new translation keys
+        const editorTranslations = {
+            'en': {
+                'edit_before_convert': 'Edit before convert',
+                'convert_without_editing': 'Convert without editing',
+                'save': 'Save',
+                'convert': 'Convert',
+                'upload': 'Upload',
+                'edit': 'Edit',
+                'editing_single_only': 'Editing is available for single images only.',
+                'please_save_first': 'Please save first.',
+                'ready': 'Ready',
+                'edited': 'Edited',
+                'saved': 'Saved'
+            },
+            'tr': {
+                'edit_before_convert': 'Dönüştürmeden önce düzenle',
+                'convert_without_editing': 'Düzenlemeden dönüştür',
+                'save': 'Kaydet',
+                'convert': 'Dönüştür',
+                'upload': 'Yükle',
+                'edit': 'Düzenle',
+                'editing_single_only': 'Tek görsellerde düzenleme yapılabilir.',
+                'please_save_first': 'Lütfen önce kaydedin.',
+                'ready': 'Hazır',
+                'edited': 'Düzenlendi',
+                'saved': 'Kaydedildi'
+            }
+        };
+
+        // Merge with existing translations
+        Object.keys(editorTranslations).forEach(lang => {
+            if (translations[lang]) {
+                Object.assign(translations[lang], editorTranslations[lang]);
+            }
+        });
 
         // Safe translation function with fallbacks
         function translateElement(element, key, lang) {
@@ -2409,14 +2454,39 @@
 
                     // Clear the file input
                     input.value = '';
-                    fileInfo.classList.add('hidden');
+                    clearFile();
                 } else {
-                    // Show file info if valid
-                    fileName.textContent = file.name;
-                    fileInfo.classList.remove('hidden');
+                    // Set current file and update UI
+                    currentFile = file;
+                    editorState.saved = false;
+                    editorState.hasEdits = false;
+                    editorState.stagedBlob = null;
+                    
+                    // Update file display
+                    document.getElementById('displayFilename').textContent = file.name;
+                    document.getElementById('displayFileSize').textContent = formatFileSize(file.size);
+                    document.getElementById('fileInfoDisplay').classList.remove('hidden');
+                    
+                    // Show new UI sections
+                    document.getElementById('editorToggleSection').classList.remove('hidden');
+                    document.getElementById('uploadButtonsSection').classList.remove('hidden');
+                    
+                    updateUIState();
                 }
             }
         }
+
+        // Initialize UI on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            // Set up initial state
+            updateUIState();
+            
+            // Reset editor state on successful conversion
+            {% if converted_file or converted_zip %}
+            editorState = { enabled: false, hasEdits: false, saved: false, stagedBlob: null };
+            document.getElementById('editorToggle').checked = false;
+            {% endif %}
+        });
 
         // FAQ functionality
         function toggleFAQ(index) {
@@ -2617,47 +2687,64 @@
         }
     </script>
 
-    <!-- Cropper.js Library -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/cropperjs/1.6.2/cropper.min.js"></script>
-
     <script>
-        // Image editing variables
-        let cropper = null;
+        // Editor state management
+        let editorState = {
+            enabled: false,
+            hasEdits: false,
+            saved: false,
+            stagedBlob: null
+        };
+
+        // Canvas editor variables
+        let editorCanvas = null;
+        let editorCtx = null;
         let originalImageData = null;
-        let editedImageBlob = null;
-        let currentFile = null;
+        let currentImageData = null;
+        let cropSelection = null;
+        let isDragging = false;
+        let dragStart = null;
 
-        // Image editing functions
-        function initializeImageEditor(file) {
-            currentFile = file;
-            const previewImage = document.getElementById('previewImage');
-            const previewSection = document.getElementById('imagePreviewSection');
-            const previewFilename = document.getElementById('preview-filename');
-            const previewFilesize = document.getElementById('preview-filesize');
-            const previewDimensions = document.getElementById('preview-dimensions');
-
-            // Show preview section
-            previewSection.classList.remove('hidden');
-
-            // Update file info
-            previewFilename.textContent = file.name;
-            previewFilesize.textContent = formatFileSize(file.size);
-
-            // Create file reader
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                originalImageData = e.target.result;
-                previewImage.src = originalImageData;
-                previewImage.style.display = 'block';
-
-                // Get image dimensions
-                previewImage.onload = function() {
-                    previewDimensions.textContent = `${this.naturalWidth} × ${this.naturalHeight}px`;
-                };
-            };
-            reader.readAsDataURL(file);
+        // URL parameters handling
+        const urlParams = new URLSearchParams(window.location.search);
+        if (urlParams.get('edit') === '1') {
+            document.addEventListener('DOMContentLoaded', function() {
+                document.getElementById('editorToggle').checked = true;
+                toggleEditor();
+            });
         }
 
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(e) {
+            if (document.getElementById('editorModal').classList.contains('hidden')) return;
+            
+            switch(e.key.toLowerCase()) {
+                case 'r':
+                    e.preventDefault();
+                    rotateCanvas(90);
+                    break;
+                case 'f':
+                    e.preventDefault();
+                    if (e.shiftKey) {
+                        flipCanvas('vertical');
+                    } else {
+                        flipCanvas('horizontal');
+                    }
+                    break;
+                case 's':
+                    if (e.target.tagName !== 'INPUT') {
+                        e.preventDefault();
+                        saveEdits();
+                    }
+                    break;
+                case 'escape':
+                    e.preventDefault();
+                    closeEditor();
+                    break;
+            }
+        });
+
+        // Format file size utility
         function formatFileSize(bytes) {
             if (bytes === 0) return '0 Bytes';
             const k = 1024;
@@ -2666,175 +2753,422 @@
             return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
         }
 
-        function startCrop() {
-            const previewImage = document.getElementById('previewImage');
-            const cropBtn = document.getElementById('crop-btn');
+        // Toggle editor functionality
+        function toggleEditor() {
+            const toggle = document.getElementById('editorToggle');
+            editorState.enabled = toggle.checked;
+            updateUIState();
+        }
 
-            if (cropper) {
-                // Apply crop and destroy cropper
-                applyCrop();
-                cropBtn.classList.remove('active');
-                cropBtn.querySelector('span').textContent = getTranslation('crop_text', currentLanguage) || 'Crop';
+        // Update UI based on current state
+        function updateUIState() {
+            const editBtn = document.getElementById('editBtn');
+            const convertBtn = document.getElementById('convertBtn');
+            const uploadBtn = document.getElementById('uploadBtn');
+            const statusChip = document.getElementById('statusChip');
+            const statusText = document.getElementById('statusText');
+            const statusDot = statusChip.querySelector('div');
+
+            // Update button states
+            if (isBatchMode) {
+                // Batch mode - disable editor
+                editBtn.disabled = true;
+                editBtn.classList.add('opacity-50');
+                convertBtn.disabled = !currentFile;
+                document.getElementById('editorToggle').disabled = true;
+                document.getElementById('bulkEditHint').classList.remove('hidden');
+                
+                if (currentFile) {
+                    statusText.textContent = getTranslation('ready', currentLanguage) || 'Ready';
+                    statusDot.className = 'w-2 h-2 bg-green-400 rounded-full mr-2';
+                    statusChip.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-300';
+                }
             } else {
-                // Initialize cropper
-                cropper = new Cropper(previewImage, {
-                    aspectRatio: NaN, // Free aspect ratio
-                    viewMode: 1,
-                    dragMode: 'move',
-                    autoCropArea: 0.8,
-                    restore: false,
-                    guides: true,
-                    center: true,
-                    highlight: false,
-                    cropBoxMovable: true,
-                    cropBoxResizable: true,
-                    toggleDragModeOnDblclick: false,
-                    background: false,
-                    responsive: true,
-                    checkCrossOrigin: false
-                });
-                cropBtn.classList.add('active');
-                cropBtn.querySelector('span').textContent = getTranslation('apply_crop', currentLanguage) || 'Apply Crop';
+                // Single mode
+                document.getElementById('editorToggle').disabled = false;
+                document.getElementById('bulkEditHint').classList.add('hidden');
+                
+                if (!editorState.enabled) {
+                    // Editor disabled - can convert directly
+                    editBtn.disabled = true;
+                    editBtn.classList.add('opacity-50');
+                    convertBtn.disabled = !currentFile;
+                } else {
+                    // Editor enabled
+                    editBtn.disabled = !currentFile;
+                    editBtn.classList.toggle('opacity-50', !currentFile);
+                    convertBtn.disabled = !currentFile || !editorState.saved;
+                }
+            }
+
+            // Update status
+            if (currentFile) {
+                if (editorState.hasEdits && !editorState.saved) {
+                    statusText.textContent = getTranslation('edited', currentLanguage) || 'Edited';
+                    statusDot.className = 'w-2 h-2 bg-yellow-400 rounded-full mr-2';
+                    statusChip.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-300';
+                } else if (editorState.saved) {
+                    statusText.textContent = getTranslation('saved', currentLanguage) || 'Saved';
+                    statusDot.className = 'w-2 h-2 bg-cyan-400 rounded-full mr-2';
+                    statusChip.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/20 text-cyan-300';
+                } else {
+                    statusText.textContent = getTranslation('ready', currentLanguage) || 'Ready';
+                    statusDot.className = 'w-2 h-2 bg-green-400 rounded-full mr-2';
+                    statusChip.className = 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-300';
+                }
+            }
+        }
+
+        // Trigger file upload
+        function triggerFileUpload() {
+            const fileInput = isBatchMode ? document.getElementById('filesInput') : document.getElementById('fileInput');
+            fileInput.click();
+        }
+
+        // Show tooltip
+        function showTooltip(element, message) {
+            const tooltip = document.getElementById('tooltip');
+            const rect = element.getBoundingClientRect();
+            
+            tooltip.textContent = message;
+            tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
+            tooltip.style.top = rect.top - tooltip.offsetHeight - 8 + 'px';
+            tooltip.classList.remove('opacity-0');
+            
+            setTimeout(() => tooltip.classList.add('opacity-0'), 3000);
+        }
+
+        // Convert button click handler
+        document.getElementById('convertBtn').addEventListener('click', function(e) {
+            if (editorState.enabled && !isBatchMode && !editorState.saved) {
+                e.preventDefault();
+                showTooltip(this, getTranslation('please_save_first', currentLanguage) || 'Please save first.');
+                return;
+            }
+            
+            // Proceed with conversion
+            if (editorState.stagedBlob && !isBatchMode) {
+                // Replace file input with staged blob
+                replaceFileWithBlob(editorState.stagedBlob);
+            }
+            
+            document.getElementById('uploadForm').submit();
+        });
+
+        // Replace file input with blob
+        function replaceFileWithBlob(blob) {
+            const fileInput = document.getElementById('fileInput');
+            const dt = new DataTransfer();
+            const file = new File([blob], getEditedFilename(), { type: 'image/jpeg' });
+            dt.items.add(file);
+            fileInput.files = dt.files;
+        }
+
+        // Get edited filename
+        function getEditedFilename() {
+            if (!currentFile) return 'edited.jpg';
+            const name = currentFile.name;
+            const lastDot = name.lastIndexOf('.');
+            if (lastDot === -1) return name + '-edited.jpg';
+            return name.substring(0, lastDot) + '-edited' + name.substring(lastDot);
+        }
+
+        // Clear file selection
+        function clearFile() {
+            currentFile = null;
+            editorState = { enabled: editorState.enabled, hasEdits: false, saved: false, stagedBlob: null };
+            document.getElementById('fileInput').value = '';
+            document.getElementById('filesInput').value = '';
+            document.getElementById('fileInfoDisplay').classList.add('hidden');
+            updateUIState();
+        }
+
+        // Open editor modal
+        function openEditor() {
+            if (!currentFile || !editorState.enabled) return;
+            
+            document.getElementById('editorModal').classList.remove('hidden');
+            initializeCanvas();
+            loadImageToCanvas();
+        }
+
+        // Close editor modal
+        function closeEditor() {
+            document.getElementById('editorModal').classList.add('hidden');
+        }
+
+        // Initialize canvas
+        function initializeCanvas() {
+            editorCanvas = document.getElementById('editorCanvas');
+            editorCtx = editorCanvas.getContext('2d');
+        }
+
+        // Load image to canvas
+        function loadImageToCanvas() {
+            if (!currentFile) return;
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                const img = new Image();
+                img.onload = function() {
+                    // Store original image data
+                    originalImageData = { img, width: img.width, height: img.height };
+                    currentImageData = { ...originalImageData };
+                    
+                    // Set canvas size and draw image
+                    resizeCanvas(img.width, img.height);
+                    editorCtx.drawImage(img, 0, 0);
+                    
+                    // Update dimension inputs
+                    document.getElementById('widthInput').value = img.width;
+                    document.getElementById('heightInput').value = img.height;
+                };
+                img.src = e.target.result;
+            };
+            reader.readAsDataURL(currentFile);
+        }
+
+        // Resize canvas
+        function resizeCanvas(width, height) {
+            editorCanvas.width = width;
+            editorCanvas.height = height;
+            currentImageData = { ...currentImageData, width, height };
+        }
+
+        // Canvas editing functions
+        function rotateCanvas(degrees) {
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            
+            if (Math.abs(degrees) === 90) {
+                tempCanvas.width = editorCanvas.height;
+                tempCanvas.height = editorCanvas.width;
+            } else {
+                tempCanvas.width = editorCanvas.width;
+                tempCanvas.height = editorCanvas.height;
+            }
+            
+            tempCtx.save();
+            tempCtx.translate(tempCanvas.width / 2, tempCanvas.height / 2);
+            tempCtx.rotate(degrees * Math.PI / 180);
+            tempCtx.drawImage(editorCanvas, -editorCanvas.width / 2, -editorCanvas.height / 2);
+            tempCtx.restore();
+            
+            resizeCanvas(tempCanvas.width, tempCanvas.height);
+            editorCtx.drawImage(tempCanvas, 0, 0);
+            
+            document.getElementById('widthInput').value = tempCanvas.width;
+            document.getElementById('heightInput').value = tempCanvas.height;
+            
+            markAsEdited();
+        }
+
+        function flipCanvas(direction) {
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
+            tempCanvas.width = editorCanvas.width;
+            tempCanvas.height = editorCanvas.height;
+            
+            tempCtx.save();
+            if (direction === 'horizontal') {
+                tempCtx.scale(-1, 1);
+                tempCtx.drawImage(editorCanvas, -tempCanvas.width, 0);
+            } else {
+                tempCtx.scale(1, -1);
+                tempCtx.drawImage(editorCanvas, 0, -tempCanvas.height);
+            }
+            tempCtx.restore();
+            
+            editorCtx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
+            editorCtx.drawImage(tempCanvas, 0, 0);
+            
+            markAsEdited();
+        }
+
+        function updateDimensions(type) {
+            const width = parseInt(document.getElementById('widthInput').value);
+            const height = parseInt(document.getElementById('heightInput').value);
+            
+            if (width > 0 && height > 0) {
+                const tempCanvas = document.createElement('canvas');
+                const tempCtx = tempCanvas.getContext('2d');
+                tempCanvas.width = editorCanvas.width;
+                tempCanvas.height = editorCanvas.height;
+                tempCtx.drawImage(editorCanvas, 0, 0);
+                
+                resizeCanvas(width, height);
+                editorCtx.drawImage(tempCanvas, 0, 0, tempCanvas.width, tempCanvas.height, 0, 0, width, height);
+                
+                markAsEdited();
+            }
+        }
+
+        function applyFilters() {
+            const brightness = document.getElementById('brightnessSlider').value;
+            const contrast = document.getElementById('contrastSlider').value;
+            
+            const imageData = editorCtx.getImageData(0, 0, editorCanvas.width, editorCanvas.height);
+            const data = imageData.data;
+            
+            const brightnessValue = brightness / 100 * 255;
+            const contrastValue = (contrast / 100) + 1;
+            
+            for (let i = 0; i < data.length; i += 4) {
+                // Apply brightness
+                data[i] = Math.max(0, Math.min(255, data[i] + brightnessValue));
+                data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + brightnessValue));
+                data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + brightnessValue));
+                
+                // Apply contrast
+                data[i] = Math.max(0, Math.min(255, (data[i] - 128) * contrastValue + 128));
+                data[i + 1] = Math.max(0, Math.min(255, (data[i + 1] - 128) * contrastValue + 128));
+                data[i + 2] = Math.max(0, Math.min(255, (data[i + 2] - 128) * contrastValue + 128));
+            }
+            
+            editorCtx.putImageData(imageData, 0, 0);
+            markAsEdited();
+        }
+
+        function toggleCropTool() {
+            // Simple crop tool toggle - for basic implementation
+            const btn = document.getElementById('cropToolBtn');
+            btn.classList.toggle('active');
+            
+            if (btn.classList.contains('active')) {
+                // Enable crop mode
+                editorCanvas.style.cursor = 'crosshair';
+                addCropListeners();
+            } else {
+                // Disable crop mode
+                editorCanvas.style.cursor = 'default';
+                removeCropListeners();
+            }
+        }
+
+        function addCropListeners() {
+            editorCanvas.addEventListener('mousedown', startCrop);
+            editorCanvas.addEventListener('mousemove', updateCrop);
+            editorCanvas.addEventListener('mouseup', endCrop);
+        }
+
+        function removeCropListeners() {
+            editorCanvas.removeEventListener('mousedown', startCrop);
+            editorCanvas.removeEventListener('mousemove', updateCrop);
+            editorCanvas.removeEventListener('mouseup', endCrop);
+        }
+
+        function startCrop(e) {
+            isDragging = true;
+            const rect = editorCanvas.getBoundingClientRect();
+            dragStart = {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+        }
+
+        function updateCrop(e) {
+            if (!isDragging) return;
+            
+            const rect = editorCanvas.getBoundingClientRect();
+            const currentPos = {
+                x: e.clientX - rect.left,
+                y: e.clientY - rect.top
+            };
+            
+            cropSelection = {
+                x: Math.min(dragStart.x, currentPos.x),
+                y: Math.min(dragStart.y, currentPos.y),
+                width: Math.abs(currentPos.x - dragStart.x),
+                height: Math.abs(currentPos.y - dragStart.y)
+            };
+            
+            redrawWithCropOverlay();
+        }
+
+        function endCrop() {
+            isDragging = false;
+            if (cropSelection && cropSelection.width > 10 && cropSelection.height > 10) {
+                applyCrop();
+            }
+            cropSelection = null;
+        }
+
+        function redrawWithCropOverlay() {
+            // Redraw image
+            editorCtx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
+            
+            // Draw the current image state
+            if (originalImageData) {
+                editorCtx.drawImage(originalImageData.img, 0, 0, editorCanvas.width, editorCanvas.height);
+            }
+            
+            // Draw crop selection overlay
+            if (cropSelection) {
+                editorCtx.save();
+                editorCtx.strokeStyle = '#00ffff';
+                editorCtx.lineWidth = 2;
+                editorCtx.setLineDash([5, 5]);
+                editorCtx.strokeRect(cropSelection.x, cropSelection.y, cropSelection.width, cropSelection.height);
+                editorCtx.restore();
             }
         }
 
         function applyCrop() {
-            if (cropper) {
-                const canvas = cropper.getCroppedCanvas({
-                    maxWidth: 2048,
-                    maxHeight: 2048,
-                    fillColor: '#fff',
-                    imageSmoothingEnabled: true,
-                    imageSmoothingQuality: 'high'
-                });
-
-                canvas.toBlob(function(blob) {
-                    editedImageBlob = blob;
-                    const url = URL.createObjectURL(blob);
-                    const previewImage = document.getElementById('previewImage');
-                    
-                    cropper.destroy();
-                    cropper = null;
-                    
-                    previewImage.src = url;
-                    
-                    // Update dimensions
-                    const previewDimensions = document.getElementById('preview-dimensions');
-                    previewDimensions.textContent = `${canvas.width} × ${canvas.height}px`;
-                    
-                    // Update file size
-                    const previewFilesize = document.getElementById('preview-filesize');
-                    previewFilesize.textContent = formatFileSize(blob.size);
-                }, 'image/jpeg', 0.95);
-            }
-        }
-
-        function rotateImage(degree) {
-            const previewImage = document.getElementById('previewImage');
+            if (!cropSelection) return;
             
-            if (cropper) {
-                cropper.rotate(degree);
-            } else {
-                applyCanvasTransformation('rotate', degree);
-            }
-        }
-
-        function flipImage(direction) {
-            const previewImage = document.getElementById('previewImage');
+            const tempCanvas = document.createElement('canvas');
+            const tempCtx = tempCanvas.getContext('2d');
             
-            if (cropper) {
-                if (direction === 'horizontal') {
-                    cropper.scaleX(-cropper.getImageData().scaleX);
-                } else {
-                    cropper.scaleY(-cropper.getImageData().scaleY);
-                }
-            } else {
-                applyCanvasTransformation('flip', direction);
-            }
+            tempCanvas.width = cropSelection.width;
+            tempCanvas.height = cropSelection.height;
+            
+            tempCtx.drawImage(editorCanvas, cropSelection.x, cropSelection.y, cropSelection.width, cropSelection.height, 0, 0, cropSelection.width, cropSelection.height);
+            
+            resizeCanvas(cropSelection.width, cropSelection.height);
+            editorCtx.drawImage(tempCanvas, 0, 0);
+            
+            document.getElementById('widthInput').value = cropSelection.width;
+            document.getElementById('heightInput').value = cropSelection.height;
+            
+            markAsEdited();
+            toggleCropTool(); // Turn off crop mode
         }
 
-        function applyCanvasTransformation(type, value) {
-            const previewImage = document.getElementById('previewImage');
-            const canvas = document.createElement('canvas');
-            const ctx = canvas.getContext('2d');
-
-            canvas.width = previewImage.naturalWidth;
-            canvas.height = previewImage.naturalHeight;
-
-            ctx.save();
-
-            if (type === 'rotate') {
-                const centerX = canvas.width / 2;
-                const centerY = canvas.height / 2;
-                
-                if (Math.abs(value) === 90) {
-                    // Swap dimensions for 90 degree rotations
-                    canvas.width = previewImage.naturalHeight;
-                    canvas.height = previewImage.naturalWidth;
-                }
-                
-                ctx.translate(canvas.width / 2, canvas.height / 2);
-                ctx.rotate((value * Math.PI) / 180);
-                ctx.translate(-previewImage.naturalWidth / 2, -previewImage.naturalHeight / 2);
-            } else if (type === 'flip') {
-                if (value === 'horizontal') {
-                    ctx.translate(canvas.width, 0);
-                    ctx.scale(-1, 1);
-                } else {
-                    ctx.translate(0, canvas.height);
-                    ctx.scale(1, -1);
-                }
-            }
-
-            ctx.drawImage(previewImage, 0, 0);
-            ctx.restore();
-
-            canvas.toBlob(function(blob) {
-                editedImageBlob = blob;
-                const url = URL.createObjectURL(blob);
-                previewImage.src = url;
-                
-                // Update dimensions
-                const previewDimensions = document.getElementById('preview-dimensions');
-                previewDimensions.textContent = `${canvas.width} × ${canvas.height}px`;
-                
-                // Update file size
-                const previewFilesize = document.getElementById('preview-filesize');
-                previewFilesize.textContent = formatFileSize(blob.size);
-            }, 'image/jpeg', 0.95);
+        function resetEditor() {
+            if (!originalImageData) return;
+            
+            resizeCanvas(originalImageData.width, originalImageData.height);
+            editorCtx.drawImage(originalImageData.img, 0, 0);
+            
+            document.getElementById('widthInput').value = originalImageData.width;
+            document.getElementById('heightInput').value = originalImageData.height;
+            document.getElementById('brightnessSlider').value = 0;
+            document.getElementById('contrastSlider').value = 0;
+            
+            editorState.hasEdits = false;
+            updateUIState();
         }
 
-        function resetImage() {
-            if (cropper) {
-                cropper.destroy();
-                cropper = null;
-                const cropBtn = document.getElementById('crop-btn');
-                cropBtn.classList.remove('active');
-                cropBtn.querySelector('span').textContent = getTranslation('crop_text', currentLanguage) || 'Crop';
-            }
-
-            const previewImage = document.getElementById('previewImage');
-            previewImage.src = originalImageData;
-            editedImageBlob = null;
-
-            // Reset file info to original
-            const previewFilesize = document.getElementById('preview-filesize');
-            previewFilesize.textContent = formatFileSize(currentFile.size);
-
-            previewImage.onload = function() {
-                const previewDimensions = document.getElementById('preview-dimensions');
-                previewDimensions.textContent = `${this.naturalWidth} × ${this.naturalHeight}px`;
-            };
+        function markAsEdited() {
+            editorState.hasEdits = true;
+            editorState.saved = false;
+            updateUIState();
         }
 
-        function applyEdits() {
-            if (cropper) {
-                applyCrop();
-            }
-            // Additional apply logic can be added here
+        function saveEdits() {
+            editorCanvas.toBlob(function(blob) {
+                editorState.stagedBlob = blob;
+                editorState.saved = true;
+                updateUIState();
+                closeEditor();
+                
+                // Update file info display
+                document.getElementById('displayFilename').textContent = getEditedFilename();
+                document.getElementById('displayFileSize').textContent = formatFileSize(blob.size);
+            }, 'image/jpeg', 0.9);
         }
 
-        // Update the handleFileSelect function to include image preview
+        // Update handleFileSelect to work with new UI
         function handleFileSelect(input) {
             if (input.files && input.files[0]) {
                 const file = input.files[0];
