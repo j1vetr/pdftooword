@@ -61,5 +61,19 @@
     "error_message": "name 'sanitized_filename' is not defined",
     "filename": "pexels-christian-heitz-285904-842711.jpg",
     "ip_address": "78.177.162.147"
+  },
+  {
+    "timestamp": "2025-08-09T04:01:59.141173",
+    "error_type": "upload_validation_failed",
+    "error_message": "Lütfen bir dosya seçin (Size: 0.0 MB, Limit: 1.0 MB)",
+    "filename": null,
+    "ip_address": "78.177.162.147"
+  },
+  {
+    "timestamp": "2025-08-09T04:02:04.158696",
+    "error_type": "upload_validation_failed",
+    "error_message": "Lütfen bir dosya seçin (Size: 0.0 MB, Limit: 1.0 MB)",
+    "filename": null,
+    "ip_address": "78.177.162.147"
   }
 ]
