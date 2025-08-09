@@ -2600,6 +2600,58 @@ def clear_stats():
 
     return redirect(url_for('admin_panel'))
 
+@app.route('/admin/cleanup-uploads', methods=['POST'])
+@login_required
+def cleanup_uploads():
+    try:
+        count = 0
+        if os.path.exists(UPLOAD_FOLDER):
+            for filename in os.listdir(UPLOAD_FOLDER):
+                file_path = os.path.join(UPLOAD_FOLDER, filename)
+                if os.path.isfile(file_path):
+                    os.remove(file_path)
+                    count += 1
+        flash(f'{count} yüklenen dosya temizlendi!', 'success')
+    except Exception as e:
+        flash(f'Dosyalar temizlenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/cleanup-converted', methods=['POST'])
+@login_required
+def cleanup_converted():
+    try:
+        count = 0
+        if os.path.exists(CONVERTED_FOLDER):
+            for filename in os.listdir(CONVERTED_FOLDER):
+                file_path = os.path.join(CONVERTED_FOLDER, filename)
+                if os.path.isfile(file_path):
+                    os.remove(file_path)
+                    count += 1
+        flash(f'{count} dönüştürülen dosya temizlendi!', 'success')
+    except Exception as e:
+        flash(f'Dosyalar temizlenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/cleanup-all', methods=['POST'])
+@login_required
+def cleanup_all():
+    try:
+        count = 0
+        for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
+            if os.path.exists(folder):
+                for filename in os.listdir(folder):
+                    file_path = os.path.join(folder, filename)
+                    if os.path.isfile(file_path):
+                        os.remove(file_path)
+                        count += 1
+        flash(f'Toplam {count} dosya temizlendi!', 'success')
+    except Exception as e:
+        flash(f'Dosyalar temizlenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
 # Error handlers
 @app.errorhandler(404)
 def not_found_error(error):

@@ -708,15 +708,15 @@
                 max-width: 350px;
                 padding: 1rem;
             }
-            
+
             .digital-number {
                 font-size: 2.5rem;
             }
-            
+
             .digital-unit {
                 font-size: 1.5rem;
             }
-            
+
             .digital-icon svg {
                 width: 2.5rem;
                 height: 2.5rem;
@@ -792,49 +792,40 @@
                         </div>
                     </div>
 
-                    <!-- Language Selector (Right) -->
-                    <div class="flex-shrink-0 ml-10 lg:ml-12">
-                        <div class="relative dropdown">
-                            <button id="language-dropdown-btn" class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
-                                <span class="flag-emoji mr-2">
-                                    {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
-                                </span>
-                                <span id="current-language" class="text-sm font-medium">{{ language_names[lang] }}</span>
-                                <svg id="language-dropdown-arrow" class="w-4 h-4 ml-2 transition-transform duration-200" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path>
-                                </svg>
-                            </button>
-                            <div id="language-dropdown-content" class="dropdown-content absolute right-0 mt-2 w-48 bg-gray-900/95 backdrop-blur-md rounded-xl border border-gray-700 shadow-xl overflow-hidden">
-                                <a href="?lang=en" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'en' else 'text-gray-300' }}" data-lang="en" onclick="changeLanguage('en', event)">
-                                    <span class="flag-emoji mr-3">🇺🇸</span>English
-                                </a>
-                                <a href="?lang=tr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'tr' else 'text-gray-300' }}" data-lang="tr" onclick="changeLanguage('tr', event)">
-                                    <span class="flag-emoji mr-3">🇹🇷</span>Türkçe
-                                </a>
-                                <a href="?lang=es" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'es' else 'text-gray-300' }}" data-lang="es" onclick="changeLanguage('es', event)">
-                                    <span class="flag-emoji mr-3">🇪🇸</span>Español
-                                </a>
-                                <a href="?lang=de" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'de' else 'text-gray-300' }}" data-lang="de" onclick="changeLanguage('de', event)">
-                                    <span class="flag-emoji mr-3">🇩🇪</span>Deutsch
-                                </a>
-                                <a href="?lang=fr" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'fr' else 'text-gray-300' }}" data-lang="fr" onclick="changeLanguage('fr', event)">
-                                    <span class="flag-emoji mr-3">🇫🇷</span>Français
-                                </a>
-                                <a href="?lang=ar" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ar' else 'text-gray-300' }}" data-lang="ar" onclick="changeLanguage('ar', event)">
-                                    <span class="flag-emoji mr-3">🇸🇦</span>العربية
-                                </a>
-                                <a href="?lang=ru" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'ru' else 'text-gray-300' }}" data-lang="ru" onclick="changeLanguage('ru', event)">
-                                    <span class="flag-emoji mr-3">🇷🇺</span>Русский
-                                </a>
-                                <a href="?lang=zh" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'zh' else 'text-gray-300' }}" data-lang="zh" onclick="changeLanguage('zh', event)">
-                                    <span class="flag-emoji mr-3">🇨🇳</span>中文
-                                </a>
-                                <a href="?lang=hi" class="lang-option flex items-center px-4 py-3 text-sm transition-all duration-200 {{ 'bg-cyan-500/20 text-cyan-400' if lang == 'hi' else 'text-gray-300' }}" data-lang="hi" onclick="changeLanguage('hi', event)">
-                                    <span class="flag-emoji mr-3">🇮🇳</span>हिन्दी
-                                </a>
-                            </div>
-                        </div>
+                    <!-- Theme Toggle & Language Selector -->
+            <div class="hidden lg:flex items-center space-x-4">
+                <!-- Theme Toggle -->
+                <button 
+                    onclick="toggleTheme()" 
+                    class="p-2.5 rounded-xl bg-white/10 dark:bg-gray-800/20 backdrop-blur-sm border border-white/30 dark:border-gray-600 text-white dark:text-gray-200 hover:bg-white/20 dark:hover:bg-gray-700/30 transition-all duration-300 group"
+                    aria-label="Toggle theme"
+                >
+                    <svg class="w-5 h-5 dark:hidden group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+                    </svg>
+                    <svg class="w-5 h-5 hidden dark:block group-hover:rotate-180 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 016 0z"/>
+                    </svg>
+                </button>
+
+                <!-- Language Selector -->
+                <div class="relative">
+                    <select 
+                        id="languageSelect" 
+                        onchange="changeLanguage(this.value)"
+                        class="appearance-none bg-white/10 dark:bg-gray-800/20 backdrop-blur-sm border border-white/30 dark:border-gray-600 rounded-xl px-4 py-2 pr-10 text-white dark:text-gray-200 font-medium focus:outline-none focus:ring-2 focus:ring-purple-500 hover:bg-white/20 transition-all duration-300"
+                    >
+                        {% for code, name in language_names.items() %}
+                        <option value="{{ code }}" {% if code == lang %}selected{% endif %} class="bg-gray-800 text-white">{{ name }}</option>
+                        {% endfor %}
+                    </select>
+                    <div class="absolute inset-y-0 right-0 flex items-center pr-3 pointer-events-none">
+                        <svg class="w-4 h-4 text-white/70" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                        </svg>
                     </div>
+                </div>
+            </div>
                 </div>
 
                 <!-- Mobile Menu Button -->
@@ -907,7 +898,7 @@
                 {{ texts.main_heading }}
             </h1>
             <p class="text-lg text-gray-300 font-light max-w-xl mx-auto compact-text" id="subtitle">{{ texts.subtitle }}</p>
-            
+
             <!-- Digital Counter Widget -->
             <div class="mt-8 mb-4 flex justify-center">
                 <div class="digital-counter-widget glass-card rounded-2xl p-6 border-2 border-cyan-400/30 bg-gradient-to-br from-gray-900/80 to-black/90 backdrop-blur-md shadow-2xl">
@@ -1003,115 +994,98 @@
                         </div>
                     </div>
 
-                    <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
+                    <form id="uploadForm" action="/upload" method="post" enctype="multipart/form-data" class="space-y-6">
                         <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
 
-                        <div class="space-y-6">
-                            <div class="text-center">
-                                <div class="relative group">
-                                    <!-- Single File Input -->
-                                    <input 
-                                        type="file" 
-                                        name="file" 
-                                        id="fileInput" 
-                                        accept=".jpg,.jpeg,image/jpeg" 
-                                        required 
-                                        class="hidden"
-                                        onchange="handleFileSelect(this)"
-                                    >
-
-                                    <!-- Multiple Files Input -->
-                                    <input 
-                                        type="file" 
-                                        name="files" 
-                                        id="filesInput" 
-                                        accept=".jpg,.jpeg,image/jpeg" 
-                                        multiple
-                                        class="hidden"
-                                        onchange="handleBatchFileSelect(this)"
-                                    >
-
-                                    <label 
-                                        for="fileInput" 
-                                        class="cursor-pointer block w-full drag-zone transition-all duration-300"
-                                        id="dropZone"
-                                    >
-                                        <div class="space-y-4">
-                                            <div class="w-16 h-16 mx-auto text-cyan-400">
-                                                <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-                                                </svg>
-                                            </div>
-                                            <div>
-                                                <p class="text-xl font-semibold text-white mb-2" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
-                                                <p class="text-gray-400 compact-text" data-translate="supported_formats">{{ texts.supported_formats }}</p>
-                                                <p class="text-sm text-gray-500 mt-2" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
-                                            </div>
-                                        </div>
-                                    </label>
+                        <!-- File Upload Area -->
+                        <div id="dropZone" class="relative border-2 border-dashed border-white/30 rounded-2xl p-8 text-center hover:border-purple-400 transition-all duration-300 cursor-pointer group hover:bg-white/5">
+                            <input type="file" id="fileInput" name="file" accept=".jpg,.jpeg,image/jpeg" class="hidden">
+                            <div class="space-y-4">
+                                <div class="w-16 h-16 mx-auto bg-purple-500/20 rounded-full flex items-center justify-center group-hover:scale-110 transition-transform duration-300">
+                                    <svg class="w-8 h-8 text-purple-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                    </svg>
                                 </div>
-
-                                <div id="fileInfo" class="mt-4 hidden">
-                                    <div class="glass-card rounded-xl p-3">
-                                        <p class="text-gray-300 compact-text">
-                                            <span class="font-medium text-cyan-400" id="selected-file-label">{{ texts.selected_file }}</span> 
-                                            <span id="fileName" class="text-white"></span>
-                                        </p>
-                                    </div>
+                                <div>
+                                    <p class="text-xl font-bold text-white mb-2" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
+                                    <p class="text-gray-400 compact-text" data-translate="supported_formats">{{ texts.supported_formats }}</p>
+                                    <p class="text-sm text-gray-500 mt-2" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
                                 </div>
+                            </div>
+                        </div>
 
-                                <div id="batchFileInfo" class="mt-4 hidden">
-                                    <div class="glass-card rounded-xl p-3">
-                                        <p class="text-gray-300 mb-2 compact-text">
-                                            <span class="font-medium text-cyan-400" id="selected-files-label">{{ texts.selected_files }}</span> 
-                                            <span id="batchFileCount" class="text-white">0</span> <span id="files-label">{{ texts.files }}</span>
-                                        </p>
-                                        <div id="batchFileList" class="text-sm text-gray-400 max-h-24 overflow-y-auto space-y-1"></div>
-                                    </div>
+                        <!-- File Info Display -->
+                        <div id="fileInfo" class="mt-4 hidden">
+                            <div class="glass-card rounded-xl p-3">
+                                <p class="text-gray-300 compact-text">
+                                    <span class="font-medium text-cyan-400" id="selected-file-label">{{ texts.selected_file }}</span> 
+                                    <span id="fileName" class="text-white"></span>
+                                </p>
+                            </div>
+                        </div>
+
+                        <div id="batchFileInfo" class="mt-4 hidden">
+                            <div class="glass-card rounded-xl p-3">
+                                <p class="text-gray-300 mb-2 compact-text">
+                                    <span class="font-medium text-cyan-400" id="selected-files-label">{{ texts.selected_files }}</span> 
+                                    <span id="batchFileCount" class="text-white">0</span> <span id="files-label">{{ texts.files }}</span>
+                                </p>
+                                <div id="batchFileList" class="text-sm text-gray-400 max-h-24 overflow-y-auto space-y-1"></div>
+                            </div>
+                        </div>
+
+                        <!-- Image Preview Section -->
+                        <div id="imagePreview" class="mt-6 hidden">
+                            <!-- Single Image Preview -->
+                            <div id="singlePreview" class="glass-card rounded-xl p-4">
+                                <div class="flex justify-between items-center mb-3">
+                                    <h4 class="text-cyan-400 font-medium" id="preview-title">Preview</h4>
+                                    <button type="button" onclick="clearPreview()" class="text-red-400 hover:text-red-300 text-sm">
+                                        ✕ Clear
+                                    </button>
                                 </div>
-
-                                <!-- Image Preview Section -->
-                                <div id="imagePreview" class="mt-6 hidden">
-                                    <!-- Single Image Preview -->
-                                    <div id="singlePreview" class="glass-card rounded-xl p-4">
-                                        <div class="flex justify-between items-center mb-3">
-                                            <h4 class="text-cyan-400 font-medium" id="preview-title">Preview</h4>
-                                            <button type="button" onclick="clearPreview()" class="text-red-400 hover:text-red-300 text-sm">
-                                                ✕ Clear
-                                            </button>
-                                        </div>
-                                        <div class="text-center">
-                                            <img id="singlePreviewImage" class="max-w-full max-h-64 mx-auto rounded-lg shadow-lg border border-gray-600" alt="Preview">
-                                            <p id="singlePreviewInfo" class="text-gray-400 text-sm mt-2"></p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Bulk Images Preview -->
-                                    <div id="bulkPreview" class="glass-card rounded-xl p-4 hidden">
-                                        <div class="flex justify-between items-center mb-4">
-                                            <h4 class="text-cyan-400 font-medium" id="bulk-preview-title">Image Previews</h4>
-                                            <button type="button" onclick="clearAllPreviews()" class="text-red-400 hover:text-red-300 text-sm">
-                                                ✕ Clear All
-                                            </button>
-                                        </div>
-                                        <div id="bulkPreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
-                                    </div>
+                                <div class="text-center">
+                                    <img id="singlePreviewImage" class="max-w-full max-h-64 mx-auto rounded-lg shadow-lg border border-gray-600" alt="Preview">
+                                    <p id="singlePreviewInfo" class="text-gray-400 text-sm mt-2"></p>
                                 </div>
                             </div>
 
-                            <button 
-                                type="submit" 
-                                class="w-full btn-primary compact-button rounded-xl font-semibold"
-                                id="submitBtn"
-                            >
-                                <span class="flex items-center justify-center">
-                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                    </svg>
-                                    <span id="submitBtnText" data-translate="upload_button">{{ texts.upload_button }}</span>
-                                </span>
-                            </button>
+                            <!-- Bulk Images Preview -->
+                            <div id="bulkPreview" class="glass-card rounded-xl p-4 hidden">
+                                <div class="flex justify-between items-center mb-4">
+                                    <h4 class="text-cyan-400 font-medium" id="bulk-preview-title">Image Previews</h4>
+                                    <button type="button" onclick="clearAllPreviews()" class="text-red-400 hover:text-red-300 text-sm">
+                                        ✕ Clear All
+                                    </button>
+                                </div>
+                                <div id="bulkPreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                            </div>
                         </div>
+                        
+                        <!-- Progress Bar -->
+                        <div id="progressContainer" class="hidden bg-white/10 rounded-xl p-4 border border-white/20">
+                            <div class="flex items-center justify-between mb-2">
+                                <span class="text-white font-medium">{{ texts.converting }}</span>
+                                <span id="progressText" class="text-white/70">0%</span>
+                            </div>
+                            <div class="w-full bg-white/20 rounded-full h-3">
+                                <div id="progressBar" class="bg-gradient-to-r from-purple-600 to-pink-600 h-3 rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                        </div>
+
+                        <!-- Convert Button -->
+                        <button 
+                            type="submit" 
+                            class="w-full btn-primary compact-button rounded-xl font-semibold"
+                            id="submitBtn"
+                        >
+                            <span class="flex items-center justify-center">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                                </svg>
+                                <span id="submitBtnText" data-translate="upload_button">{{ texts.upload_button }}</span>
+                            </span>
+                        </button>
                     </form>
 
                 {% elif converted_file %}
@@ -1356,19 +1330,6 @@
                                 </a>
                             </div>
                         </div>
-
-                        <!-- File List -->
-                        <div class="mt-8 glass-card rounded-2xl p-6">
-                            <h4 class="text-xl font-semibold text-cyan-400 mb-4 orbitron" id="converted-files-title">{{ texts.converted_files }}</h4>
-                            <div class="space-y-3 max-h-40 overflow-y-auto">
-                                {% for file in batch_info.files %}
-                                <div class="flex justify-between items-center text-sm bg-black/20 rounded-xl px-4 py-3 border border-gray-700">
-                                    <span class="text-gray-300">{{ file.original }}</span>
-                                    <span class="text-green-400 font-semibold">{{ file.size_mb|round(2) }} MB</span>
-                                </div>
-                                {% endfor %}
-                            </div>
-                        </div>
                     </div>
                 {% endif %}
             </div>
@@ -1481,7 +1442,7 @@
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
-                
+
 
                 <p class="text-gray-400 compact-text" id="footer-text">
                     {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
@@ -1817,7 +1778,7 @@
 
             // Update total data converted counter text
             updateTotalDataCounterText(lang);
-            
+
             // Update digital counter labels
             updateDigitalCounterLabels(lang);
         }
@@ -1857,7 +1818,7 @@
                 'ar': 'تحويل',
                 'ru': 'конверсий',
                 'zh': '次转换',
-                'hi': 'रूปांतरण'
+                'hi': 'रूपांतरण'
             }[lang] || 'conversions';
 
             // Update main counter text
@@ -1881,7 +1842,7 @@
         function updateDigitalCounterLabels(lang) {
             const counterLabel = document.getElementById('counter-label');
             const counterSubtitle = document.getElementById('counter-subtitle');
-            
+
             const fileCounterLabels = {
                 'en': 'Files Converted',
                 'tr': 'Dönüştürülen Dosya',
@@ -1918,7 +1879,7 @@
         // Animate counter update when new conversion happens
         function animateCounterUpdate(newFileCount) {
             const fileCounter = document.getElementById('fileCounter');
-            
+
             if (fileCounter) {
                 fileCounter.classList.add('counter-update');
                 fileCounter.textContent = newFileCount;
@@ -2134,7 +2095,7 @@
                     // Show file info if valid
                     fileName.textContent = file.name;
                     fileInfo.classList.remove('hidden');
-                    
+
                     // Show single image preview
                     showSinglePreview(file);
                 }
@@ -2202,7 +2163,7 @@
             if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
             const batchFileInfoDiv = document.getElementById('batchFileInfo');
             if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
-            
+
             // Clear previews
             clearPreview();
         }
@@ -2212,7 +2173,7 @@
 
         function showSinglePreview(file) {
             clearPreview();
-            
+
             const imagePreview = document.getElementById('imagePreview');
             const singlePreview = document.getElementById('singlePreview');
             const bulkPreview = document.getElementById('bulkPreview');
@@ -2234,7 +2195,7 @@
 
         function showBulkPreviews(files) {
             clearPreview();
-            
+
             const imagePreview = document.getElementById('imagePreview');
             const singlePreview = document.getElementById('singlePreview');
             const bulkPreview = document.getElementById('bulkPreview');
@@ -2273,15 +2234,15 @@
             if (filesInput && filesInput.files) {
                 const dt = new DataTransfer();
                 const files = Array.from(filesInput.files);
-                
+
                 files.forEach((file, i) => {
                     if (i !== index) {
                         dt.items.add(file);
                     }
                 });
-                
+
                 filesInput.files = dt.files;
-                
+
                 if (dt.files.length === 0) {
                     clearPreview();
                     const batchFileInfo = document.getElementById('batchFileInfo');
@@ -2304,12 +2265,12 @@
 
         function clearAllPreviews() {
             clearPreview();
-            
+
             const filesInput = document.getElementById('filesInput');
             if (filesInput) {
                 filesInput.value = '';
             }
-            
+
             const batchFileInfo = document.getElementById('batchFileInfo');
             if (batchFileInfo) {
                 batchFileInfo.classList.add('hidden');
@@ -2422,7 +2383,7 @@
                     }
 
                     if (batchFileInfo) batchFileInfo.classList.remove('hidden');
-                    
+
                     // Show bulk image previews
                     showBulkPreviews(files);
                 }
