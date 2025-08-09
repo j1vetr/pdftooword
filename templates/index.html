@@ -115,8 +115,6 @@
     </script>
     {% endif %}
 
-    
-    
     <script src="https://cdn.tailwindcss.com"></script>
     <style>
         body {
@@ -747,109 +745,6 @@
                     0 0 15px rgba(0, 255, 255, 0.4);
             }
         }
-
-        /* Image Preview and Editing Styles */
-        .image-preview-container {
-            background: rgba(10, 10, 25, 0.8);
-            backdrop-filter: blur(20px);
-            border: 1px solid rgba(71, 85, 105, 0.3);
-            border-radius: 1rem;
-            overflow: hidden;
-        }
-
-        .image-preview {
-            max-width: 100%;
-            max-height: 400px;
-            width: auto;
-            height: auto;
-            display: block;
-            margin: 0 auto;
-        }
-
-        .edit-controls {
-            background: rgba(15, 23, 42, 0.95);
-            backdrop-filter: blur(25px);
-            border-top: 1px solid rgba(71, 85, 105, 0.3);
-        }
-
-        .edit-btn {
-            background: rgba(10, 10, 25, 0.8);
-            border: 1px solid rgba(0, 255, 255, 0.3);
-            color: #00ffff;
-            transition: all 0.3s ease;
-            border-radius: 0.5rem;
-            padding: 0.5rem 1rem;
-            font-size: 0.875rem;
-            font-weight: 500;
-        }
-
-        .edit-btn:hover {
-            background: rgba(0, 255, 255, 0.1);
-            border-color: rgba(0, 255, 255, 0.6);
-            transform: translateY(-1px);
-            box-shadow: 0 4px 12px rgba(0, 255, 255, 0.2);
-        }
-
-        .edit-btn:active {
-            transform: translateY(0);
-        }
-
-        .edit-btn.active {
-            background: rgba(0, 255, 255, 0.2);
-            border-color: rgba(0, 255, 255, 0.8);
-            color: #ffffff;
-        }
-
-        /* Cropper.js Custom Styles for Dark Mode */
-        .cropper-container {
-            background: rgba(0, 0, 0, 0.8) !important;
-        }
-
-        .cropper-view-box {
-            outline: 1px solid rgba(0, 255, 255, 0.6) !important;
-            outline-color: rgba(0, 255, 255, 0.6) !important;
-        }
-
-        .cropper-dashed {
-            border-color: rgba(0, 255, 255, 0.3) !important;
-        }
-
-        .cropper-center {
-            background-color: rgba(0, 255, 255, 0.8) !important;
-        }
-
-        .cropper-point {
-            background-color: #00ffff !important;
-        }
-
-        .cropper-line {
-            background-color: rgba(0, 255, 255, 0.6) !important;
-        }
-
-        .image-info {
-            background: rgba(15, 23, 42, 0.9);
-            border: 1px solid rgba(71, 85, 105, 0.3);
-            border-radius: 0.75rem;
-            padding: 0.75rem 1rem;
-        }
-
-        .info-item {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            padding: 0.25rem 0;
-        }
-
-        .info-label {
-            color: rgba(156, 163, 175, 1);
-            font-size: 0.875rem;
-        }
-
-        .info-value {
-            color: rgba(0, 255, 255, 0.9);
-            font-weight: 500;
-            font-size: 0.875rem;
-        }
     </style>
 </head>
 <body dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
@@ -1174,116 +1069,11 @@
                                         <div id="batchFileList" class="text-sm text-gray-400 max-h-24 overflow-y-auto space-y-1"></div>
                                     </div>
                                 </div>
-
-                                <!-- Editor Toggle -->
-                                <div id="editorToggleSection" class="mt-6 hidden">
-                                    <div class="flex items-center justify-center space-x-4 p-4 glass-card rounded-xl border border-cyan-400/30">
-                                        <label class="inline-flex items-center cursor-pointer">
-                                            <input type="checkbox" id="editorToggle" class="sr-only peer" onchange="toggleEditor()">
-                                            <div class="relative w-11 h-6 bg-gray-700 peer-focus:outline-none peer-focus:ring-4 peer-focus:ring-cyan-800 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-500"></div>
-                                            <span class="ml-3 text-sm font-medium text-gray-300" id="editorToggleLabel">
-                                                {{ 'Edit before convert' if lang == 'en' else 'Dönüştürmeden önce düzenle' }}
-                                            </span>
-                                        </label>
-                                        <div id="bulkEditHint" class="hidden text-sm text-yellow-400 italic">
-                                            {{ 'Editing is available for single images only.' if lang == 'en' else 'Tek görsellerde düzenleme yapılabilir.' }}
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- File Upload Buttons -->
-                                <div id="uploadButtonsSection" class="mt-6">
-                                    <div class="flex flex-col space-y-3">
-                                        <button 
-                                            type="button" 
-                                            id="uploadBtn"
-                                            onclick="triggerFileUpload()"
-                                            class="w-full btn-primary compact-button rounded-xl font-semibold"
-                                        >
-                                            <span class="flex items-center justify-center">
-                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
-                                                </svg>
-                                                <span id="uploadBtnText">
-                                                    {{ 'Upload' if lang == 'en' else 'Yükle' }}
-                                                </span>
-                                            </span>
-                                        </button>
-                                        
-                                        <div class="flex space-x-3">
-                                            <button 
-                                                type="button" 
-                                                id="editBtn"
-                                                onclick="openEditor()"
-                                                class="flex-1 btn-secondary compact-button rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-                                                disabled
-                                            >
-                                                <span class="flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
-                                                    </svg>
-                                                    <span id="editBtnText">
-                                                        {{ 'Edit' if lang == 'en' else 'Düzenle' }}
-                                                    </span>
-                                                </span>
-                                            </button>
-                                            
-                                            <button 
-                                                type="submit" 
-                                                id="convertBtn"
-                                                class="flex-1 btn-primary compact-button rounded-xl font-semibold disabled:opacity-50 disabled:cursor-not-allowed"
-                                                disabled
-                                            >
-                                                <span class="flex items-center justify-center">
-                                                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
-                                                    </svg>
-                                                    <span id="convertBtnText">
-                                                        {{ 'Convert' if lang == 'en' else 'Dönüştür' }}
-                                                    </span>
-                                                </span>
-                                            </button>
-                                        </div>
-                                        
-                                        <!-- Status Chip -->
-                                        <div class="flex justify-center">
-                                            <div id="statusChip" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300">
-                                                <div class="w-2 h-2 bg-gray-400 rounded-full mr-2"></div>
-                                                <span id="statusText">
-                                                    {{ 'Ready' if lang == 'en' else 'Hazır' }}
-                                                </span>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-
-                                <!-- File Info Display -->
-                                <div id="fileInfoDisplay" class="mt-4 hidden">
-                                    <div class="glass-card rounded-xl p-3">
-                                        <div class="flex items-center justify-between">
-                                            <div class="flex items-center space-x-3">
-                                                <svg class="w-5 h-5 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 002 2z"/>
-                                                </svg>
-                                                <div>
-                                                    <p class="text-white font-medium text-sm" id="displayFilename"></p>
-                                                    <p class="text-gray-400 text-xs" id="displayFileSize"></p>
-                                                </div>
-                                            </div>
-                                            <button type="button" onclick="clearFile()" class="text-gray-400 hover:text-red-400 transition-colors">
-                                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                                                </svg>
-                                            </button>
-                                        </div>
-                                    </div>
-                                </div>
                             </div>
 
-                            <!-- Legacy submit button - hidden when new UI is active -->
                             <button 
                                 type="submit" 
-                                class="w-full btn-primary compact-button rounded-xl font-semibold hidden"
+                                class="w-full btn-primary compact-button rounded-xl font-semibold"
                                 id="submitBtn"
                             >
                                 <span class="flex items-center justify-center">
@@ -1660,113 +1450,6 @@
 
 
 
-        <!-- Editor Modal -->
-    <div id="editorModal" class="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 hidden">
-        <div class="h-full flex flex-col md:p-6">
-            <!-- Modal Content -->
-            <div class="bg-gray-900/95 backdrop-blur-md h-full md:h-auto md:max-h-[90vh] md:mx-auto md:max-w-4xl md:rounded-2xl border border-gray-700/50 shadow-2xl flex flex-col">
-                <!-- Modal Header -->
-                <div class="flex items-center justify-between p-4 md:p-6 border-b border-gray-700/50 shrink-0">
-                    <h3 class="text-xl font-bold text-white" id="editorModalTitle">
-                        {{ 'Image Editor' if lang == 'en' else 'Görüntü Düzenleyici' }}
-                    </h3>
-                    <button type="button" onclick="closeEditor()" class="text-gray-400 hover:text-white transition-colors p-1">
-                        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
-                        </svg>
-                    </button>
-                </div>
-
-                <!-- Modal Body -->
-                <div class="flex-1 flex flex-col min-h-0 p-4 md:p-6">
-                    <!-- Canvas Container -->
-                    <div class="flex-1 flex items-center justify-center bg-black/20 rounded-lg mb-4 min-h-[300px]">
-                        <canvas id="editorCanvas" class="max-w-full max-h-full object-contain"></canvas>
-                    </div>
-
-                    <!-- Editor Controls -->
-                    <div class="space-y-4 shrink-0">
-                        <!-- Primary Tools -->
-                        <div class="grid grid-cols-2 md:grid-cols-4 gap-2">
-                            <button type="button" id="cropToolBtn" onclick="toggleCropTool()" class="edit-btn text-sm">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h10v10m0 0L7 7m10 10v-6a4 4 0 00-4-4H7"/>
-                                </svg>
-                                <span>{{ 'Crop' if lang == 'en' else 'Kırp' }}</span>
-                            </button>
-                            
-                            <button type="button" onclick="rotateCanvas(90)" class="edit-btn text-sm">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9"/>
-                                </svg>
-                                <span>{{ 'Rotate' if lang == 'en' else 'Döndür' }}</span>
-                            </button>
-                            
-                            <button type="button" onclick="flipCanvas('horizontal')" class="edit-btn text-sm">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v10l4-4-4-4M16 7v10"/>
-                                </svg>
-                                <span>{{ 'Flip H' if lang == 'en' else 'Yatay' }}</span>
-                            </button>
-                            
-                            <button type="button" onclick="flipCanvas('vertical')" class="edit-btn text-sm">
-                                <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 8H7l4 4 4-4zM17 16H7"/>
-                                </svg>
-                                <span>{{ 'Flip V' if lang == 'en' else 'Dikey' }}</span>
-                            </button>
-                        </div>
-
-                        <!-- Resize Controls -->
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm text-gray-300 mb-1">{{ 'Width:' if lang == 'en' else 'Genişlik:' }}</label>
-                                <input type="number" id="widthInput" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white text-sm" onchange="updateDimensions('width')">
-                            </div>
-                            <div>
-                                <label class="block text-sm text-gray-300 mb-1">{{ 'Height:' if lang == 'en' else 'Yükseklik:' }}</label>
-                                <input type="number" id="heightInput" class="w-full bg-gray-800 border border-gray-600 rounded px-3 py-2 text-white text-sm" onchange="updateDimensions('height')">
-                            </div>
-                        </div>
-
-                        <!-- Brightness/Contrast -->
-                        <div class="grid grid-cols-2 gap-4">
-                            <div>
-                                <label class="block text-sm text-gray-300 mb-1">{{ 'Brightness:' if lang == 'en' else 'Parlaklık:' }}</label>
-                                <input type="range" id="brightnessSlider" min="-100" max="100" value="0" class="w-full" onchange="applyFilters()">
-                            </div>
-                            <div>
-                                <label class="block text-sm text-gray-300 mb-1">{{ 'Contrast:' if lang == 'en' else 'Kontrast:' }}</label>
-                                <input type="range" id="contrastSlider" min="-100" max="100" value="0" class="w-full" onchange="applyFilters()">
-                            </div>
-                        </div>
-
-                        <!-- Reset Button -->
-                        <button type="button" onclick="resetEditor()" class="w-full btn-secondary text-sm py-2">
-                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
-                            </svg>
-                            {{ 'Reset' if lang == 'en' else 'Sıfırla' }}
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Modal Footer -->
-                <div class="flex justify-end space-x-3 p-4 md:p-6 border-t border-gray-700/50 shrink-0">
-                    <button type="button" onclick="closeEditor()" class="btn-secondary px-6 py-2 text-sm rounded-lg">
-                        {{ 'Cancel' if lang == 'en' else 'İptal' }}
-                    </button>
-                    <button type="button" id="saveEditsBtn" onclick="saveEdits()" class="btn-primary px-6 py-2 text-sm rounded-lg">
-                        {{ 'Save' if lang == 'en' else 'Kaydet' }}
-                    </button>
-                </div>
-            </div>
-        </div>
-    </div>
-
-    <!-- Tooltip -->
-    <div id="tooltip" class="fixed z-50 px-3 py-2 bg-gray-900 text-white text-sm rounded-lg shadow-lg border border-gray-700 pointer-events-none opacity-0 transition-opacity duration-200"></div>
-
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
@@ -1786,43 +1469,6 @@
         const languageNames = {{ language_names|tojson }};
         const faqData = {{ (FAQ_DATA or {})|tojson }};
         let currentLanguage = '{{ lang }}';
-
-        // Add new translation keys
-        const editorTranslations = {
-            'en': {
-                'edit_before_convert': 'Edit before convert',
-                'convert_without_editing': 'Convert without editing',
-                'save': 'Save',
-                'convert': 'Convert',
-                'upload': 'Upload',
-                'edit': 'Edit',
-                'editing_single_only': 'Editing is available for single images only.',
-                'please_save_first': 'Please save first.',
-                'ready': 'Ready',
-                'edited': 'Edited',
-                'saved': 'Saved'
-            },
-            'tr': {
-                'edit_before_convert': 'Dönüştürmeden önce düzenle',
-                'convert_without_editing': 'Düzenlemeden dönüştür',
-                'save': 'Kaydet',
-                'convert': 'Dönüştür',
-                'upload': 'Yükle',
-                'edit': 'Düzenle',
-                'editing_single_only': 'Tek görsellerde düzenleme yapılabilir.',
-                'please_save_first': 'Lütfen önce kaydedin.',
-                'ready': 'Hazır',
-                'edited': 'Düzenlendi',
-                'saved': 'Kaydedildi'
-            }
-        };
-
-        // Merge with existing translations
-        Object.keys(editorTranslations).forEach(lang => {
-            if (translations[lang]) {
-                Object.assign(translations[lang], editorTranslations[lang]);
-            }
-        });
 
         // Safe translation function with fallbacks
         function translateElement(element, key, lang) {
@@ -2376,8 +2022,8 @@
                     }
                     const filesInput = document.getElementById('filesInput');
                     if (filesInput) {
-                        filesInput.files = files;
-                        handleBatchFileSelect(filesInput);
+                         filesInput.files = files;
+                         handleBatchFileSelect(filesInput);
                     }
                 } else {
                     if (files.length > 1) {
@@ -2397,7 +2043,7 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 const fileExt = file.name.split('.').pop().toLowerCase();
-                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
 
                 // Hide any existing error
                 const existingError = document.getElementById('clientUploadError');
@@ -2405,151 +2051,63 @@
                     existingError.remove();
                 }
 
-                // Validate file first
-                const validation = validateFile(file, fileExt, maxSize);
-                
-                if (validation.hasError) {
-                    showFileError(validation.errorMessage, validation.errorHint);
-                    // Reset to idle state on validation error
-                    appState = 'idle';
-                    currentFile = null;
-                    resetEditorState();
-                    input.value = '';
-                    updateUI();
-                    return;
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
+
+                // Check file size
+                if (file.size > maxSize) {
+                    hasError = true;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
+                    errorHint = 'Try compressing your image or select a smaller file.';
                 }
 
-                // File is valid - set state and update UI
-                currentFile = file;
-                appState = 'fileSelected';
-                resetEditorState();
-                
-                // Update file display
-                updateFileDisplay(file);
-                
-                // Check URL parameter for auto-edit
-                const urlParams = new URLSearchParams(window.location.search);
-                if (urlParams.get('edit') === '1' && !isBatchMode) {
-                    document.getElementById('editorToggle').checked = true;
-                    toggleEditor();
+                // Check for empty files
+                if (!hasError && file.size === 0) {
+                    hasError = true;
+                    errorMessage = 'The selected file is empty.';
+                    errorHint = 'Please choose a valid image file.';
                 }
-                
-                updateUI();
-            }
-        }
 
-        function validateFile(file, fileExt, maxSize) {
-            let hasError = false;
-            let errorMessage = '';
-            let errorHint = '';
+                // Check file extension only if size is valid
+                if (!hasError && !['jpg', 'jpeg'].includes(fileExt)) {
+                    hasError = true;
+                    errorMessage = `Only JPG and JPEG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
+                    errorHint = 'Please select a JPG or JPEG file and try again.';
+                }
 
-            // Check file size
-            if (file.size > maxSize) {
-                hasError = true;
-                errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
-                errorHint = 'Try compressing your image or select a smaller file.';
-            }
-
-            // Check for empty files
-            if (!hasError && file.size === 0) {
-                hasError = true;
-                errorMessage = 'The selected file is empty.';
-                errorHint = 'Please choose a valid image file.';
-            }
-
-            // Check file extension only if size is valid
-            if (!hasError && !['jpg', 'jpeg'].includes(fileExt)) {
-                hasError = true;
-                errorMessage = `Only JPG and JPEG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
-                errorHint = 'Please select a JPG or JPEG file and try again.';
-            }
-
-            return { hasError, errorMessage, errorHint };
-        }
-
-        function showFileError(errorMessage, errorHint) {
-            const errorDiv = document.createElement('div');
-            errorDiv.id = 'clientUploadError';
-            errorDiv.className = 'mt-4 animate-slideUp';
-            errorDiv.innerHTML = `
-                <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
-                    <div class="flex items-center">
-                        <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                            <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                        </svg>
-                        <div class="flex-1">
-                            <p class="text-red-300 font-medium">${errorMessage}</p>
-                            <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                </div>
+                            </div>
                         </div>
-                    </div>
-                </div>
-            `;
+                    `;
 
-            const dropZone = document.getElementById('dropZone');
-            dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
-        }
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
 
-        function updateFileDisplay(file) {
-            const displayFilename = document.getElementById('displayFilename');
-            const displayFileSize = document.getElementById('displayFileSize');
-            
-            if (displayFilename) displayFilename.textContent = file.name;
-            if (displayFileSize) displayFileSize.textContent = formatFileSize(file.size);
-        }
-
-        function resetEditorState() {
-            editorState.saved = false;
-            editorState.hasEdits = false;
-            editorState.stagedBlob = null;
-        }
-
-        // Initialize UI on page load
-        document.addEventListener('DOMContentLoaded', function() {
-            // Set up initial state
-            appState = 'idle';
-            
-            // Reset editor state on successful conversion
-            {% if converted_file or converted_zip %}
-            editorState = { enabled: false, hasEdits: false, saved: false, stagedBlob: null };
-            const editorToggle = document.getElementById('editorToggle');
-            if (editorToggle) editorToggle.checked = false;
-            appState = 'done';
-            {% endif %}
-
-            // Bind convert button event
-            const convertBtn = document.getElementById('convertBtn');
-            if (convertBtn) {
-                convertBtn.addEventListener('click', handleConvert);
-            }
-
-            // Bind file input change events
-            const fileInput = document.getElementById('fileInput');
-            const filesInput = document.getElementById('filesInput');
-            
-            if (fileInput) {
-                fileInput.addEventListener('change', function() {
-                    handleFileSelect(this);
-                });
-            }
-            
-            if (filesInput) {
-                filesInput.addEventListener('change', function() {
-                    handleBatchFileSelect(this);
-                });
-            }
-
-            // Check URL parameter for auto-edit
-            const urlParams = new URLSearchParams(window.location.search);
-            if (urlParams.get('edit') === '1') {
-                const editorToggle = document.getElementById('editorToggle');
-                if (editorToggle) {
-                    editorToggle.checked = true;
-                    editorState.enabled = true;
+                    // Clear the file input
+                    input.value = '';
+                    fileInfo.classList.add('hidden');
+                } else {
+                    // Show file info if valid
+                    fileName.textContent = file.name;
+                    fileInfo.classList.remove('hidden');
                 }
             }
-            
-            updateUI();
-        });
+        }
 
         // FAQ functionality
         function toggleFAQ(index) {
@@ -2626,833 +2184,55 @@
                     existingError.remove();
                 }
 
-                // Validate batch files
-                const validation = validateBatchFiles(files, maxSize, maxFiles);
-                
-                if (validation.hasError) {
-                    showFileError(validation.errorMessage, validation.errorHint);
-                    // Reset to idle state on validation error
-                    appState = 'idle';
-                    currentFile = null;
-                    resetEditorState();
-                    input.value = '';
-                    const batchFileInfo = document.getElementById('batchFileInfo');
-                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
-                    updateUI();
-                    return;
-                }
-
-                // Files are valid - set state and update UI
-                currentFile = files; // For batch mode, store array
-                appState = 'fileSelected';
-                resetEditorState();
-                
-                // Update batch file display
-                updateBatchFileDisplay(files);
-                updateUI();
-            }
-        }
-
-        function validateBatchFiles(files, maxSize, maxFiles) {
-            let hasError = false;
-            let errorMessage = '';
-            let errorHint = '';
-
-            // Check file count first
-            if (files.length > maxFiles) {
-                hasError = true;
-                errorMessage = `Too many files selected. Maximum ${maxFiles} files allowed, but you selected ${files.length} files.`;
-                errorHint = `Please select ${maxFiles} files or fewer.`;
-                return { hasError, errorMessage, errorHint };
-            }
-
-            // Check each file
-            for (let i = 0; i < files.length; i++) {
-                const file = files[i];
-                const fileExt = file.name.split('.').pop().toLowerCase();
-
-                // Check file size
-                if (file.size > maxSize) {
-                    hasError = true;
-                    errorMessage = `File "${file.name}" is too large (${(file.size / (1024*1024)).toFixed(1)} MB). Maximum size is {{ config.max_upload_size_mb }} MB per file.`;
-                    errorHint = 'Please compress the file or select a smaller one.';
-                    break;
-                }
-
-                // Check for empty files
-                if (file.size === 0) {
-                    hasError = true;
-                    errorMessage = `File "${file.name}" is empty.`;
-                    errorHint = 'Please select valid image files.';
-                    break;
-                }
-
-                // MIME type validation (primary check)
-                if (!['image/jpeg', 'image/jpg'].includes(file.type)) {
-                    hasError = true;
-                    errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPEG files are allowed.`;
-                    errorHint = 'Please select only JPG or JPEG files.';
-                    break;
-                }
-
-                // Fallback file extension check if MIME type is missing or generic
-                if ((!file.type || file.type === 'application/octet-stream') && !['jpg', 'jpeg'].includes(fileExt)) {
-                    hasError = true;
-                    errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG and JPEG files are allowed.`;
-                    errorHint = 'Please select only JPG or JPEG files.';
-                    break;
-                }
-            }
-
-            return { hasError, errorMessage, errorHint };
-        }
-
-        function updateBatchFileDisplay(files) {
-            const batchFileInfo = document.getElementById('batchFileInfo');
-            const batchFileCount = document.getElementById('batchFileCount');
-            const batchFileList = document.getElementById('batchFileList');
-
-            if (batchFileCount) batchFileCount.textContent = files.length;
-            if (batchFileList) batchFileList.innerHTML = '';
-
-            for (let i = 0; i < files.length; i++) {
-                const fileDiv = document.createElement('div');
-                fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
-                fileDiv.textContent = `${i + 1}. ${files[i].name}`;
-                if (batchFileList) batchFileList.appendChild(fileDiv);
-            }
-
-            if (batchFileInfo) batchFileInfo.classList.remove('hidden');
-        }
-
-        // Social media sharing functions
-        function shareWhatsApp() {
-            const url = encodeURIComponent(window.location.href);
-            const text = encodeURIComponent(getTranslation('main_heading') + ' - ' + getTranslation('subtitle'));
-            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
-        }
-
-        function shareFacebook() {
-            const url = encodeURIComponent(window.location.href);
-            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
-        }
-
-        function shareTwitter() {
-            const url = encodeURIComponent(window.location.href);
-            const text = encodeURIComponent(getTranslation('main_heading') + ' - ' + getTranslation('subtitle'));
-            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
-        }
-
-        function shareLinkedIn() {
-            const url = encodeURIComponent(window.location.href);
-            const title = encodeURIComponent(getTranslation('main_heading'));
-            const summary = encodeURIComponent(getTranslation('subtitle'));
-            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
-        }
-    </script>
-
-    <script>
-        // State machine for upload flow
-        let appState = 'idle'; // idle → fileSelected → editing → editedSaved → converting → done
-        
-        // Editor state management
-        let editorState = {
-            enabled: false,
-            hasEdits: false,
-            saved: false,
-            stagedBlob: null
-        };
-
-        // Current file variable
-        let currentFile = null;
-
-        // Canvas editor variables
-        let editorCanvas = null;
-        let editorCtx = null;
-        let originalImageData = null;
-        let currentImageData = null;
-        let cropSelection = null;
-        let isDragging = false;
-        let dragStart = null;
-
-        // URL parameters handling
-        const urlParams = new URLSearchParams(window.location.search);
-        if (urlParams.get('edit') === '1') {
-            document.addEventListener('DOMContentLoaded', function() {
-                document.getElementById('editorToggle').checked = true;
-                toggleEditor();
-            });
-        }
-
-        // Keyboard shortcuts
-        document.addEventListener('keydown', function(e) {
-            if (document.getElementById('editorModal').classList.contains('hidden')) return;
-            
-            switch(e.key.toLowerCase()) {
-                case 'r':
-                    e.preventDefault();
-                    rotateCanvas(90);
-                    break;
-                case 'f':
-                    e.preventDefault();
-                    if (e.shiftKey) {
-                        flipCanvas('vertical');
-                    } else {
-                        flipCanvas('horizontal');
-                    }
-                    break;
-                case 's':
-                    if (e.target.tagName !== 'INPUT') {
-                        e.preventDefault();
-                        saveEdits();
-                    }
-                    break;
-                case 'escape':
-                    e.preventDefault();
-                    closeEditor();
-                    break;
-            }
-        });
-
-        // Format file size utility
-        function formatFileSize(bytes) {
-            if (bytes === 0) return '0 Bytes';
-            const k = 1024;
-            const sizes = ['Bytes', 'KB', 'MB', 'GB'];
-            const i = Math.floor(Math.log(bytes) / Math.log(k));
-            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
-        }
-
-        // Toggle editor functionality
-        function toggleEditor() {
-            const toggle = document.getElementById('editorToggle');
-            editorState.enabled = toggle.checked;
-            
-            // Update state based on toggle
-            if (currentFile && appState === 'fileSelected') {
-                if (editorState.enabled) {
-                    // Editor turned ON - convert should be disabled until saved
-                    resetEditorState();
-                } else {
-                    // Editor turned OFF - can convert immediately
-                    resetEditorState();
-                }
-            }
-            
-            updateUI();
-        }
-
-        // Main UI update function based on current state
-        function updateUI() {
-            const editBtn = document.getElementById('editBtn');
-            const convertBtn = document.getElementById('convertBtn');
-            const uploadBtn = document.getElementById('uploadBtn');
-            const statusChip = document.getElementById('statusChip');
-            const statusText = document.getElementById('statusText');
-            const statusDot = statusChip ? statusChip.querySelector('div') : null;
-            const editorToggleSection = document.getElementById('editorToggleSection');
-            const uploadButtonsSection = document.getElementById('uploadButtonsSection');
-            const fileInfoDisplay = document.getElementById('fileInfoDisplay');
-
-            // Remove all disabled classes and attributes first
-            [editBtn, convertBtn, uploadBtn].forEach(btn => {
-                if (btn) {
-                    btn.disabled = false;
-                    btn.removeAttribute('disabled');
-                    btn.classList.remove('opacity-50', 'cursor-not-allowed', 'disabled');
-                    btn.removeAttribute('aria-disabled');
-                }
-            });
-
-            // Show/hide sections based on state
-            if (appState === 'idle') {
-                if (editorToggleSection) editorToggleSection.classList.add('hidden');
-                if (uploadButtonsSection) uploadButtonsSection.classList.add('hidden');
-                if (fileInfoDisplay) fileInfoDisplay.classList.add('hidden');
-            } else {
-                if (editorToggleSection) editorToggleSection.classList.remove('hidden');
-                if (uploadButtonsSection) uploadButtonsSection.classList.remove('hidden');
-                if (fileInfoDisplay) fileInfoDisplay.classList.remove('hidden');
-            }
-
-            // Handle batch mode restrictions
-            if (isBatchMode) {
-                // Batch mode - disable editor completely
-                const editorToggle = document.getElementById('editorToggle');
-                const bulkEditHint = document.getElementById('bulkEditHint');
-                
-                if (editorToggle) {
-                    editorToggle.disabled = true;
-                    editorToggle.checked = false;
-                    editorState.enabled = false;
-                }
-                if (bulkEditHint) bulkEditHint.classList.remove('hidden');
-                
-                // Disable edit button in batch mode
-                if (editBtn) {
-                    editBtn.disabled = true;
-                    editBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                }
-            } else {
-                // Single mode
-                const editorToggle = document.getElementById('editorToggle');
-                const bulkEditHint = document.getElementById('bulkEditHint');
-                
-                if (editorToggle) editorToggle.disabled = false;
-                if (bulkEditHint) bulkEditHint.classList.add('hidden');
-            }
-
-            // State-based button logic
-            switch (appState) {
-                case 'idle':
-                    // No file selected
-                    if (editBtn) {
-                        editBtn.disabled = true;
-                        editBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                    }
-                    if (convertBtn) {
-                        convertBtn.disabled = true;
-                        convertBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                    }
-                    break;
-
-                case 'fileSelected':
-                    if (isBatchMode) {
-                        // Batch: only convert enabled
-                        if (editBtn) {
-                            editBtn.disabled = true;
-                            editBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                        }
-                        if (convertBtn) {
-                            convertBtn.disabled = false;
-                            convertBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                        }
-                    } else {
-                        // Single: depends on editor toggle
-                        if (editorState.enabled) {
-                            // Editor ON: edit enabled, convert disabled until saved
-                            if (editBtn) {
-                                editBtn.disabled = false;
-                                editBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                            }
-                            if (convertBtn) {
-                                convertBtn.disabled = true;
-                                convertBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                            }
-                        } else {
-                            // Editor OFF: convert enabled immediately
-                            if (editBtn) {
-                                editBtn.disabled = true;
-                                editBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                            }
-                            if (convertBtn) {
-                                convertBtn.disabled = false;
-                                convertBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                            }
-                        }
-                    }
-                    break;
-
-                case 'editing':
-                    // In editor: convert disabled
-                    if (editBtn) {
-                        editBtn.disabled = false;
-                        editBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                    }
-                    if (convertBtn) {
-                        convertBtn.disabled = true;
-                        convertBtn.classList.add('opacity-50', 'cursor-not-allowed');
-                    }
-                    break;
-
-                case 'editedSaved':
-                    // Edits saved: convert enabled
-                    if (editBtn) {
-                        editBtn.disabled = false;
-                        editBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                    }
-                    if (convertBtn) {
-                        convertBtn.disabled = false;
-                        convertBtn.classList.remove('opacity-50', 'cursor-not-allowed');
-                    }
-                    break;
-
-                case 'converting':
-                    // All buttons disabled during conversion
-                    [editBtn, convertBtn, uploadBtn].forEach(btn => {
-                        if (btn) {
-                            btn.disabled = true;
-                            btn.classList.add('opacity-50', 'cursor-not-allowed');
-                        }
-                    });
-                    break;
-            }
-
-            // Update status chip with Turkish translations
-            updateStatusChip();
-        }
-
-        // Update status chip based on current state
-        function updateStatusChip() {
-            const statusChip = document.getElementById('statusChip');
-            const statusText = document.getElementById('statusText');
-            const statusDot = statusChip ? statusChip.querySelector('div') : null;
-            
-            if (!statusChip || !statusText || !statusDot) return;
-
-            const statusMap = {
-                'idle': {
-                    text: 'Hazır',
-                    dotClass: 'w-2 h-2 bg-gray-400 rounded-full mr-2',
-                    chipClass: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-gray-700 text-gray-300'
-                },
-                'fileSelected': {
-                    text: 'Yüklendi',
-                    dotClass: 'w-2 h-2 bg-green-400 rounded-full mr-2',
-                    chipClass: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-green-500/20 text-green-300'
-                },
-                'editing': {
-                    text: 'Düzenleniyor',
-                    dotClass: 'w-2 h-2 bg-yellow-400 rounded-full mr-2',
-                    chipClass: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-yellow-500/20 text-yellow-300'
-                },
-                'editedSaved': {
-                    text: 'Kaydedildi',
-                    dotClass: 'w-2 h-2 bg-cyan-400 rounded-full mr-2',
-                    chipClass: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-cyan-500/20 text-cyan-300'
-                },
-                'converting': {
-                    text: 'Dönüştürülüyor',
-                    dotClass: 'w-2 h-2 bg-blue-400 rounded-full mr-2',
-                    chipClass: 'inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-blue-500/20 text-blue-300'
-                }
-            };
-
-            const status = statusMap[appState] || statusMap['idle'];
-            statusText.textContent = status.text;
-            statusDot.className = status.dotClass;
-            statusChip.className = status.chipClass;
-        }
-
-        // Legacy function for compatibility
-        function updateUIState() {
-            updateUI();
-        }
-
-        // Trigger file upload
-        function triggerFileUpload() {
-            const fileInput = isBatchMode ? document.getElementById('filesInput') : document.getElementById('fileInput');
-            fileInput.click();
-        }
-
-        // Show tooltip
-        function showTooltip(element, message) {
-            const tooltip = document.getElementById('tooltip');
-            const rect = element.getBoundingClientRect();
-            
-            tooltip.textContent = message;
-            tooltip.style.left = rect.left + (rect.width / 2) - (tooltip.offsetWidth / 2) + 'px';
-            tooltip.style.top = rect.top - tooltip.offsetHeight - 8 + 'px';
-            tooltip.classList.remove('opacity-0');
-            
-            setTimeout(() => tooltip.classList.add('opacity-0'), 3000);
-        }
-
-        // Convert button click handler
-        function handleConvert(e) {
-            // Check if convert is allowed in current state
-            if (editorState.enabled && !isBatchMode && !editorState.saved) {
-                e.preventDefault();
-                showTooltip(document.getElementById('convertBtn'), getTranslation('please_save_first', currentLanguage) || 'Please save first.');
-                return;
-            }
-            
-            // Set converting state
-            appState = 'converting';
-            updateUI();
-            
-            // Proceed with conversion
-            if (editorState.stagedBlob && !isBatchMode) {
-                // Replace file input with staged blob
-                replaceFileWithBlob(editorState.stagedBlob);
-            }
-            
-            document.getElementById('uploadForm').submit();
-        }
-
-        // Replace file input with blob
-        function replaceFileWithBlob(blob) {
-            const fileInput = document.getElementById('fileInput');
-            const dt = new DataTransfer();
-            const file = new File([blob], getEditedFilename(), { type: 'image/jpeg' });
-            dt.items.add(file);
-            fileInput.files = dt.files;
-        }
-
-        // Get edited filename
-        function getEditedFilename() {
-            if (!currentFile) return 'edited.jpg';
-            const name = currentFile.name;
-            const lastDot = name.lastIndexOf('.');
-            if (lastDot === -1) return name + '-edited.jpg';
-            return name.substring(0, lastDot) + '-edited' + name.substring(lastDot);
-        }
-
-        // Clear file selection
-        function clearFile() {
-            appState = 'idle';
-            currentFile = null;
-            resetEditorState();
-            document.getElementById('fileInput').value = '';
-            document.getElementById('filesInput').value = '';
-            
-            // Hide file info displays
-            const fileInfoDisplay = document.getElementById('fileInfoDisplay');
-            const batchFileInfo = document.getElementById('batchFileInfo');
-            if (fileInfoDisplay) fileInfoDisplay.classList.add('hidden');
-            if (batchFileInfo) batchFileInfo.classList.add('hidden');
-            
-            updateUI();
-        }
-
-        // Open editor modal
-        function openEditor() {
-            if (!currentFile || !editorState.enabled || isBatchMode) return;
-            
-            appState = 'editing';
-            updateUI();
-            
-            document.getElementById('editorModal').classList.remove('hidden');
-            initializeCanvas();
-            loadImageToCanvas();
-        }
-
-        // Close editor modal
-        function closeEditor() {
-            document.getElementById('editorModal').classList.add('hidden');
-            
-            // Return to previous state based on editor content
-            if (editorState.saved) {
-                appState = 'editedSaved';
-            } else if (currentFile) {
-                appState = 'fileSelected';
-            } else {
-                appState = 'idle';
-            }
-            
-            updateUI();
-        }
-
-        // Initialize canvas
-        function initializeCanvas() {
-            editorCanvas = document.getElementById('editorCanvas');
-            editorCtx = editorCanvas.getContext('2d');
-        }
-
-        // Load image to canvas
-        function loadImageToCanvas() {
-            if (!currentFile) return;
-            
-            const reader = new FileReader();
-            reader.onload = function(e) {
-                const img = new Image();
-                img.onload = function() {
-                    // Store original image data
-                    originalImageData = { img, width: img.width, height: img.height };
-                    currentImageData = { ...originalImageData };
-                    
-                    // Set canvas size and draw image
-                    resizeCanvas(img.width, img.height);
-                    editorCtx.drawImage(img, 0, 0);
-                    
-                    // Update dimension inputs
-                    document.getElementById('widthInput').value = img.width;
-                    document.getElementById('heightInput').value = img.height;
-                };
-                img.src = e.target.result;
-            };
-            reader.readAsDataURL(currentFile);
-        }
-
-        // Resize canvas
-        function resizeCanvas(width, height) {
-            editorCanvas.width = width;
-            editorCanvas.height = height;
-            currentImageData = { ...currentImageData, width, height };
-        }
-
-        // Canvas editing functions
-        function rotateCanvas(degrees) {
-            const tempCanvas = document.createElement('canvas');
-            const tempCtx = tempCanvas.getContext('2d');
-            
-            if (Math.abs(degrees) === 90) {
-                tempCanvas.width = editorCanvas.height;
-                tempCanvas.height = editorCanvas.width;
-            } else {
-                tempCanvas.width = editorCanvas.width;
-                tempCanvas.height = editorCanvas.height;
-            }
-            
-            tempCtx.save();
-            tempCtx.translate(tempCanvas.width / 2, tempCanvas.height / 2);
-            tempCtx.rotate(degrees * Math.PI / 180);
-            tempCtx.drawImage(editorCanvas, -editorCanvas.width / 2, -editorCanvas.height / 2);
-            tempCtx.restore();
-            
-            resizeCanvas(tempCanvas.width, tempCanvas.height);
-            editorCtx.drawImage(tempCanvas, 0, 0);
-            
-            document.getElementById('widthInput').value = tempCanvas.width;
-            document.getElementById('heightInput').value = tempCanvas.height;
-            
-            markAsEdited();
-        }
-
-        function flipCanvas(direction) {
-            const tempCanvas = document.createElement('canvas');
-            const tempCtx = tempCanvas.getContext('2d');
-            tempCanvas.width = editorCanvas.width;
-            tempCanvas.height = editorCanvas.height;
-            
-            tempCtx.save();
-            if (direction === 'horizontal') {
-                tempCtx.scale(-1, 1);
-                tempCtx.drawImage(editorCanvas, -tempCanvas.width, 0);
-            } else {
-                tempCtx.scale(1, -1);
-                tempCtx.drawImage(editorCanvas, 0, -tempCanvas.height);
-            }
-            tempCtx.restore();
-            
-            editorCtx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
-            editorCtx.drawImage(tempCanvas, 0, 0);
-            
-            markAsEdited();
-        }
-
-        function updateDimensions(type) {
-            const width = parseInt(document.getElementById('widthInput').value);
-            const height = parseInt(document.getElementById('heightInput').value);
-            
-            if (width > 0 && height > 0) {
-                const tempCanvas = document.createElement('canvas');
-                const tempCtx = tempCanvas.getContext('2d');
-                tempCanvas.width = editorCanvas.width;
-                tempCanvas.height = editorCanvas.height;
-                tempCtx.drawImage(editorCanvas, 0, 0);
-                
-                resizeCanvas(width, height);
-                editorCtx.drawImage(tempCanvas, 0, 0, tempCanvas.width, tempCanvas.height, 0, 0, width, height);
-                
-                markAsEdited();
-            }
-        }
-
-        function applyFilters() {
-            const brightness = document.getElementById('brightnessSlider').value;
-            const contrast = document.getElementById('contrastSlider').value;
-            
-            const imageData = editorCtx.getImageData(0, 0, editorCanvas.width, editorCanvas.height);
-            const data = imageData.data;
-            
-            const brightnessValue = brightness / 100 * 255;
-            const contrastValue = (contrast / 100) + 1;
-            
-            for (let i = 0; i < data.length; i += 4) {
-                // Apply brightness
-                data[i] = Math.max(0, Math.min(255, data[i] + brightnessValue));
-                data[i + 1] = Math.max(0, Math.min(255, data[i + 1] + brightnessValue));
-                data[i + 2] = Math.max(0, Math.min(255, data[i + 2] + brightnessValue));
-                
-                // Apply contrast
-                data[i] = Math.max(0, Math.min(255, (data[i] - 128) * contrastValue + 128));
-                data[i + 1] = Math.max(0, Math.min(255, (data[i + 1] - 128) * contrastValue + 128));
-                data[i + 2] = Math.max(0, Math.min(255, (data[i + 2] - 128) * contrastValue + 128));
-            }
-            
-            editorCtx.putImageData(imageData, 0, 0);
-            markAsEdited();
-        }
-
-        function toggleCropTool() {
-            // Simple crop tool toggle - for basic implementation
-            const btn = document.getElementById('cropToolBtn');
-            btn.classList.toggle('active');
-            
-            if (btn.classList.contains('active')) {
-                // Enable crop mode
-                editorCanvas.style.cursor = 'crosshair';
-                addCropListeners();
-            } else {
-                // Disable crop mode
-                editorCanvas.style.cursor = 'default';
-                removeCropListeners();
-            }
-        }
-
-        function addCropListeners() {
-            editorCanvas.addEventListener('mousedown', startCrop);
-            editorCanvas.addEventListener('mousemove', updateCrop);
-            editorCanvas.addEventListener('mouseup', endCrop);
-        }
-
-        function removeCropListeners() {
-            editorCanvas.removeEventListener('mousedown', startCrop);
-            editorCanvas.removeEventListener('mousemove', updateCrop);
-            editorCanvas.removeEventListener('mouseup', endCrop);
-        }
-
-        function startCrop(e) {
-            isDragging = true;
-            const rect = editorCanvas.getBoundingClientRect();
-            dragStart = {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top
-            };
-        }
-
-        function updateCrop(e) {
-            if (!isDragging) return;
-            
-            const rect = editorCanvas.getBoundingClientRect();
-            const currentPos = {
-                x: e.clientX - rect.left,
-                y: e.clientY - rect.top
-            };
-            
-            cropSelection = {
-                x: Math.min(dragStart.x, currentPos.x),
-                y: Math.min(dragStart.y, currentPos.y),
-                width: Math.abs(currentPos.x - dragStart.x),
-                height: Math.abs(currentPos.y - dragStart.y)
-            };
-            
-            redrawWithCropOverlay();
-        }
-
-        function endCrop() {
-            isDragging = false;
-            if (cropSelection && cropSelection.width > 10 && cropSelection.height > 10) {
-                applyCrop();
-            }
-            cropSelection = null;
-        }
-
-        function redrawWithCropOverlay() {
-            // Redraw image
-            editorCtx.clearRect(0, 0, editorCanvas.width, editorCanvas.height);
-            
-            // Draw the current image state
-            if (originalImageData) {
-                editorCtx.drawImage(originalImageData.img, 0, 0, editorCanvas.width, editorCanvas.height);
-            }
-            
-            // Draw crop selection overlay
-            if (cropSelection) {
-                editorCtx.save();
-                editorCtx.strokeStyle = '#00ffff';
-                editorCtx.lineWidth = 2;
-                editorCtx.setLineDash([5, 5]);
-                editorCtx.strokeRect(cropSelection.x, cropSelection.y, cropSelection.width, cropSelection.height);
-                editorCtx.restore();
-            }
-        }
-
-        function applyCrop() {
-            if (!cropSelection) return;
-            
-            const tempCanvas = document.createElement('canvas');
-            const tempCtx = tempCanvas.getContext('2d');
-            
-            tempCanvas.width = cropSelection.width;
-            tempCanvas.height = cropSelection.height;
-            
-            tempCtx.drawImage(editorCanvas, cropSelection.x, cropSelection.y, cropSelection.width, cropSelection.height, 0, 0, cropSelection.width, cropSelection.height);
-            
-            resizeCanvas(cropSelection.width, cropSelection.height);
-            editorCtx.drawImage(tempCanvas, 0, 0);
-            
-            document.getElementById('widthInput').value = cropSelection.width;
-            document.getElementById('heightInput').value = cropSelection.height;
-            
-            markAsEdited();
-            toggleCropTool(); // Turn off crop mode
-        }
-
-        function resetEditor() {
-            if (!originalImageData) return;
-            
-            resizeCanvas(originalImageData.width, originalImageData.height);
-            editorCtx.drawImage(originalImageData.img, 0, 0);
-            
-            document.getElementById('widthInput').value = originalImageData.width;
-            document.getElementById('heightInput').value = originalImageData.height;
-            document.getElementById('brightnessSlider').value = 0;
-            document.getElementById('contrastSlider').value = 0;
-            
-            editorState.hasEdits = false;
-            updateUIState();
-        }
-
-        function markAsEdited() {
-            editorState.hasEdits = true;
-            editorState.saved = false;
-            updateUIState();
-        }
-
-        function saveEdits() {
-            editorCanvas.toBlob(function(blob) {
-                editorState.stagedBlob = blob;
-                editorState.saved = true;
-                appState = 'editedSaved';
-                
-                // Update file info display
-                const displayFilename = document.getElementById('displayFilename');
-                const displayFileSize = document.getElementById('displayFileSize');
-                if (displayFilename) displayFilename.textContent = getEditedFilename();
-                if (displayFileSize) displayFileSize.textContent = formatFileSize(blob.size);
-                
-                closeEditor();
-            }, 'image/jpeg', 0.9);
-        }
-
-        // Update handleFileSelect to work with new UI
-        function handleFileSelect(input) {
-            if (input.files && input.files[0]) {
-                const file = input.files[0];
-                const fileExt = file.name.split('.').pop().toLowerCase();
-                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
-
-                // Hide any existing error
-                const existingError = document.getElementById('clientUploadError');
-                if (existingError) {
-                    existingError.remove();
-                }
-
                 let hasError = false;
                 let errorMessage = '';
                 let errorHint = '';
 
-                // Check file size
-                if (file.size > maxSize) {
+                // Check file count first
+                if (files.length > maxFiles) {
                     hasError = true;
-                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
-                    errorHint = 'Try compressing your image or select a smaller file.';
+                    errorMessage = `Too many files selected. Maximum ${maxFiles} files allowed, but you selected ${files.length} files.`;
+                    errorHint = `Please select ${maxFiles} files or fewer.`;
                 }
 
-                // Check for empty files
-                if (!hasError && file.size === 0) {
-                    hasError = true;
-                    errorMessage = 'The selected file is empty.';
-                    errorHint = 'Please choose a valid image file.';
-                }
+                // Check each file
+                if (!hasError) {
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        const fileExt = file.name.split('.').pop().toLowerCase();
 
-                // Check file extension only if size is valid
-                if (!hasError && !['jpg', 'jpeg'].includes(fileExt)) {
-                    hasError = true;
-                    errorMessage = `Only JPG and JPEG files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
-                    errorHint = 'Please select a JPG or JPEG file and try again.';
+                        // Check file size
+                        if (file.size > maxSize) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is too large (${(file.size / (1024*1024)).toFixed(1)} MB). Maximum size is {{ config.max_upload_size_mb }} MB per file.`;
+                            errorHint = 'Please compress the file or select a smaller one.';
+                            break;
+                        }
+
+                        // Check for empty files
+                        if (file.size === 0) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is empty.`;
+                            errorHint = 'Please select valid image files.';
+                            break;
+                        }
+
+                        // MIME type validation (primary check)
+                        if (!['image/jpeg', 'image/jpg'].includes(file.type)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPEG files are allowed.`;
+                            errorHint = 'Please select only JPG or JPEG files.';
+                            break;
+                        }
+
+                        // Fallback file extension check if MIME type is missing or generic
+                        if ((!file.type || file.type === 'application/octet-stream') && !['jpg', 'jpeg'].includes(fileExt)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG and JPEG files are allowed.`;
+                            errorHint = 'Please select only JPG or JPEG files.';
+                            break;
+                        }
+                    }
                 }
 
                 if (hasError) {
@@ -3479,149 +2259,53 @@
 
                     // Clear the file input
                     input.value = '';
-                    fileInfo.classList.add('hidden');
-                    
-                    // Hide image preview if shown
-                    const previewSection = document.getElementById('imagePreviewSection');
-                    if (previewSection) {
-                        previewSection.classList.add('hidden');
-                    }
+                    const batchFileInfoDiv = document.getElementById('batchFileInfo');
+                    if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
                 } else {
-                    // Show file info if valid
-                    fileName.textContent = file.name;
-                    fileInfo.classList.remove('hidden');
-                    
-                    // Initialize image editor for single file mode
-                    if (!isBatchMode) {
-                        initializeImageEditor(file);
+                    // If no errors, proceed to show file info
+                    const batchFileInfo = document.getElementById('batchFileInfo');
+                    const batchFileCount = document.getElementById('batchFileCount');
+                    const batchFileList = document.getElementById('batchFileList');
+
+                    if (batchFileCount) batchFileCount.textContent = files.length;
+                    if (batchFileList) batchFileList.innerHTML = '';
+
+                    for (let i = 0; i < files.length; i++) {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
+                        fileDiv.textContent = `${i + 1}. ${files[i].name}`;
+                        if (batchFileList) batchFileList.appendChild(fileDiv);
                     }
+
+                    if (batchFileInfo) batchFileInfo.classList.remove('hidden');
                 }
             }
         }
 
-        // Override form submission to include edited image
-        document.addEventListener('DOMContentLoaded', function() {
-            const uploadForm = document.getElementById('uploadForm');
-            
-            uploadForm.addEventListener('submit', function(e) {
-                // If we have an edited image and we're in single mode, replace the file
-                if (editedImageBlob && !isBatchMode) {
-                    e.preventDefault();
-                    
-                    const formData = new FormData();
-                    const originalName = currentFile.name;
-                    const nameWithoutExt = originalName.substring(0, originalName.lastIndexOf('.'));
-                    const editedFile = new File([editedImageBlob], originalName, { type: 'image/jpeg' });
-                    
-                    formData.append('file', editedFile);
-                    formData.append('batch_mode', document.getElementById('batchModeInput').value);
-                    
-                    // Submit form with edited image
-                    fetch('/upload', {
-                        method: 'POST',
-                        body: formData
-                    }).then(response => {
-                        if (response.ok) {
-                            window.location.reload();
-                        } else {
-                            throw new Error('Upload failed');
-                        }
-                    }).catch(error => {
-                        console.error('Error:', error);
-                        alert('Upload failed. Please try again.');
-                    });
-                }
-                // If no edited image or batch mode, let form submit normally
-            });
-        });
-
-        // Update language change function to handle image editor texts
-        function updateImageEditorTexts(lang) {
-            const imagePreviewTitle = document.getElementById('image-preview-title');
-            if (imagePreviewTitle) {
-                const titles = {
-                    'en': 'Image Preview & Editor',
-                    'tr': 'Görüntü Önizleme & Düzenleyici',
-                    'es': 'Vista Previa y Editor de Imagen',
-                    'de': 'Bildvorschau & Editor',
-                    'fr': 'Aperçu et Éditeur d\'Image',
-                    'ar': 'معاينة وتحرير الصورة',
-                    'ru': 'Предварительный просмотр и редактор изображений',
-                    'zh': '图像预览和编辑器',
-                    'hi': 'छवि पूर्वावलोकन और संपादक'
-                };
-                imagePreviewTitle.textContent = titles[lang] || titles['en'];
-            }
-
-            // Update info labels
-            const labels = {
-                'file-name-label': {
-                    'en': 'File Name:', 'tr': 'Dosya Adı:', 'es': 'Nombre del Archivo:', 'de': 'Dateiname:',
-                    'fr': 'Nom du Fichier:', 'ar': 'اسم الملف:', 'ru': 'Имя файла:', 'zh': '文件名:', 'hi': 'फ़ाइल का नाम:'
-                },
-                'file-size-label': {
-                    'en': 'Size:', 'tr': 'Boyut:', 'es': 'Tamaño:', 'de': 'Größe:',
-                    'fr': 'Taille:', 'ar': 'الحجم:', 'ru': 'Размер:', 'zh': '大小:', 'hi': 'आकार:'
-                },
-                'dimensions-label': {
-                    'en': 'Dimensions:', 'tr': 'Boyutlar:', 'es': 'Dimensiones:', 'de': 'Abmessungen:',
-                    'fr': 'Dimensions:', 'ar': 'الأبعاد:', 'ru': 'Размеры:', 'zh': '尺寸:', 'hi': 'आयाम:'
-                }
-            };
-
-            Object.keys(labels).forEach(id => {
-                const element = document.getElementById(id);
-                if (element) {
-                    element.textContent = labels[id][lang] || labels[id]['en'];
-                }
-            });
-
-            // Update button texts
-            const buttonTexts = {
-                'crop-text': {
-                    'en': 'Crop', 'tr': 'Kırp', 'es': 'Recortar', 'de': 'Zuschneiden',
-                    'fr': 'Recadrer', 'ar': 'قص', 'ru': 'Обрезать', 'zh': '裁剪', 'hi': 'काटना'
-                },
-                'rotate-left-text': {
-                    'en': 'Rotate ↺', 'tr': 'Döndür ↺', 'es': 'Rotar ↺', 'de': 'Drehen ↺',
-                    'fr': 'Rotation ↺', 'ar': 'دوران ↺', 'ru': 'Поворот ↺', 'zh': '旋转 ↺', 'hi': 'घुमाएं ↺'
-                },
-                'rotate-right-text': {
-                    'en': 'Rotate ↻', 'tr': 'Döndür ↻', 'es': 'Rotar ↻', 'de': 'Drehen ↻',
-                    'fr': 'Rotation ↻', 'ar': 'دوران ↻', 'ru': 'Поворот ↻', 'zh': '旋转 ↻', 'hi': 'घुमाएं ↻'
-                },
-                'flip-h-text': {
-                    'en': 'Flip H', 'tr': 'Yatay Çevir', 'es': 'Voltear H', 'de': 'Spiegeln H',
-                    'fr': 'Retourner H', 'ar': 'انعكاس أ', 'ru': 'Отразить Г', 'zh': '水平翻转', 'hi': 'क्षैतिज पलटें'
-                },
-                'flip-v-text': {
-                    'en': 'Flip V', 'tr': 'Dikey Çevir', 'es': 'Voltear V', 'de': 'Spiegeln V',
-                    'fr': 'Retourner V', 'ar': 'انعكاس ع', 'ru': 'Отразить В', 'zh': '垂直翻转', 'hi': 'लंबवत पलटें'
-                },
-                'reset-text': {
-                    'en': 'Reset to Original', 'tr': 'Orijinale Geri Döndür', 'es': 'Restablecer Original', 'de': 'Auf Original zurücksetzen',
-                    'fr': 'Réinitialiser à l\'Original', 'ar': 'إعادة تعيين إلى الأصل', 'ru': 'Сбросить к оригиналу', 'zh': '重置为原始', 'hi': 'मूल पर रीसेट करें'
-                },
-                'apply-text': {
-                    'en': 'Apply Changes', 'tr': 'Değişiklikleri Uygula', 'es': 'Aplicar Cambios', 'de': 'Änderungen Anwenden',
-                    'fr': 'Appliquer les Modifications', 'ar': 'تطبيق التغييرات', 'ru': 'Применить изменения', 'zh': '应用更改', 'hi': 'परिवर्तन लागू करें'
-                }
-            };
-
-            Object.keys(buttonTexts).forEach(id => {
-                const element = document.getElementById(id);
-                if (element) {
-                    element.textContent = buttonTexts[id][lang] || buttonTexts[id]['en'];
-                }
-            });
+        // Social media sharing functions
+        function shareWhatsApp() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getTranslation('main_heading') + ' - ' + getTranslation('subtitle'));
+            window.open(`https://wa.me/?text=${text}%20${url}`, '_blank');
         }
 
-        // Add updateImageEditorTexts to the main updateDynamicContent function
-        const originalUpdateDynamicContent = updateDynamicContent;
-        updateDynamicContent = function(lang) {
-            originalUpdateDynamicContent(lang);
-            updateImageEditorTexts(lang);
-        };
+        function shareFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const url = encodeURIComponent(window.location.href);
+            const text = encodeURIComponent(getTranslation('main_heading') + ' - ' + getTranslation('subtitle'));
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+        }
+
+        function shareLinkedIn() {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(getTranslation('main_heading'));
+            const summary = encodeURIComponent(getTranslation('subtitle'));
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
+        }
     </script>
 </body>
 </html>
