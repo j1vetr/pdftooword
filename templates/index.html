@@ -1069,6 +1069,34 @@
                                         <div id="batchFileList" class="text-sm text-gray-400 max-h-24 overflow-y-auto space-y-1"></div>
                                     </div>
                                 </div>
+
+                                <!-- Image Preview Section -->
+                                <div id="imagePreview" class="mt-6 hidden">
+                                    <!-- Single Image Preview -->
+                                    <div id="singlePreview" class="glass-card rounded-xl p-4">
+                                        <div class="flex justify-between items-center mb-3">
+                                            <h4 class="text-cyan-400 font-medium" id="preview-title">Preview</h4>
+                                            <button type="button" onclick="clearPreview()" class="text-red-400 hover:text-red-300 text-sm">
+                                                ✕ Clear
+                                            </button>
+                                        </div>
+                                        <div class="text-center">
+                                            <img id="singlePreviewImage" class="max-w-full max-h-64 mx-auto rounded-lg shadow-lg border border-gray-600" alt="Preview">
+                                            <p id="singlePreviewInfo" class="text-gray-400 text-sm mt-2"></p>
+                                        </div>
+                                    </div>
+
+                                    <!-- Bulk Images Preview -->
+                                    <div id="bulkPreview" class="glass-card rounded-xl p-4 hidden">
+                                        <div class="flex justify-between items-center mb-4">
+                                            <h4 class="text-cyan-400 font-medium" id="bulk-preview-title">Image Previews</h4>
+                                            <button type="button" onclick="clearAllPreviews()" class="text-red-400 hover:text-red-300 text-sm">
+                                                ✕ Clear All
+                                            </button>
+                                        </div>
+                                        <div id="bulkPreviewGrid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3"></div>
+                                    </div>
+                                </div>
                             </div>
 
                             <button 
@@ -2098,13 +2126,17 @@
                     const dropZone = document.getElementById('dropZone');
                     dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
 
-                    // Clear the file input
+                    // Clear the file input and preview
                     input.value = '';
                     fileInfo.classList.add('hidden');
+                    clearPreview();
                 } else {
                     // Show file info if valid
                     fileName.textContent = file.name;
                     fileInfo.classList.remove('hidden');
+                    
+                    // Show single image preview
+                    showSinglePreview(file);
                 }
             }
         }
@@ -2170,6 +2202,118 @@
             if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
             const batchFileInfoDiv = document.getElementById('batchFileInfo');
             if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
+            
+            // Clear previews
+            clearPreview();
+        }
+
+        // Preview management functions
+        let previewUrls = [];
+
+        function showSinglePreview(file) {
+            clearPreview();
+            
+            const imagePreview = document.getElementById('imagePreview');
+            const singlePreview = document.getElementById('singlePreview');
+            const bulkPreview = document.getElementById('bulkPreview');
+            const singlePreviewImage = document.getElementById('singlePreviewImage');
+            const singlePreviewInfo = document.getElementById('singlePreviewInfo');
+
+            if (imagePreview && singlePreview && singlePreviewImage && singlePreviewInfo) {
+                const url = URL.createObjectURL(file);
+                previewUrls.push(url);
+
+                singlePreviewImage.src = url;
+                singlePreviewInfo.textContent = `${file.name} (${(file.size / (1024*1024)).toFixed(2)} MB)`;
+
+                singlePreview.classList.remove('hidden');
+                bulkPreview.classList.add('hidden');
+                imagePreview.classList.remove('hidden');
+            }
+        }
+
+        function showBulkPreviews(files) {
+            clearPreview();
+            
+            const imagePreview = document.getElementById('imagePreview');
+            const singlePreview = document.getElementById('singlePreview');
+            const bulkPreview = document.getElementById('bulkPreview');
+            const bulkPreviewGrid = document.getElementById('bulkPreviewGrid');
+
+            if (imagePreview && bulkPreview && bulkPreviewGrid) {
+                bulkPreviewGrid.innerHTML = '';
+
+                Array.from(files).forEach((file, index) => {
+                    const url = URL.createObjectURL(file);
+                    previewUrls.push(url);
+
+                    const previewItem = document.createElement('div');
+                    previewItem.className = 'relative bg-black/20 rounded-lg border border-gray-600 overflow-hidden group';
+                    previewItem.innerHTML = `
+                        <img src="${url}" alt="${file.name}" class="w-full h-20 object-cover">
+                        <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity duration-200 flex items-center justify-center">
+                            <button type="button" onclick="removePreviewItem(${index})" class="text-red-400 hover:text-red-300 text-lg font-bold">✕</button>
+                        </div>
+                        <div class="absolute bottom-0 left-0 right-0 bg-black/80 text-white text-xs p-1 truncate">
+                            ${file.name}
+                        </div>
+                    `;
+
+                    bulkPreviewGrid.appendChild(previewItem);
+                });
+
+                singlePreview.classList.add('hidden');
+                bulkPreview.classList.remove('hidden');
+                imagePreview.classList.remove('hidden');
+            }
+        }
+
+        function removePreviewItem(index) {
+            const filesInput = document.getElementById('filesInput');
+            if (filesInput && filesInput.files) {
+                const dt = new DataTransfer();
+                const files = Array.from(filesInput.files);
+                
+                files.forEach((file, i) => {
+                    if (i !== index) {
+                        dt.items.add(file);
+                    }
+                });
+                
+                filesInput.files = dt.files;
+                
+                if (dt.files.length === 0) {
+                    clearPreview();
+                    const batchFileInfo = document.getElementById('batchFileInfo');
+                    if (batchFileInfo) batchFileInfo.classList.add('hidden');
+                } else {
+                    handleBatchFileSelect(filesInput);
+                }
+            }
+        }
+
+        function clearPreview() {
+            previewUrls.forEach(url => URL.revokeObjectURL(url));
+            previewUrls = [];
+
+            const imagePreview = document.getElementById('imagePreview');
+            if (imagePreview) {
+                imagePreview.classList.add('hidden');
+            }
+        }
+
+        function clearAllPreviews() {
+            clearPreview();
+            
+            const filesInput = document.getElementById('filesInput');
+            if (filesInput) {
+                filesInput.value = '';
+            }
+            
+            const batchFileInfo = document.getElementById('batchFileInfo');
+            if (batchFileInfo) {
+                batchFileInfo.classList.add('hidden');
+            }
         }
 
         function handleBatchFileSelect(input) {
@@ -2278,6 +2422,9 @@
                     }
 
                     if (batchFileInfo) batchFileInfo.classList.remove('hidden');
+                    
+                    // Show bulk image previews
+                    showBulkPreviews(files);
                 }
             }
         }
