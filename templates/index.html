@@ -1596,6 +1596,57 @@
             return false;
         }
 
+        // Theme toggle function
+        function toggleTheme() {
+            const html = document.documentElement;
+            const isDark = html.classList.contains('dark');
+            
+            if (isDark) {
+                html.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                html.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Initialize theme on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+            
+            if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {
+                document.documentElement.classList.add('dark');
+            }
+        });
+
+        // Progress bar functions
+        function showProgress() {
+            const progressContainer = document.getElementById('progressContainer');
+            if (progressContainer) {
+                progressContainer.classList.remove('hidden');
+            }
+        }
+
+        function updateProgress(percentage) {
+            const progressBar = document.getElementById('progressBar');
+            const progressText = document.getElementById('progressText');
+            
+            if (progressBar) {
+                progressBar.style.width = percentage + '%';
+            }
+            if (progressText) {
+                progressText.textContent = Math.round(percentage) + '%';
+            }
+        }
+
+        function hideProgress() {
+            const progressContainer = document.getElementById('progressContainer');
+            if (progressContainer) {
+                progressContainer.classList.add('hidden');
+            }
+        }
+
         // Update FAQ content based on selected language
         function updateFAQContent(lang) {
             if (faqData[lang]) {
@@ -1874,6 +1925,61 @@
             if (counterSubtitle) {
                 counterSubtitle.textContent = subtitleTexts[lang] || subtitleTexts['en'];
             }
+        }
+
+        // FAQ toggle function
+        function toggleFAQ(index) {
+            const answer = document.getElementById(`faq-answer-${index}`);
+            const icon = document.getElementById(`faq-icon-${index}`);
+            
+            if (answer && icon) {
+                if (answer.classList.contains('hidden')) {
+                    answer.classList.remove('hidden');
+                    icon.style.transform = 'rotate(180deg)';
+                } else {
+                    answer.classList.add('hidden');
+                    icon.style.transform = 'rotate(0deg)';
+                }
+            }
+        }
+
+        // Mobile menu toggle
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuButton = document.getElementById('mobile-menu-button');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const hamburgerIcon = document.getElementById('hamburger-icon');
+            const closeIcon = document.getElementById('close-icon');
+
+            if (mobileMenuButton && mobileMenu) {
+                mobileMenuButton.addEventListener('click', function() {
+                    mobileMenu.classList.toggle('hidden');
+                    hamburgerIcon.classList.toggle('hidden');
+                    closeIcon.classList.toggle('hidden');
+                });
+            }
+        });
+
+        // Social sharing functions
+        function shareWhatsApp() {
+            const text = encodeURIComponent(getTranslation('share_title') + ' - ' + window.location.href);
+            window.open(`https://wa.me/?text=${text}`, '_blank');
+        }
+
+        function shareFacebook() {
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://www.facebook.com/sharer/sharer.php?u=${url}`, '_blank');
+        }
+
+        function shareTwitter() {
+            const text = encodeURIComponent(getTranslation('share_title'));
+            const url = encodeURIComponent(window.location.href);
+            window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank');
+        }
+
+        function shareLinkedIn() {
+            const url = encodeURIComponent(window.location.href);
+            const title = encodeURIComponent(getTranslation('share_title'));
+            window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}`, '_blank');
         }
 
         // Animate counter update when new conversion happens
@@ -2414,6 +2520,177 @@
             const summary = encodeURIComponent(getTranslation('subtitle'));
             window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
         }
+    // File upload handling
+        let isBatchMode = false;
+        const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+        const maxSizeMB = {{ config.max_upload_size_mb }};
+
+        function toggleUploadMode(batch) {
+            isBatchMode = batch;
+            const batchModeInput = document.getElementById('batchModeInput');
+            const singleModeBtn = document.getElementById('singleModeBtn');
+            const batchModeBtn = document.getElementById('batchModeBtn');
+            const fileInput = document.getElementById('fileInput');
+            const dropZoneText = document.getElementById('dropZoneText');
+            const submitBtnText = document.getElementById('submitBtnText');
+            const limitText = document.getElementById('limitText');
+
+            if (batchModeInput) batchModeInput.value = batch;
+
+            // Update button states
+            if (singleModeBtn && batchModeBtn) {
+                singleModeBtn.classList.toggle('active', !batch);
+                batchModeBtn.classList.toggle('active', batch);
+            }
+
+            // Update file input
+            if (fileInput) {
+                fileInput.multiple = batch;
+                fileInput.value = '';
+            }
+
+            // Update UI text
+            updateDynamicContent(currentLanguage);
+
+            // Clear previews
+            clearPreview();
+            clearAllPreviews();
+        }
+
+        // Drag and drop functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const dropZone = document.getElementById('dropZone');
+            const fileInput = document.getElementById('fileInput');
+
+            if (dropZone && fileInput) {
+                dropZone.addEventListener('click', () => fileInput.click());
+
+                dropZone.addEventListener('dragover', function(e) {
+                    e.preventDefault();
+                    dropZone.classList.add('drag-over');
+                });
+
+                dropZone.addEventListener('dragleave', function(e) {
+                    e.preventDefault();
+                    dropZone.classList.remove('drag-over');
+                });
+
+                dropZone.addEventListener('drop', function(e) {
+                    e.preventDefault();
+                    dropZone.classList.remove('drag-over');
+                    
+                    const files = e.dataTransfer.files;
+                    if (files.length > 0) {
+                        fileInput.files = files;
+                        handleFileSelect(files);
+                    }
+                });
+
+                fileInput.addEventListener('change', function(e) {
+                    handleFileSelect(e.target.files);
+                });
+            }
+        });
+
+        function handleFileSelect(files) {
+            const fileInfo = document.getElementById('fileInfo');
+            const batchFileInfo = document.getElementById('batchFileInfo');
+            
+            if (isBatchMode) {
+                if (files.length > maxBatchFiles) {
+                    alert(getTranslation('max_files_exceeded') + ' ' + maxBatchFiles + ' ' + getTranslation('files_can_be_selected'));
+                    return;
+                }
+                handleBatchFileSelect(files);
+            } else {
+                if (files.length > 0) {
+                    const file = files[0];
+                    // Check file size
+                    if (file.size > maxSizeMB * 1024 * 1024) {
+                        alert(getTranslation('file_too_large_max') + ' ' + maxSizeMB + ' ' + getTranslation('mb_per_file'));
+                        return;
+                    }
+                    handleSingleFileSelect(file);
+                }
+            }
+        }
+
+        function handleSingleFileSelect(file) {
+            const fileName = document.getElementById('fileName');
+            const fileInfo = document.getElementById('fileInfo');
+            
+            if (fileName) fileName.textContent = file.name;
+            if (fileInfo) fileInfo.classList.remove('hidden');
+            
+            // Show preview if it's an image
+            if (file.type.startsWith('image/')) {
+                showImagePreview(file);
+            }
+        }
+
+        function handleBatchFileSelect(files) {
+            const batchFileCount = document.getElementById('batchFileCount');
+            const batchFileList = document.getElementById('batchFileList');
+            const batchFileInfo = document.getElementById('batchFileInfo');
+            
+            if (batchFileCount) batchFileCount.textContent = files.length;
+            if (batchFileInfo) batchFileInfo.classList.remove('hidden');
+            
+            // Show file list
+            if (batchFileList) {
+                batchFileList.innerHTML = '';
+                Array.from(files).forEach((file, index) => {
+                    const div = document.createElement('div');
+                    div.textContent = `${index + 1}. ${file.name}`;
+                    batchFileList.appendChild(div);
+                });
+            }
+        }
+
+        function showImagePreview(file) {
+            const imagePreview = document.getElementById('imagePreview');
+            const singlePreview = document.getElementById('singlePreview');
+            const singlePreviewImage = document.getElementById('singlePreviewImage');
+            const singlePreviewInfo = document.getElementById('singlePreviewInfo');
+
+            if (imagePreview && singlePreview && singlePreviewImage) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    singlePreviewImage.src = e.target.result;
+                    if (singlePreviewInfo) {
+                        const sizeKB = (file.size / 1024).toFixed(1);
+                        singlePreviewInfo.textContent = `${file.name} (${sizeKB} KB)`;
+                    }
+                };
+                reader.readAsDataURL(file);
+                
+                imagePreview.classList.remove('hidden');
+                singlePreview.classList.remove('hidden');
+            }
+        }
+
+        function clearPreview() {
+            const imagePreview = document.getElementById('imagePreview');
+            const singlePreview = document.getElementById('singlePreview');
+            
+            if (imagePreview) imagePreview.classList.add('hidden');
+            if (singlePreview) singlePreview.classList.add('hidden');
+        }
+
+        function clearAllPreviews() {
+            const bulkPreview = document.getElementById('bulkPreview');
+            if (bulkPreview) bulkPreview.classList.add('hidden');
+            clearPreview();
+        }
+
+        // Initialize language from localStorage on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedLanguage = localStorage.getItem('preferredLanguage');
+            if (savedLanguage && savedLanguage !== currentLanguage) {
+                changeLanguage(savedLanguage);
+            }
+        });
+
     </script>
 </body>
 </html>
