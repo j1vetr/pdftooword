@@ -566,7 +566,7 @@ LANGUAGES = {
     },
     'hi': {
         'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
-        'description': 'अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।',
+        'description': ' अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।',
         'main_heading': 'JPG से PNG कन्वर्टर',
         'subtitle': 'अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में कन्वर्ट करें',
         'upload_button': 'फाइल चुनें और कन्वर्ट करें',
@@ -589,9 +589,9 @@ LANGUAGES = {
         'language_selector': 'भाषा',
         # Post-conversion messages
         'conversion_completed': 'रूपांतरण पूरा हुआ! 🎉',
-        'file_converted_successfully': 'सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई है。',
+        'file_converted_successfully': 'सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई है।',
         'batch_conversion_completed': 'बैच रूपांतरण पूरा हुआ! 🎉',
-        'files_converted_successfully': 'फाइलें सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई हैं。',
+        'files_converted_successfully': 'फाइलें सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई हैं।',
         'total_size': 'कुल आकार:',
         'new_conversion': 'नया रूपांतरण',
         'download_zip': 'ZIP फाइल डाउनलोड करें',
@@ -604,7 +604,7 @@ LANGUAGES = {
         'no_file_selected': 'कोई फाइल चयनित नहीं',
         'only_jpg_jpeg_accepted': ' केवल JPG और JPEG फाइलें स्वीकार की जाती हैं',
         'file_too_large': 'फाइल बहुत बड़ी है। अधिकतम',
-        'can_upload': 'MB अपलोड किया जा सकता है。',
+        'can_upload': 'MB अपलोड किया जा सकता है।',
         'conversion_error': 'रूपांतरण के दौरान त्रुटि हुई:',
         'batch_conversion_error': 'बैच रूपांतरण के दौरान त्रुटि हुई:',
         'no_files_converted': 'कोई फाइल परिवर्तित नहीं हो सकी',
@@ -941,7 +941,7 @@ PNG_TO_JPG_FAQ_DATA = {
     'fr': [
         {
             'question': 'Qu\'est-ce que la conversion PNG vers JPG et quand dois-je l\'utiliser?',
-            'answer': 'La conversion PNG vers JPG transforme les images au format PNG vers le format JPEG. C\'est utile lorsque vous avez besoin de tailles de fichier plus petites pour les téléchargements web, les pièces jointes d\'email ou l\'optimisation de stockage. Les fichiers JPG sont significativement plus petits que PNG mais utilisent une compression avec perte.'
+            'answer': 'La conversion PNG vers JPG transforms images au format PNG vers le format JPEG. C\'est utile lorsque vous avez besoin de tailles de fichier plus petites pour les téléchargements web, les pièces jointes d\'email ou l\'optimisation de stockage. Les fichiers JPG sont significativement plus petits que PNG mais utilisent une compression avec perte.'
         },
         {
             'question': 'Vais-je perdre la qualité d\'image en convertissant PNG vers JPG?',
@@ -1134,7 +1134,12 @@ DEFAULT_SETTINGS = {
     "og_image_url": "",
     "og_image_width": "1200",
     "og_image_height": "630",
-    "logo_url": ""
+    "logo_url": "",
+    # Added default values for logo dimensions
+    "logo_desktop_width": "200",
+    "logo_desktop_height": "50",
+    "logo_mobile_width": "150",
+    "logo_mobile_height": "40"
 }
 
 def hash_password(password):
@@ -1955,7 +1960,7 @@ def upload_png_to_jpg():
             # Check file count limit
             max_files = settings.get('max_batch_files', 20)
             if len(files) > max_files:
-                flash(f"Maximum {max_files} files are allowed for batch conversion.", 'error')
+                flash("Maximum {max_files} files are allowed for batch conversion.", 'error')
                 return redirect(url_for('png_to_jpg_page', lang=lang))
 
             converted_files = []
@@ -2489,13 +2494,14 @@ def change_password():
 @app.route('/admin/upload-images', methods=['POST'])
 @login_required
 def upload_images():
-    try:
-        settings = load_settings()
+    """Handle image uploads (logo, favicon, og_image) and logo dimensions"""
+    settings = load_settings()
 
+    try:
         # Handle logo upload
         if 'logo' in request.files:
             logo_file = request.files['logo']
-            if logo_file and logo_file.filename:
+            if logo_file.filename != '':
                 logo_url = save_uploaded_image(logo_file, 'logo')
                 if logo_url:
                     # Remove old logo if exists
@@ -2508,10 +2514,20 @@ def upload_images():
                 else:
                     flash('Logo yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
 
+        # Handle logo dimensions
+        if 'logo_desktop_width' in request.form:
+            settings['logo_desktop_width'] = request.form['logo_desktop_width']
+        if 'logo_desktop_height' in request.form:
+            settings['logo_desktop_height'] = request.form['logo_desktop_height']
+        if 'logo_mobile_width' in request.form:
+            settings['logo_mobile_width'] = request.form['logo_mobile_width']
+        if 'logo_mobile_height' in request.form:
+            settings['logo_mobile_height'] = request.form['logo_mobile_height']
+
         # Handle favicon upload
         if 'favicon' in request.files:
             favicon_file = request.files['favicon']
-            if favicon_file and favicon_file.filename:
+            if favicon_file.filename != '':
                 favicon_url = save_uploaded_image(favicon_file, 'favicon')
                 if favicon_url:
                     # Remove old favicon if exists
@@ -2527,7 +2543,7 @@ def upload_images():
         # Handle OG image upload
         if 'og_image' in request.files:
             og_image_file = request.files['og_image']
-            if og_image_file and og_image_file.filename:
+            if og_image_file.filename != '':
                 og_image_url = save_uploaded_image(og_image_file, 'og_image')
                 if og_image_url:
                     # Remove old OG image if exists
@@ -2554,6 +2570,87 @@ def upload_images():
         flash(f'Resim yükleme hatası: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
+
+@app.route('/admin/upload-images', methods=['POST'])
+@login_required
+def upload_images():
+    """Handle image uploads (logo, favicon, og_image) and logo dimensions"""
+    settings = load_settings()
+
+    try:
+        # Handle logo upload
+        if 'logo' in request.files:
+            logo_file = request.files['logo']
+            if logo_file.filename != '':
+                logo_url = save_uploaded_image(logo_file, 'logo')
+                if logo_url:
+                    # Remove old logo if exists
+                    if settings.get('logo_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['logo_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['logo_url'] = logo_url
+                    flash('Logo başarıyla yüklendi!', 'success')
+                else:
+                    flash('Logo yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Handle logo dimensions
+        if 'logo_desktop_width' in request.form:
+            settings['logo_desktop_width'] = request.form['logo_desktop_width']
+        if 'logo_desktop_height' in request.form:
+            settings['logo_desktop_height'] = request.form['logo_desktop_height']
+        if 'logo_mobile_width' in request.form:
+            settings['logo_mobile_width'] = request.form['logo_mobile_width']
+        if 'logo_mobile_height' in request.form:
+            settings['logo_mobile_height'] = request.form['logo_mobile_height']
+
+        # Handle favicon upload
+        if 'favicon' in request.files:
+            favicon_file = request.files['favicon']
+            if favicon_file.filename != '':
+                favicon_url = save_uploaded_image(favicon_file, 'favicon')
+                if favicon_url:
+                    # Remove old favicon if exists
+                    if settings.get('favicon_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['favicon_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['favicon_url'] = favicon_url
+                    flash('Favicon başarıyla yüklendi!', 'success')
+                else:
+                    flash('Favicon yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Handle OG image upload
+        if 'og_image' in request.files:
+            og_image_file = request.files['og_image']
+            if og_image_file.filename != '':
+                og_image_url = save_uploaded_image(og_image_file, 'og_image')
+                if og_image_url:
+                    # Remove old OG image if exists
+                    if settings.get('og_image_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['og_image_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['og_image_url'] = og_image_url
+                    flash('Open Graph resmi başarıyla yüklendi!', 'success')
+                else:
+                    flash('Open Graph resmi yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Update OG image dimensions if provided
+        og_width = request.form.get('og_image_width')
+        og_height = request.form.get('og_image_height')
+        if og_width:
+            settings['og_image_width'] = og_width
+        if og_height:
+            settings['og_image_height'] = og_height
+
+        save_settings(settings)
+
+    except Exception as e:
+        flash(f'Resim yükleme hatası: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
 
 @app.route('/admin/istatistik-csv')
 @login_required

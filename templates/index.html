@@ -745,6 +745,18 @@
                     0 0 15px rgba(0, 255, 255, 0.4);
             }
         }
+
+        /* Responsive Logo Styles */
+        .responsive-logo {
+            transition: all 0.3s ease;
+        }
+
+        /* Mobile-first approach */
+        @media (min-width: 768px) {
+            .responsive-logo {
+                max-height: none !important;
+            }
+        }
     </style>
 </head>
 <body dir="{{ 'rtl' if lang == 'ar' else 'ltr' }}">
@@ -766,7 +778,17 @@
                 <div class="flex-shrink-0 flex items-center justify-center md:justify-start px-4 md:px-0">
                     {% if settings.logo_url %}
                     <a href="{{ url_for('index') }}?lang={{ lang }}" class="block">
-                        <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-20 md:h-14 lg:h-16 w-auto max-w-[400px] md:max-w-[350px] lg:max-w-[400px] object-contain mx-auto md:mx-0 hover:opacity-80 transition-opacity duration-200">
+                        <img src="{{ settings.logo_url }}" alt="Image Converter" 
+                             class="object-contain mx-auto md:mx-0 hover:opacity-80 transition-opacity duration-200"
+                             style="
+                                width: {{ settings.logo_mobile_width or '280' }}px;
+                                height: {{ settings.logo_mobile_height or 'auto' }};
+                                max-height: 80px;
+                             "
+                             data-desktop-width="{{ settings.logo_desktop_width or '400' }}"
+                             data-desktop-height="{{ settings.logo_desktop_height or 'auto' }}"
+                             data-mobile-width="{{ settings.logo_mobile_width or '280' }}"
+                             data-mobile-height="{{ settings.logo_mobile_height or 'auto' }}">
                     </a>
                     {% else %}
                     <a href="{{ url_for('index') }}?lang={{ lang }}" class="block">
@@ -1492,6 +1514,32 @@
 
     <!-- Translations Data -->
     <script>
+        // Responsive Logo Handler
+        function applyResponsiveLogo() {
+            const logo = document.querySelector('[data-desktop-width]');
+            if (!logo) return;
+
+            const isMobile = window.innerWidth < 768;
+            const desktopWidth = logo.getAttribute('data-desktop-width');
+            const desktopHeight = logo.getAttribute('data-desktop-height');
+            const mobileWidth = logo.getAttribute('data-mobile-width');
+            const mobileHeight = logo.getAttribute('data-mobile-height');
+
+            if (isMobile) {
+                logo.style.width = mobileWidth + 'px';
+                logo.style.height = mobileHeight === 'auto' ? 'auto' : mobileHeight + 'px';
+                logo.style.maxHeight = '80px';
+            } else {
+                logo.style.width = desktopWidth + 'px';
+                logo.style.height = desktopHeight === 'auto' ? 'auto' : desktopHeight + 'px';
+                logo.style.maxHeight = 'none';
+            }
+        }
+
+        // Apply responsive logo on load and resize
+        window.addEventListener('load', applyResponsiveLogo);
+        window.addEventListener('resize', applyResponsiveLogo);
+
         // Store all translations and FAQ data for client-side use
         const translations = {{ all_languages|tojson }};
         const languageNames = {{ language_names|tojson }};

@@ -24,5 +24,9 @@
   "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
   "preload_css": "",
   "footer_text": "© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita Web Solutions",
-  "logo_url": "/static/images/logo_4fe9c0ceec934ed58bab29c59109f3ad.png"
+  "logo_url": "/static/images/logo_4fe9c0ceec934ed58bab29c59109f3ad.png",
+  "logo_desktop_width": "400",
+  "logo_desktop_height": "auto",
+  "logo_mobile_width": "280",
+  "logo_mobile_height": "auto"
 }
