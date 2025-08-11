@@ -5,12 +5,12 @@
   "max_batch_files": 20,
   "seo_title": "",
   "seo_description": "",
-  "google_analytics_id": "G-Y6T2LPXY87",
+  "google_analytics_id": "",
   "google_search_console_id": "",
   "enable_hreflang": true,
   "language_meta_descriptions": {
-    "en": "Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.",
-    "tr": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+    "en": "Convert JPG to PNG or PNG to JPG in seconds. Free, fast, secure, and high-quality online converter. Works on any device.",
+    "tr": "PG’yi PNG’ye veya PNG’yi JPG’ye saniyeler içinde çevirin. Ücretsiz, hızlı, güvenli ve yüksek kaliteli çevrimiçi dönüştürücü. Her cihazla uyumlu.",
     "es": "Convierte tus archivos JPG y JPEG a formato PNG de forma rápida y segura. Completamente gratis sin pérdida de calidad.",
     "de": "Konvertieren Sie Ihre JPG- und JPEG-Dateien schnell und sicher in das PNG-Format. Völlig kostenlos ohne Qualitätsverlust.",
     "fr": "Convertissez vos fichiers JPG et JPEG au format PNG rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.",
@@ -34,5 +34,27 @@
   "admin_logo_url": "/static/images/admin_logo_e47838dae52442c3a649f2b08b870aa7.png",
   "favicon_url": "/static/images/favicon_d5af5067d52d4755a996540a22b50aeb.png",
   "custom_css": "",
-  "seo_keywords": ""
+  "seo_keywords": "",
+  "language_titles": {
+    "en": "JPG to PNG & PNG to JPG Converter – Fast & Free Online Tool",
+    "tr": "JPG to PNG ve PNG to JPG Çevirici – Hızlı ve Ücretsiz Dönüştürme",
+    "es": "Convertidor JPG a PNG & PNG a JPG – Rápido y Gratis",
+    "de": "JPG zu PNG & PNG zu JPG Konverter – Schnell & Kostenlos Online",
+    "fr": "Convertisseur JPG en PNG & PNG en JPG – Rapide et Gratuit",
+    "ar": "محوّل JPG إلى PNG وPNG إلى JPG – سريع ومجاني",
+    "ru": "Конвертер JPG в PNG & PNG в JPG – Быстро и Бесплатно",
+    "zh": "JPG转PNG & PNG转JPG转换器 – 快速且免费的在线工具",
+    "hi": "JPG से PNG और PNG से JPG कनवर्टर – तेज़ और मुफ्त ऑनलाइन टूल"
+  },
+  "language_keywords": {
+    "en": "jpg to png, png to jpg, image converter, free converter, online jpg png convert, fast image conversion",
+    "tr": "jpg to png, png to jpg, resim dönüştürme, ücretsiz çevirici, online jpg png çevirme, hızlı görsel dönüştürme",
+    "es": "jpg a png, png a jpg, convertidor de imágenes, convertidor gratis, convertir jpg png en línea, conversión rápida de imágenes",
+    "de": "jpg zu png, png zu jpg, bild konverter, kostenloser konverter, online jpg png umwandeln, schnelle bildkonvertierung",
+    "fr": "jpg en png, png en jpg, convertisseur d’images, convertisseur gratuit, convertir jpg png en ligne, conversion rapide d’images",
+    "ar": "jpg إلى png, png إلى jpg, محول الصور, محول مجاني, تحويل jpg png اونلاين, تحويل الصور بسرعة",
+    "ru": "jpg в png, png в jpg, конвертер изображений, бесплатный конвертер, онлайн конвертация jpg png, быстрая конвертация изображений",
+    "zh": "jpg转png, png转jpg, 图片转换器, 免费转换器, 在线jpg png转换, 快速图片转换",
+    "hi": "jpg से png, png से jpg, इमेज कनवर्टर, मुफ्त कनवर्टर, ऑनलाइन jpg png बदलें, तेज़ इमेज कन्वर्ज़न"
+  }
 }
