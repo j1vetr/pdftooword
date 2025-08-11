@@ -3,9 +3,9 @@
   "ad_placement": "after_conversion",
   "custom_ad_code": "",
   "max_batch_files": 20,
-  "seo_title": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
-  "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
-  "google_analytics_id": "",
+  "seo_title": "",
+  "seo_description": "",
+  "google_analytics_id": "G-Y6T2LPXY87",
   "google_search_console_id": "",
   "enable_hreflang": true,
   "language_meta_descriptions": {
@@ -24,12 +24,15 @@
   "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
   "preload_css": "",
   "footer_text": "© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita Web Solutions",
-  "logo_url": "/static/images/logo_f27e7f2aeb7c43d797904262eda7e458.png",
-  "logo_desktop_width": "190",
+  "logo_url": "/static/images/logo_b9d9f20648464ca68812947ffe54675e.png",
+  "logo_desktop_width": "260",
   "logo_desktop_height": "auto",
   "logo_mobile_width": "250",
   "logo_mobile_height": "auto",
   "site_name": "JPGtooPNG",
-  "site_subtitle": "Gelişmiş Kontrol Merkezi",
-  "admin_logo_url": "/static/images/admin_logo_78f8b1939f95494eb9f021977da6a9f8.png"
+  "site_subtitle": "Admin Panel",
+  "admin_logo_url": "/static/images/admin_logo_e47838dae52442c3a649f2b08b870aa7.png",
+  "favicon_url": "/static/images/favicon_d5af5067d52d4755a996540a22b50aeb.png",
+  "custom_css": "",
+  "seo_keywords": ""
 }
