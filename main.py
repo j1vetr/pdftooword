@@ -1058,6 +1058,30 @@ PNG_TO_JPG_FAQ_DATA = {
     ]
 }
 
+app = Flask(__name__)
+app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
+
+# Paths
+DATA_FOLDER = 'data'
+UPLOAD_FOLDER = 'uploads'
+CONVERTED_FOLDER = 'converted'
+STATIC_FOLDER = 'static'
+IMAGES_FOLDER = os.path.join(STATIC_FOLDER, 'images')
+CONFIG_FILE = os.path.join(DATA_FOLDER, 'config.json')
+STATS_FILE = os.path.join(DATA_FOLDER, 'stats.json')
+ERROR_LOG_FILE = os.path.join(DATA_FOLDER, 'error_log.json')
+VISITOR_LOG_FILE = os.path.join(DATA_FOLDER, 'visitor_log.json')
+USERS_FILE = os.path.join(DATA_FOLDER, 'users.json')
+SETTINGS_FILE = os.path.join(DATA_FOLDER, 'settings.json')
+
+# Create directories
+for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER, STATIC_FOLDER, IMAGES_FOLDER]:
+    os.makedirs(folder, exist_ok=True)
+
+ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
+ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
+ALLOWED_EXTENSIONS_IMAGE_TO_PDF = {'jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff'}
+
 # Default configuration
 DEFAULT_CONFIG = {
     "max_upload_size_mb": 10,
@@ -1478,11 +1502,48 @@ def detect_language():
         return 'hi'
     return 'en'
 
+def get_texts(lang):
+    """Get all texts for a language"""
+    return LANGUAGES.get(lang, LANGUAGES['en'])
+
 def get_text(key, lang=None):
     """Get localized text"""
     if lang is None:
         lang = detect_language()
     return LANGUAGES.get(lang, LANGUAGES['en']).get(key, key)
+
+def get_hreflang_tags():
+    """Generate hreflang tags for SEO"""
+    settings = load_settings()
+    if not settings.get('enable_hreflang', True):
+        return []
+    
+    hreflang_tags = []
+    base_url = request.url_root.rstrip('/')
+    
+    for lang_code in LANGUAGES.keys():
+        hreflang_tags.append({
+            'lang': lang_code,
+            'url': f"{base_url}/?lang={lang_code}"
+        })
+    
+    return hreflang_tags
+
+def save_uploaded_image(file, prefix):
+    """Save uploaded image and return URL"""
+    try:
+        if file and file.filename:
+            # Generate unique filename
+            file_extension = file.filename.rsplit('.', 1)[1].lower()
+            unique_filename = f"{prefix}_{uuid.uuid4().hex}.{file_extension}"
+            file_path = os.path.join(IMAGES_FOLDER, unique_filename)
+            
+            # Save file
+            file.save(file_path)
+            return f"/static/images/{unique_filename}"
+        return None
+    except Exception:
+        return None
 
 def get_meta_description(lang=None, conversion_type='jpg_to_png'):
     """Get dynamic meta description based on language and conversion type"""
@@ -1616,6 +1677,58 @@ def clean_old_files():
 
     except Exception as e:
         print(f"Error cleaning files: {e}")
+
+@app.route('/')
+def index():
+    """Homepage - Image to PDF converter"""
+    try:
+        # Clean old files on each homepage visit
+        cleanup_old_files()
+        
+        # Detect language
+        lang = request.args.get('lang', detect_language())
+        if lang not in LANGUAGES:
+            lang = 'en'
+        
+        # Store language in session
+        session['language'] = lang
+        
+        # Log visitor
+        ip_address = request.remote_addr
+        country = get_country_from_ip(ip_address)
+        log_visitor(ip_address, country)
+        
+        # Load configuration and settings
+        config = load_config()
+        settings = load_settings()
+        stats = get_stats_summary()
+        
+        return render_template('index.html',
+                             lang=lang,
+                             texts=get_texts(lang),
+                             all_languages=LANGUAGES,
+                             language_names=LANGUAGE_NAMES,
+                             meta_description=get_texts(lang)['description'],
+                             stats=stats,
+                             config=config,
+                             settings=settings,
+                             faq_data=FAQ_DATA.get(lang, []),
+                             hreflang_tags=get_hreflang_tags())
+                             
+    except Exception as e:
+        # Fallback to basic functionality
+        lang = 'en'
+        return render_template('index.html',
+                             lang=lang,
+                             texts=get_texts(lang),
+                             all_languages=LANGUAGES,
+                             language_names=LANGUAGE_NAMES,
+                             meta_description="Convert images to PDF online",
+                             stats={'total_conversions': 0, 'total_data_mb': 0, 'average_size_mb': 0, 'last_5_conversions': []},
+                             config=DEFAULT_CONFIG,
+                             settings=DEFAULT_SETTINGS,
+                             faq_data=[],
+                             hreflang_tags=[])
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
