@@ -798,56 +798,84 @@
 
                 <!-- SEO Settings Tab -->
                 <div id="tab-seo" class="tab-content hidden">
-                    <div class="max-w-4xl mx-auto space-y-8">
+                    <div class="max-w-6xl mx-auto space-y-8">
                         <div class="glass-panel p-8 rounded-xl">
                             <h3 class="text-2xl font-bold text-white mb-6">SEO Optimizasyonu</h3>
                             
-                            <form action="/admin/save-settings" method="post" class="space-y-6">
+                            <form action="/admin/save-settings" method="post" class="space-y-8">
                                 <input type="hidden" name="settings_type" value="seo">
                                 
-                                <div class="form-group">
-                                    <label class="form-label">Site Başlığı</label>
-                                    <input type="text" name="seo_title" 
-                                           value="{{ settings.seo_title or '' }}"
-                                           class="cyber-input form-input"
-                                           placeholder="JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç">
-                                </div>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Meta Açıklama</label>
-                                    <textarea name="seo_description" rows="3" 
-                                              class="cyber-input form-input"
-                                              placeholder="Site açıklamanızı buraya yazın...">{{ settings.seo_description or '' }}</textarea>
-                                </div>
-                                
-                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                    <div class="form-group">
-                                        <label class="form-label">Google Analytics ID</label>
-                                        <input type="text" name="google_analytics_id" 
-                                               value="{{ settings.google_analytics_id or '' }}"
-                                               class="cyber-input form-input"
-                                               placeholder="G-XXXXXXXXXX">
+                                <!-- Global SEO Settings -->
+                                <div class="space-y-6">
+                                    <h4 class="text-lg font-bold text-cyber-blue">Genel SEO Ayarları</h4>
+                                    
+                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Google Analytics ID</label>
+                                            <input type="text" name="google_analytics_id" 
+                                                   value="{{ settings.google_analytics_id or '' }}"
+                                                   class="cyber-input form-input"
+                                                   placeholder="G-XXXXXXXXXX">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Google Search Console</label>
+                                            <input type="text" name="google_search_console_id" 
+                                                   value="{{ settings.google_search_console_id or '' }}"
+                                                   class="cyber-input form-input"
+                                                   placeholder="google-site-verification kodu">
+                                        </div>
                                     </div>
                                     
                                     <div class="form-group">
-                                        <label class="form-label">Google Search Console</label>
-                                        <input type="text" name="google_search_console_id" 
-                                               value="{{ settings.google_search_console_id or '' }}"
+                                        <label class="form-label">Genel Anahtar Kelimeler</label>
+                                        <input type="text" name="seo_keywords" 
+                                               value="{{ settings.seo_keywords or '' }}"
                                                class="cyber-input form-input"
-                                               placeholder="google-site-verification kodu">
+                                               placeholder="jpg, png, converter, online, free">
                                     </div>
                                 </div>
-                                
-                                <div class="form-group">
-                                    <label class="form-label">Anahtar Kelimeler</label>
-                                    <input type="text" name="seo_keywords" 
-                                           value="{{ settings.seo_keywords or '' }}"
-                                           class="cyber-input form-input"
-                                           placeholder="jpg, png, converter, online, free">
+
+                                <!-- Multilingual SEO Settings -->
+                                <div class="space-y-6">
+                                    <h4 class="text-lg font-bold text-cyber-green">Çok Dilli SEO Ayarları</h4>
+                                    
+                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                        {% for lang_code, lang_name in language_names.items() %}
+                                        <div class="glass-panel p-6 rounded-lg border border-gray-700">
+                                            <h5 class="text-md font-bold text-white mb-4">{{ lang_name }} ({{ lang_code }})</h5>
+                                            
+                                            <div class="space-y-4">
+                                                <div class="form-group">
+                                                    <label class="form-label text-sm">Başlık</label>
+                                                    <input type="text" name="seo_title_{{ lang_code }}" 
+                                                           value="{{ settings.language_titles.get(lang_code, '') if settings.language_titles else '' }}"
+                                                           class="cyber-input form-input text-sm">
+                                                </div>
+                                                
+                                                <div class="form-group">
+                                                    <label class="form-label text-sm">Meta Açıklama</label>
+                                                    <textarea name="seo_description_{{ lang_code }}" rows="2" 
+                                                              class="cyber-input form-input text-sm">{{ settings.language_meta_descriptions.get(lang_code, '') if settings.language_meta_descriptions else '' }}</textarea>
+                                                </div>
+                                                
+                                                <div class="form-group">
+                                                    <label class="form-label text-sm">Anahtar Kelimeler</label>
+                                                    <input type="text" name="seo_keywords_{{ lang_code }}" 
+                                                           value="{{ settings.language_keywords.get(lang_code, '') if settings.language_keywords else '' }}"
+                                                           class="cyber-input form-input text-sm">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        {% endfor %}
+                                    </div>
                                 </div>
                                 
                                 <div class="flex justify-end">
                                     <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
                                         SEO Ayarlarını Kaydet
                                     </button>
                                 </div>
@@ -894,16 +922,19 @@
                                 <input type="hidden" name="settings_type" value="system">
                                 
                                 <div class="form-group">
-                                    <label class="form-label">Otomatik Temizleme (Saat)</label>
-                                    <input type="number" name="auto_cleanup_hours" 
-                                           value="{{ config.delete_after_hours or '48' }}"
+                                    <label class="form-label">Otomatik Temizleme (Dakika)</label>
+                                    <input type="number" name="auto_cleanup_minutes" 
+                                           value="{{ config.delete_after_minutes or '60' }}"
                                            class="cyber-input form-input"
-                                           min="1" max="168" step="1">
-                                    <p class="text-gray-400 text-sm mt-2">Dönüştürülen dosyalar otomatik olarak silinir.</p>
+                                           min="1" max="10080" step="1">
+                                    <p class="text-gray-400 text-sm mt-2">Dönüştürülen dosyalar otomatik olarak silinir. (1-10080 dakika)</p>
                                 </div>
                                 
                                 <div class="flex justify-end">
                                     <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
                                         Sistem Ayarlarını Kaydet
                                     </button>
                                 </div>
@@ -914,42 +945,97 @@
 
                 <!-- Users Tab -->
                 <div id="tab-users" class="tab-content hidden">
-                    <div class="max-w-4xl mx-auto">
+                    <div class="max-w-6xl mx-auto space-y-8">
                         <div class="glass-panel p-8 rounded-xl">
-                            <h3 class="text-2xl font-bold text-white mb-6">Kullanıcı Yönetimi</h3>
+                            <div class="flex justify-between items-center mb-6">
+                                <h3 class="text-2xl font-bold text-white">Kullanıcı Yönetimi</h3>
+                                <button onclick="showAddUserModal()" class="btn-primary">
+                                    <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                    </svg>
+                                    Yeni Kullanıcı Ekle
+                                </button>
+                            </div>
                             
-                            <div class="space-y-6">
-                                <div class="flex justify-between items-center">
-                                    <h4 class="text-lg font-medium text-white">Mevcut Kullanıcılar</h4>
-                                    <button onclick="showAddUserModal()" class="btn-primary">
-                                        Yeni Kullanıcı Ekle
-                                    </button>
-                                </div>
-                                
-                                <div class="overflow-x-auto">
-                                    <table class="w-full">
-                                        <thead>
-                                            <tr class="border-b border-gray-700">
-                                                <th class="text-left py-3 px-4 text-gray-300">Kullanıcı Adı</th>
-                                                <th class="text-left py-3 px-4 text-gray-300">Rol</th>
-                                                <th class="text-left py-3 px-4 text-gray-300">Son Giriş</th>
-                                                <th class="text-right py-3 px-4 text-gray-300">İşlemler</th>
-                                            </tr>
-                                        </thead>
-                                        <tbody>
-                                            <tr class="border-b border-gray-800">
-                                                <td class="py-3 px-4 text-white">{{ current_user }}</td>
-                                                <td class="py-3 px-4">
-                                                    <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">Admin</span>
-                                                </td>
-                                                <td class="py-3 px-4 text-gray-400">Şu anda aktif</td>
-                                                <td class="py-3 px-4 text-right">
+                            <div class="overflow-x-auto">
+                                <table class="w-full">
+                                    <thead>
+                                        <tr class="border-b border-gray-700">
+                                            <th class="text-left py-3 px-4 text-gray-300">ID</th>
+                                            <th class="text-left py-3 px-4 text-gray-300">Kullanıcı Adı</th>
+                                            <th class="text-left py-3 px-4 text-gray-300">Rol</th>
+                                            <th class="text-left py-3 px-4 text-gray-300">Oluşturulma</th>
+                                            <th class="text-left py-3 px-4 text-gray-300">Son Giriş</th>
+                                            <th class="text-right py-3 px-4 text-gray-300">İşlemler</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for user in all_users %}
+                                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
+                                            <td class="py-3 px-4 text-gray-400">{{ user.id }}</td>
+                                            <td class="py-3 px-4 text-white font-medium">{{ user.username }}</td>
+                                            <td class="py-3 px-4">
+                                                <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">
+                                                    {{ user.role.title() }}
+                                                </span>
+                                            </td>
+                                            <td class="py-3 px-4 text-gray-400 text-sm">
+                                                {{ user.created_at.split('T')[0] if user.created_at else 'Bilinmiyor' }}
+                                            </td>
+                                            <td class="py-3 px-4 text-gray-400 text-sm">
+                                                {% if user.last_login %}
+                                                {{ user.last_login.split('T')[0] }}
+                                                {% elif user.username == current_user %}
+                                                Şu anda aktif
+                                                {% else %}
+                                                Hiç giriş yapmadı
+                                                {% endif %}
+                                            </td>
+                                            <td class="py-3 px-4 text-right">
+                                                <div class="flex justify-end space-x-2">
+                                                    {% if user.username != current_user %}
+                                                    <button onclick="editUser({{ user.id }}, '{{ user.username }}', '{{ user.role }}')" 
+                                                            class="text-cyber-blue hover:text-blue-300 text-sm">
+                                                        Düzenle
+                                                    </button>
+                                                    <button onclick="deleteUser({{ user.id }})" 
+                                                            class="text-red-400 hover:text-red-300 text-sm">
+                                                        Sil
+                                                    </button>
+                                                    {% else %}
                                                     <span class="text-gray-500 text-sm">Mevcut kullanıcı</span>
-                                                </td>
-                                            </tr>
-                                        </tbody>
-                                    </table>
-                                </div>
+                                                    {% endif %}
+                                                </div>
+                                            </td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                        <!-- IP Logs -->
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6">IP Logları</h3>
+                            <div class="overflow-x-auto max-h-96">
+                                <table class="w-full">
+                                    <thead class="sticky top-0 bg-dark-surface-2">
+                                        <tr class="border-b border-gray-700">
+                                            <th class="text-left py-3 px-4 text-gray-300">Tarih/Saat</th>
+                                            <th class="text-left py-3 px-4 text-gray-300">IP Adresi</th>
+                                            <th class="text-left py-3 px-4 text-gray-300">Ülke</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        {% for log in ip_logs %}
+                                        <tr class="border-b border-gray-800/50 hover:bg-gray-800/30">
+                                            <td class="py-2 px-4 text-gray-300 text-sm">{{ log.formatted_time }}</td>
+                                            <td class="py-2 px-4 text-white font-mono text-sm">{{ log.ip_address }}</td>
+                                            <td class="py-2 px-4 text-gray-400 text-sm">{{ log.country }}</td>
+                                        </tr>
+                                        {% endfor %}
+                                    </tbody>
+                                </table>
                             </div>
                         </div>
                     </div>
@@ -1140,6 +1226,91 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
                     .catch(error => {
                         alert('Hata oluştu: ' + error);
                     });
+            }
+        }
+
+        // User management functions
+        function showAddUserModal() {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="glass-panel p-8 rounded-xl max-w-md w-full mx-4">
+                    <h3 class="text-xl font-bold text-white mb-6">Yeni Kullanıcı Ekle</h3>
+                    <form action="/admin/kullanici-ekle" method="post">
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label">Kullanıcı Adı</label>
+                                <input type="text" name="username" required class="cyber-input form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Şifre</label>
+                                <input type="password" name="password" required class="cyber-input form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Rol</label>
+                                <select name="role" class="cyber-input form-select">
+                                    <option value="admin">Admin</option>
+                                    <option value="user">Kullanıcı</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-4 mt-6">
+                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">İptal</button>
+                            <button type="submit" class="btn-primary">Ekle</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) modal.remove();
+            });
+        }
+
+        function editUser(userId, username, role) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="glass-panel p-8 rounded-xl max-w-md w-full mx-4">
+                    <h3 class="text-xl font-bold text-white mb-6">Kullanıcı Düzenle</h3>
+                    <form action="/admin/kullanici-duzenle/${userId}" method="post">
+                        <div class="space-y-4">
+                            <div class="form-group">
+                                <label class="form-label">Kullanıcı Adı</label>
+                                <input type="text" name="username" value="${username}" required class="cyber-input form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Yeni Şifre (Boş bırakın = değiştirme)</label>
+                                <input type="password" name="password" class="cyber-input form-input">
+                            </div>
+                            <div class="form-group">
+                                <label class="form-label">Rol</label>
+                                <select name="role" class="cyber-input form-select">
+                                    <option value="admin" ${role === 'admin' ? 'selected' : ''}>Admin</option>
+                                    <option value="user" ${role === 'user' ? 'selected' : ''}>Kullanıcı</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="flex justify-end space-x-4 mt-6">
+                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">İptal</button>
+                            <button type="submit" class="btn-primary">Güncelle</button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) modal.remove();
+            });
+        }
+
+        function deleteUser(userId) {
+            if (confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')) {
+                const form = document.createElement('form');
+                form.method = 'POST';
+                form.action = `/admin/kullanici-sil/${userId}`;
+                document.body.appendChild(form);
+                form.submit();
             }
         }
 

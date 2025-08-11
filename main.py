@@ -1076,7 +1076,7 @@ ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
 # Default configuration
 DEFAULT_CONFIG = {
     "max_upload_size_mb": 10,
-    "delete_after_hours": 48,
+    "delete_after_minutes": 60,  # Changed from hours to minutes
     "ads_code": "",
     "success_message": "🎉 Dosyanız başarıyla PNG formatına dönüştürüldü! Artık indirebilirsiniz."
 }
@@ -1124,6 +1124,28 @@ DEFAULT_SETTINGS = {
         "ru": "Конвертируйте ваши JPG и JPEG файлы в формат PNG быстро и безопасно. Совершенно бесплатно без потери качества.",
         "zh": "快速安全地将您的JPG和JPEG文件转换为PNG格式。完全免费，无质量损失。",
         "hi": "अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।"
+    },
+    "language_titles": {
+        "en": "JPG to PNG Converter - Free Online Tool",
+        "tr": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
+        "es": "Conversor JPG a PNG - Herramienta Online Gratuita",
+        "de": "JPG zu PNG Konverter - Kostenloses Online-Tool",
+        "fr": "Convertisseur JPG vers PNG - Outil en Ligne Gratuit",
+        "ar": "محول JPG إلى PNG - أداة مجانية عبر الإنترنت",
+        "ru": "Конвертер JPG в PNG - Бесплатный Онлайн Инструмент",
+        "zh": "JPG转PNG转换器 - 免费在线工具",
+        "hi": "JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल"
+    },
+    "language_keywords": {
+        "en": "jpg to png, jpeg to png, image converter, free online tool, photo conversion",
+        "tr": "jpg png dönüştürücü, jpeg png çevirici, resim dönüştürücü, ücretsiz online araç",
+        "es": "jpg a png, jpeg a png, convertidor de imágenes, herramienta gratuita en línea",
+        "de": "jpg zu png, jpeg zu png, bildkonverter, kostenloses online-tool",
+        "fr": "jpg vers png, jpeg vers png, convertisseur d'images, outil gratuit en ligne",
+        "ar": "jpg إلى png, jpeg إلى png, محول الصور, أداة مجانية عبر الإنترنت",
+        "ru": "jpg в png, jpeg в png, конвертер изображений, бесплатный онлайн инструмент",
+        "zh": "jpg转png, jpeg转png, 图像转换器, 免费在线工具",
+        "hi": "jpg से png, jpeg से png, इमेज कन्वर्टर, मुफ्त ऑनलाइन टूल"
     },
     "structured_data_software": "",
     "structured_data_faq": "",
@@ -1394,6 +1416,47 @@ def get_country_stats():
     except Exception:
         return []
 
+def get_ip_logs():
+    """Get recent IP logs for admin panel"""
+    try:
+        if not os.path.exists(VISITOR_LOG_FILE):
+            return []
+
+        with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+            visitor_log = json.load(f)
+
+        # Return last 50 visitors with formatted timestamps
+        recent_visitors = sorted(visitor_log, key=lambda x: x['timestamp'], reverse=True)[:50]
+        
+        for visitor in recent_visitors:
+            timestamp = datetime.fromisoformat(visitor['timestamp'])
+            visitor['formatted_time'] = timestamp.strftime('%d.%m.%Y %H:%M:%S')
+        
+        return recent_visitors
+    except Exception:
+        return []
+
+def get_user_by_id(user_id):
+    """Get user by ID"""
+    users_data = load_users()
+    for user in users_data['users']:
+        if user['id'] == user_id:
+            return user
+    return None
+
+def update_user(user_id, username, password=None, role='admin'):
+    """Update user information"""
+    users_data = load_users()
+    for user in users_data['users']:
+        if user['id'] == user_id:
+            user['username'] = username
+            if password:
+                user['password'] = password
+            user['role'] = role
+            save_users(users_data)
+            return True
+    return False
+
 def detect_language():
     """Detect user language from browser or session"""
     if 'language' in session:
@@ -1438,10 +1501,10 @@ def get_meta_description(lang=None, conversion_type='jpg_to_png'):
 
 
 def cleanup_old_files():
-    """Clean up old converted files based on config"""
+    """Clean up old converted files based on config (minute-based)"""
     config = load_config()
-    delete_after_hours = config.get('delete_after_hours', 48)
-    cutoff_time = datetime.now() - timedelta(hours=delete_after_hours)
+    delete_after_minutes = config.get('delete_after_minutes', 60)  # Default 1 hour in minutes
+    cutoff_time = datetime.now() - timedelta(minutes=delete_after_minutes)
 
     for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
         if os.path.exists(folder):
@@ -2203,9 +2266,9 @@ def upload_png_to_jpg():
 
 @app.route('/sitemap.xml')
 def sitemap():
-    """Generate dynamic sitemap.xml"""
-    # Get the base URL
-    base_url = request.url_root
+    """Generate dynamic sitemap.xml with automatic language detection"""
+    settings = load_settings()
+    base_url = request.url_root.rstrip('/')
 
     # Define all routes with their priorities and change frequencies
     routes = [
@@ -2213,26 +2276,36 @@ def sitemap():
         {'url': 'png-to-jpg', 'priority': '0.8', 'changefreq': 'weekly'},  # PNG to JPG
     ]
 
-    # Add language variants
-    languages = list(LANGUAGES.keys())
-
+    # Get enabled languages from settings
+    enabled_languages = list(LANGUAGES.keys())
+    
     sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
         xmlns:xhtml="http://www.w3.org/1999/xhtml">'''
 
     for route in routes:
-        for lang in languages:
+        for lang in enabled_languages:
             if route['url']:
-                url = urljoin(base_url, f"{route['url']}?lang={lang}")
+                url = f"{base_url}/{route['url']}?lang={lang}"
             else:
-                url = f"{base_url}?lang={lang}"
+                url = f"{base_url}/?lang={lang}"
+
+            # Add hreflang alternates if enabled
+            alternates = ""
+            if settings.get('enable_hreflang', True):
+                for alt_lang in enabled_languages:
+                    if route['url']:
+                        alt_url = f"{base_url}/{route['url']}?lang={alt_lang}"
+                    else:
+                        alt_url = f"{base_url}/?lang={alt_lang}"
+                    alternates += f'\n        <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>'
 
             sitemap_xml += f'''
     <url>
         <loc>{url}</loc>
         <lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod>
         <changefreq>{route['changefreq']}</changefreq>
-        <priority>{route['priority']}</priority>
+        <priority>{route['priority']}</priority>{alternates}
     </url>'''
 
     sitemap_xml += '''
@@ -2310,6 +2383,7 @@ def admin_panel():
         stats = load_stats()
         settings = load_settings()
         config = load_config()
+        users_data = load_users()
 
         # Calculate additional statistics
         total_disk_usage = get_folder_size(UPLOAD_FOLDER) + get_folder_size(CONVERTED_FOLDER)
@@ -2348,13 +2422,21 @@ def admin_panel():
             'last_updated': stats.get('last_updated', datetime.now().isoformat())
         }
 
+        # Get IP logs and user data
+        ip_logs = get_ip_logs()
+        all_users = users_data.get('users', [])
+
         return render_template('admin.html',
                              current_user=session.get('username'),
                              stats=enhanced_stats,
                              daily_stats=daily_stats,
                              total_disk_usage=round(total_disk_usage, 2),
                              settings=settings,
-                             config=config)
+                             config=config,
+                             ip_logs=ip_logs,
+                             all_users=all_users,
+                             languages=LANGUAGES,
+                             language_names=LANGUAGE_NAMES)
 
     except Exception as e:
         flash(f'Admin panel yüklenirken hata oluştu: {str(e)}', 'error')
@@ -2480,6 +2562,128 @@ def delete_user(user_id):
         flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
+
+@app.route('/admin/kullanici-duzenle/<int:user_id>', methods=['POST'])
+@login_required
+def edit_user(user_id):
+    try:
+        username = request.form.get('username')
+        password = request.form.get('password')
+        role = request.form.get('role', 'admin')
+
+        if update_user(user_id, username, password if password else None, role):
+            flash('Kullanıcı başarıyla güncellendi!', 'success')
+        else:
+            flash('Kullanıcı güncellenirken hata oluştu!', 'error')
+    except Exception as e:
+        flash(f'Kullanıcı güncellenirken hata oluştu: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/save-settings', methods=['POST'])
+@login_required
+def save_admin_settings_new():
+    try:
+        settings = load_settings()
+        config = load_config()
+        settings_type = request.form.get('settings_type')
+
+        if settings_type == 'general':
+            # General settings
+            config['max_upload_size_mb'] = float(request.form.get('max_upload_size', 10))
+            settings['max_batch_files'] = int(request.form.get('max_batch_files', 20))
+            settings['footer_text'] = request.form.get('footer_text', '')
+            settings['custom_css'] = request.form.get('custom_css', '')
+            save_config(config)
+
+        elif settings_type == 'seo':
+            # SEO settings
+            settings['seo_title'] = request.form.get('seo_title', '')
+            settings['seo_description'] = request.form.get('seo_description', '')
+            settings['google_analytics_id'] = request.form.get('google_analytics_id', '')
+            settings['google_search_console_id'] = request.form.get('google_search_console_id', '')
+            settings['seo_keywords'] = request.form.get('seo_keywords', '')
+
+            # Multilingual SEO settings
+            for lang in LANGUAGES.keys():
+                title_key = f'seo_title_{lang}'
+                desc_key = f'seo_description_{lang}'
+                keywords_key = f'seo_keywords_{lang}'
+                
+                if request.form.get(title_key):
+                    if 'language_titles' not in settings:
+                        settings['language_titles'] = {}
+                    settings['language_titles'][lang] = request.form.get(title_key)
+                
+                if request.form.get(desc_key):
+                    if 'language_meta_descriptions' not in settings:
+                        settings['language_meta_descriptions'] = {}
+                    settings['language_meta_descriptions'][lang] = request.form.get(desc_key)
+                
+                if request.form.get(keywords_key):
+                    if 'language_keywords' not in settings:
+                        settings['language_keywords'] = {}
+                    settings['language_keywords'][lang] = request.form.get(keywords_key)
+
+        elif settings_type == 'system':
+            # System settings
+            config['delete_after_minutes'] = int(request.form.get('auto_cleanup_minutes', 60))
+            save_config(config)
+
+        save_settings(settings)
+        flash('Ayarlar başarıyla kaydedildi!', 'success')
+    except Exception as e:
+        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/clear-cache', methods=['POST'])
+@login_required
+def clear_cache():
+    """Clear application cache"""
+    try:
+        # Clean up converted and upload folders
+        for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
+            if os.path.exists(folder):
+                for filename in os.listdir(folder):
+                    file_path = os.path.join(folder, filename)
+                    if os.path.isfile(file_path):
+                        os.remove(file_path)
+        
+        return jsonify({'success': True, 'message': 'Cache cleared successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)})
+
+@app.route('/admin/optimize-db', methods=['POST'])
+@login_required
+def optimize_database():
+    """Optimize database by cleaning old logs"""
+    try:
+        # Clean old visitor logs
+        if os.path.exists(VISITOR_LOG_FILE):
+            with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+                visitor_log = json.load(f)
+            
+            # Keep only last 500 visitors
+            if len(visitor_log) > 500:
+                visitor_log = visitor_log[-500:]
+                with open(VISITOR_LOG_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(visitor_log, f, ensure_ascii=False, indent=2)
+        
+        # Clean old error logs
+        if os.path.exists(ERROR_LOG_FILE):
+            with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
+                error_log = json.load(f)
+            
+            # Keep only last 100 errors
+            if len(error_log) > 100:
+                error_log = error_log[-100:]
+                with open(ERROR_LOG_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(error_log, f, ensure_ascii=False, indent=2)
+        
+        return jsonify({'success': True, 'message': 'Database optimized successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)})
 
 @app.route('/admin/sifre-degistir', methods=['POST'])
 @login_required
