@@ -2899,4 +2899,4 @@ if __name__ == '__main__':
     if not os.path.exists(SETTINGS_FILE):
         save_settings(DEFAULT_SETTINGS)
 
-    app.run(host='0.0.0.0', port=3030, debug=True)
+    app.run(host='0.0.0.0', port=5000, debug=True)
