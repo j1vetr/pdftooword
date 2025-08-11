@@ -90,3 +90,41 @@
     </div>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>404 - Page Not Found | Image to PDF Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #111827 100%);
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-900 text-white">
+    <div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full text-center space-y-8">
+            <div>
+                <h1 class="text-9xl font-bold text-cyan-400">404</h1>
+                <h2 class="mt-4 text-3xl font-bold tracking-tight">
+                    {{ 'Page Not Found' if lang == 'en' else 'Sayfa Bulunamadı' if lang == 'tr' else 'Página no encontrada' if lang == 'es' else 'Seite nicht gefunden' if lang == 'de' else 'Page non trouvée' if lang == 'fr' else 'الصفحة غير موجودة' if lang == 'ar' else 'Страница не найдена' if lang == 'ru' else '页面未找到' if lang == 'zh' else 'पेज नहीं मिला' }}
+                </h2>
+                <p class="mt-2 text-base text-gray-400">
+                    {{ 'The page you are looking for does not exist.' if lang == 'en' else 'Aradığınız sayfa mevcut değil.' if lang == 'tr' else 'La página que buscas no existe.' if lang == 'es' else 'Die Seite, die Sie suchen, existiert nicht.' if lang == 'de' else 'La page que vous recherchez n\'existe pas.' if lang == 'fr' else 'الصفحة التي تبحث عنها غير موجودة.' if lang == 'ar' else 'Страница, которую вы ищете, не существует.' if lang == 'ru' else '您正在寻找的页面不存在。' if lang == 'zh' else 'आप जिस पेज को खोज रहे हैं वह मौजूद नहीं है।' }}
+                </p>
+            </div>
+            <div>
+                <a href="/" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-black bg-cyan-400 hover:bg-cyan-300 transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    {{ 'Go Home' if lang == 'en' else 'Ana Sayfaya Dön' if lang == 'tr' else 'Ir a Inicio' if lang == 'es' else 'Zur Startseite' if lang == 'de' else 'Accueil' if lang == 'fr' else 'الذهاب للرئيسية' if lang == 'ar' else 'На главную' if lang == 'ru' else '返回首页' if lang == 'zh' else 'होम पर जाएं' }}
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

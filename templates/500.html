@@ -85,3 +85,41 @@
     </div>
 </body>
 </html>
+<!DOCTYPE html>
+<html lang="{{ lang }}" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>500 - Server Error | Image to PDF Converter</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #111827 100%);
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="h-full bg-gray-900 text-white">
+    <div class="min-h-full flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-md w-full text-center space-y-8">
+            <div>
+                <h1 class="text-9xl font-bold text-red-400">500</h1>
+                <h2 class="mt-4 text-3xl font-bold tracking-tight">
+                    {{ 'Server Error' if lang == 'en' else 'Sunucu Hatası' if lang == 'tr' else 'Error del Servidor' if lang == 'es' else 'Server-Fehler' if lang == 'de' else 'Erreur Serveur' if lang == 'fr' else 'خطأ في الخادم' if lang == 'ar' else 'Ошибка сервера' if lang == 'ru' else '服务器错误' if lang == 'zh' else 'सर्वर त्रुटि' }}
+                </h2>
+                <p class="mt-2 text-base text-gray-400">
+                    {{ 'Something went wrong on our end. Please try again later.' if lang == 'en' else 'Sistemimizde bir hata oluştu. Lütfen daha sonra tekrar deneyin.' if lang == 'tr' else 'Algo salió mal en nuestro sistema. Inténtelo de nuevo más tarde.' if lang == 'es' else 'Bei uns ist etwas schief gelaufen. Bitte versuchen Sie es später erneut.' if lang == 'de' else 'Quelque chose s\'est mal passé de notre côté. Veuillez réessayer plus tard.' if lang == 'fr' else 'حدث خطأ في نظامنا. يرجى المحاولة مرة أخرى لاحقاً.' if lang == 'ar' else 'На нашей стороне что-то пошло не так. Пожалуйста, попробуйте позже.' if lang == 'ru' else '我们这边出了点问题。请稍后再试。' if lang == 'zh' else 'हमारी तरफ से कुछ गलत हुआ है। कृपया बाद में पुन: प्रयास करें।' }}
+                </p>
+            </div>
+            <div>
+                <a href="/" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-black bg-cyan-400 hover:bg-cyan-300 transition-colors duration-200">
+                    <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"/>
+                    </svg>
+                    {{ 'Go Home' if lang == 'en' else 'Ana Sayfaya Dön' if lang == 'tr' else 'Ir a Inicio' if lang == 'es' else 'Zur Startseite' if lang == 'de' else 'Accueil' if lang == 'fr' else 'الذهاب للرئيسية' if lang == 'ar' else 'На главную' if lang == 'ru' else '返回首页' if lang == 'zh' else 'होम पर जाएं' }}
+                </a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
