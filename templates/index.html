@@ -3,9 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ texts['title'] }}</title>
-    <meta name="description" content="{{ meta_description }}">
-    <meta name="keywords" content="image to pdf converter, jpg to pdf online free, png to pdf converter, heic to pdf, webp to pdf, batch image pdf converter, convert images to pdf no watermark, online pdf maker from images, photo to pdf converter, free image pdf merger">
+    <title>{{ settings.language_titles.get(lang, texts['title']) if settings.language_titles else texts['title'] }}</title>
+    <meta name="description" content="{{ settings.language_meta_descriptions.get(lang, meta_description) if settings.language_meta_descriptions else meta_description }}">
+    <meta name="keywords" content="{{ settings.language_keywords.get(lang, 'image to pdf converter, jpg to pdf online free, png to pdf converter, heic to pdf, webp to pdf, batch image pdf converter, convert images to pdf no watermark, online pdf maker from images, photo to pdf converter, free image pdf merger') if settings.language_keywords else 'image to pdf converter, jpg to pdf online free, png to pdf converter, heic to pdf, webp to pdf, batch image pdf converter, convert images to pdf no watermark, online pdf maker from images, photo to pdf converter, free image pdf merger'}}"></head>
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="{{ request.url }}">
 
@@ -28,8 +28,8 @@
     {% endif %}
 
     <!-- Open Graph Meta Tags -->
-    <meta property="og:title" content="{{ texts.title }}">
-    <meta property="og:description" content="{{ meta_description }}">
+    <meta property="og:title" content="{{ settings.language_titles.get(lang, texts['title']) if settings.language_titles else texts['title'] }}">
+    <meta property="og:description" content="{{ settings.language_meta_descriptions.get(lang, meta_description) if settings.language_meta_descriptions else meta_description }}">
     <meta property="og:type" content="website">
     <meta property="og:url" content="{{ request.url }}">
     {% if settings.og_image_url %}
@@ -41,8 +41,8 @@
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image">
-    <meta name="twitter:title" content="{{ texts.title }}">
-    <meta name="twitter:description" content="{{ meta_description }}">
+    <meta name="twitter:title" content="{{ settings.language_titles.get(lang, texts['title']) if settings.language_titles else texts['title'] }}">
+    <meta name="twitter:description" content="{{ settings.language_meta_descriptions.get(lang, meta_description) if settings.language_meta_descriptions else meta_description }}">
     {% if settings.og_image_url %}
     <meta name="twitter:image" content="{{ request.url_root.rstrip('/') }}{{ settings.og_image_url }}">
     {% endif %}
@@ -697,16 +697,16 @@
             .conversion-main-title {
                 font-size: 1.5rem;
             }
-            
+
             .conversion-subtitle {
                 font-size: 0.875rem;
             }
-            
+
             .mode-btn-compact {
                 padding: 4px 8px;
                 font-size: 0.7rem;
             }
-            
+
             .mode-btn-compact svg {
                 width: 3px;
                 height: 3px;
@@ -838,15 +838,15 @@
                 max-width: 350px;
                 padding: 1rem;
             }
-            
+
             .digital-number {
                 font-size: 2.5rem;
             }
-            
+
             .digital-unit {
                 font-size: 1.5rem;
             }
-            
+
             .digital-icon svg {
                 width: 2.5rem;
                 height: 2.5rem;
@@ -909,7 +909,7 @@
                     {% if settings.logo_url %}
                     <a href="{{ url_for('index') }}?lang={{ lang }}" class="block">
                         <img src="{{ settings.logo_url }}" alt="Image Converter" 
-                             class="object-contain mx-auto md:mx-0 hover:opacity-80 transition-opacity duration-200"
+                             class="object-contain mx-auto md:mx-0 hover:opacity-80 transition-opacity duration-200 responsive-logo"
                              style="
                                 width: {{ settings.logo_mobile_width or '280' }}px;
                                 height: {{ settings.logo_mobile_height or 'auto' }};
@@ -1037,7 +1037,7 @@
                 </h1>
                 <p class="text-lg text-gray-300 font-light max-w-xl mx-auto compact-text" id="subtitle">{{ texts.subtitle }}</p>
             </div>
-            
+
             <!-- Digital Counter Widget -->
             <div class="mt-8 mb-4 flex justify-center">
                 <div class="digital-counter-widget glass-card rounded-2xl p-6 border-2 border-cyan-400/30 bg-gradient-to-br from-gray-900/80 to-black/90 backdrop-blur-md shadow-2xl">
@@ -1156,7 +1156,7 @@
                                            'एकल फाइलें या बैच प्रसंस्करण - नीचे अपना पसंदीदा मोड चुनें' }}
                                     </span>
                                 </p>
-                                
+
                                 <!-- Mode Selection Buttons -->
                                 <div class="flex justify-center mt-4">
                                     <div class="mode-toggle-compact">
@@ -1176,14 +1176,14 @@
                                             class="mode-btn-compact"
                                         >
                                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
                                             </svg>
                                             <span data-translate="batch_mode" class="text-xs sm:text-sm">{{ texts.batch_mode }}</span>
                                         </button>
                                     </div>
                                 </div>
                             </div>
-                            
+
                             <!-- Animated Border Effect -->
                             <div class="absolute inset-0 rounded-2xl border-2 border-transparent bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 opacity-20 animate-pulse"></div>
                         </div>
@@ -1673,11 +1673,12 @@
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
-                
+
 
                 <p class="text-gray-400 compact-text" id="footer-text">
                     {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
                 </p>
+                <div id="footer-stats" class="text-gray-500 text-sm mt-2"></div>
             </div>
         </footer>
     </div>
@@ -1925,7 +1926,7 @@
             // Update conversion title and subtitle
             const conversionTitle = document.getElementById('conversion-title');
             const conversionSubtitle = document.getElementById('conversion-subtitle');
-            
+
             const titleTexts = {
                 'en': 'Transform Images to PDF Instantly!',
                 'tr': 'Görsellerinizi Anında PDF\'ye Dönüştürün!',
@@ -1937,7 +1938,7 @@
                 'zh': '立即将图像转换为PDF！',
                 'hi': 'छवियों को तुरंत PDF में बदलें!'
             };
-            
+
             const subtitleTexts = {
                 'en': 'Single files or batch processing - Choose your preferred mode below',
                 'tr': 'Tek dosya veya toplu işleme - Aşağıdan tercih ettiğiniz modu seçin',
@@ -1949,11 +1950,11 @@
                 'zh': '单个文件或批量处理 - 在下方选择您喜欢的模式',
                 'hi': 'एकल फाइलें या बैच प्रसंस्करण - नीचे अपना पसंदीदा मोड चुनें'
             };
-            
+
             if (conversionTitle) {
                 conversionTitle.textContent = titleTexts[lang] || titleTexts['en'];
             }
-            
+
             if (conversionSubtitle) {
                 conversionSubtitle.textContent = subtitleTexts[lang] || subtitleTexts['en'];
             } 
@@ -2071,7 +2072,7 @@
 
             // Update total data converted counter text
             updateTotalDataCounterText(lang);
-            
+
             // Update digital counter labels
             updateDigitalCounterLabels(lang);
         }
@@ -2111,7 +2112,7 @@
                 'ar': 'تحويل',
                 'ru': 'конверсий',
                 'zh': '次转换',
-                'hi': 'रूปांतरण'
+                'hi': 'रूपांतरण'
             }[lang] || 'conversions';
 
             // Update main counter text
@@ -2135,7 +2136,7 @@
         function updateDigitalCounterLabels(lang) {
             const counterLabel = document.getElementById('counter-label');
             const counterSubtitle = document.getElementById('counter-subtitle');
-            
+
             const fileCounterLabels = {
                 'en': 'Files Converted',
                 'tr': 'Dönüştürülen Dosya',
@@ -2172,7 +2173,7 @@
         // Animate counter update when new conversion happens
         function animateCounterUpdate(newFileCount) {
             const fileCounter = document.getElementById('fileCounter');
-            
+
             if (fileCounter) {
                 fileCounter.classList.add('counter-update');
                 fileCounter.textContent = newFileCount;
@@ -2391,7 +2392,7 @@
                     // Show file info if valid
                     fileName.textContent = file.name;
                     fileInfo.classList.remove('hidden');
-                    
+
                     // Show single image preview
                     showSinglePreview(file);
                 }
@@ -2467,19 +2468,19 @@
             // Clear file selections and reset inputs
             if (fileInput) fileInput.value = '';
             if (filesInput) filesInput.value = '';
-            
+
             // Clear file info displays
             const fileInfoDiv = document.getElementById('fileInfo');
             if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
             const batchFileInfoDiv = document.getElementById('batchFileInfo');
             if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
-            
+
             // Clear any existing error messages
             const existingError = document.getElementById('clientUploadError');
             if (existingError) {
                 existingError.remove();
             }
-            
+
             // Clear previews
             clearPreview();
         }
@@ -2489,7 +2490,7 @@
 
         function showSinglePreview(file) {
             clearPreview();
-            
+
             const imagePreview = document.getElementById('imagePreview');
             const singlePreview = document.getElementById('singlePreview');
             const bulkPreview = document.getElementById('bulkPreview');
@@ -2511,7 +2512,7 @@
 
         function showBulkPreviews(files) {
             clearPreview();
-            
+
             const imagePreview = document.getElementById('imagePreview');
             const singlePreview = document.getElementById('singlePreview');
             const bulkPreview = document.getElementById('bulkPreview');
@@ -2550,15 +2551,15 @@
             if (filesInput && filesInput.files) {
                 const dt = new DataTransfer();
                 const files = Array.from(filesInput.files);
-                
+
                 files.forEach((file, i) => {
                     if (i !== index) {
                         dt.items.add(file);
                     }
                 });
-                
+
                 filesInput.files = dt.files;
-                
+
                 if (dt.files.length === 0) {
                     clearPreview();
                     const batchFileInfo = document.getElementById('batchFileInfo');
@@ -2581,12 +2582,12 @@
 
         function clearAllPreviews() {
             clearPreview();
-            
+
             const filesInput = document.getElementById('filesInput');
             if (filesInput) {
                 filesInput.value = '';
             }
-            
+
             const batchFileInfo = document.getElementById('batchFileInfo');
             if (batchFileInfo) {
                 batchFileInfo.classList.add('hidden');
@@ -2701,7 +2702,7 @@
                     }
 
                     if (batchFileInfo) batchFileInfo.classList.remove('hidden');
-                    
+
                     // Show bulk image previews
                     showBulkPreviews(files);
                 }

@@ -2385,6 +2385,55 @@ def edit_user(user_id):
 
     return redirect(url_for('admin_panel'))
 
+@app.route('/admin/save-multilingual-seo', methods=['POST'])
+@login_required
+def save_multilingual_seo():
+    """Handle multilingual site content and SEO settings"""
+    try:
+        settings = load_settings()
+        
+        # Initialize dictionaries if they don't exist
+        if 'language_titles' not in settings:
+            settings['language_titles'] = {}
+        if 'language_meta_descriptions' not in settings:
+            settings['language_meta_descriptions'] = {}
+        if 'language_keywords' not in settings:
+            settings['language_keywords'] = {}
+        
+        # Process each language
+        for lang_code in LANGUAGES.keys():
+            # Site titles
+            title_field = f'site_title_{lang_code}'
+            if request.form.get(title_field):
+                settings['language_titles'][lang_code] = request.form.get(title_field).strip()
+            
+            # Meta descriptions
+            desc_field = f'meta_description_{lang_code}'
+            if request.form.get(desc_field):
+                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_field).strip()
+            
+            # Keywords
+            keywords_field = f'keywords_{lang_code}'
+            if request.form.get(keywords_field):
+                settings['language_keywords'][lang_code] = request.form.get(keywords_field).strip()
+        
+        # Handle Open Graph and other meta settings
+        settings['og_image_url'] = request.form.get('og_image_url', '')
+        settings['og_image_width'] = request.form.get('og_image_width', '1200')
+        settings['og_image_height'] = request.form.get('og_image_height', '630')
+        settings['structured_data_software'] = request.form.get('structured_data_software', '')
+        settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
+        settings['preload_fonts'] = request.form.get('preload_fonts', '')
+        settings['preload_css'] = request.form.get('preload_css', '')
+        
+        save_settings(settings)
+        flash('Çok dilli içerik ayarları başarıyla kaydedildi!', 'success')
+        
+    except Exception as e:
+        flash(f'Çok dilli ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
 @app.route('/admin/save-settings', methods=['POST'])
 @login_required
 def save_admin_settings_new():
