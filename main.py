@@ -1041,7 +1041,7 @@ PNG_TO_JPG_FAQ_DATA = {
         },
         {
             'question': 'Kya PNG ko JPG mein convert karte samay main image quality kho dunga?',
-            'answer': 'JPG lossy compression ka upyog karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
+            'answer': 'JPG upyog lossy compression ka karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
         },
         {
             'question': 'PNG ko JPG mein convert karte samay transparency ka kya hota hai?',
@@ -1057,30 +1057,6 @@ PNG_TO_JPG_FAQ_DATA = {
         }
     ]
 }
-
-app = Flask(__name__)
-app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
-
-# Paths
-DATA_FOLDER = 'data'
-UPLOAD_FOLDER = 'uploads'
-CONVERTED_FOLDER = 'converted'
-STATIC_FOLDER = 'static'
-IMAGES_FOLDER = os.path.join(STATIC_FOLDER, 'images')
-CONFIG_FILE = os.path.join(DATA_FOLDER, 'config.json')
-STATS_FILE = os.path.join(DATA_FOLDER, 'stats.json')
-ERROR_LOG_FILE = os.path.join(DATA_FOLDER, 'error_log.json')
-VISITOR_LOG_FILE = os.path.join(DATA_FOLDER, 'visitor_log.json')
-USERS_FILE = os.path.join(DATA_FOLDER, 'users.json')
-SETTINGS_FILE = os.path.join(DATA_FOLDER, 'settings.json')
-
-# Create directories
-for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER, STATIC_FOLDER, IMAGES_FOLDER]:
-    os.makedirs(folder, exist_ok=True)
-
-ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
-ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
-ALLOWED_EXTENSIONS_IMAGE_TO_PDF = {'jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff'}
 
 # Default configuration
 DEFAULT_CONFIG = {
@@ -1761,10 +1737,10 @@ def upload_file():
                 'total_size_mb': round(total_size, 2)
             }
 
-            return render_template('index.html', 
+            return render_template('index.html',
                                  converted_zip=zip_filename,
                                  batch_info=batch_info,
-                                 lang=lang, 
+                                 lang=lang,
                                  texts=get_texts(lang),
                                  all_languages=LANGUAGES,
                                  language_names=LANGUAGE_NAMES,
@@ -1835,10 +1811,10 @@ def upload_file():
                 # Clean up uploaded file
                 os.remove(upload_path)
 
-                return render_template('index.html', 
+                return render_template('index.html',
                                      converted_file=output_filename,
                                      original_filename=filename,
-                                     lang=lang, 
+                                     lang=lang,
                                      texts=get_texts(lang),
                                      all_languages=LANGUAGES,
                                      language_names=LANGUAGE_NAMES,
@@ -1858,7 +1834,7 @@ def upload_file():
                 return redirect(url_for('index'))
 
     except Exception as e:
-        log_error("upload", str(e))
+        log_error("upload", str(e), ip_address=request.remote_addr)
         flash(f"Upload error: {str(e)}", 'error')
         return redirect(url_for('index'))
 
@@ -2104,7 +2080,7 @@ def save_admin_config():
     try:
         config = {
             'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
-            'delete_after_minutes': int(request.form.get('delete_after_minutes', 60)), # Changed from hours to minutes
+            'delete_after_minutes': int(request.form.get('delete_after_minutes', 60)),
             'ads_code': request.form.get('ads_code', ''),
             'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
         }
