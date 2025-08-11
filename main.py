@@ -2607,41 +2607,6 @@ def change_password():
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/save-branding', methods=['POST'])
-@login_required
-def save_branding():
-    """Handle site branding settings"""
-    settings = load_settings()
-
-    try:
-        # Update site name and subtitle
-        settings['site_name'] = request.form.get('site_name', 'Dijita Panel')
-        settings['site_subtitle'] = request.form.get('site_subtitle', 'Gelişmiş Kontrol Merkezi')
-
-        # Handle admin logo upload
-        if 'admin_logo' in request.files:
-            admin_logo_file = request.files['admin_logo']
-            if admin_logo_file.filename != '':
-                admin_logo_url = save_uploaded_image(admin_logo_file, 'admin_logo')
-                if admin_logo_url:
-                    # Remove old admin logo if exists
-                    if settings.get('admin_logo_url'):
-                        old_path = os.path.join('static', 'images', os.path.basename(settings['admin_logo_url']))
-                        if os.path.exists(old_path):
-                            os.remove(old_path)
-                    settings['admin_logo_url'] = admin_logo_url
-                    flash('Admin logosu başarıyla yüklendi!', 'success')
-                else:
-                    flash('Admin logosu yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
-
-        save_settings(settings)
-        flash('Site branding ayarları başarıyla kaydedildi!', 'success')
-
-    except Exception as e:
-        flash(f'Branding ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
-
-    return redirect(url_for('admin_panel'))
-
 @app.route('/admin/upload-images', methods=['POST'])
 @login_required
 def upload_images():
