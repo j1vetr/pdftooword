@@ -715,7 +715,7 @@ FAQ_DATA = {
         },
         {
             'question': '¿Cuáles son las ventajas del formato PDF para imágenes?',
-            'answer': 'Las principales ventajas del formato PDF para imágenes incluyen: la capacidad de combinar múltiples imágenes en un solo documento, la preservación del diseño y la calidad, la accesibilidad universal en todos los dispositivos y sistemas operativos, y a menudo tamaños de archivo más pequeños en comparación con los formatos de imagen sin comprimir.'
+            'answer': 'Las principales ventajas del formato PDF para imágenes incluyen: la capacidad de combinar múltiples imágenes en un solo documento, la preservación de la mise en page y la calidad, la accesibilidad universal en todos los dispositivos y sistemas operativos, y a menudo tamaños de archivo más pequeños en comparación con los formatos de imagen sin comprimir.'
         },
         {
             'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
@@ -759,11 +759,11 @@ FAQ_DATA = {
         },
         {
             'question': 'Quels sont les avantages du format PDF pour les images?',
-            'answer': 'Les principaux avantages du format PDF pour les images incluent: la possibilité de combiner plusieurs images en un seul document, la préservation de la mise en page et de la qualité, l\'accessibilité universelle sur tous les appareils et systèmes d\'exploitation, et souvent des tailles de fichier plus petites par rapport aux formats d\'image non compressés.'
+            'answer': 'Les principaux avantages du format PDF pour les images incluent: la possibilité de combiner plusieurs images en un seul document, la préservation de la mise en page et de la qualité, l´accessibilité universelle sur tous les appareils et systèmes d´exploitation, et souvent des tailles de fichier plus petites par rapport aux formats d´image non compressés.'
         },
         {
             'question': 'Quelle est la taille maximale de fichier que je peux télécharger?',
-            'answer': 'Avec notre convertisseur d\'Image en PDF, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois (cette limite peut être ajustée dans les paramètres d\'administration). Cette taille est suffisante pour la plupart des fichiers image. Pour des fichiers plus volumineux, vous devrez peut-être les compresser d\'abord ou utiliser une conversion par lots pour plusieurs fichiers plus petits.'
+            'answer': 'Avec notre convertisseur d\'Image en PDF, vous pouvez télécharger des fichiers jusqu´à 10 MB à la fois (cette limite peut être ajustée dans les paramètres d´administration). Cette taille est suffisante pour la plupart des fichiers image. Pour des fichiers plus volumineux, vous devrez peut-être les compresser d´abord ou utiliser une conversion par lots pour plusieurs fichiers plus petits.'
         }
     ],
     'ar': [
@@ -1058,6 +1058,7 @@ PNG_TO_JPG_FAQ_DATA = {
     ]
 }
 
+# Initialize Flask app first
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 
@@ -1517,16 +1518,16 @@ def get_hreflang_tags():
     settings = load_settings()
     if not settings.get('enable_hreflang', True):
         return []
-    
+
     hreflang_tags = []
     base_url = request.url_root.rstrip('/')
-    
+
     for lang_code in LANGUAGES.keys():
         hreflang_tags.append({
             'lang': lang_code,
             'url': f"{base_url}/?lang={lang_code}"
         })
-    
+
     return hreflang_tags
 
 def save_uploaded_image(file, prefix):
@@ -1537,7 +1538,7 @@ def save_uploaded_image(file, prefix):
             file_extension = file.filename.rsplit('.', 1)[1].lower()
             unique_filename = f"{prefix}_{uuid.uuid4().hex}.{file_extension}"
             file_path = os.path.join(IMAGES_FOLDER, unique_filename)
-            
+
             # Save file
             file.save(file_path)
             return f"/static/images/{unique_filename}"
@@ -1684,25 +1685,25 @@ def index():
     try:
         # Clean old files on each homepage visit
         cleanup_old_files()
-        
+
         # Detect language
         lang = request.args.get('lang', detect_language())
         if lang not in LANGUAGES:
             lang = 'en'
-        
+
         # Store language in session
         session['language'] = lang
-        
+
         # Log visitor
         ip_address = request.remote_addr
         country = get_country_from_ip(ip_address)
         log_visitor(ip_address, country)
-        
+
         # Load configuration and settings
         config = load_config()
         settings = load_settings()
         stats = get_stats_summary()
-        
+
         return render_template('index.html',
                              lang=lang,
                              texts=get_texts(lang),
@@ -1714,7 +1715,7 @@ def index():
                              settings=settings,
                              faq_data=FAQ_DATA.get(lang, []),
                              hreflang_tags=get_hreflang_tags())
-                             
+
     except Exception as e:
         # Fallback to basic functionality
         lang = 'en'
@@ -2357,186 +2358,6 @@ def edit_user(user_id):
 @app.route('/admin/save-multilingual-seo', methods=['POST'])
 @login_required
 def save_multilingual_seo():
-    """Handle multilingual site content and SEO settings"""
-    settings = load_settings()
-
-    try:
-        # Initialize dictionaries if they don't exist
-        if 'language_titles' not in settings:
-            settings['language_titles'] = {}
-        if 'language_meta_descriptions' not in settings:
-            settings['language_meta_descriptions'] = {}
-        if 'language_keywords' not in settings:
-            settings['language_keywords'] = {}
-
-        # Process each language
-        for lang_code in LANGUAGES.keys():
-            # Site titles
-            title_field = f'site_title_{lang_code}'
-            if request.form.get(title_field):
-                settings['language_titles'][lang_code] = request.form.get(title_field).strip()
-
-            # Meta descriptions
-            desc_field = f'meta_description_{lang_code}'
-            if request.form.get(desc_field):
-                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_key)
-
-            # Keywords
-            keywords_field = f'keywords_{lang_code}'
-            if request.form.get(keywords_field):
-                settings['language_keywords'][lang_code] = request.form.get(keywords_field).strip()
-
-        # Handle Open Graph and other meta settings
-        settings['og_image_url'] = request.form.get('og_image_url', '')
-        settings['og_image_width'] = request.form.get('og_image_width', '1200')
-        settings['og_image_height'] = request.form.get('og_image_height', '630')
-        settings['structured_data_software'] = request.form.get('structured_data_software', '')
-        settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
-        settings['preload_fonts'] = request.form.get('preload_fonts', '')
-        settings['preload_css'] = request.form.get('preload_css', '')
-
-        save_settings(settings)
-        flash('Çok dilli içerik ayarları başarıyla kaydedildi!', 'success')
-
-    except Exception as e:
-        flash(f'Çok dilli ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
-
-    return redirect(url_for('admin_panel'))
-
-@app.route('/admin/save-settings', methods=['POST'])
-@login_required
-def save_admin_settings_new():
-    try:
-        settings = load_settings()
-        config = load_config()
-        settings_type = request.form.get('settings_type')
-
-        if settings_type == 'general':
-            # General settings
-            config['max_upload_size_mb'] = float(request.form.get('max_upload_size', 10))
-            settings['max_batch_files'] = int(request.form.get('max_batch_files', 20))
-            settings['footer_text'] = request.form.get('footer_text', '')
-            settings['custom_css'] = request.form.get('custom_css', '')
-            save_config(config)
-
-        elif settings_type == 'seo':
-            # SEO settings
-            settings['seo_title'] = request.form.get('seo_title', '')
-            settings['seo_description'] = request.form.get('seo_description', '')
-            settings['google_analytics_id'] = request.form.get('google_analytics_id', '')
-            settings['google_search_console_id'] = request.form.get('google_search_console_id', '')
-            settings['seo_keywords'] = request.form.get('seo_keywords', '')
-
-            # Multilingual SEO settings
-            for lang in LANGUAGES.keys():
-                title_key = f'seo_title_{lang}'
-                desc_key = f'meta_description_{lang}'
-                keywords_key = f'seo_keywords_{lang}'
-
-                if request.form.get(title_key):
-                    if 'language_titles' not in settings:
-                        settings['language_titles'] = {}
-                    settings['language_titles'][lang] = request.form.get(title_key)
-
-                if request.form.get(desc_key):
-                    if 'language_meta_descriptions' not in settings:
-                        settings['language_meta_descriptions'] = {}
-                    settings['language_meta_descriptions'][lang] = request.form.get(desc_key)
-
-                if request.form.get(keywords_key):
-                    if 'language_keywords' not in settings:
-                        settings['language_keywords'] = {}
-                    settings['language_keywords'][lang] = request.form.get(keywords_key)
-
-        elif settings_type == 'system':
-            # System settings
-            config['delete_after_minutes'] = int(request.form.get('auto_cleanup_minutes', 60))
-            save_config(config)
-
-        save_settings(settings)
-        flash('Ayarlar başarıyla kaydedildi!', 'success')
-    except Exception as e:
-        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
-
-    return redirect(url_for('admin_panel'))
-
-@app.route('/admin/clear-cache', methods=['POST'])
-@login_required
-def clear_cache():
-    """Clear application cache"""
-    try:
-        # Clean up converted and upload folders
-        for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
-            if os.path.exists(folder):
-                for filename in os.listdir(folder):
-                    file_path = os.path.join(folder, filename)
-                    if os.path.isfile(file_path):
-                        os.remove(file_path)
-
-        return jsonify({'success': True, 'message': 'Cache cleared successfully'})
-    except Exception as e:
-        return jsonify({'success': False, 'message': str(e)})
-
-@app.route('/admin/optimize-db', methods=['POST'])
-@login_required
-def optimize_database():
-    """Optimize database by cleaning old logs"""
-    try:
-        # Clean old visitor logs
-        if os.path.exists(VISITOR_LOG_FILE):
-            with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
-                visitor_log = json.load(f)
-
-            # Keep only last 500 visitors
-            if len(visitor_log) > 500:
-                visitor_log = visitor_log[-500:]
-                with open(VISITOR_LOG_FILE, 'w', encoding='utf-8') as f:
-                    json.dump(visitor_log, f, ensure_ascii=False, indent=2)
-
-        # Clean old error logs
-        if os.path.exists(ERROR_LOG_FILE):
-            with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
-                error_log = json.load(f)
-
-            # Keep only last 100 errors
-            if len(error_log) > 100:
-                error_log = error_log[-100:]
-                with open(ERROR_LOG_FILE, 'w', encoding='utf-8') as f:
-                    json.dump(error_log, f, ensure_ascii=False, indent=2)
-
-        return jsonify({'success': True, 'message': 'Database optimized successfully'})
-    except Exception as e:
-        return jsonify({'success': False, 'message': str(e)})
-
-@app.route('/admin/sifre-degistir', methods=['POST'])
-@login_required
-def change_password():
-    try:
-        current_password = request.form.get('current_password')
-        new_password = request.form.get('new_password')
-        confirm_password = request.form.get('confirm_password')
-
-        if new_password != confirm_password:
-            flash('Yeni şifreler eşleşmiyor!', 'error')
-        else:
-            users_data = load_users()
-            for user in users_data['users']:
-                if user['id'] == session.get('user_id'):
-                    if user['password'] == current_password:
-                        user['password'] = new_password
-                        save_users(users_data)
-                        flash('Şifreniz başarıyla değiştirildi!', 'success')
-                    else:
-                        flash('Mevcut şifre hatalı!', 'error')
-                    break
-    except Exception as e:
-        flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
-
-    return redirect(url_for('admin_panel'))
-
-@app.route('/admin/save-branding', methods=['POST'])
-@login_required
-def save_branding():
     """Handle site branding settings"""
     settings = load_settings()
 
