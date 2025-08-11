@@ -1201,6 +1201,9 @@
                                         accept=".jpg,.jpeg,.png,.heic,.webp,.bmp,.tiff,.tif,image/*" 
                                         required 
                                         class="hidden"
+                                        style="display: none !important; position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"
+                                        tabindex="-1"
+                                        aria-hidden="true"
                                         onchange="handleFileSelect(this)"
                                     >
 
@@ -1212,6 +1215,9 @@
                                         accept=".jpg,.jpeg,.png,.heic,.webp,.bmp,.tiff,.tif,image/*" 
                                         multiple
                                         class="hidden"
+                                        style="display: none !important; position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"
+                                        tabindex="-1"
+                                        aria-hidden="true"
                                         onchange="handleBatchFileSelect(this)"
                                     >
 
