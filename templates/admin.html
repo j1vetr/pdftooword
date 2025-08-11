@@ -1159,49 +1159,101 @@
                                 <table class="w-full">
                                     <thead>
                                         <tr class="border-b border-gray-700">
-                                            <th class="text-left py-3 px-4 text-gray-300">ID</th>
-                                            <th class="text-left py-3 px-4 text-gray-300">Kullanıcı Adı</th>
-                                            <th class="text-left py-3 px-4 text-gray-300">Rol</th>
-                                            <th class="text-left py-3 px-4 text-gray-300">Oluşturulma</th>
-                                            <th class="text-left py-3 px-4 text-gray-300">Son Giriş</th>
-                                            <th class="text-right py-3 px-4 text-gray-300">İşlemler</th>
+                                            <th class="text-left py-4 px-4 text-gray-300 font-semibold">ID</th>
+                                            <th class="text-left py-4 px-4 text-gray-300 font-semibold">Kullanıcı</th>
+                                            <th class="text-left py-4 px-4 text-gray-300 font-semibold">Rol & Durum</th>
+                                            <th class="text-left py-4 px-4 text-gray-300 font-semibold">Tarihler</th>
+                                            <th class="text-right py-4 px-4 text-gray-300 font-semibold">İşlemler</th>
                                         </tr>
                                     </thead>
                                     <tbody>
                                         {% for user in all_users %}
-                                        <tr class="border-b border-gray-800 hover:bg-gray-800/50">
-                                            <td class="py-3 px-4 text-gray-400">{{ user.id }}</td>
-                                            <td class="py-3 px-4 text-white font-medium">{{ user.username }}</td>
-                                            <td class="py-3 px-4">
-                                                <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">
-                                                    {{ user.role.title() }}
+                                        <tr class="border-b border-gray-800 hover:bg-gray-800/30 transition-colors duration-200">
+                                            <td class="py-4 px-4">
+                                                <span class="text-cyber-blue font-mono text-sm bg-dark-surface px-2 py-1 rounded">
+                                                    #{{ user.id }}
                                                 </span>
                                             </td>
-                                            <td class="py-3 px-4 text-gray-400 text-sm">
-                                                {{ user.created_at.split('T')[0] if user.created_at else 'Bilinmiyor' }}
+                                            <td class="py-4 px-4">
+                                                <div class="flex items-center space-x-3">
+                                                    <div class="w-8 h-8 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-full flex items-center justify-center text-white font-bold text-sm">
+                                                        {{ user.username[0].upper() }}
+                                                    </div>
+                                                    <div>
+                                                        <div class="text-white font-medium">{{ user.username }}</div>
+                                                        {% if user.username == current_user %}
+                                                        <div class="flex items-center text-xs text-cyber-green">
+                                                            <div class="w-2 h-2 bg-cyber-green rounded-full mr-1 animate-pulse"></div>
+                                                            Aktif Oturum
+                                                        </div>
+                                                        {% endif %}
+                                                    </div>
+                                                </div>
                                             </td>
-                                            <td class="py-3 px-4 text-gray-400 text-sm">
-                                                {% if user.last_login %}
-                                                {{ user.last_login.split('T')[0] }}
-                                                {% elif user.username == current_user %}
-                                                Şu anda aktif
-                                                {% else %}
-                                                Hiç giriş yapmadı
-                                                {% endif %}
+                                            <td class="py-4 px-4">
+                                                <div class="space-y-1">
+                                                    <span class="inline-flex items-center px-2 py-1 rounded-full text-xs font-medium
+                                                        {{ 'bg-cyber-blue/20 text-cyber-blue' if user.role == 'admin' else 'bg-gray-600/20 text-gray-300' }}">
+                                                        <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            {% if user.role == 'admin' %}
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                                            {% else %}
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                                            {% endif %}
+                                                        </svg>
+                                                        {{ 'Yönetici' if user.role == 'admin' else 'Kullanıcı' }}
+                                                    </span>
+                                                </div>
                                             </td>
-                                            <td class="py-3 px-4 text-right">
+                                            <td class="py-4 px-4">
+                                                <div class="text-sm space-y-1">
+                                                    <div class="text-gray-400">
+                                                        <span class="text-xs">Oluşturma:</span>
+                                                        <div class="text-white">{{ user.created_at.split('T')[0] if user.created_at else 'Bilinmiyor' }}</div>
+                                                    </div>
+                                                    <div class="text-gray-400">
+                                                        <span class="text-xs">Son giriş:</span>
+                                                        <div class="text-white">
+                                                            {% if user.last_login %}
+                                                            {{ user.last_login.split('T')[0] }}
+                                                            {% elif user.username == current_user %}
+                                                            <span class="text-cyber-green">Şu anda aktif</span>
+                                                            {% else %}
+                                                            <span class="text-gray-500">Hiçbir zaman</span>
+                                                            {% endif %}
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </td>
+                                            <td class="py-4 px-4">
                                                 <div class="flex justify-end space-x-2">
                                                     {% if user.username != current_user %}
                                                     <button onclick="editUser({{ user.id }}, '{{ user.username }}', '{{ user.role }}')" 
-                                                            class="text-cyber-blue hover:text-blue-300 text-sm">
+                                                            class="cyber-btn px-3 py-1 text-xs bg-cyber-blue/20 border-cyber-blue/50 text-cyber-blue hover:bg-cyber-blue/30 transition-all duration-200">
+                                                        <svg class="w-3 h-3 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                                                        </svg>
                                                         Düzenle
                                                     </button>
                                                     <button onclick="deleteUser({{ user.id }})" 
-                                                            class="text-red-400 hover:text-red-300 text-sm">
+                                                            class="cyber-btn px-3 py-1 text-xs bg-red-500/20 border-red-500/50 text-red-400 hover:bg-red-500/30 transition-all duration-200">
+                                                        <svg class="w-3 h-3 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+                                                        </svg>
                                                         Sil
                                                     </button>
                                                     {% else %}
-                                                    <span class="text-gray-500 text-sm">Mevcut kullanıcı</span>
+                                                    <div class="flex items-center space-x-2">
+                                                        <button onclick="editCurrentUser({{ user.id }}, '{{ user.username }}', '{{ user.role }}')" 
+                                                                class="cyber-btn px-3 py-1 text-xs bg-cyber-green/20 border-cyber-green/50 text-cyber-green hover:bg-cyber-green/30 transition-all duration-200">
+                                                            <svg class="w-3 h-3 mr-1 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                                            </svg>
+                                                            Ayarlar
+                                                        </button>
+                                                        <span class="px-2 py-1 bg-cyber-blue/10 text-cyber-blue text-xs rounded">Sen</span>
+                                                    </div>
                                                     {% endif %}
                                                 </div>
                                             </td>
@@ -1642,29 +1694,71 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
             const modal = document.createElement('div');
             modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
             modal.innerHTML = `
-                <div class="glass-panel p-8 rounded-xl max-w-md w-full mx-4">
-                    <h3 class="text-xl font-bold text-white mb-6">Yeni Kullanıcı Ekle</h3>
-                    <form action="/admin/kullanici-ekle" method="post">
-                        <div class="space-y-4">
+                <div class="glass-panel p-8 rounded-xl max-w-lg w-full mx-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <svg class="w-6 h-6 mr-3 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18 9v3m0 0v3m0-3h3m-3 0h-3m-2-5a4 4 0 11-8 0 4 4 0 018 0zM3 20a6 6 0 0112 0v1H3v-1z"/>
+                            </svg>
+                            Yeni Kullanıcı Ekle
+                        </h3>
+                        <button type="button" onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    <form action="/admin/kullanici-ekle" method="post" onsubmit="return validateUserForm(this)">
+                        <div class="space-y-5">
                             <div class="form-group">
-                                <label class="form-label">Kullanıcı Adı</label>
-                                <input type="text" name="username" required class="cyber-input form-input">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                    Kullanıcı Adı *
+                                </label>
+                                <input type="text" name="username" required minlength="3" maxlength="50" 
+                                       class="cyber-input form-input" placeholder="En az 3 karakter">
+                                <div class="text-xs text-gray-400 mt-1">3-50 karakter arası olmalı</div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Şifre</label>
-                                <input type="password" name="password" required class="cyber-input form-input">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Şifre *
+                                </label>
+                                <input type="password" name="password" required minlength="6" 
+                                       class="cyber-input form-input" placeholder="En az 6 karakter">
+                                <div class="text-xs text-gray-400 mt-1">Minimum 6 karakter</div>
                             </div>
                             <div class="form-group">
-                                <label class="form-label">Rol</label>
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                    Rol
+                                </label>
                                 <select name="role" class="cyber-input form-select">
-                                    <option value="admin">Admin</option>
-                                    <option value="user">Kullanıcı</option>
+                                    <option value="admin">Yönetici (Admin)</option>
+                                    <option value="user">Kullanıcı (User)</option>
                                 </select>
+                                <div class="text-xs text-gray-400 mt-1">Yönetici tüm işlemleri yapabilir</div>
                             </div>
                         </div>
-                        <div class="flex justify-end space-x-4 mt-6">
-                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">İptal</button>
-                            <button type="submit" class="btn-primary">Ekle</button>
+                        <div class="flex justify-end space-x-4 mt-8">
+                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">
+                                <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                İptal
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6v6m0 0v6m0-6h6m-6 0H6"/>
+                                </svg>
+                                Kullanıcı Ekle
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -1673,35 +1767,125 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
             modal.addEventListener('click', function(e) {
                 if (e.target === modal) modal.remove();
             });
+            
+            // Focus on first input
+            setTimeout(() => {
+                const firstInput = modal.querySelector('input[name="username"]');
+                if (firstInput) firstInput.focus();
+            }, 100);
         }
 
         function editUser(userId, username, role) {
             const modal = document.createElement('div');
             modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
             modal.innerHTML = `
-                <div class="glass-panel p-8 rounded-xl max-w-md w-full mx-4">
-                    <h3 class="text-xl font-bold text-white mb-6">Kullanıcı Düzenle</h3>
-                    <form action="/admin/kullanici-duzenle/${userId}" method="post">
-                        <div class="space-y-4">
+                <div class="glass-panel p-8 rounded-xl max-w-lg w-full mx-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <svg class="w-6 h-6 mr-3 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 5H6a2 2 0 00-2 2v11a2 2 0 002 2h11a2 2 0 002-2v-5m-1.414-9.414a2 2 0 112.828 2.828L11.828 15H9v-2.828l8.586-8.586z"/>
+                            </svg>
+                            Kullanıcı Düzenle
+                        </h3>
+                        <button type="button" onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-dark-surface-3 rounded-lg p-4 mb-6 border border-cyber-blue/20">
+                        <div class="flex items-center text-sm text-gray-300">
+                            <svg class="w-4 h-4 mr-2 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Kullanıcı ID: <span class="text-cyber-blue font-mono">${userId}</span>
+                        </div>
+                    </div>
+
+                    <form action="/admin/kullanici-duzenle/${userId}" method="post" onsubmit="return validateEditForm(this)">
+                        <div class="space-y-5">
                             <div class="form-group">
-                                <label class="form-label">Kullanıcı Adı</label>
-                                <input type="text" name="username" value="${username}" required class="cyber-input form-input">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                    Kullanıcı Adı *
+                                </label>
+                                <input type="text" name="username" value="${username}" required minlength="3" maxlength="50" 
+                                       class="cyber-input form-input" placeholder="Kullanıcı adını değiştir">
+                                <div class="text-xs text-gray-400 mt-1">3-50 karakter arası olmalı</div>
                             </div>
+                            
                             <div class="form-group">
-                                <label class="form-label">Yeni Şifre (Boş bırakın = değiştirme)</label>
-                                <input type="password" name="password" class="cyber-input form-input">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Yeni Şifre
+                                </label>
+                                <input type="password" name="password" minlength="6" 
+                                       class="cyber-input form-input" placeholder="Şifreyi değiştirmek için yeni şifre girin">
+                                <div class="text-xs text-gray-400 mt-1">
+                                    <div class="flex items-center">
+                                        <svg class="w-3 h-3 mr-1 text-yellow-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                        </svg>
+                                        Boş bırakırsanız şifre değişmez
+                                    </div>
+                                </div>
                             </div>
+                            
                             <div class="form-group">
-                                <label class="form-label">Rol</label>
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                    Kullanıcı Rolü
+                                </label>
                                 <select name="role" class="cyber-input form-select">
-                                    <option value="admin" ${role === 'admin' ? 'selected' : ''}>Admin</option>
-                                    <option value="user" ${role === 'user' ? 'selected' : ''}>Kullanıcı</option>
+                                    <option value="admin" ${role === 'admin' ? 'selected' : ''}>Yönetici (Admin)</option>
+                                    <option value="user" ${role === 'user' ? 'selected' : ''}>Kullanıcı (User)</option>
                                 </select>
+                                <div class="text-xs text-gray-400 mt-1">
+                                    ${role === 'admin' ? 'Şu anda: Tam yetki sahibi' : 'Şu anda: Sınırlı yetki'}
+                                </div>
+                            </div>
+
+                            <!-- User Status Information -->
+                            <div class="bg-dark-surface rounded-lg p-4 border border-dark-border">
+                                <h4 class="text-sm font-medium text-white mb-3 flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                    </svg>
+                                    Kullanıcı Durumu
+                                </h4>
+                                <div class="grid grid-cols-2 gap-4 text-xs">
+                                    <div>
+                                        <span class="text-gray-400">Mevcut Rol:</span>
+                                        <span class="ml-2 px-2 py-1 rounded text-xs ${role === 'admin' ? 'bg-cyber-blue/20 text-cyber-blue' : 'bg-gray-600/20 text-gray-300'}">${role === 'admin' ? 'Yönetici' : 'Kullanıcı'}</span>
+                                    </div>
+                                    <div>
+                                        <span class="text-gray-400">Durum:</span>
+                                        <span class="ml-2 px-2 py-1 bg-cyber-green/20 text-cyber-green rounded text-xs">Aktif</span>
+                                    </div>
+                                </div>
                             </div>
                         </div>
-                        <div class="flex justify-end space-x-4 mt-6">
-                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">İptal</button>
-                            <button type="submit" class="btn-primary">Güncelle</button>
+                        
+                        <div class="flex justify-end space-x-4 mt-8">
+                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">
+                                <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                İptal
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Değişiklikleri Kaydet
+                            </button>
                         </div>
                     </form>
                 </div>
@@ -1710,10 +1894,184 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
             modal.addEventListener('click', function(e) {
                 if (e.target === modal) modal.remove();
             });
+            
+            // Focus on username input
+            setTimeout(() => {
+                const usernameInput = modal.querySelector('input[name="username"]');
+                if (usernameInput) {
+                    usernameInput.focus();
+                    usernameInput.select();
+                }
+            }, 100);
+        }
+
+        // Form validation functions
+        function validateUserForm(form) {
+            const username = form.querySelector('input[name="username"]').value.trim();
+            const password = form.querySelector('input[name="password"]').value;
+
+            if (username.length < 3) {
+                alert('Kullanıcı adı en az 3 karakter olmalıdır.');
+                return false;
+            }
+
+            if (password.length < 6) {
+                alert('Şifre en az 6 karakter olmalıdır.');
+                return false;
+            }
+
+            return true;
+        }
+
+        function validateEditForm(form) {
+            const username = form.querySelector('input[name="username"]').value.trim();
+            const password = form.querySelector('input[name="password"]').value;
+
+            if (username.length < 3) {
+                alert('Kullanıcı adı en az 3 karakter olmalıdır.');
+                return false;
+            }
+
+            if (password && password.length < 6) {
+                alert('Yeni şifre en az 6 karakter olmalıdır.');
+                return false;
+            }
+
+            return true;
+        }
+
+        function editCurrentUser(userId, username, role) {
+            const modal = document.createElement('div');
+            modal.className = 'fixed inset-0 bg-black bg-opacity-50 z-50 flex items-center justify-center';
+            modal.innerHTML = `
+                <div class="glass-panel p-8 rounded-xl max-w-lg w-full mx-4">
+                    <div class="flex items-center justify-between mb-6">
+                        <h3 class="text-xl font-bold text-white flex items-center">
+                            <svg class="w-6 h-6 mr-3 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                            </svg>
+                            Hesap Ayarlarım
+                        </h3>
+                        <button type="button" onclick="this.closest('.fixed').remove()" class="text-gray-400 hover:text-white">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                            </svg>
+                        </button>
+                    </div>
+                    
+                    <div class="bg-cyber-green/10 border border-cyber-green/20 rounded-lg p-4 mb-6">
+                        <div class="flex items-center text-sm text-cyber-green">
+                            <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+                            </svg>
+                            Aktif Oturum - Kendi hesabınızı düzenliyorsunuz
+                        </div>
+                    </div>
+
+                    <form action="/admin/kullanici-duzenle/${userId}" method="post" onsubmit="return validateCurrentUserForm(this)">
+                        <div class="space-y-5">
+                            <div class="form-group">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"/>
+                                    </svg>
+                                    Kullanıcı Adı *
+                                </label>
+                                <input type="text" name="username" value="${username}" required minlength="3" maxlength="50" 
+                                       class="cyber-input form-input" placeholder="Kullanıcı adınızı değiştirin">
+                                <div class="text-xs text-gray-400 mt-1">Bu değişiklik sisteme yeniden giriş yapmanızı gerektirebilir</div>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+                                    </svg>
+                                    Yeni Şifre
+                                </label>
+                                <input type="password" name="password" minlength="6" 
+                                       class="cyber-input form-input" placeholder="Güvenlik için yeni şifre belirleyin">
+                                <div class="text-xs text-yellow-400 mt-1 flex items-center">
+                                    <svg class="w-3 h-3 mr-1" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-2.5L13.732 4c-.77-.833-1.964-.833-2.732 0L3.732 16.5c-.77.833.192 2.5 1.732 2.5z"/>
+                                    </svg>
+                                    Şifre değiştirmek zorunda değilsiniz (boş bırakabilirsiniz)
+                                </div>
+                            </div>
+
+                            <!-- Current role display (read-only) -->
+                            <div class="form-group">
+                                <label class="form-label flex items-center">
+                                    <svg class="w-4 h-4 mr-2 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+                                    </svg>
+                                    Mevcut Rolünüz
+                                </label>
+                                <div class="cyber-input form-input bg-dark-surface-3 border-gray-700 cursor-not-allowed">
+                                    <div class="flex items-center justify-between">
+                                        <span class="text-gray-300">${role === 'admin' ? 'Yönetici (Admin)' : 'Kullanıcı (User)'}</span>
+                                        <span class="px-2 py-1 rounded text-xs ${role === 'admin' ? 'bg-cyber-blue/20 text-cyber-blue' : 'bg-gray-600/20 text-gray-300'}">
+                                            ${role === 'admin' ? 'Tam Yetki' : 'Sınırlı Yetki'}
+                                        </span>
+                                    </div>
+                                </div>
+                                <input type="hidden" name="role" value="${role}">
+                                <div class="text-xs text-gray-400 mt-1">Rolünüzü değiştiremezsiniz</div>
+                            </div>
+                        </div>
+                        
+                        <div class="flex justify-end space-x-4 mt-8">
+                            <button type="button" onclick="this.closest('.fixed').remove()" class="btn-secondary">
+                                <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                                </svg>
+                                İptal
+                            </button>
+                            <button type="submit" class="btn-primary">
+                                <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                </svg>
+                                Hesabımı Güncelle
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            `;
+            document.body.appendChild(modal);
+            modal.addEventListener('click', function(e) {
+                if (e.target === modal) modal.remove();
+            });
+            
+            // Focus on username input
+            setTimeout(() => {
+                const usernameInput = modal.querySelector('input[name="username"]');
+                if (usernameInput) {
+                    usernameInput.focus();
+                    usernameInput.select();
+                }
+            }, 100);
+        }
+
+        function validateCurrentUserForm(form) {
+            const username = form.querySelector('input[name="username"]').value.trim();
+            const password = form.querySelector('input[name="password"]').value;
+
+            if (username.length < 3) {
+                alert('Kullanıcı adı en az 3 karakter olmalıdır.');
+                return false;
+            }
+
+            if (password && password.length < 6) {
+                alert('Yeni şifre en az 6 karakter olmalıdır.');
+                return false;
+            }
+
+            return true;
         }
 
         function deleteUser(userId) {
-            if (confirm('Bu kullanıcıyı silmek istediğinizden emin misiniz?')) {
+            if (confirm('Bu kullanıcıyı kalıcı olarak silmek istediğinizden emin misiniz?\n\nBu işlem geri alınamaz!')) {
                 const form = document.createElement('form');
                 form.method = 'POST';
                 form.action = `/admin/kullanici-sil/${userId}`;
