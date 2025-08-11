@@ -869,14 +869,7 @@
                 </div>
 
                 <!-- Desktop Navigation (Center & Right) -->
-                <div class="hidden md:flex items-center justify-between flex-1 ml-10 lg:ml-12">
-                    <!-- Active Tool Title (Center) -->
-                    <div class="flex items-center justify-center flex-1">
-                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base px-8 py-3 rounded-xl shadow-lg">
-                            Image → PDF Converter
-                        </div>
-                    </div>
-
+                <div class="hidden md:flex items-center justify-end flex-1 ml-10 lg:ml-12">
                     <!-- Language Selector (Right) -->
                     <div class="flex-shrink-0 ml-10 lg:ml-12">
                         <div class="relative dropdown">
@@ -936,13 +929,6 @@
             <!-- Mobile Menu -->
             <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700/50">
                 <div class="px-2 pt-4 pb-6 space-y-4">
-                    <!-- Active Tool Title -->
-                    <div class="text-center">
-                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base px-6 py-4 rounded-lg shadow-lg">
-                            Image → PDF Converter
-                        </div>
-                    </div>
-
                     <!-- Mobile Language Selector -->
                     <div class="pt-2">
                         <div class="text-gray-400 text-sm font-medium mb-2 px-2">{{ 'اللغة' if lang == 'ar' else 'Language' if lang == 'en' else 'Dil' if lang == 'tr' else 'Idioma' if lang == 'es' else 'Sprache' if lang == 'de' else 'Langue' if lang == 'fr' else 'Язык' if lang == 'ru' else '语言' if lang == 'zh' else 'भाषा' }}</div>
