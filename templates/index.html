@@ -801,16 +801,10 @@
 
                 <!-- Desktop Navigation (Center & Right) -->
                 <div class="hidden md:flex items-center justify-between flex-1 ml-10 lg:ml-12">
-                    <!-- Conversion Toggle Buttons (Center) -->
+                    <!-- Active Tool Title (Center) -->
                     <div class="flex items-center justify-center flex-1">
-                        <div class="flex bg-gray-900/80 rounded-xl p-1.5 border border-cyan-400/20">
-                            <button class="px-7 py-2.5 rounded-lg bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base transition-all duration-300 shadow-lg">
-                                JPG → PNG
-                            </button>
-                            <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
-                               class="px-7 py-2.5 rounded-lg text-gray-300 hover:text-white hover:bg-gray-800/50 font-medium text-base transition-all duration-300">
-                                PNG → JPG
-                            </a>
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base px-8 py-3 rounded-xl shadow-lg">
+                            JPG → PNG Converter
                         </div>
                     </div>
 
@@ -873,15 +867,11 @@
             <!-- Mobile Menu -->
             <div id="mobile-menu" class="hidden md:hidden border-t border-gray-700/50">
                 <div class="px-2 pt-4 pb-6 space-y-4">
-                    <!-- Mobile Conversion Buttons -->
-                    <div class="space-y-3">
-                        <button class="w-full px-5 py-4 bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base rounded-lg shadow-lg">
-                            JPG → PNG
-                        </button>
-                        <a href="{{ url_for('png_to_jpg_page') }}?lang={{ lang }}" 
-                           class="block w-full px-5 py-4 bg-gray-800/50 text-gray-300 font-medium text-base rounded-lg border border-gray-700 hover:text-white hover:bg-gray-700/50 transition-all duration-200 text-center">
-                            PNG → JPG
-                        </a>
+                    <!-- Active Tool Title -->
+                    <div class="text-center">
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 text-black font-semibold text-base px-6 py-4 rounded-lg shadow-lg">
+                            JPG → PNG Converter
+                        </div>
                     </div>
 
                     <!-- Mobile Language Selector -->
