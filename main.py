@@ -2453,6 +2453,86 @@ def save_admin_settings_new():
 
     return redirect(url_for('admin_panel'))
 
+@app.route('/admin/regenerate-seo-files', methods=['POST'])
+@login_required
+def regenerate_seo_files():
+    """Regenerate SEO files (robots.txt and sitemap.xml)"""
+    try:
+        # This endpoint doesn't need to do anything special since the files are generated dynamically
+        flash('SEO dosyaları başarıyla yenilendi!', 'success')
+    except Exception as e:
+        flash(f'SEO dosyaları yenilenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/save-branding', methods=['POST'])
+@login_required
+def save_branding():
+    """Save site branding settings"""
+    try:
+        settings = load_settings()
+        
+        # Update basic branding info
+        settings['site_name'] = request.form.get('site_name', 'Dijita Panel')
+        settings['site_subtitle'] = request.form.get('site_subtitle', 'Gelişmiş Kontrol Merkezi')
+        
+        # Handle admin logo upload
+        if 'admin_logo' in request.files:
+            file = request.files['admin_logo']
+            if file and file.filename:
+                logo_url = save_uploaded_image(file, 'admin_logo')
+                if logo_url:
+                    settings['admin_logo_url'] = logo_url
+        
+        save_settings(settings)
+        flash('Branding ayarları başarıyla kaydedildi!', 'success')
+    except Exception as e:
+        flash(f'Branding ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/upload-images', methods=['POST'])
+@login_required
+def upload_images():
+    """Upload and save images (logo, favicon, OG image)"""
+    try:
+        settings = load_settings()
+        
+        # Handle different image uploads
+        if 'logo' in request.files:
+            file = request.files['logo']
+            if file and file.filename:
+                logo_url = save_uploaded_image(file, 'logo')
+                if logo_url:
+                    settings['logo_url'] = logo_url
+        
+        if 'favicon' in request.files:
+            file = request.files['favicon']
+            if file and file.filename:
+                favicon_url = save_uploaded_image(file, 'favicon')
+                if favicon_url:
+                    settings['favicon_url'] = favicon_url
+        
+        if 'og_image' in request.files:
+            file = request.files['og_image']
+            if file and file.filename:
+                og_url = save_uploaded_image(file, 'og_image')
+                if og_url:
+                    settings['og_image_url'] = og_url
+        
+        # Update logo dimensions
+        settings['logo_desktop_width'] = request.form.get('logo_desktop_width', '400')
+        settings['logo_desktop_height'] = request.form.get('logo_desktop_height', 'auto')
+        settings['logo_mobile_width'] = request.form.get('logo_mobile_width', '280')
+        settings['logo_mobile_height'] = request.form.get('logo_mobile_height', 'auto')
+        
+        save_settings(settings)
+        flash('Görsel ayarları başarıyla kaydedildi!', 'success')
+    except Exception as e:
+        flash(f'Görseller yüklenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
 @app.route('/admin/clear-cache', methods=['POST'])
 @login_required
 def clear_cache():
