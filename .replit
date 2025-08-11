@@ -13,6 +13,10 @@ run =  ["gunicorn", "--bind", "0.0.0.0:5000", "main:app"]
 deploymentTarget = "cloudrun"
 
 [[ports]]
+localPort = 3030
+externalPort = 3000
+
+[[ports]]
 localPort = 5000
 externalPort = 80
 
