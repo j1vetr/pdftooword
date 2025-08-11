@@ -692,6 +692,190 @@
             filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
         }
 
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .conversion-main-title {
+                font-size: 1.5rem;
+            }
+
+            .conversion-subtitle {
+                font-size: 0.875rem;
+            }
+
+            .mode-btn-compact {
+                padding: 4px 8px;
+                font-size: 0.7rem;
+            }
+
+            .mode-btn-compact svg {
+                width: 3px;
+                height: 3px;
+            }
+        }
+
+        /* RTL support for Arabic */
+        [dir="rtl"] {
+            text-align: right;
+        }
+
+        [dir="rtl"] .dropdown-content {
+            left: 0;
+            right: auto;
+        }
+
+        /* Scrollbar Styling */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: rgba(15, 15, 35, 0.5);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: rgba(0, 255, 255, 0.3);
+            border-radius: 4px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: rgba(0, 255, 255, 0.5);
+        }
+
+        /* Digital Counter Styles */
+        .digital-counter-widget {
+            position: relative;
+            overflow: hidden;
+            max-width: 400px;
+            transform: translateY(0);
+            transition: all 0.3s ease;
+        }
+
+        .digital-counter-widget:hover {
+            transform: translateY(-2px);
+            box-shadow: 
+                0 0 30px rgba(0, 255, 255, 0.4),
+                0 10px 30px rgba(0, 0, 0, 0.3);
+        }
+
+        .digital-counter-widget::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scanLine 3s linear infinite;
+        }
+
+        @keyframes scanLine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        .digital-display {
+            text-align: center;
+        }
+
+        .counter-label {
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.5);
+            animation: labelGlow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes labelGlow {
+            from { text-shadow: 0 0 10px rgba(0, 255, 255, 0.5); }
+            to { text-shadow: 0 0 20px rgba(0, 255, 255, 0.8); }
+        }
+
+        .digital-number {
+            text-shadow: 
+                0 0 5px rgba(255, 255, 255, 0.8),
+                0 0 10px rgba(0, 255, 255, 0.6),
+                0 0 15px rgba(0, 255, 255, 0.4);
+            background: linear-gradient(45deg, #ffffff, #00ffff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            filter: drop-shadow(0 0 10px rgba(0, 255, 255, 0.3));
+            animation: numberPulse 1.5s ease-in-out infinite;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.02); }
+        }
+
+        .digital-unit {
+            text-shadow: 0 0 8px rgba(0, 255, 255, 0.6);
+            animation: unitFlicker 3s linear infinite;
+        }
+
+        @keyframes unitFlicker {
+            0%, 98% { opacity: 1; }
+            99% { opacity: 0.7; }
+            100% { opacity: 1; }
+        }
+
+        .digital-icon svg {
+            filter: drop-shadow(0 0 15px rgba(0, 255, 255, 0.6));
+        }
+
+        .counter-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            margin: 8px 0;
+        }
+
+        .counter-subtitle {
+            font-family: 'Courier New', monospace;
+            letter-spacing: 1px;
+        }
+
+        /* Responsive adjustments */
+        @media (max-width: 640px) {
+            .digital-counter-widget {
+                max-width: 350px;
+                padding: 1rem;
+            }
+
+            .digital-number {
+                font-size: 2.5rem;
+            }
+
+            .digital-unit {
+                font-size: 1.5rem;
+            }
+
+            .digital-icon svg {
+                width: 2.5rem;
+                height: 2.5rem;
+            }
+        }
+
+        /* Animation for counter updates */
+        .counter-update {
+            animation: counterUpdate 0.8s ease-out;
+        }
+
+        @keyframes counterUpdate {
+            0% {
+                transform: scale(1.1);
+                text-shadow: 0 0 20px rgba(0, 255, 128, 0.8);
+            }
+            50% {
+                transform: scale(1.05);
+                text-shadow: 0 0 25px rgba(0, 255, 128, 1);
+            }
+            100% {
+                transform: scale(1);
+                text-shadow: 
+                    0 0 5px rgba(255, 255, 255, 0.8),
+                    0 0 10px rgba(0, 255, 255, 0.6),
+                    0 0 15px rgba(0, 255, 255, 0.4);
+            }
+        }
+
         /* Responsive Logo Styles */
         .responsive-logo {
             transition: all 0.3s ease;
@@ -1005,7 +1189,7 @@
                         </div>
                     </div>
 
-                    <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm" onsubmit="return validateFormSubmission(this);">
+                    <form action="/upload" method="post" enctype="multipart/form-data" id="uploadForm">
                         <input type="hidden" name="batch_mode" id="batchModeInput" value="false">
 
                         <div class="space-y-6">
@@ -2140,105 +2324,78 @@
             }
         }
 
-        // Validate file size and type
-        function validateFile(file, maxSizeMB = {{ config.max_upload_size_mb or 10 }}) {
-            const allowedTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/heic', 'image/webp', 'image/bmp', 'image/tiff'];
-            const fileSizeMB = file.size / (1024 * 1024);
-
-            // Check file type
-            const fileExtension = file.name.split('.').pop().toLowerCase();
-            const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff', 'tif'];
-
-            if (!allowedExtensions.includes(fileExtension) && !allowedTypes.includes(file.type)) {
-                return {
-                    valid: false,
-                    error: getTranslation('only_jpg_jpeg_accepted') + ' (JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF)'
-                };
-            }
-
-            // Check file size
-            if (fileSizeMB > maxSizeMB) {
-                return {
-                    valid: false,
-                    error: `${getTranslation('file_too_large')} ${fileSizeMB.toFixed(1)} MB. ${getTranslation('file_too_large_max')} ${maxSizeMB} MB`
-                };
-            }
-
-            return { valid: true };
-        }
-
-        // Show error message on page
-        function showFileError(message) {
-            // Remove existing error messages
-            const existingErrors = document.querySelectorAll('.file-error');
-            existingErrors.forEach(error => error.remove());
-
-            // Create error message element
-            const errorDiv = document.createElement('div');
-            errorDiv.className = 'file-error glass-card rounded-xl p-4 mb-4 border-l-4 border-red-400 bg-red-500/10';
-            errorDiv.innerHTML = `
-                <div class="flex items-center">
-                    <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
-                        <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
-                    </svg>
-                    <span class="text-white font-medium">${message}</span>
-                </div>
-            `;
-
-            // Insert error before the form
-            const uploadForm = document.getElementById('uploadForm');
-            uploadForm.parentNode.insertBefore(errorDiv, uploadForm);
-
-            // Scroll to error message
-            errorDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        }
-
-        // Handle file selection for single mode
         function handleFileSelect(input) {
-            const file = input.files[0];
-            const fileInfo = document.getElementById('fileInfo');
-            const fileName = document.getElementById('fileName');
-            const imagePreview = document.getElementById('imagePreview');
-            const singlePreview = document.getElementById('singlePreview');
-            const bulkPreview = document.getElementById('bulkPreview');
+            if (input.files && input.files[0]) {
+                const file = input.files[0];
+                const fileExt = file.name.split('.').pop().toLowerCase();
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
 
-            // Clear previous errors
-            const existingErrors = document.querySelectorAll('.file-error');
-            existingErrors.forEach(error => error.remove());
+                // Hide any existing error
+                const existingError = document.getElementById('clientUploadError');
+                if (existingError) {
+                    existingError.remove();
+                }
 
-            if (file) {
-                // Validate file
-                const validation = validateFile(file);
-                if (!validation.valid) {
-                    showFileError(validation.error);
-                    input.value = ''; // Clear the input
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
+
+                // Check file size
+                if (file.size > maxSize) {
+                    hasError = true;
+                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
+                    errorHint = 'Try compressing your image or select a smaller file.';
+                }
+
+                // Check for empty files
+                if (!hasError && file.size === 0) {
+                    hasError = true;
+                    errorMessage = 'The selected file is empty.';
+                    errorHint = 'Please choose a valid image file.';
+                }
+
+                // Check file extension only if size is valid
+                const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff', 'tif'];
+                if (!hasError && !allowedExtensions.includes(fileExt)) {
+                    hasError = true;
+                    errorMessage = `Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
+                    errorHint = 'Please select a supported image file and try again.';
+                }
+
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+
+                    // Clear the file input and preview
+                    input.value = '';
                     fileInfo.classList.add('hidden');
-                    imagePreview.classList.add('hidden');
-                    return;
+                    clearPreview();
+                } else {
+                    // Show file info if valid
+                    fileName.textContent = file.name;
+                    fileInfo.classList.remove('hidden');
+
+                    // Show single image preview
+                    showSinglePreview(file);
                 }
-
-                fileName.textContent = file.name;
-                fileInfo.classList.remove('hidden');
-
-                // Show image preview for supported formats
-                if (file.type.startsWith('image/') || file.name.match(/\.(jpg|jpeg|png|webp|bmp|tiff)$/i)) {
-                    const reader = new FileReader();
-                    reader.onload = function(e) {
-                        const singlePreviewImage = document.getElementById('singlePreviewImage');
-                        const singlePreviewInfo = document.getElementById('singlePreviewInfo');
-
-                        singlePreviewImage.src = e.target.result;
-                        singlePreviewInfo.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-
-                        imagePreview.classList.remove('hidden');
-                        singlePreview.classList.remove('hidden');
-                        bulkPreview.classList.add('hidden');
-                    };
-                    reader.readAsDataURL(file);
-                }
-            } else {
-                fileInfo.classList.add('hidden');
-                imagePreview.classList.add('hidden');
             }
         }
 
@@ -2345,7 +2502,7 @@
                 previewUrls.push(url);
 
                 singlePreviewImage.src = url;
-                singlePreviewInfo.textContent = `${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
+                singlePreviewInfo.textContent = `${file.name} (${(file.size / (1024*1024)).toFixed(2)} MB)`;
 
                 singlePreview.classList.remove('hidden');
                 bulkPreview.classList.add('hidden');
@@ -2424,179 +2581,132 @@
         }
 
         function clearAllPreviews() {
-            // Clear batch inputs
+            clearPreview();
+
             const filesInput = document.getElementById('filesInput');
             if (filesInput) {
                 filesInput.value = '';
             }
 
-            // Clear single input  
-            const fileInput = document.getElementById('fileInput');
-            if (fileInput) {
-                fileInput.value = '';
-            }
-
-            // Hide all preview sections
-            const imagePreview = document.getElementById('imagePreview');
             const batchFileInfo = document.getElementById('batchFileInfo');
-            const fileInfo = document.getElementById('fileInfo');
-
-            if (imagePreview) imagePreview.classList.add('hidden');
-            if (batchFileInfo) batchFileInfo.classList.add('hidden');
-            if (fileInfo) fileInfo.classList.add('hidden');
-
-            // Clear preview grids
-            const bulkPreviewGrid = document.getElementById('bulkPreviewGrid');
-            if (bulkPreviewGrid) {
-                bulkPreviewGrid.innerHTML = '';
+            if (batchFileInfo) {
+                batchFileInfo.classList.add('hidden');
             }
-
-            // Clear any error messages
-            const existingErrors = document.querySelectorAll('.file-error');
-            existingErrors.forEach(error => error.remove());
         }
 
         function handleBatchFileSelect(input) {
-            const files = Array.from(input.files);
-            const batchFileInfo = document.getElementById('batchFileInfo');
-            const batchFileCount = document.getElementById('batchFileCount');
-            const batchFileList = document.getElementById('batchFileList');
-            const imagePreview = document.getElementById('imagePreview');
-            const singlePreview = document.getElementById('singlePreview');
-            const bulkPreview = document.getElementById('bulkPreview');
+            if (input.files && input.files.length > 0) {
+                const files = Array.from(input.files);
+                const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
+                const maxFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
 
-            // Clear previous errors
-            const existingErrors = document.querySelectorAll('.file-error');
-            existingErrors.forEach(error => error.remove());
-
-            if (files.length > 0) {
-                // Check file count limit
-                if (files.length > 20) {
-                    showFileError(getTranslation('max_files_exceeded'));
-                    input.value = ''; // Clear the input
-                    batchFileInfo.classList.add('hidden');
-                    imagePreview.classList.add('hidden');
-                    return;
+                // Hide any existing error
+                const existingError = document.getElementById('clientUploadError');
+                if (existingError) {
+                    existingError.remove();
                 }
 
-                // Validate all files
-                let hasErrors = false;
-                const errorMessages = [];
+                let hasError = false;
+                let errorMessage = '';
+                let errorHint = '';
 
-                files.forEach((file, index) => {
-                    const validation = validateFile(file);
-                    if (!validation.valid) {
-                        errorMessages.push(`${index + 1}. ${file.name}: ${validation.error}`);
-                        hasErrors = true;
+                // Check file count first
+                if (files.length > maxFiles) {
+                    hasError = true;
+                    errorMessage = `Too many files selected. Maximum ${maxFiles} files allowed, but you selected ${files.length} files.`;
+                    errorHint = `Please select ${maxFiles} files or fewer.`;
+                }
+
+                // Check each file
+                if (!hasError) {
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        const fileExt = file.name.split('.').pop().toLowerCase();
+
+                        // Check file size
+                        if (file.size > maxSize) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is too large (${(file.size / (1024*1024)).toFixed(1)} MB). Maximum size is {{ config.max_upload_size_mb }} MB per file.`;
+                            errorHint = 'Please compress the file or select a smaller one.';
+                            break;
+                        }
+
+                        // Check for empty files
+                        if (file.size === 0) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" is empty.`;
+                            errorHint = 'Please select valid image files.';
+                            break;
+                        }
+
+                        // MIME type validation (primary check)
+                        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/bmp', 'image/tiff', 'image/heic'];
+                        if (file.type && !allowedMimeTypes.includes(file.type)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed.`;
+                            errorHint = 'Please select a supported image file.';
+                            break;
+                        }
+
+                        // Fallback file extension check if MIME type is missing or generic
+                        const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff', 'tif'];
+                        if ((!file.type || file.type === 'application/octet-stream') && !allowedExtensions.includes(fileExt)) {
+                            hasError = true;
+                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed.`;
+                            errorHint = 'Please select a supported image file.';
+                            break;
+                        }
                     }
-                });
-
-                if (hasErrors) {
-                    const errorMessage = errorMessages.join('<br>');
-                    showFileError(`File validation errors:<br>${errorMessage}`);
-                    input.value = ''; // Clear the input
-                    batchFileInfo.classList.add('hidden');
-                    imagePreview.classList.add('hidden');
-                    return;
                 }
 
-                batchFileCount.textContent = files.length;
-                batchFileInfo.classList.remove('hidden');
-
-                // Update file list
-                batchFileList.innerHTML = '';
-                files.forEach((file, index) => {
-                    const fileItem = document.createElement('div');
-                    fileItem.textContent = `${index + 1}. ${file.name} (${(file.size / 1024 / 1024).toFixed(2)} MB)`;
-                    batchFileList.appendChild(fileItem);
-                });
-
-                // Show bulk preview
-                const validImageFiles = files.filter(file => 
-                    file.type.startsWith('image/') || file.name.match(/\.(jpg|jpeg|png|webp|bmp|tiff)$/i)
-                );
-
-                if (validImageFiles.length > 0) {
-                    const bulkPreviewGrid = document.getElementById('bulkPreviewGrid');
-                    bulkPreviewGrid.innerHTML = '';
-
-                    validImageFiles.slice(0, 8).forEach((file, index) => {
-                        const reader = new FileReader();
-                        reader.onload = function(e) {
-                            const previewDiv = document.createElement('div');
-                            previewDiv.className = 'relative bg-gray-800 rounded-lg overflow-hidden border border-gray-600';
-                            previewDiv.innerHTML = `
-                                <img src="${e.target.result}" alt="Preview ${index + 1}" class="w-full h-20 object-cover">
-                                <div class="absolute bottom-0 left-0 right-0 bg-black bg-opacity-75 text-white text-xs p-1 truncate">
-                                    ${file.name}
+                if (hasError) {
+                    // Show error message
+                    const errorDiv = document.createElement('div');
+                    errorDiv.id = 'clientUploadError';
+                    errorDiv.className = 'mt-4 animate-slideUp';
+                    errorDiv.innerHTML = `
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
+                            <div class="flex items-center">
+                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                                    <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
+                                </svg>
+                                <div class="flex-1">
+                                    <p class="text-red-300 font-medium">${errorMessage}</p>
+                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
                                 </div>
-                            `;
-                            bulkPreviewGrid.appendChild(previewDiv);
-                        };
-                        reader.readAsDataURL(file);
-                    });
+                            </div>
+                        </div>
+                    `;
 
-                    imagePreview.classList.remove('hidden');
-                    singlePreview.classList.add('hidden');
-                    bulkPreview.classList.remove('hidden');
-                }
-            } else {
-                batchFileInfo.classList.add('hidden');
-                imagePreview.classList.add('hidden');
-            }
-        }
+                    const dropZone = document.getElementById('dropZone');
+                    dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
 
-        // Validate form before submission
-        function validateFormSubmission(form) {
-            const batchMode = document.getElementById('batchModeInput').value === 'true';
+                    // Clear the file input
+                    input.value = '';
+                    const batchFileInfoDiv = document.getElementById('batchFileInfo');
+                    if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
+                } else {
+                    // If no errors, proceed to show file info
+                    const batchFileInfo = document.getElementById('batchFileInfo');
+                    const batchFileCount = document.getElementById('batchFileCount');
+                    const batchFileList = document.getElementById('batchFileList');
 
-            // Clear previous errors
-            const existingErrors = document.querySelectorAll('.file-error');
-            existingErrors.forEach(error => error.remove());
+                    if (batchFileCount) batchFileCount.textContent = files.length;
+                    if (batchFileList) batchFileList.innerHTML = '';
 
-            if (batchMode) {
-                const filesInput = document.getElementById('filesInput');
-                const files = Array.from(filesInput.files || []);
-
-                if (files.length === 0) {
-                    showFileError(getTranslation('no_file_selected'));
-                    return false;
-                }
-
-                // Validate each file
-                let hasErrors = false;
-                const errorMessages = [];
-
-                files.forEach((file, index) => {
-                    const validation = validateFile(file);
-                    if (!validation.valid) {
-                        errorMessages.push(`${index + 1}. ${file.name}: ${validation.error}`);
-                        hasErrors = true;
+                    for (let i = 0; i < files.length; i++) {
+                        const fileDiv = document.createElement('div');
+                        fileDiv.className = 'text-xs py-1 px-2 bg-black/20 rounded border border-gray-700';
+                        fileDiv.textContent = `${i + 1}. ${files[i].name}`;
+                        if (batchFileList) batchFileList.appendChild(fileDiv);
                     }
-                });
 
-                if (hasErrors) {
-                    const errorMessage = errorMessages.join('<br>');
-                    showFileError(`File validation errors:<br>${errorMessage}`);
-                    return false;
-                }
-            } else {
-                const fileInput = document.getElementById('fileInput');
-                const file = fileInput.files[0];
+                    if (batchFileInfo) batchFileInfo.classList.remove('hidden');
 
-                if (!file) {
-                    showFileError(getTranslation('no_file_selected'));
-                    return false;
-                }
-
-                const validation = validateFile(file);
-                if (!validation.valid) {
-                    showFileError(validation.error);
-                    return false;
+                    // Show bulk image previews
+                    showBulkPreviews(files);
                 }
             }
-
-            return true; // Allow form submission
         }
 
         // Social media sharing functions

@@ -703,7 +703,7 @@ FAQ_DATA = {
     'es': [
         {
             'question': '¿Qué es la conversión de Imagen a PDF y por qué es necesaria?',
-            'answer': 'La conversión de Imagen a PDF es el proceso de convertir varios formats de archivo de imagen (como JPG, PNG, HEIC, etc.) en un documento PDF. Esto es útil para combinar múltiples imágenes en un solo archivo, preservar el diseño del documento o compartir imágenes en un formato universalmente accesible.'
+            'answer': 'La conversión de Imagen a PDF es el proceso de convertir varios formatos de archivo de imagen (como JPG, PNG, HEIC, etc.) en un documento PDF. Esto es útil para combinar múltiples imágenes en un solo archivo, preservar el diseño del documento o compartir imágenes en un formato universalmente accesible.'
         },
         {
             'question': '¿Es seguro el convertidor en línea de Imagen a PDF?',
@@ -715,11 +715,11 @@ FAQ_DATA = {
         },
         {
             'question': '¿Cuáles son las ventajas del formato PDF para imágenes?',
-            'answer': 'Las principales ventajas del formato PDF para imágenes incluyen: la capacidad de combinar múltiples imágenes en un solo documento, la preservación de la mise en page y la calidad, la accesibilidad universal en todos los dispositivos y sistemas operativos, y a menudo tamaños de archivo más pequeños en comparación con los formatos de imagen sin comprimir.'
+            'answer': 'Las principales ventajas del formato PDF para imágenes incluyen: la capacidad de combinar múltiples imágenes en un solo documento, la preservación del diseño y la calidad, la accesibilidad universal en todos los dispositivos y sistemas operativos, y a menudo tamaños de archivo más pequeños en comparación con los formatos de imagen sin comprimir.'
         },
         {
             'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
-            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (esta límite puede ser ajustado en las configuraciones de administración). Esta tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
+            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (este límite se puede ajustar en la configuración del administrador). Este tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
         }
     ],
     'de': [
@@ -751,7 +751,7 @@ FAQ_DATA = {
         },
         {
             'question': 'Le convertisseur en ligne d\'Image en PDF est-il sûr?',
-            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après conversion. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
+            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
         },
         {
             'question': 'Combien de temps prend la conversion d\'Image en PDF?',
@@ -759,11 +759,11 @@ FAQ_DATA = {
         },
         {
             'question': 'Quels sont les avantages du format PDF pour les images?',
-            'answer': 'Les principaux avantages du format PDF pour les images incluent: la possibilité de combiner plusieurs images en un seul document, la préservation de la mise en page et de la qualité, l´accessibilité universelle sur tous les appareils et systèmes d´exploitation, et souvent des tailles de fichier plus petites par rapport aux formats d´image non compressés.'
+            'answer': 'Les principaux avantages du format PDF pour les images incluent: la possibilité de combiner plusieurs images en un seul document, la préservation de la mise en page et de la qualité, l\'accessibilité universelle sur tous les appareils et systèmes d\'exploitation, et souvent des tailles de fichier plus petites par rapport aux formats d\'image non compressés.'
         },
         {
             'question': 'Quelle est la taille maximale de fichier que je peux télécharger?',
-            'answer': 'Avec notre convertisseur d\'Image en PDF, vous pouvez télécharger des fichiers jusqu´à 10 MB à la fois (cette limite peut être ajustée dans les paramètres d´administration). Cette taille est suffisante pour la plupart des fichiers image. Pour des fichiers plus volumineux, vous devrez peut-être les compresser d´abord ou utiliser une conversion par lots pour plusieurs fichiers plus petits.'
+            'answer': 'Avec notre convertisseur d\'Image en PDF, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois (cette limite peut être ajustée dans les paramètres d\'administration). Cette taille est suffisante pour la plupart des fichiers image. Pour des fichiers plus volumineux, vous devrez peut-être les compresser d\'abord ou utiliser une conversion par lots pour plusieurs fichiers plus petits.'
         }
     ],
     'ar': [
@@ -905,7 +905,7 @@ PNG_TO_JPG_FAQ_DATA = {
     'es': [
         {
             'question': '¿Qué es la conversión de PNG a JPG y cuándo debo usarla?',
-            'answer': 'La conversión de PNG a JPG transforma imágenes en formato PNG a JPEG. Esto es útil cuando necesitas tamaños de archivo más pequeños para cargas web, archivos adjuntos de correo o optimización de almacenamiento. Los archivos JPG son significativamente más pequeños que PNG pero usan compresión con pérdida.'
+            'answer': 'La conversión de PNG a JPG transforma imágenes en formato PNG a formato JPEG. Esto es útil cuando necesitas tamaños de archivo más pequeños para cargas web, archivos adjuntos de correo o optimización de almacenamiento. Los archivos JPG son significativamente más pequeños que PNG pero usan compresión con pérdida.'
         },
         {
             'question': '¿Perderé calidad de imagen al convertir PNG a JPG?',
@@ -1041,7 +1041,7 @@ PNG_TO_JPG_FAQ_DATA = {
         },
         {
             'question': 'Kya PNG ko JPG mein convert karte samay main image quality kho dunga?',
-            'answer': 'JPG upyog lossy compression ka karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
+            'answer': 'JPG lossy compression ka upyog karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
         },
         {
             'question': 'PNG ko JPG mein convert karte samay transparency ka kya hota hai?',
@@ -1058,7 +1058,6 @@ PNG_TO_JPG_FAQ_DATA = {
     ]
 }
 
-# Initialize Flask app first
 app = Flask(__name__)
 app.secret_key = 'dijita-gorsel-donusturucu-2025-secret-key'
 
@@ -1300,16 +1299,18 @@ def log_error(error_type, error_message, filename=None, ip_address=None):
         pass  # Don't let logging errors break the app
 
 def get_country_from_ip(ip_address):
-    """Get country from IP address using a free API"""
+    """Get country from IP using free GeoIP service"""
     try:
-        # Using a free IP geolocation service
-        response = requests.get(f"http://ip-api.com/json/{ip_address}", timeout=3)
+        if ip_address in ['127.0.0.1', 'localhost', '::1']:
+            return 'Local'
+
+        response = requests.get(f'http://ip-api.com/json/{ip_address}', timeout=5)
         if response.status_code == 200:
             data = response.json()
             return data.get('country', 'Unknown')
-    except:
-        pass
-    return 'Unknown'
+        return 'Unknown'
+    except Exception:
+        return 'Unknown'
 
 def log_visitor(ip_address, country):
     """Log visitor info"""
@@ -1501,48 +1502,11 @@ def detect_language():
         return 'hi'
     return 'en'
 
-def get_texts(lang):
-    """Get all texts for a language"""
-    return LANGUAGES.get(lang, LANGUAGES['en'])
-
 def get_text(key, lang=None):
     """Get localized text"""
     if lang is None:
         lang = detect_language()
     return LANGUAGES.get(lang, LANGUAGES['en']).get(key, key)
-
-def get_hreflang_tags():
-    """Generate hreflang tags for SEO"""
-    settings = load_settings()
-    if not settings.get('enable_hreflang', True):
-        return []
-
-    hreflang_tags = []
-    base_url = request.url_root.rstrip('/')
-
-    for lang_code in LANGUAGES.keys():
-        hreflang_tags.append({
-            'lang': lang_code,
-            'url': f"{base_url}/?lang={lang_code}"
-        })
-
-    return hreflang_tags
-
-def save_uploaded_image(file, prefix):
-    """Save uploaded image and return URL"""
-    try:
-        if file and file.filename:
-            # Generate unique filename
-            file_extension = file.filename.rsplit('.', 1)[1].lower()
-            unique_filename = f"{prefix}_{uuid.uuid4().hex}.{file_extension}"
-            file_path = os.path.join(IMAGES_FOLDER, unique_filename)
-
-            # Save file
-            file.save(file_path)
-            return f"/static/images/{unique_filename}"
-        return None
-    except Exception:
-        return None
 
 def get_meta_description(lang=None, conversion_type='jpg_to_png'):
     """Get dynamic meta description based on language and conversion type"""
@@ -1598,480 +1562,552 @@ def get_file_extension(filename):
         return filename.rsplit('.', 1)[1].lower()
     return ''
 
-def allowed_file_for_pdf(filename):
-    """Check if file extension is allowed for PDF conversion"""
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS_IMAGE_TO_PDF
-
-def get_file_size_mb(file_obj):
-    """Get file size in MB"""
-    file_obj.seek(0, 2)  # Seek to end
-    size = file_obj.tell()
-    file_obj.seek(0)     # Seek back to beginning
-    return size / (1024 * 1024)
-
-def validate_file_upload(file, max_size_mb, lang='en'):
-    """Validate a single file upload and return error message if invalid"""
-    if not file or file.filename == '':
-        return get_error_message('no_file_selected', lang)
-
-    # Check file type
-    if not allowed_file_for_pdf(file.filename):
-        supported_extensions = ', '.join(ALLOWED_EXTENSIONS_IMAGE_TO_PDF).upper()
-        return f"{get_error_message('only_jpg_jpeg_accepted', lang)} ({supported_extensions})"
-
-    # Check file size
-    file_size_mb = get_file_size_mb(file)
-    if file_size_mb > max_size_mb:
-        return f"{get_error_message('file_too_large', lang)} {file_size_mb:.1f} MB. {get_error_message('file_too_large_max', lang)} {max_size_mb} MB)"
-
-    return None  # No errors
-
-def get_error_message(key, lang='en'):
-    """Get error message in specified language"""
-    error_messages = {
-        'en': {
-            'no_file_selected': 'No file selected',
-            'only_jpg_jpeg_accepted': 'Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are accepted',
-            'file_too_large': 'File size is too large:',
-            'file_too_large_max': 'Maximum:',
-            'max_files_exceeded': 'Maximum 20 files can be selected',
-            'conversion_error': 'Conversion error:'
-        },
-        'tr': {
-            'no_file_selected': 'Dosya seçilmedi',
-            'only_jpg_jpeg_accepted': 'Sadece JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyaları kabul edilmektedir',
-            'file_too_large': 'Dosya boyutu çok büyük:',
-            'file_too_large_max': 'Maksimum:',
-            'max_files_exceeded': 'En fazla 20 dosya seçebilirsiniz',
-            'conversion_error': 'Dönüştürme hatası:'
-        }
+def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
+    """Validate file upload and return validation result with specific error messages"""
+    result = {
+        'valid': False,
+        'error_type': None,
+        'error_message': None,
+        'file_size': 0
     }
 
-    messages = error_messages.get(lang, error_messages['en'])
-    return messages.get(key, key)
+    if not file or file.filename == '':
+        result['error_type'] = 'no_file'
+        result['error_message'] = get_text('please_select_file')
+        return result
 
-def clean_old_files():
-    """Clean old files based on configuration"""
+    # CRITICAL: Check file size FIRST before any other operations
     try:
-        config = load_config()
-        delete_after_minutes = config.get('delete_after_minutes', 60)
-        current_time = datetime.now()
+        # Get current position
+        current_pos = file.stream.tell()
+        # Seek to end to get size
+        file.stream.seek(0, 2)
+        file_size = file.stream.tell()
+        # Reset to original position
+        file.stream.seek(current_pos)
+        result['file_size'] = file_size
 
-        # Clean converted files
-        for filename in os.listdir(CONVERTED_FOLDER):
-            file_path = os.path.join(CONVERTED_FOLDER, filename)
-            if os.path.isfile(file_path):
-                file_time = datetime.fromtimestamp(os.path.getctime(file_path))
-                if current_time - file_time > timedelta(minutes=delete_after_minutes):
-                    os.remove(file_path)
+        # Use dynamic max size from admin settings
+        max_size_bytes = max_size_mb * 1024 * 1024
+        if file_size > max_size_bytes:
+            result['error_type'] = 'file_too_large'
+            result['error_message'] = f"{get_text('file_too_large')} {max_size_mb} {get_text('mb_per_file')}"
+            return result
 
-        # Clean uploaded files
-        for filename in os.listdir(UPLOAD_FOLDER):
-            file_path = os.path.join(UPLOAD_FOLDER, filename)
-            if os.path.isfile(file_path):
-                file_time = datetime.fromtimestamp(os.path.getctime(file_path))
-                if current_time - file_time > timedelta(minutes=delete_after_minutes):
-                    os.remove(file_path)
+        # Also check for zero-size files
+        if file_size == 0:
+            result['error_type'] = 'empty_file'
+            result['error_message'] = get_text('no_file_selected')
+            return result
 
     except Exception as e:
-        print(f"Error cleaning files: {e}")
+        result['error_type'] = 'file_read_error'
+        result['error_message'] = f'Unable to read file: {str(e)}'
+        return result
+
+    # Check file extension after size validation
+    file_ext = get_file_extension(file.filename)
+    if not file_ext:
+        result['error_type'] = 'no_extension'
+        result['error_message'] = 'File must have a valid extension'
+        return result
+
+    if conversion_type == 'jpg_to_png':
+        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
+        allowed_ext_str = 'JPG, JPEG'
+    elif conversion_type == 'png_to_jpg':
+        allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
+        allowed_ext_str = 'PNG'
+    elif conversion_type == 'image_to_pdf':
+        allowed_exts = ALLOWED_EXTENSIONS_IMAGE_TO_PDF
+        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
+    else:
+        # Default or unsupported conversion type, allow common image types
+        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG | ALLOWED_EXTENSIONS_PNG_TO_JPG | {'heic', 'webp', 'bmp', 'tiff'}
+        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
+
+
+    if file_ext not in allowed_exts:
+        result['error_type'] = 'invalid_extension'
+        result['error_message'] = get_text('only_jpg_jpeg_accepted').replace('JPG and JPEG', allowed_ext_str)
+        return result
+
+    result['valid'] = True
+    return result
+
+def allowed_image_file(filename):
+    """Check if file is an allowed image type for favicon/OG images"""
+    ALLOWED_IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'ico', 'svg'}
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_IMAGE_EXTENSIONS
+
+def save_uploaded_image(file, image_type):
+    """Save uploaded image and return URL"""
+    if file and allowed_image_file(file.filename):
+        # Generate unique filename
+        file_ext = file.filename.rsplit('.', 1)[1].lower()
+        unique_filename = f"{image_type}_{uuid.uuid4().hex}.{file_ext}"
+        file_path = os.path.join(IMAGES_FOLDER, unique_filename)
+
+        # Save file
+        file.save(file_path)
+
+        # Return relative URL
+        return f"/static/images/{unique_filename}"
+    return None
+
+
+
+@app.before_request
+def before_request():
+    """Clean up old files before each request"""
+    cleanup_old_files()
+
+@app.route('/api/translations')
+def get_translations():
+    """API endpoint to get all translations for client-side use"""
+    return jsonify({
+        'languages': LANGUAGES,
+        'language_names': LANGUAGE_NAMES
+    })
 
 @app.route('/')
 def index():
-    """Homepage - Image to PDF converter"""
-    try:
-        # Clean old files on each homepage visit
-        cleanup_old_files()
+    config = load_config()
+    settings = load_settings()
 
-        # Detect language
-        lang = request.args.get('lang', detect_language())
-        if lang not in LANGUAGES:
-            lang = 'en'
-
-        # Store language in session
+    # Handle language selection
+    lang = request.args.get('lang', detect_language())
+    if lang in LANGUAGES:
         session['language'] = lang
-
-        # Log visitor
-        ip_address = request.remote_addr
-        country = get_country_from_ip(ip_address)
-        log_visitor(ip_address, country)
-
-        # Load configuration and settings
-        config = load_config()
-        settings = load_settings()
-        stats = get_stats_summary()
-
-        return render_template('index.html',
-                             lang=lang,
-                             texts=get_texts(lang),
-                             all_languages=LANGUAGES,
-                             language_names=LANGUAGE_NAMES,
-                             meta_description=get_texts(lang)['description'],
-                             stats=stats,
-                             config=config,
-                             settings=settings,
-                             faq_data=FAQ_DATA.get(lang, []),
-                             hreflang_tags=get_hreflang_tags())
-
-    except Exception as e:
-        # Fallback to basic functionality
+    else:
         lang = 'en'
-        return render_template('index.html',
-                             lang=lang,
-                             texts=get_texts(lang),
-                             all_languages=LANGUAGES,
-                             language_names=LANGUAGE_NAMES,
-                             meta_description="Convert images to PDF online",
-                             stats={'total_conversions': 0, 'total_data_mb': 0, 'average_size_mb': 0, 'last_5_conversions': []},
-                             config=DEFAULT_CONFIG,
-                             settings=DEFAULT_SETTINGS,
-                             faq_data=[],
-                             hreflang_tags=[])
+
+    # Log visitor
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+    country = get_country_from_ip(ip_address)
+    log_visitor(ip_address, country)
+
+    # Generate hreflang tags
+    hreflang_tags = []
+    if settings.get('enable_hreflang', True):
+        base_url = request.url_root.rstrip('/')
+        for lang_code in LANGUAGES.keys():
+            hreflang_tags.append({
+                'lang': lang_code,
+                'url': f"{base_url}/?lang={lang_code}"
+            })
+
+    # Get language-specific meta description
+    meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'image_to_pdf')
+
+    # Parse structured data from settings
+    structured_data_software = ""
+    structured_data_faq = ""
+
+    if settings.get('structured_data_software'):
+        try:
+            structured_data_software = json.loads(settings['structured_data_software'])
+        except:
+            structured_data_software = ""
+
+    if settings.get('structured_data_faq'):
+        try:
+            structured_data_faq = json.loads(settings['structured_data_faq'])
+        except:
+            structured_data_faq = ""
+
+    return render_template('index.html',
+                         config=config,
+                         settings=settings,
+                         stats=get_stats_summary(),
+                         lang=lang,
+                         texts=LANGUAGES[lang],
+                         faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
+                         language_names=LANGUAGE_NAMES,
+                         all_languages=LANGUAGES,
+                         meta_description=meta_desc,
+                         hreflang_tags=hreflang_tags,
+                         structured_data_software=structured_data_software,
+                         structured_data_faq=structured_data_faq,
+                         FAQ_DATA=FAQ_DATA)
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
-    """Handle file upload and conversion"""
+    config = load_config()
+    settings = load_settings()
+    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+    if ip_address:
+        ip_address = ip_address.split(',')[0].strip()
+
     try:
-        # Check if it's batch mode
+        # Check if it's batch upload
         batch_mode = request.form.get('batch_mode') == 'true'
 
         if batch_mode:
-            return handle_batch_upload()
+            return handle_batch_upload(config, settings, ip_address)
         else:
-            return handle_single_upload()
+            return handle_single_upload(config, settings, ip_address)
 
     except Exception as e:
-        error_msg = str(e)
-        log_error('upload_error', error_msg)
-        flash(f'Yükleme hatası: {error_msg}', 'error')
-        return redirect('/')
+        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('conversion_error', str(e), None, ip_address)
+        flash(error_msg, 'error')
+        return redirect(url_for('index'))
 
-def handle_single_upload():
-    """Handle single file upload"""
+def handle_single_upload(config, settings, ip_address):
+    lang = session.get('language', 'en')
+    texts = LANGUAGES.get(lang, LANGUAGES['en'])
+
     try:
-        if 'file' not in request.files:
-            flash('Dosya seçilmedi', 'error')
-            return redirect('/')
+        file = request.files.get('file')
 
-        file = request.files['file']
-        if file.filename == '':
-            flash('Dosya seçilmedi', 'error')
-            return redirect('/')
-
-        config = load_config()
+        # Use dynamic max size from admin config
         max_size_mb = config.get('max_upload_size_mb', 10)
-        max_size_bytes = max_size_mb * 1024 * 1024
 
-        # Get file size
-        file.seek(0, os.SEEK_END)
-        file_size = file.tell()
-        file.seek(0)
+        # STRICT VALIDATION: Check file size and type BEFORE any processing
+        validation_result = validate_file_upload(file, 'image_to_pdf', max_size_mb)
 
-        if file_size > max_size_bytes:
-            flash(f'Dosya boyutu çok büyük. Maksimum {max_size_mb} MB yükleyebilirsiniz.', 'error')
-            return redirect('/')
+        if not validation_result['valid']:
+            # Log the error with detailed information
+            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
+            log_error('upload_validation_failed', error_details, file.filename if file else None, ip_address)
 
-        if file and allowed_file_for_pdf(file.filename):
-            filename = secure_filename(file.filename)
-            timestamp = int(time.time())
-            filename = f"{timestamp}_{filename}"
-            filepath = os.path.join(UPLOAD_FOLDER, filename)
-            file.save(filepath)
+            # Return immediately with user-friendly error on same page
+            return render_template('index.html',
+                                 config=config,
+                                 settings=settings,
+                                 lang=lang,
+                                 texts=texts,
+                                 language_names=LANGUAGE_NAMES,
+                                 all_languages=LANGUAGES,
+                                 faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
+                                 meta_description=get_meta_description(lang, 'image_to_pdf'),
+                                 upload_error=validation_result['error_message'],
+                                 error_type=validation_result['error_type'],
+                                 FAQ_DATA=FAQ_DATA)
 
-            # Convert to PDF
-            try:
-                converted_filename, file_size_mb = convert_image_to_pdf(filepath, filename)
-                if converted_filename:
-                    # Log the conversion
-                    update_stats(filename, converted_filename, file_size_mb)
+        # Only proceed if validation passes
+        # Sanitize Turkish characters in filename after validation passes
+        sanitized_filename = sanitize_turkish_filename(file.filename)
 
-                    # Clean up original file
-                    if os.path.exists(filepath):
-                        os.remove(filepath)
+        # Reset file stream position before reading
+        file.stream.seek(0)
 
-                    return render_template('index.html',
-                                         converted_file=converted_filename,
-                                         original_filename=file.filename,
-                                         lang=session.get('language', 'en'),
-                                         texts=get_texts(session.get('language', 'en')),
-                                         all_languages=LANGUAGES,
-                                         language_names=LANGUAGE_NAMES,
-                                         meta_description=get_texts(session.get('language', 'en'))['description'],
-                                         stats=get_stats_summary(),
-                                         config=load_config(),
-                                         settings=load_settings(),
-                                         faq_data=FAQ_DATA.get(session.get('language', 'en'), []),
-                                         hreflang_tags=get_hreflang_tags())
-                else:
-                    flash('Dosya dönüştürülürken hata oluştu', 'error')
-                    return redirect('/')
+        # Open and convert the image
+        img = Image.open(file.stream)
 
-            except Exception as e:
-                flash(f'Dönüştürme hatası: {str(e)}', 'error')
-                # Clean up uploaded file on error
-                if os.path.exists(filepath):
-                    os.remove(filepath)
-                return redirect('/')
-        else:
-            flash('Desteklenmeyen dosya formatı. JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyalarını yükleyebilirsiniz.', 'error')
-            return redirect('/')
+        # Convert to RGB if necessary (required for PDF)
+        if img.mode not in ('RGB', 'RGBA'):
+            img = img.convert('RGB')
+        elif img.mode == 'RGBA':
+            # Create white background for transparent images
+            background = Image.new('RGB', img.size, (255, 255, 255))
+            background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+            img = background
+
+        # Generate SEO-friendly output filename
+        original_name = secure_filename(sanitized_filename)
+        conversion_number = get_next_conversion_number()
+        output_filename = f"converted-{conversion_number}.pdf"
+        output_path = os.path.join(CONVERTED_FOLDER, output_filename)
+
+        # Save as PDF
+        img.save(output_path, 'PDF', resolution=100.0, quality=95)
+
+        # Calculate input file size in MB (from validation result)
+        input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
+
+        # Update statistics with input file size
+        update_stats(original_name, output_filename, input_file_size_mb)
+
+        lang = session.get('language', 'en')
+        texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        success_message = f"🎉 {original_name} {texts['file_converted_successfully']}"
+        flash(success_message, 'success')
+
+        return render_template('index.html',
+                             converted_file=output_filename,
+                             original_filename=original_name,
+                             config=config,
+                             settings=settings,
+                             stats=get_stats_summary(),
+                             lang=lang,
+                             texts=LANGUAGES[lang],
+                             language_names=LANGUAGE_NAMES,
+                             all_languages=LANGUAGES,
+                             faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']))
 
     except Exception as e:
-        flash(f'Yükleme hatası: {str(e)}', 'error')
-        return redirect('/')
+        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
+        flash(error_msg, 'error')
+        return redirect(url_for('index'))
 
-def handle_batch_upload():
-    """Handle batch file upload"""
+def handle_batch_upload(config, settings, ip_address):
+    lang = session.get('language', 'en')
+    texts = LANGUAGES.get(lang, LANGUAGES['en'])
+
     try:
-        if 'files' not in request.files:
-            flash('Dosya seçilmedi', 'error')
-            return redirect('/')
-
         files = request.files.getlist('files')
-        if not files or all(f.filename == '' for f in files):
-            flash('Dosya seçilmedi', 'error')
-            return redirect('/')
+        max_batch_files = settings.get('max_batch_files', 20)
 
-        config = load_config()
-        settings = load_settings()
-        max_size_mb = config.get('max_upload_size_mb', 10)
-        max_files = settings.get('max_batch_files', 20)
-        max_size_bytes = max_size_mb * 1024 * 1024
+        if not files or len(files) == 0:
+            flash(texts['please_select_file'], 'error')
+            return redirect(url_for('index'))
 
-        # Validate file count
-        valid_files = [f for f in files if f.filename != '']
-        if len(valid_files) > max_files:
-            flash(f'Maksimum {max_files} dosya seçebilirsiniz', 'error')
-            return redirect('/')
+        if len(files) > max_batch_files:
+            flash(f"{texts['max_files_exceeded']} {max_batch_files} {texts['files_can_be_selected']}", 'error')
+            return redirect(url_for('index'))
 
         converted_files = []
         total_size_mb = 0
 
-        for file in valid_files:
-            if not allowed_file_for_pdf(file.filename):
-                flash(f'Desteklenmeyen dosya formatı: {file.filename}', 'error')
+        # Create a unique batch folder
+        batch_id = int(time.time())
+        batch_folder = os.path.join(CONVERTED_FOLDER, f'batch_{batch_id}')
+        os.makedirs(batch_folder, exist_ok=True)
+
+        for file in files:
+            if file.filename == '':
                 continue
 
-            # Check file size
-            file.seek(0, os.SEEK_END)
-            file_size = file.tell()
-            file.seek(0)
+            # Use dynamic max size from admin config
+            max_size_mb = config.get('max_upload_size_mb', 10)
 
-            if file_size > max_size_bytes:
-                flash(f'{file.filename} dosyası çok büyük (Maks: {max_size_mb} MB)', 'error')
+            # Validate each file
+            validation_result = validate_file_upload(file, 'image_to_pdf', max_size_mb)
+
+            if not validation_result['valid']:
+                # Log detailed error information
+                error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
+                log_error('batch_upload_validation_failed', error_details, file.filename, ip_address)
+
+                # Show user-friendly error message
+                flash(f'{file.filename}: {validation_result["error_message"]}', 'error')
                 continue
+
+            # Only proceed if validation passes
+            # Sanitize Turkish characters in filename after validation passes
+            sanitized_filename = sanitize_turkish_filename(file.filename)
 
             try:
-                filename = secure_filename(file.filename)
-                timestamp = int(time.time())
-                filename = f"{timestamp}_{filename}"
-                filepath = os.path.join(UPLOAD_FOLDER, filename)
-                file.save(filepath)
+                # Reset file stream position before reading
+                file.stream.seek(0)
 
-                # Convert to PDF
-                converted_filename, file_size_mb = convert_image_to_pdf(filepath, filename)
-                if converted_filename:
-                    converted_files.append({
-                        'original': file.filename,
-                        'converted': converted_filename,
-                        'size_mb': file_size_mb
-                    })
-                    total_size_mb += file_size_mb
+                # Open and convert the image
+                img = Image.open(file.stream)
 
-                    # Log the conversion
-                    update_stats(filename, converted_filename, file_size_mb)
+                # Convert to RGB if necessary (required for PDF)
+                if img.mode not in ('RGB', 'RGBA'):
+                    img = img.convert('RGB')
+                elif img.mode == 'RGBA':
+                    # Create white background for transparent images
+                    background = Image.new('RGB', img.size, (255, 255, 255))
+                    background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+                    img = background
 
-                # Clean up original file
-                if os.path.exists(filepath):
-                    os.remove(filepath)
+                # Generate SEO-friendly output filename
+                original_name = secure_filename(sanitized_filename)
+                conversion_number = get_next_conversion_number()
+                output_filename = f"converted-{conversion_number}.pdf"
+                output_path = os.path.join(batch_folder, output_filename)
+
+                # Save as PDF
+                img.save(output_path, 'PDF', resolution=100.0, quality=95)
+
+                # Calculate input file size in MB (from validation result)
+                input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
+                total_size_mb += input_file_size_mb
+
+                # Update statistics with input file size
+                update_stats(original_name, output_filename, input_file_size_mb)
+
+                converted_files.append({
+                    'original': original_name,
+                    'converted': output_filename,
+                    'size_mb': input_file_size_mb
+                })
 
             except Exception as e:
-                flash(f'{file.filename} dönüştürme hatası: {str(e)}', 'error')
+                log_error('batch_conversion_error', str(e), file.filename, ip_address)
+                flash(f'{file.filename}: {texts["conversion_error_for_file"]} - {str(e)}', 'error')
                 continue
 
         if not converted_files:
-            flash('Hiçbir dosya dönüştürülemedi', 'error')
-            return redirect('/')
+            flash(texts['no_files_converted'], 'error')
+            # Clean up empty batch folder
+            if os.path.exists(batch_folder):
+                shutil.rmtree(batch_folder)
+            return redirect(url_for('index'))
 
-        # Create ZIP file for batch download
-        try:
-            zip_filename = f"converted_pdfs_{int(time.time())}.zip"
-            zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
+        # Create ZIP file
+        zip_filename = f'converted_images_{batch_id}.zip'
+        zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
 
-            with zipfile.ZipFile(zip_path, 'w') as zipf:
-                for file_info in converted_files:
-                    pdf_path = os.path.join(CONVERTED_FOLDER, file_info['converted'])
-                    if os.path.exists(pdf_path):
-                        zipf.write(pdf_path, file_info['converted'])
+        with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
+            for converted_file in converted_files:
+                file_path = os.path.join(batch_folder, converted_file['converted'])
+                zipf.write(file_path, converted_file['converted'])
 
-            batch_info = {
-                'files': converted_files,
-                'file_count': len(converted_files),
-                'total_size_mb': round(total_size_mb, 2)
-            }
+        # Clean up individual files
+        shutil.rmtree(batch_folder)
 
-            return render_template('index.html',
-                                 converted_zip=zip_filename,
-                                 batch_info=batch_info,
-                                 lang=session.get('language', 'en'),
-                                 texts=get_texts(session.get('language', 'en')),
-                                 all_languages=LANGUAGES,
-                                 language_names=LANGUAGE_NAMES,
-                                 meta_description=get_texts(session.get('language', 'en'))['description'],
-                                 stats=get_stats_summary(),
-                                 config=load_config(),
-                                 settings=load_settings(),
-                                 faq_data=FAQ_DATA.get(session.get('language', 'en'), []),
-                                 hreflang_tags=get_hreflang_tags())
+        lang = session.get('language', 'en')
+        texts = LANGUAGES.get(lang, LANGUAGES['en'])
+        success_message = f'🎉 {len(converted_files)} {texts["files_converted_successfully"]} {texts["download_zip"]}!'
+        flash(success_message, 'success')
 
-        except Exception as e:
-            flash(f'ZIP oluşturma hatası: {str(e)}', 'error')
-            return redirect('/')
-
-    except Exception as e:
-        flash(f'Toplu yükleme hatası: {str(e)}', 'error')
-        return redirect('/')
-
-
-def convert_image_to_pdf(input_path, original_filename):
-    """Convert image to PDF"""
-    try:
-        # Generate SEO-friendly filename
-        conversion_number = get_next_conversion_number()
-        base_name = os.path.splitext(original_filename)[0]
-        safe_name = re.sub(r'[^a-zA-Z0-9_-]', '_', base_name)
-        output_filename = f"converted_pdf_{conversion_number}_{safe_name}.pdf"
-        output_path = os.path.join(CONVERTED_FOLDER, output_filename)
-
-        # Open and convert image
-        with Image.open(input_path) as img:
-            # Convert to RGB if necessary
-            if img.mode != 'RGB':
-                img = img.convert('RGB')
-
-            # Save as PDF
-            img.save(output_path, 'PDF', quality=95, optimize=True)
-
-        # Calculate file size
-        file_size_mb = round(os.path.getsize(output_path) / (1024 * 1024), 2)
-
-        return output_filename, file_size_mb
+        return render_template('index.html',
+                             converted_zip=zip_filename,
+                             batch_info={
+                                 'file_count': len(converted_files),
+                                 'total_size_mb': round(total_size_mb, 2),
+                                 'files': converted_files
+                             },
+                             config=config,
+                             settings=settings,
+                             stats=get_stats_summary(),
+                             lang=lang,
+                             texts=LANGUAGES[lang],
+                             language_names=LANGUAGE_NAMES,
+                             all_languages=LANGUAGES,
+                             faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']))
 
     except Exception as e:
-        log_error('conversion_error', f"Error converting {original_filename}: {str(e)}")
-        return None, 0
+        error_msg = f'Toplu dönüştürme sırasında hata oluştu: {str(e)}'
+        log_error('batch_conversion_error', str(e), None, ip_address)
+        flash(error_msg, 'error')
+        return redirect(url_for('index'))
 
 # SITEMAP AND ROBOTS.TXT GENERATION
-@app.route('/robots.txt')
-def robots():
-    """Generate robots.txt dynamically"""
-    try:
-        settings = load_settings()
-
-        if settings.get('auto_robots', True):
-            robots_content = "User-agent: *\n"
-
-            # Add disallows
-            disallow_paths = settings.get('robots_disallow', '/admin\n/login\n/logout\n/download/\n/uploads/\n/converted/')
-            for path in disallow_paths.split('\n'):
-                if path.strip():
-                    robots_content += f"Disallow: {path.strip()}\n"
-
-            # Add allows
-            allow_paths = settings.get('robots_allow', '/')
-            for path in allow_paths.split('\n'):
-                if path.strip():
-                    robots_content += f"Allow: {path.strip()}\n"
-
-            # Add extra rules
-            extra_rules = settings.get('robots_extra', '')
-            if extra_rules:
-                robots_content += f"\n{extra_rules}\n"
-
-            # Add sitemap
-            robots_content += f"\nSitemap: {request.url_root}sitemap.xml\n"
-
-            return Response(robots_content, mimetype='text/plain')
-        else:
-            return Response("User-agent: *\nDisallow: /", mimetype='text/plain')
-
-    except Exception:
-        return Response("User-agent: *\nDisallow: /", mimetype='text/plain')
-
 @app.route('/sitemap.xml')
 def sitemap():
-    """Generate sitemap.xml dynamically"""
-    try:
-        settings = load_settings()
+    """Generate dynamic sitemap.xml based on settings"""
+    settings = load_settings()
+    base_url = request.url_root.rstrip('/')
 
-        if not settings.get('auto_sitemap', True):
-            return Response('', mimetype='application/xml', status=404)
-
-        # Create sitemap content following XML Sitemap Protocol
-        sitemap_content = '<?xml version="1.0" encoding="UTF-8"?>\n'
-        sitemap_content += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-
-        base_url = request.url_root.rstrip('/')
-        current_date = datetime.now().strftime('%Y-%m-%d')
-
-        # Add homepage with hreflang support
-        priority = settings.get('homepage_priority', '1.0')
-        changefreq = settings.get('sitemap_changefreq', 'daily')
-
-        if settings.get('sitemap_hreflang', True):
-            # Add main homepage
-            sitemap_content += f'  <url>\n'
-            sitemap_content += f'    <loc>{base_url}/</loc>\n'
-            sitemap_content += f'    <lastmod>{current_date}</lastmod>\n'
-            sitemap_content += f'    <changefreq>{changefreq}</changefreq>\n'
-            sitemap_content += f'    <priority>{priority}</priority>\n'
-            sitemap_content += f'  </url>\n'
-
-            # Add language-specific URLs
-            for lang_code in LANGUAGES.keys():
-                sitemap_content += f'  <url>\n'
-                sitemap_content += f'    <loc>{base_url}/?lang={lang_code}</loc>\n'
-                sitemap_content += f'    <lastmod>{current_date}</lastmod>\n'
-                sitemap_content += f'    <changefreq>{changefreq}</changefreq>\n'
-                sitemap_content += f'    <priority>0.9</priority>\n'
-                sitemap_content += f'  </url>\n'
-        else:
-            sitemap_content += f'  <url>\n'
-            sitemap_content += f'    <loc>{base_url}/</loc>\n'
-            sitemap_content += f'    <lastmod>{current_date}</lastmod>\n'
-            sitemap_content += f'    <changefreq>{changefreq}</changefreq>\n'
-            sitemap_content += f'    <priority>{priority}</priority>\n'
-            sitemap_content += f'  </url>\n'
-
-        # Add extra pages if specified
-        extra_pages = settings.get('sitemap_extra_pages', '')
-        if extra_pages:
-            for page in extra_pages.split('\n'):
-                if page.strip():
-                    sitemap_content += f'  <url>\n'
-                    sitemap_content += f'    <loc>{base_url}{page.strip()}</loc>\n'
-                    sitemap_content += f'    <lastmod>{current_date}</lastmod>\n'
-                    sitemap_content += f'    <changefreq>weekly</changefreq>\n'
-                    sitemap_content += f'    <priority>0.7</priority>\n'
-                    sitemap_content += f'  </url>\n'
-
-        sitemap_content += '</urlset>\n'
-
-        return Response(sitemap_content, mimetype='application/xml')
-
-    except Exception as e:
-        # Return minimal sitemap on error
-        minimal_sitemap = f'''<?xml version="1.0" encoding="UTF-8"?>
+    # Check if auto sitemap is enabled
+    if not settings.get('auto_sitemap', True):
+        # Return basic sitemap.xml if disabled
+        sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{request.url_root}</loc>
-    <lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
+    <url>
+        <loc>''' + base_url + '''</loc>
+        <lastmod>''' + datetime.now().strftime('%Y-%m-%d') + '''</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
 </urlset>'''
-        return Response(minimal_sitemap, mimetype='application/xml')
+        return Response(sitemap_xml, mimetype='application/xml')
+
+    # Get configuration from settings
+    homepage_priority = settings.get('homepage_priority', '1.0')
+    changefreq = settings.get('sitemap_changefreq', 'daily')
+    include_hreflang = settings.get('sitemap_hreflang', True) and settings.get('enable_hreflang', True)
+
+    # Define all routes with their priorities and change frequencies
+    routes = [
+        {'url': '', 'priority': homepage_priority, 'changefreq': changefreq},  # Homepage
+    ]
+
+    # Add extra pages from settings
+    extra_pages = settings.get('sitemap_extra_pages', '').strip()
+    if extra_pages:
+        for page in extra_pages.split('\n'):
+            page = page.strip()
+            if page and not page.startswith('#'):  # Skip comments
+                page_url = page.lstrip('/')  # Remove leading slash if present
+                routes.append({
+                    'url': page_url,
+                    'priority': '0.6',
+                    'changefreq': 'monthly'
+                })
+
+    # Get enabled languages from settings
+    enabled_languages = list(LANGUAGES.keys())
+
+    # Start sitemap XML
+    sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'''
+
+    if include_hreflang:
+        sitemap_xml += '''
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"'''
+
+    sitemap_xml += '>'
+
+    for route in routes:
+        for lang in enabled_languages:
+            if route['url']:
+                url = f"{base_url}/{route['url']}?lang={lang}"
+            else:
+                url = f"{base_url}/?lang={lang}"
+
+            # Add hreflang alternates if enabled
+            alternates = ""
+            if include_hreflang:
+                for alt_lang in enabled_languages:
+                    if route['url']:
+                        alt_url = f"{base_url}/{route['url']}?lang={alt_lang}"
+                    else:
+                        alt_url = f"{base_url}/?lang={alt_lang}"
+                    alternates += f'\n        <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>'
+
+            sitemap_xml += f'''
+    <url>
+        <loc>{url}</loc>
+        <lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod>
+        <changefreq>{route['changefreq']}</changefreq>
+        <priority>{route['priority']}</priority>{alternates}
+    </url>'''
+
+    sitemap_xml += '''
+</urlset>'''
+
+    return Response(sitemap_xml, mimetype='application/xml')
+
+@app.route('/robots.txt')
+def robots():
+    """Generate dynamic robots.txt based on settings"""
+    settings = load_settings()
+    base_url = request.url_root
+    sitemap_url = urljoin(base_url, 'sitemap.xml')
+
+    # Check if auto robots is enabled
+    if not settings.get('auto_robots', True):
+        # Return basic robots.txt if disabled
+        robots_txt = f'''User-agent: *
+Allow: /
+
+Sitemap: {sitemap_url}'''
+        return Response(robots_txt, mimetype='text/plain')
+
+    robots_txt = 'User-agent: *\n'
+
+    # Add allowed paths
+    allow_paths = settings.get('robots_allow', '/').strip().split('\n')
+    for path in allow_paths:
+        if path.strip():
+            robots_txt += f'Allow: {path.strip()}\n'
+
+    # Add disallowed paths
+    disallow_paths = settings.get('robots_disallow', '/admin\n/login\n/logout\n/download/\n/uploads/\n/converted/').strip().split('\n')
+    for path in disallow_paths:
+        if path.strip():
+            robots_txt += f'Disallow: {path.strip()}\n'
+
+    # Add extra content
+    extra_content = settings.get('robots_extra', '').strip()
+    if extra_content:
+        robots_txt += f'\n{extra_content}\n'
+
+    # Add sitemap URL
+    robots_txt += f'\nSitemap: {sitemap_url}'
+
+    return Response(robots_txt, mimetype='text/plain')
 
 @app.route('/login', methods=['GET', 'POST'])
 def login():
@@ -2185,19 +2221,16 @@ def admin_panel():
 @app.route('/admin/kaydet', methods=['POST'])
 @login_required
 def save_admin_config():
-    """Save general configuration settings"""
     try:
-        config = load_config() # Load existing config to update specific values
-
-        # Update specific config values from form
-        config['max_upload_size_mb'] = int(request.form.get('max_upload_size_mb', config.get('max_upload_size_mb', 10)))
-        config['delete_after_minutes'] = int(request.form.get('delete_after_minutes', config.get('delete_after_minutes', 60)))
-        config['ads_code'] = request.form.get('ads_code', config.get('ads_code', ''))
-        config['success_message'] = request.form.get('success_message', config.get('success_message', DEFAULT_CONFIG['success_message']))
+        config = {
+            'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
+            'delete_after_minutes': int(request.form.get('delete_after_minutes', 60)), # Changed from hours to minutes
+            'ads_code': request.form.get('ads_code', ''),
+            'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
+        }
 
         save_config(config)
         flash('Ayarlar başarıyla kaydedildi!', 'success')
-
     except Exception as e:
         flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
 
@@ -2206,77 +2239,85 @@ def save_admin_config():
 @app.route('/admin/ayarlar-kaydet', methods=['POST'])
 @login_required
 def save_admin_settings():
-    """Save general admin settings"""
     try:
         settings = load_settings()
 
-        # Update general settings
+        # Basic settings
         settings.update({
-            'theme': request.form.get('theme', settings.get('theme', 'dark')),
-            'ad_placement': request.form.get('ad_placement', settings.get('ad_placement', 'after_conversion')),
-            'custom_ad_code': request.form.get('custom_ad_code', settings.get('custom_ad_code', '')),
-            'max_batch_files': int(request.form.get('max_batch_files', settings.get('max_batch_files', 20))),
-            'footer_text': request.form.get('footer_text', settings.get('footer_text', ''))
+            'theme': request.form.get('theme', 'dark'),
+            'ad_placement': request.form.get('ad_placement', 'after_conversion'),
+            'custom_ad_code': request.form.get('custom_ad_code', ''),
+            'max_batch_files': int(request.form.get('max_batch_files', 20)),
+            'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
+            'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description']),
+            'footer_text': request.form.get('footer_text', DEFAULT_SETTINGS['footer_text'])
         })
 
         save_settings(settings)
-        flash('Genel ayarlar başarıyla kaydedildi!', 'success')
-
+        flash('Ayarlar başarıyla kaydedildi!', 'success')
     except Exception as e:
-        flash(f'Genel ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/seo-kaydet', methods=['POST'])
 @login_required
 def save_seo_settings():
-    """Save SEO related settings"""
     try:
         settings = load_settings()
 
-        # Update SEO settings
+        # SEO settings
         settings.update({
-            'seo_title': request.form.get('seo_title', settings.get('seo_title', '')),
-            'seo_description': request.form.get('seo_description', settings.get('seo_description', '')),
-            'seo_keywords': request.form.get('seo_keywords', settings.get('seo_keywords', '')),
-            'google_analytics_id': request.form.get('google_analytics_id', settings.get('google_analytics_id', '')),
-            'google_search_console_id': request.form.get('google_search_console_id', settings.get('google_search_console_id', '')),
+            'google_analytics_id': request.form.get('google_analytics_id', ''),
+            'google_search_console_id': request.form.get('google_search_console_id', ''),
             'enable_hreflang': request.form.get('enable_hreflang') == 'on',
-            'preload_fonts': request.form.get('preload_fonts', settings.get('preload_fonts', '')),
-            'preload_css': request.form.get('preload_css', settings.get('preload_css', '')),
+            'structured_data_software': request.form.get('structured_data_software', ''),
+            'structured_data_faq': request.form.get('structured_data_faq', ''),
+            'preload_fonts': request.form.get('preload_fonts', ''),
+            'preload_css': request.form.get('preload_css', ''),
+            'seo_keywords': request.form.get('seo_keywords', '')
         })
 
-        # Update multilingual SEO settings
-        languages = list(LANGUAGES.keys())
-        if 'language_titles' not in settings: settings['language_titles'] = {}
-        if 'language_meta_descriptions' not in settings: settings['language_meta_descriptions'] = {}
-        if 'language_keywords' not in settings: settings['language_keywords'] = {}
+        # Multilingual SEO settings
+        for lang in LANGUAGES.keys():
+            title_key = f'seo_title_{lang}'
+            desc_key = f'meta_description_{lang}'
+            keywords_key = f'seo_keywords_{lang}'
 
-        for lang in languages:
-            settings['language_titles'][lang] = request.form.get(f'seo_title_{lang}', settings['language_titles'].get(lang, ''))
-            settings['language_meta_descriptions'][lang] = request.form.get(f'meta_description_{lang}', settings['language_meta_descriptions'].get(lang, ''))
-            settings['language_keywords'][lang] = request.form.get(f'keywords_{lang}', settings['language_keywords'].get(lang, ''))
+            if request.form.get(title_key):
+                if 'language_titles' not in settings:
+                    settings['language_titles'] = {}
+                settings['language_titles'][lang] = request.form.get(title_key)
+
+            if request.form.get(desc_key):
+                if 'language_meta_descriptions' not in settings:
+                    settings['language_meta_descriptions'] = {}
+                settings['language_meta_descriptions'][lang] = request.form.get(desc_key)
+
+            if request.form.get(keywords_key):
+                if 'language_keywords' not in settings:
+                    settings['language_keywords'] = {}
+                settings['language_keywords'][lang] = request.form.get(keywords_key)
 
         # Robots.txt settings
         settings.update({
             'auto_robots': request.form.get('auto_robots') == 'on',
-            'robots_disallow': request.form.get('robots_disallow', settings.get('robots_disallow', '')),
-            'robots_allow': request.form.get('robots_allow', settings.get('robots_allow', '')),
-            'robots_extra': request.form.get('robots_extra', settings.get('robots_extra', ''))
+            'robots_disallow': request.form.get('robots_disallow', ''),
+            'robots_allow': request.form.get('robots_allow', ''),
+            'robots_extra': request.form.get('robots_extra', '')
         })
 
         # Sitemap.xml settings
         settings.update({
             'auto_sitemap': request.form.get('auto_sitemap') == 'on',
-            'homepage_priority': request.form.get('homepage_priority', settings.get('homepage_priority', '1.0')),
-            'sitemap_changefreq': request.form.get('sitemap_changefreq', settings.get('sitemap_changefreq', 'daily')),
+            'homepage_priority': request.form.get('homepage_priority', '1.0'),
+            'sitemap_changefreq': request.form.get('sitemap_changefreq', 'daily'),
             'sitemap_hreflang': request.form.get('sitemap_hreflang') == 'on',
-            'sitemap_extra_pages': request.form.get('sitemap_extra_pages', settings.get('sitemap_extra_pages', ''))
+            'sitemap_extra_pages': request.form.get('sitemap_extra_pages', '')
         })
 
         save_settings(settings)
         flash('SEO ayarları başarıyla kaydedildi!', 'success')
-
     except Exception as e:
         flash(f'SEO ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
 
@@ -2285,14 +2326,13 @@ def save_seo_settings():
 @app.route('/admin/kullanici-ekle', methods=['POST'])
 @login_required
 def add_user():
-    """Add a new user to the system"""
     try:
         users_data = load_users()
 
         new_user = {
             'id': max([u['id'] for u in users_data['users']], default=0) + 1,
             'username': request.form.get('username'),
-            'password': request.form.get('password'), # Plain text password, should be hashed in production
+            'password': request.form.get('password'),
             'role': request.form.get('role', 'admin'),
             'created_at': datetime.now().isoformat(),
             'last_login': None
@@ -2301,8 +2341,6 @@ def add_user():
         # Check if username already exists
         if any(u['username'] == new_user['username'] for u in users_data['users']):
             flash('Bu kullanıcı adı zaten mevcut!', 'error')
-        elif not new_user['username'] or not new_user['password']:
-             flash('Kullanıcı adı ve şifre boş olamaz!', 'error')
         else:
             users_data['users'].append(new_user)
             save_users(users_data)
@@ -2315,7 +2353,6 @@ def add_user():
 @app.route('/admin/kullanici-sil/<int:user_id>', methods=['POST'])
 @login_required
 def delete_user(user_id):
-    """Delete a user from the system"""
     try:
         users_data = load_users()
 
@@ -2323,13 +2360,9 @@ def delete_user(user_id):
         if user_id == session.get('user_id'):
             flash('Kendi hesabınızı silemezsiniz!', 'error')
         else:
-            initial_count = len(users_data['users'])
             users_data['users'] = [u for u in users_data['users'] if u['id'] != user_id]
-            if len(users_data['users']) < initial_count:
-                save_users(users_data)
-                flash('Kullanıcı başarıyla silindi!', 'success')
-            else:
-                flash('Kullanıcı bulunamadı!', 'error')
+            save_users(users_data)
+            flash('Kullanıcı başarıyla silindi!', 'success')
     except Exception as e:
         flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
 
@@ -2338,30 +2371,15 @@ def delete_user(user_id):
 @app.route('/admin/kullanici-duzenle/<int:user_id>', methods=['POST'])
 @login_required
 def edit_user(user_id):
-    """Edit an existing user"""
     try:
         username = request.form.get('username')
-        password = request.form.get('password') # Plain text password, should be hashed
+        password = request.form.get('password')
         role = request.form.get('role', 'admin')
 
-        if not username:
-            flash('Kullanıcı adı boş olamaz!', 'error')
-            return redirect(url_for('admin_panel'))
-
-        # Check if username is taken by another user
-        users_data = load_users()
-        if any(u['username'] == username and u['id'] != user_id for u in users_data['users']):
-            flash('Bu kullanıcı adı zaten başka bir kullanıcı tarafından kullanılıyor!', 'error')
-            return redirect(url_for('admin_panel'))
-        
         if update_user(user_id, username, password if password else None, role):
             flash('Kullanıcı başarıyla güncellendi!', 'success')
-            # If the current user's details are updated, clear session to force re-login with new credentials
-            if user_id == session.get('user_id') and password:
-                session.clear()
-                flash('Şifreniz değiştirildi. Lütfen yeni şifrenizle tekrar giriş yapın.', 'info')
         else:
-            flash('Kullanıcı bulunamadı veya güncellenirken hata oluştu!', 'error')
+            flash('Kullanıcı güncellenirken hata oluştu!', 'error')
     except Exception as e:
         flash(f'Kullanıcı güncellenirken hata oluştu: {str(e)}', 'error')
 
@@ -2370,13 +2388,193 @@ def edit_user(user_id):
 @app.route('/admin/save-multilingual-seo', methods=['POST'])
 @login_required
 def save_multilingual_seo():
-    """Handle multilingual SEO settings and site branding"""
+    """Handle multilingual site content and SEO settings"""
+    try:
+        settings = load_settings()
+        
+        # Initialize dictionaries if they don't exist
+        if 'language_titles' not in settings:
+            settings['language_titles'] = {}
+        if 'language_meta_descriptions' not in settings:
+            settings['language_meta_descriptions'] = {}
+        if 'language_keywords' not in settings:
+            settings['language_keywords'] = {}
+        
+        # Process each language
+        for lang_code in LANGUAGES.keys():
+            # Site titles
+            title_field = f'site_title_{lang_code}'
+            if request.form.get(title_field):
+                settings['language_titles'][lang_code] = request.form.get(title_field).strip()
+            
+            # Meta descriptions
+            desc_field = f'meta_description_{lang_code}'
+            if request.form.get(desc_field):
+                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_field).strip()
+            
+            # Keywords
+            keywords_field = f'keywords_{lang_code}'
+            if request.form.get(keywords_field):
+                settings['language_keywords'][lang_code] = request.form.get(keywords_field).strip()
+        
+        # Handle Open Graph and other meta settings
+        settings['og_image_url'] = request.form.get('og_image_url', '')
+        settings['og_image_width'] = request.form.get('og_image_width', '1200')
+        settings['og_image_height'] = request.form.get('og_image_height', '630')
+        settings['structured_data_software'] = request.form.get('structured_data_software', '')
+        settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
+        settings['preload_fonts'] = request.form.get('preload_fonts', '')
+        settings['preload_css'] = request.form.get('preload_css', '')
+        
+        save_settings(settings)
+        flash('Çok dilli içerik ayarları başarıyla kaydedildi!', 'success')
+        
+    except Exception as e:
+        flash(f'Çok dilli ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/save-settings', methods=['POST'])
+@login_required
+def save_admin_settings_new():
+    try:
+        settings = load_settings()
+        config = load_config()
+        settings_type = request.form.get('settings_type')
+
+        if settings_type == 'general':
+            # General settings
+            config['max_upload_size_mb'] = float(request.form.get('max_upload_size', 10))
+            settings['max_batch_files'] = int(request.form.get('max_batch_files', 20))
+            settings['footer_text'] = request.form.get('footer_text', '')
+            settings['custom_css'] = request.form.get('custom_css', '')
+            save_config(config)
+
+        elif settings_type == 'seo':
+            # SEO settings
+            settings['seo_title'] = request.form.get('seo_title', '')
+            settings['seo_description'] = request.form.get('seo_description', '')
+            settings['google_analytics_id'] = request.form.get('google_analytics_id', '')
+            settings['google_search_console_id'] = request.form.get('google_search_console_id', '')
+            settings['seo_keywords'] = request.form.get('seo_keywords', '')
+
+            # Multilingual SEO settings
+            for lang in LANGUAGES.keys():
+                title_key = f'seo_title_{lang}'
+                desc_key = f'meta_description_{lang}'
+                keywords_key = f'seo_keywords_{lang}'
+
+                if request.form.get(title_key):
+                    if 'language_titles' not in settings:
+                        settings['language_titles'] = {}
+                    settings['language_titles'][lang] = request.form.get(title_key)
+
+                if request.form.get(desc_key):
+                    if 'language_meta_descriptions' not in settings:
+                        settings['language_meta_descriptions'] = {}
+                    settings['language_meta_descriptions'][lang] = request.form.get(desc_key)
+
+                if request.form.get(keywords_key):
+                    if 'language_keywords' not in settings:
+                        settings['language_keywords'] = {}
+                    settings['language_keywords'][lang] = request.form.get(keywords_key)
+
+        elif settings_type == 'system':
+            # System settings
+            config['delete_after_minutes'] = int(request.form.get('auto_cleanup_minutes', 60))
+            save_config(config)
+
+        save_settings(settings)
+        flash('Ayarlar başarıyla kaydedildi!', 'success')
+    except Exception as e:
+        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/clear-cache', methods=['POST'])
+@login_required
+def clear_cache():
+    """Clear application cache"""
+    try:
+        # Clean up converted and upload folders
+        for folder in [UPLOAD_FOLDER, CONVERTED_FOLDER]:
+            if os.path.exists(folder):
+                for filename in os.listdir(folder):
+                    file_path = os.path.join(folder, filename)
+                    if os.path.isfile(file_path):
+                        os.remove(file_path)
+
+        return jsonify({'success': True, 'message': 'Cache cleared successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)})
+
+@app.route('/admin/optimize-db', methods=['POST'])
+@login_required
+def optimize_database():
+    """Optimize database by cleaning old logs"""
+    try:
+        # Clean old visitor logs
+        if os.path.exists(VISITOR_LOG_FILE):
+            with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+                visitor_log = json.load(f)
+
+            # Keep only last 500 visitors
+            if len(visitor_log) > 500:
+                visitor_log = visitor_log[-500:]
+                with open(VISITOR_LOG_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(visitor_log, f, ensure_ascii=False, indent=2)
+
+        # Clean old error logs
+        if os.path.exists(ERROR_LOG_FILE):
+            with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
+                error_log = json.load(f)
+
+            # Keep only last 100 errors
+            if len(error_log) > 100:
+                error_log = error_log[-100:]
+                with open(ERROR_LOG_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(error_log, f, ensure_ascii=False, indent=2)
+
+        return jsonify({'success': True, 'message': 'Database optimized successfully'})
+    except Exception as e:
+        return jsonify({'success': False, 'message': str(e)})
+
+@app.route('/admin/sifre-degistir', methods=['POST'])
+@login_required
+def change_password():
+    try:
+        current_password = request.form.get('current_password')
+        new_password = request.form.get('new_password')
+        confirm_password = request.form.get('confirm_password')
+
+        if new_password != confirm_password:
+            flash('Yeni şifreler eşleşmiyor!', 'error')
+        else:
+            users_data = load_users()
+            for user in users_data['users']:
+                if user['id'] == session.get('user_id'):
+                    if user['password'] == current_password:
+                        user['password'] = new_password
+                        save_users(users_data)
+                        flash('Şifreniz başarıyla değiştirildi!', 'success')
+                    else:
+                        flash('Mevcut şifre hatalı!', 'error')
+                    break
+    except Exception as e:
+        flash(f'Şifre değiştirilirken hata oluştu: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/save-branding', methods=['POST'])
+@login_required
+def save_branding():
+    """Handle site branding settings"""
     settings = load_settings()
 
     try:
         # Update site name and subtitle
-        settings['site_name'] = request.form.get('site_name', settings.get('site_name', 'Dijita Panel'))
-        settings['site_subtitle'] = request.form.get('site_subtitle', settings.get('site_subtitle', 'Gelişmiş Kontrol Merkezi'))
+        settings['site_name'] = request.form.get('site_name', 'Dijita Panel')
+        settings['site_subtitle'] = request.form.get('site_subtitle', 'Gelişmiş Kontrol Merkezi')
 
         # Handle admin logo upload
         if 'admin_logo' in request.files:
@@ -2394,34 +2592,18 @@ def save_multilingual_seo():
                 else:
                     flash('Admin logosu yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
 
-        # Update multilingual titles, descriptions, and keywords
-        languages = list(LANGUAGES.keys())
-        if 'language_titles' not in settings: settings['language_titles'] = {}
-        if 'language_meta_descriptions' not in settings: settings['language_meta_descriptions'] = {}
-        if 'language_keywords' not in settings: settings['language_keywords'] = {}
-
-        for lang in languages:
-            settings['language_titles'][lang] = request.form.get(f'site_title_{lang}', settings['language_titles'].get(lang, ''))
-            settings['language_meta_descriptions'][lang] = request.form.get(f'meta_description_{lang}', settings['language_meta_descriptions'].get(lang, ''))
-            settings['language_keywords'][lang] = request.form.get(f'keywords_{lang}', settings['language_keywords'].get(lang, ''))
-
-        # Update Open Graph settings
-        settings['og_image_url'] = request.form.get('og_image_url', settings.get('og_image_url', ''))
-        settings['og_image_width'] = request.form.get('og_image_width', settings.get('og_image_width', '1200'))
-        settings['og_image_height'] = request.form.get('og_image_height', settings.get('og_image_height', '630'))
-
         save_settings(settings)
-        flash('Site branding and multilingual SEO ayarları başarıyla kaydedildi!', 'success')
+        flash('Site branding ayarları başarıyla kaydedildi!', 'success')
 
     except Exception as e:
-        flash(f'Branding and SEO ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
+        flash(f'Branding ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/upload-images', methods=['POST'])
 @login_required
 def upload_images():
-    """Handle image uploads for website visuals (logo, favicon, etc.)"""
+    """Handle image uploads (logo, favicon, og_image) and logo dimensions"""
     settings = load_settings()
 
     try:
@@ -2441,6 +2623,16 @@ def upload_images():
                 else:
                     flash('Logo yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
 
+        # Handle logo dimensions
+        if 'logo_desktop_width' in request.form:
+            settings['logo_desktop_width'] = request.form['logo_desktop_width']
+        if 'logo_desktop_height' in request.form:
+            settings['logo_desktop_height'] = request.form['logo_desktop_height']
+        if 'logo_mobile_width' in request.form:
+            settings['logo_mobile_width'] = request.form['logo_mobile_width']
+        if 'logo_mobile_height' in request.form:
+            settings['logo_mobile_height'] = request.form['logo_mobile_height']
+
         # Handle favicon upload
         if 'favicon' in request.files:
             favicon_file = request.files['favicon']
@@ -2457,11 +2649,29 @@ def upload_images():
                 else:
                     flash('Favicon yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
 
-        # Update logo dimensions
-        settings['logo_desktop_width'] = request.form.get('logo_desktop_width', settings.get('logo_desktop_width', '400'))
-        settings['logo_desktop_height'] = request.form.get('logo_desktop_height', settings.get('logo_desktop_height', 'auto'))
-        settings['logo_mobile_width'] = request.form.get('logo_mobile_width', settings.get('logo_mobile_width', '280'))
-        settings['logo_mobile_height'] = request.form.get('logo_mobile_height', settings.get('logo_mobile_height', 'auto'))
+        # Handle OG image upload
+        if 'og_image' in request.files:
+            og_image_file = request.files['og_image']
+            if og_image_file.filename != '':
+                og_image_url = save_uploaded_image(og_image_file, 'og_image')
+                if og_image_url:
+                    # Remove old OG image if exists
+                    if settings.get('og_image_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['og_image_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['og_image_url'] = og_image_url
+                    flash('Open Graph resmi başarıyla yüklendi!', 'success')
+                else:
+                    flash('Open Graph resmi yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Update OG image dimensions if provided
+        og_width = request.form.get('og_image_width')
+        og_height = request.form.get('og_image_height')
+        if og_width:
+            settings['og_image_width'] = og_width
+        if og_height:
+            settings['og_image_height'] = og_height
 
         save_settings(settings)
 
@@ -2474,20 +2684,21 @@ def upload_images():
 @app.route('/admin/istatistik-csv')
 @login_required
 def download_stats_csv():
-    """Download conversion statistics as CSV"""
     stats = load_stats()
-    settings = load_settings() # Not used here, but good practice to load if needed
+    settings = load_settings()
 
     output = io.StringIO()
     writer = csv.writer(output)
 
     # Write header
-    writer.writerow(['Timestamp', 'Original Filename', 'Converted Filename', 'Size (MB)'])
+    writer.writerow(['Tarih', 'Saat', 'Orijinal Dosya', 'PDF Dosya', 'Boyut (MB)'])
 
     # Write data
     for conversion in stats['conversions']:
+        timestamp = datetime.fromisoformat(conversion['timestamp'])
         writer.writerow([
-            conversion['timestamp'],
+            timestamp.strftime('%d.%m.%Y'),
+            timestamp.strftime('%H:%M:%S'),
             conversion['original_filename'],
             conversion['converted_filename'],
             conversion['file_size_mb']
@@ -2500,14 +2711,13 @@ def download_stats_csv():
     response = Response(
         csv_content,
         mimetype='text/csv',
-        headers={'Content-Disposition': 'attachment; filename=conversion_statistics.csv'}
+        headers={'Content-Disposition': 'attachment; filename=donusturme_istatistikleri.csv'}
     )
     return response
 
 @app.route('/admin/istatistik-temizle', methods=['POST'])
 @login_required
 def clear_stats():
-    """Clear all conversion statistics"""
     try:
         save_stats(DEFAULT_STATS.copy())
         flash('İstatistikler başarıyla temizlendi!', 'success')
@@ -2519,40 +2729,18 @@ def clear_stats():
 # Error handlers
 @app.errorhandler(404)
 def not_found_error(error):
-    """Handle 404 Not Found errors"""
-    try:
-        lang = session.get('language', detect_language()) # Use session language if available, else detect
-        if lang not in LANGUAGES:
-            lang = 'en'
-        settings = load_settings()
-        return render_template('404.html',
-                             lang=lang,
-                             texts=get_texts(lang),
-                             all_languages=LANGUAGES,
-                             language_names=LANGUAGE_NAMES,
-                             settings=settings), 404
-    except Exception:
-        return "Page Not Found", 404
+    lang = session.get('language', 'en')
+    settings = load_settings()
+    return render_template('404.html', lang=lang, settings=settings), 404
 
 @app.errorhandler(500)
 def internal_error(error):
-    """Handle 500 Internal Server Error"""
-    try:
-        lang = session.get('language', detect_language()) # Use session language if available, else detect
-        if lang not in LANGUAGES:
-            lang = 'en'
-        settings = load_settings()
-        return render_template('500.html',
-                             lang=lang,
-                             texts=get_texts(lang),
-                             all_languages=LANGUAGES,
-                             language_names=LANGUAGE_NAMES,
-                             settings=settings), 500
-    except Exception:
-        return "Internal Server Error", 500
+    lang = session.get('language', 'en')
+    settings = load_settings()
+    return render_template('500.html', lang=lang, settings=settings), 500
 
 if __name__ == '__main__':
-    # Initialize config, stats, users, and settings files if they don't exist
+    # Initialize config and stats files if they don't exist
     if not os.path.exists(CONFIG_FILE):
         save_config(DEFAULT_CONFIG)
     if not os.path.exists(STATS_FILE):
