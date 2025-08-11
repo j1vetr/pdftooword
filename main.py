@@ -1985,24 +1985,24 @@ def handle_batch_upload(config, settings, ip_address):
 # SITEMAP AND ROBOTS.TXT GENERATION
 @app.route('/sitemap.xml')
 def sitemap():
-    """Generate dynamic sitemap.xml based on settings"""
+    """Generate dynamic sitemap.xml based on settings following Google's XML sitemap standard"""
     settings = load_settings()
     base_url = request.url_root.rstrip('/')
-    current_date = datetime.now().strftime('%Y-%m-%d')
+    current_date = datetime.now().strftime('%Y-%m-%dT%H:%M:%S+00:00')
 
     # Check if auto sitemap is enabled
     if not settings.get('auto_sitemap', True):
         # Return basic sitemap.xml if disabled
         sitemap_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-    <url>
-        <loc>{base_url}/</loc>
-        <lastmod>{current_date}</lastmod>
-        <changefreq>daily</changefreq>
-        <priority>1.0</priority>
-    </url>
+  <url>
+    <loc>{base_url}/</loc>
+    <lastmod>{current_date}</lastmod>
+    <changefreq>daily</changefreq>
+    <priority>1.0</priority>
+  </url>
 </urlset>'''
-        return Response(sitemap_xml, mimetype='application/xml')
+        return Response(sitemap_xml, mimetype='application/xml; charset=utf-8')
 
     # Get configuration from settings
     homepage_priority = settings.get('homepage_priority', '1.0')
@@ -2032,30 +2032,33 @@ def sitemap():
     # Get enabled languages
     enabled_languages = list(LANGUAGES.keys())
 
-    # Start sitemap XML with proper namespace declarations
+    # Start sitemap XML with proper XML declaration and namespace
     sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
     sitemap_xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
     
     if include_hreflang:
-        sitemap_xml += ' xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+        sitemap_xml += '\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"'
     
     sitemap_xml += '>\n'
 
     # Generate URLs for each route and language combination
     for route in main_routes:
         for lang in enabled_languages:
-            # Build the main URL
+            # Build the main URL with proper URL escaping
             if route['path'] == '/':
                 main_url = f"{base_url}/?lang={lang}"
             else:
                 main_url = f"{base_url}{route['path']}?lang={lang}"
             
-            # Start URL entry
-            sitemap_xml += '    <url>\n'
-            sitemap_xml += f'        <loc>{main_url}</loc>\n'
-            sitemap_xml += f'        <lastmod>{current_date}</lastmod>\n'
-            sitemap_xml += f'        <changefreq>{route["changefreq"]}</changefreq>\n'
-            sitemap_xml += f'        <priority>{route["priority"]}</priority>\n'
+            # Escape special characters in URL for XML
+            main_url = main_url.replace('&', '&amp;')
+            
+            # Start URL entry with proper indentation
+            sitemap_xml += '  <url>\n'
+            sitemap_xml += f'    <loc>{main_url}</loc>\n'
+            sitemap_xml += f'    <lastmod>{current_date}</lastmod>\n'
+            sitemap_xml += f'    <changefreq>{route["changefreq"]}</changefreq>\n'
+            sitemap_xml += f'    <priority>{route["priority"]}</priority>\n'
             
             # Add hreflang alternates if enabled
             if include_hreflang:
@@ -2064,15 +2067,17 @@ def sitemap():
                         alt_url = f"{base_url}/?lang={alt_lang}"
                     else:
                         alt_url = f"{base_url}{route['path']}?lang={alt_lang}"
-                    sitemap_xml += f'        <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>\n'
+                    # Escape special characters in alternate URL
+                    alt_url = alt_url.replace('&', '&amp;')
+                    sitemap_xml += f'    <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>\n'
             
             # Close URL entry
-            sitemap_xml += '    </url>\n'
+            sitemap_xml += '  </url>\n'
 
-    # Close sitemap
+    # Close urlset with proper indentation
     sitemap_xml += '</urlset>'
 
-    return Response(sitemap_xml, mimetype='application/xml')
+    return Response(sitemap_xml, mimetype='application/xml; charset=utf-8')
 
 @app.route('/robots.txt')
 def robots():
