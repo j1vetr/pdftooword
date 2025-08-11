@@ -158,6 +158,40 @@
             border-left: 3px solid rgba(0, 212, 255, 0.5);
         }
 
+        /* Menu category styles */
+        .menu-category {
+            margin-bottom: 1rem;
+        }
+
+        .category-header {
+            transition: all 0.3s ease;
+            border-radius: 8px;
+        }
+
+        .category-header:hover {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .category-items {
+            border-left: 2px solid rgba(255, 255, 255, 0.1);
+            margin-left: 1rem;
+            padding-left: 0.5rem;
+        }
+
+        .category-items .sidebar-item {
+            margin-bottom: 0.25rem;
+        }
+
+        .category-items .sidebar-item.active {
+            border-left: 2px solid #00d4ff;
+            background: linear-gradient(135deg, rgba(0, 212, 255, 0.15) 0%, rgba(124, 58, 237, 0.15) 100%);
+        }
+
+        .category-items .sidebar-item:hover:not(.active) {
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 2px solid rgba(0, 212, 255, 0.3);
+        }
+
         
 
         /* Responsive design */
@@ -343,74 +377,129 @@
                     </div>
                 </div>
 
-                <!-- Site Branding -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('branding')" id="nav-branding">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Site Branding</span>
+                <!-- Site Yönetimi Category -->
+                <div class="menu-category">
+                    <div class="category-header px-4 py-2 cursor-pointer" onclick="toggleCategory('site-management')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"/>
+                                </svg>
+                                <span class="text-gray-300 font-semibold">Site Yönetimi</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-200" id="site-management-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-items ml-6 space-y-1 hidden" id="site-management-items">
+                        <!-- Site Branding -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('branding')" id="nav-branding">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Site Branding</span>
+                            </div>
+                        </div>
+
+                        <!-- Logo Ayarları -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('logo')" id="nav-logo">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Logo Ayarları</span>
+                            </div>
+                        </div>
+
+                        <!-- Site Ayarları -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('site')" id="nav-site">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Genel Ayarlar</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Logo Ayarları -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('logo')" id="nav-logo">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Logo Ayarları</span>
+                <!-- SEO Optimizasyonu Category -->
+                <div class="menu-category">
+                    <div class="category-header px-4 py-2 cursor-pointer" onclick="toggleCategory('seo-optimization')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                <span class="text-gray-300 font-semibold">SEO Optimizasyonu</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-200" id="seo-optimization-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-items ml-6 space-y-1 hidden" id="seo-optimization-items">
+                        <!-- SEO Ayarları -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo')" id="nav-seo">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">SEO Ayarları</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <!-- Site Ayarları -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('site')" id="nav-site">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Site Ayarları</span>
+                <!-- Sistem Yönetimi Category -->
+                <div class="menu-category">
+                    <div class="category-header px-4 py-2 cursor-pointer" onclick="toggleCategory('system-management')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span class="text-gray-300 font-semibold">Sistem Yönetimi</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-200" id="system-management-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
                     </div>
-                </div>
+                    <div class="category-items ml-6 space-y-1 hidden" id="system-management-items">
+                        <!-- Sistem Ayarları -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('system')" id="nav-system">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Sistem Ayarları</span>
+                            </div>
+                        </div>
 
-                <!-- SEO Ayarları -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('seo')" id="nav-seo">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">SEO Optimizasyonu</span>
-                    </div>
-                </div>
+                        <!-- Kullanıcı Yönetimi -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('users')" id="nav-users">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Kullanıcı Yönetimi</span>
+                            </div>
+                        </div>
 
-                <!-- Sistem Ayarları -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('system')" id="nav-system">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Sistem Ayarları</span>
-                    </div>
-                </div>
-
-                <!-- Kullanıcı Yönetimi -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('users')" id="nav-users">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Kullanıcı Yönetimi</span>
-                    </div>
-                </div>
-
-                <!-- Log Görüntüleme -->
-                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('logs')" id="nav-logs">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Sistem Logları</span>
+                        <!-- Log Görüntüleme -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('logs')" id="nav-logs">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Sistem Logları</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </nav>
@@ -452,9 +541,9 @@
                 </button>
             </div>
 
-            <!-- Mobile Navigation (same as desktop) -->
+            <!-- Mobile Navigation (same categorized structure as desktop) -->
             <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
-                <!-- Same navigation items as desktop -->
+                <!-- Dashboard -->
                 <div class="sidebar-item mobile-nav-item active px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('dashboard')" data-tab="dashboard">
                     <div class="flex items-center space-x-3">
                         <svg class="w-5 h-5 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -464,67 +553,122 @@
                     </div>
                 </div>
 
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('branding')" data-tab="branding">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Site Branding</span>
+                <!-- Site Yönetimi Category -->
+                <div class="menu-category">
+                    <div class="category-header px-4 py-2 cursor-pointer" onclick="toggleCategory('mobile-site-management')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"/>
+                                </svg>
+                                <span class="text-gray-300 font-semibold">Site Yönetimi</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-200" id="mobile-site-management-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-items ml-6 space-y-1 hidden" id="mobile-site-management-items">
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('branding')" data-tab="branding">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Site Branding</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('logo')" data-tab="logo">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Logo Ayarları</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('site')" data-tab="site">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Genel Ayarlar</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('logo')" data-tab="logo">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Logo Ayarları</span>
+                <!-- SEO Optimizasyonu Category -->
+                <div class="menu-category">
+                    <div class="category-header px-4 py-2 cursor-pointer" onclick="toggleCategory('mobile-seo-optimization')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                                </svg>
+                                <span class="text-gray-300 font-semibold">SEO Optimizasyonu</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-200" id="mobile-seo-optimization-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
+                    </div>
+                    <div class="category-items ml-6 space-y-1 hidden" id="mobile-seo-optimization-items">
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo')" data-tab="seo">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">SEO Ayarları</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('site')" data-tab="site">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Site Ayarları</span>
+                <!-- Sistem Yönetimi Category -->
+                <div class="menu-category">
+                    <div class="category-header px-4 py-2 cursor-pointer" onclick="toggleCategory('mobile-system-management')">
+                        <div class="flex items-center justify-between">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-5 h-5 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                                </svg>
+                                <span class="text-gray-300 font-semibold">Sistem Yönetimi</span>
+                            </div>
+                            <svg class="w-4 h-4 text-gray-400 transform transition-transform duration-200" id="mobile-system-management-arrow" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/>
+                            </svg>
+                        </div>
                     </div>
-                </div>
+                    <div class="category-items ml-6 space-y-1 hidden" id="mobile-system-management-items">
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('system')" data-tab="system">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Sistem Ayarları</span>
+                            </div>
+                        </div>
 
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('seo')" data-tab="seo">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">SEO Optimizasyonu</span>
-                    </div>
-                </div>
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('users')" data-tab="users">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Kullanıcı Yönetimi</span>
+                            </div>
+                        </div>
 
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('system')" data-tab="system">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Sistem Ayarları</span>
-                    </div>
-                </div>
-
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('users')" data-tab="users">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Kullanıcı Yönetimi</span>
-                    </div>
-                </div>
-
-                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('logs')" data-tab="logs">
-                    <div class="flex items-center space-x-3">
-                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                        </svg>
-                        <span class="text-gray-300 font-medium">Sistem Logları</span>
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('logs')" data-tab="logs">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Sistem Logları</span>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </nav>
@@ -1646,6 +1790,9 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
 
             // Initialize analytics
             initializeAnalytics();
+            
+            // Initialize menu categories
+            initializeMenuCategories();
 
             // Auto-hide flash messages
             setTimeout(function() {
@@ -1657,6 +1804,47 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
                 }
             }, 5000);
         });
+
+        // Category toggle function for menu organization
+        function toggleCategory(categoryId) {
+            const items = document.getElementById(categoryId + '-items');
+            const arrow = document.getElementById(categoryId + '-arrow');
+            
+            if (items && arrow) {
+                const isHidden = items.classList.contains('hidden');
+                
+                if (isHidden) {
+                    items.classList.remove('hidden');
+                    arrow.style.transform = 'rotate(180deg)';
+                } else {
+                    items.classList.add('hidden');
+                    arrow.style.transform = 'rotate(0deg)';
+                }
+            }
+        }
+
+        // Initialize menu categories - expand them by default
+        function initializeMenuCategories() {
+            const categories = [
+                'site-management', 
+                'seo-optimization', 
+                'system-management',
+                'mobile-site-management',
+                'mobile-seo-optimization', 
+                'mobile-system-management'
+            ];
+            
+            categories.forEach(categoryId => {
+                const items = document.getElementById(categoryId + '-items');
+                const arrow = document.getElementById(categoryId + '-arrow');
+                
+                if (items && arrow) {
+                    // Expand by default
+                    items.classList.remove('hidden');
+                    arrow.style.transform = 'rotate(180deg)';
+                }
+            });
+        }
 
         // Analytics visualization function
         function initializeAnalytics() {
