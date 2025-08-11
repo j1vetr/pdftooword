@@ -1985,34 +1985,32 @@ def handle_batch_upload(config, settings, ip_address):
 # SITEMAP AND ROBOTS.TXT GENERATION
 @app.route('/sitemap.xml')
 def sitemap():
-    """Generate dynamic sitemap.xml following official XML Sitemap Protocol from sitemaps.org"""
+    """Generate dynamic sitemap.xml based on settings"""
     settings = load_settings()
     base_url = request.url_root.rstrip('/')
-    # Use proper ISO 8601 format for lastmod
-    current_date = datetime.now().strftime('%Y-%m-%dT%H:%M:%S+00:00')
 
     # Check if auto sitemap is enabled
     if not settings.get('auto_sitemap', True):
         # Return basic sitemap.xml if disabled
         sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url>
-    <loc>{}</loc>
-    <lastmod>{}</lastmod>
-    <changefreq>daily</changefreq>
-    <priority>1.0</priority>
-  </url>
-</urlset>'''.format(base_url + '/', current_date)
-        return Response(sitemap_xml, mimetype='application/xml; charset=utf-8')
+    <url>
+        <loc>''' + base_url + '''</loc>
+        <lastmod>''' + datetime.now().strftime('%Y-%m-%d') + '''</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+</urlset>'''
+        return Response(sitemap_xml, mimetype='application/xml')
 
     # Get configuration from settings
     homepage_priority = settings.get('homepage_priority', '1.0')
     changefreq = settings.get('sitemap_changefreq', 'daily')
     include_hreflang = settings.get('sitemap_hreflang', True) and settings.get('enable_hreflang', True)
 
-    # Define main routes with their priorities
-    main_routes = [
-        {'path': '/', 'priority': homepage_priority, 'changefreq': changefreq},
+    # Define all routes with their priorities and change frequencies
+    routes = [
+        {'url': '', 'priority': homepage_priority, 'changefreq': changefreq},  # Homepage
     ]
 
     # Add extra pages from settings
@@ -2021,64 +2019,55 @@ def sitemap():
         for page in extra_pages.split('\n'):
             page = page.strip()
             if page and not page.startswith('#'):  # Skip comments
-                # Ensure page starts with /
-                if not page.startswith('/'):
-                    page = '/' + page
-                main_routes.append({
-                    'path': page,
+                page_url = page.lstrip('/')  # Remove leading slash if present
+                routes.append({
+                    'url': page_url,
                     'priority': '0.6',
                     'changefreq': 'monthly'
                 })
 
-    # Get enabled languages
+    # Get enabled languages from settings
     enabled_languages = list(LANGUAGES.keys())
 
-    # Start sitemap XML following official XML Sitemap Protocol
-    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
-    sitemap_xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
-    
-    if include_hreflang:
-        sitemap_xml += '\n        xmlns:xhtml="http://www.w3.org/1999/xhtml"'
-    
-    sitemap_xml += '>\n'
+    # Start sitemap XML
+    sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'''
 
-    # Generate URLs for each route and language combination
-    for route in main_routes:
+    if include_hreflang:
+        sitemap_xml += '''
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"'''
+
+    sitemap_xml += '>'
+
+    for route in routes:
         for lang in enabled_languages:
-            # Build the main URL
-            if route['path'] == '/':
-                main_url = f"{base_url}/?lang={lang}"
+            if route['url']:
+                url = f"{base_url}/{route['url']}?lang={lang}"
             else:
-                main_url = f"{base_url}{route['path']}?lang={lang}"
-            
-            # Properly escape XML entities
-            main_url_escaped = main_url.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&apos;')
-            
-            # Start URL entry following official protocol structure
-            sitemap_xml += '  <url>\n'
-            sitemap_xml += f'    <loc>{main_url_escaped}</loc>\n'
-            sitemap_xml += f'    <lastmod>{current_date}</lastmod>\n'
-            sitemap_xml += f'    <changefreq>{route["changefreq"]}</changefreq>\n'
-            sitemap_xml += f'    <priority>{route["priority"]}</priority>\n'
-            
+                url = f"{base_url}/?lang={lang}"
+
             # Add hreflang alternates if enabled
+            alternates = ""
             if include_hreflang:
                 for alt_lang in enabled_languages:
-                    if route['path'] == '/':
-                        alt_url = f"{base_url}/?lang={alt_lang}"
+                    if route['url']:
+                        alt_url = f"{base_url}/{route['url']}?lang={alt_lang}"
                     else:
-                        alt_url = f"{base_url}{route['path']}?lang={alt_lang}"
-                    # Properly escape XML entities for alternate URLs
-                    alt_url_escaped = alt_url.replace('&', '&amp;').replace('<', '&lt;').replace('>', '&gt;').replace('"', '&quot;').replace("'", '&apos;')
-                    sitemap_xml += f'    <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url_escaped}"/>\n'
-            
-            # Close URL entry
-            sitemap_xml += '  </url>\n'
+                        alt_url = f"{base_url}/?lang={alt_lang}"
+                    alternates += f'\n        <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>'
 
-    # Close urlset following official protocol
-    sitemap_xml += '</urlset>'
+            sitemap_xml += f'''
+    <url>
+        <loc>{url}</loc>
+        <lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod>
+        <changefreq>{route['changefreq']}</changefreq>
+        <priority>{route['priority']}</priority>{alternates}
+    </url>'''
 
-    return Response(sitemap_xml, mimetype='application/xml; charset=utf-8')
+    sitemap_xml += '''
+</urlset>'''
+
+    return Response(sitemap_xml, mimetype='application/xml')
 
 @app.route('/robots.txt')
 def robots():
@@ -2453,86 +2442,6 @@ def save_admin_settings_new():
 
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/regenerate-seo-files', methods=['POST'])
-@login_required
-def regenerate_seo_files():
-    """Regenerate SEO files (robots.txt and sitemap.xml)"""
-    try:
-        # This endpoint doesn't need to do anything special since the files are generated dynamically
-        flash('SEO dosyaları başarıyla yenilendi!', 'success')
-    except Exception as e:
-        flash(f'SEO dosyaları yenilenirken hata oluştu: {str(e)}', 'error')
-    
-    return redirect(url_for('admin_panel'))
-
-@app.route('/admin/save-branding', methods=['POST'])
-@login_required
-def save_branding():
-    """Save site branding settings"""
-    try:
-        settings = load_settings()
-        
-        # Update basic branding info
-        settings['site_name'] = request.form.get('site_name', 'Dijita Panel')
-        settings['site_subtitle'] = request.form.get('site_subtitle', 'Gelişmiş Kontrol Merkezi')
-        
-        # Handle admin logo upload
-        if 'admin_logo' in request.files:
-            file = request.files['admin_logo']
-            if file and file.filename:
-                logo_url = save_uploaded_image(file, 'admin_logo')
-                if logo_url:
-                    settings['admin_logo_url'] = logo_url
-        
-        save_settings(settings)
-        flash('Branding ayarları başarıyla kaydedildi!', 'success')
-    except Exception as e:
-        flash(f'Branding ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
-    
-    return redirect(url_for('admin_panel'))
-
-@app.route('/admin/upload-images', methods=['POST'])
-@login_required
-def upload_images():
-    """Upload and save images (logo, favicon, OG image)"""
-    try:
-        settings = load_settings()
-        
-        # Handle different image uploads
-        if 'logo' in request.files:
-            file = request.files['logo']
-            if file and file.filename:
-                logo_url = save_uploaded_image(file, 'logo')
-                if logo_url:
-                    settings['logo_url'] = logo_url
-        
-        if 'favicon' in request.files:
-            file = request.files['favicon']
-            if file and file.filename:
-                favicon_url = save_uploaded_image(file, 'favicon')
-                if favicon_url:
-                    settings['favicon_url'] = favicon_url
-        
-        if 'og_image' in request.files:
-            file = request.files['og_image']
-            if file and file.filename:
-                og_url = save_uploaded_image(file, 'og_image')
-                if og_url:
-                    settings['og_image_url'] = og_url
-        
-        # Update logo dimensions
-        settings['logo_desktop_width'] = request.form.get('logo_desktop_width', '400')
-        settings['logo_desktop_height'] = request.form.get('logo_desktop_height', 'auto')
-        settings['logo_mobile_width'] = request.form.get('logo_mobile_width', '280')
-        settings['logo_mobile_height'] = request.form.get('logo_mobile_height', 'auto')
-        
-        save_settings(settings)
-        flash('Görsel ayarları başarıyla kaydedildi!', 'success')
-    except Exception as e:
-        flash(f'Görseller yüklenirken hata oluştu: {str(e)}', 'error')
-    
-    return redirect(url_for('admin_panel'))
-
 @app.route('/admin/clear-cache', methods=['POST'])
 @login_required
 def clear_cache():
@@ -2607,7 +2516,120 @@ def change_password():
 
     return redirect(url_for('admin_panel'))
 
+@app.route('/admin/save-branding', methods=['POST'])
+@login_required
+def save_branding():
+    """Handle site branding settings"""
+    settings = load_settings()
 
+    try:
+        # Update site name and subtitle
+        settings['site_name'] = request.form.get('site_name', 'Dijita Panel')
+        settings['site_subtitle'] = request.form.get('site_subtitle', 'Gelişmiş Kontrol Merkezi')
+
+        # Handle admin logo upload
+        if 'admin_logo' in request.files:
+            admin_logo_file = request.files['admin_logo']
+            if admin_logo_file.filename != '':
+                admin_logo_url = save_uploaded_image(admin_logo_file, 'admin_logo')
+                if admin_logo_url:
+                    # Remove old admin logo if exists
+                    if settings.get('admin_logo_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['admin_logo_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['admin_logo_url'] = admin_logo_url
+                    flash('Admin logosu başarıyla yüklendi!', 'success')
+                else:
+                    flash('Admin logosu yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        save_settings(settings)
+        flash('Site branding ayarları başarıyla kaydedildi!', 'success')
+
+    except Exception as e:
+        flash(f'Branding ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/upload-images', methods=['POST'])
+@login_required
+def upload_images():
+    """Handle image uploads (logo, favicon, og_image) and logo dimensions"""
+    settings = load_settings()
+
+    try:
+        # Handle logo upload
+        if 'logo' in request.files:
+            logo_file = request.files['logo']
+            if logo_file.filename != '':
+                logo_url = save_uploaded_image(logo_file, 'logo')
+                if logo_url:
+                    # Remove old logo if exists
+                    if settings.get('logo_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['logo_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['logo_url'] = logo_url
+                    flash('Logo başarıyla yüklendi!', 'success')
+                else:
+                    flash('Logo yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Handle logo dimensions
+        if 'logo_desktop_width' in request.form:
+            settings['logo_desktop_width'] = request.form['logo_desktop_width']
+        if 'logo_desktop_height' in request.form:
+            settings['logo_desktop_height'] = request.form['logo_desktop_height']
+        if 'logo_mobile_width' in request.form:
+            settings['logo_mobile_width'] = request.form['logo_mobile_width']
+        if 'logo_mobile_height' in request.form:
+            settings['logo_mobile_height'] = request.form['logo_mobile_height']
+
+        # Handle favicon upload
+        if 'favicon' in request.files:
+            favicon_file = request.files['favicon']
+            if favicon_file.filename != '':
+                favicon_url = save_uploaded_image(favicon_file, 'favicon')
+                if favicon_url:
+                    # Remove old favicon if exists
+                    if settings.get('favicon_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['favicon_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['favicon_url'] = favicon_url
+                    flash('Favicon başarıyla yüklendi!', 'success')
+                else:
+                    flash('Favicon yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Handle OG image upload
+        if 'og_image' in request.files:
+            og_image_file = request.files['og_image']
+            if og_image_file.filename != '':
+                og_image_url = save_uploaded_image(og_image_file, 'og_image')
+                if og_image_url:
+                    # Remove old OG image if exists
+                    if settings.get('og_image_url'):
+                        old_path = os.path.join('static', 'images', os.path.basename(settings['og_image_url']))
+                        if os.path.exists(old_path):
+                            os.remove(old_path)
+                    settings['og_image_url'] = og_image_url
+                    flash('Open Graph resmi başarıyla yüklendi!', 'success')
+                else:
+                    flash('Open Graph resmi yükleme hatası! Geçerli bir resim dosyası seçin.', 'error')
+
+        # Update OG image dimensions if provided
+        og_width = request.form.get('og_image_width')
+        og_height = request.form.get('og_image_height')
+        if og_width:
+            settings['og_image_width'] = og_width
+        if og_height:
+            settings['og_image_height'] = og_height
+
+        save_settings(settings)
+
+    except Exception as e:
+        flash(f'Resim yükleme hatası: {str(e)}', 'error')
+
+    return redirect(url_for('admin_panel'))
 
 
 @app.route('/admin/istatistik-csv')
@@ -2654,64 +2676,6 @@ def clear_stats():
         flash(f'İstatistikler temizlenirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
-
-@app.route('/admin/regenerate-sitemap', methods=['POST'])
-@login_required
-def regenerate_sitemap():
-    """Force regenerate sitemap.xml"""
-    try:
-        # Force sitemap generation by calling the sitemap route internally
-        with app.test_request_context('/sitemap.xml'):
-            sitemap_response = sitemap()
-        
-        if sitemap_response.status_code == 200:
-            flash('Sitemap.xml başarıyla yeniden oluşturuldu!', 'success')
-        else:
-            flash('Sitemap.xml oluşturulurken hata oluştu!', 'error')
-    except Exception as e:
-        flash(f'Sitemap.xml oluşturulurken hata oluştu: {str(e)}', 'error')
-    
-    return jsonify({'success': True, 'message': 'Sitemap regenerated'})
-
-@app.route('/admin/regenerate-robots', methods=['POST'])
-@login_required
-def regenerate_robots():
-    """Force regenerate robots.txt"""
-    try:
-        # Force robots generation by calling the robots route internally
-        with app.test_request_context('/robots.txt'):
-            robots_response = robots()
-        
-        if robots_response.status_code == 200:
-            flash('Robots.txt başarıyla yeniden oluşturuldu!', 'success')
-        else:
-            flash('Robots.txt oluşturulurken hata oluştu!', 'error')
-    except Exception as e:
-        flash(f'Robots.txt oluşturulurken hata oluştu: {str(e)}', 'error')
-    
-    return jsonify({'success': True, 'message': 'Robots.txt regenerated'})
-
-@app.route('/admin/regenerate-seo-files', methods=['POST'])
-@login_required
-def regenerate_seo_files():
-    """Force regenerate both sitemap.xml and robots.txt"""
-    try:
-        # Regenerate sitemap
-        with app.test_request_context('/sitemap.xml'):
-            sitemap_response = sitemap()
-        
-        # Regenerate robots
-        with app.test_request_context('/robots.txt'):
-            robots_response = robots()
-        
-        if sitemap_response.status_code == 200 and robots_response.status_code == 200:
-            flash('SEO dosyaları (sitemap.xml ve robots.txt) başarıyla yeniden oluşturuldu!', 'success')
-        else:
-            flash('SEO dosyaları oluşturulurken hata oluştu!', 'error')
-    except Exception as e:
-        flash(f'SEO dosyaları oluşturulurken hata oluştu: {str(e)}', 'error')
-    
-    return jsonify({'success': True, 'message': 'SEO files regenerated'})
 
 # Error handlers
 @app.errorhandler(404)
