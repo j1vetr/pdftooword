@@ -85,6 +85,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'More conversion tools for your needs',
         'pdf_tool_title': 'PDF to JPG / PNG',
         'pdf_tool_desc': 'Convert PDF files to images',
+        'jpg_png_tool_title': 'JPG ⇄ PNG Converter',
+        'jpg_png_tool_desc': 'Convert between JPG and PNG formats',
+        'image_pdf_tool_title': 'Image to PDF',
+        'image_pdf_tool_desc': 'Convert HEIC, PNG, JPG, WEBP, BMP to PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Convert between PDF and Word documents',
+        'pdf_merge_tool_title': 'Merge PDF Files',
+        'pdf_merge_tool_desc': 'Combine multiple PDF files into one',
+        'pdf_split_tool_title': 'Split PDF Files',
+        'pdf_split_tool_desc': 'Split PDF into multiple files',
         'share_title': 'Share this converter',
         'try_now': 'Try it now'
     },
@@ -153,6 +163,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'İhtiyaçlarınız için daha fazla dönüştürme aracı',
         'pdf_tool_title': 'PDF\'den JPG / PNG\'ye',
         'pdf_tool_desc': 'PDF dosyalarını görüntülere dönüştürün',
+        'jpg_png_tool_title': 'JPG ⇄ PNG Dönüştürücü',
+        'jpg_png_tool_desc': 'JPG ve PNG formatları arasında dönüştürme',
+        'image_pdf_tool_title': 'Resimden PDF\'e',
+        'image_pdf_tool_desc': 'HEIC, PNG, JPG, WEBP, BMP\'yi PDF\'ye dönüştürün',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'PDF ve Word belgeleri arasında dönüştürme',
+        'pdf_merge_tool_title': 'PDF Dosyalarını Birleştir',
+        'pdf_merge_tool_desc': 'Birden fazla PDF dosyasını tek bir dosyada birleştirin',
+        'pdf_split_tool_title': 'PDF Dosyalarını Böl',
+        'pdf_split_tool_desc': 'PDF\'yi birden fazla dosyaya bölün',
         'share_title': 'Bu dönüştürücüyü paylaş',
         'try_now': 'Şimdi deneyin'
     },
@@ -221,6 +241,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'Más herramientas de conversión para tus necesidades',
         'pdf_tool_title': 'PDF a JPG / PNG',
         'pdf_tool_desc': 'Convierte archivos PDF a imágenes',
+        'jpg_png_tool_title': 'Convertidor JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'Convierte entre formatos JPG y PNG',
+        'image_pdf_tool_title': 'Imagen a PDF',
+        'image_pdf_tool_desc': 'Convierte HEIC, PNG, JPG, WEBP, BMP a PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Convierte entre documentos PDF y Word',
+        'pdf_merge_tool_title': 'Fusionar Archivos PDF',
+        'pdf_merge_tool_desc': 'Combina múltiples archivos PDF en uno solo',
+        'pdf_split_tool_title': 'Dividir Archivos PDF',
+        'pdf_split_tool_desc': 'Divide un PDF en varios archivos',
         'share_title': 'Compartir este convertidor',
         'try_now': 'Pruébalo ahora'
     },
@@ -289,6 +319,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'Weitere Konvertierungstools für Ihre Bedürfnisse',
         'pdf_tool_title': 'PDF zu JPG / PNG',
         'pdf_tool_desc': 'PDF-Dateien in Bilder konvertieren',
+        'jpg_png_tool_title': 'JPG ⇄ PNG Konverter',
+        'jpg_png_tool_desc': 'Konvertieren zwischen JPG- und PNG-Formaten',
+        'image_pdf_tool_title': 'Bild zu PDF',
+        'image_pdf_tool_desc': 'HEIC, PNG, JPG, WEBP, BMP in PDF konvertieren',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Konvertieren zwischen PDF- und Word-Dokumenten',
+        'pdf_merge_tool_title': 'PDF-Dateien zusammenführen',
+        'pdf_merge_tool_desc': 'Mehrere PDF-Dateien zu einer zusammenführen',
+        'pdf_split_tool_title': 'PDF-Dateien aufteilen',
+        'pdf_split_tool_desc': 'PDF in mehrere Dateien aufteilen',
         'share_title': 'Diesen Konverter teilen',
         'try_now': 'Jetzt ausprobieren'
     },
@@ -357,6 +397,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'Plus d\'outils de conversion pour vos besoins',
         'pdf_tool_title': 'PDF vers JPG / PNG',
         'pdf_tool_desc': 'Convertir les fichiers PDF en images',
+        'jpg_png_tool_title': 'Convertisseur JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'Convertir entre les formats JPG et PNG',
+        'image_pdf_tool_title': 'Image vers PDF',
+        'image_pdf_tool_desc': 'Convertir HEIC, PNG, JPG, WEBP, BMP en PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Convertir entre documents PDF et Word',
+        'pdf_merge_tool_title': 'Fusionner des fichiers PDF',
+        'pdf_merge_tool_desc': 'Combiner plusieurs fichiers PDF en un seul',
+        'pdf_split_tool_title': 'Diviser des fichiers PDF',
+        'pdf_split_tool_desc': 'Diviser un PDF en plusieurs fichiers',
         'share_title': 'Partager ce convertisseur',
         'try_now': 'Essayez maintenant'
     },
@@ -425,6 +475,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'المزيد من أدوات التحويل لاحتياجاتك',
         'pdf_tool_title': 'PDF إلى JPG / PNG',
         'pdf_tool_desc': 'تحويل ملفات PDF إلى صور',
+        'jpg_png_tool_title': 'محول JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'التحويل بين تنسيقات JPG و PNG',
+        'image_pdf_tool_title': 'صورة إلى PDF',
+        'image_pdf_tool_desc': 'تحويل HEIC, PNG, JPG, WEBP, BMP إلى PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'التحويل بين مستندات PDF و Word',
+        'pdf_merge_tool_title': 'دمج ملفات PDF',
+        'pdf_merge_tool_desc': 'دمج ملفات PDF متعددة في ملف واحد',
+        'pdf_split_tool_title': 'تقسيم ملفات PDF',
+        'pdf_split_tool_desc': 'تقسيم PDF إلى ملفات متعددة',
         'share_title': 'شارك هذا المحول',
         'try_now': 'جربه الآن'
     },
@@ -493,6 +553,16 @@ LANGUAGES = {
         'other_tools_subtitle': 'Больше инструментов конвертации для ваших нужд',
         'pdf_tool_title': 'PDF в JPG / PNG',
         'pdf_tool_desc': 'Конвертировать PDF файлы в изображения',
+        'jpg_png_tool_title': 'Конвертер JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'Конвертация между форматами JPG и PNG',
+        'image_pdf_tool_title': 'Изображение в PDF',
+        'image_pdf_tool_desc': 'Конвертировать HEIC, PNG, JPG, WEBP, BMP в PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Конвертация между документами PDF и Word',
+        'pdf_merge_tool_title': 'Объединить PDF Файлы',
+        'pdf_merge_tool_desc': 'Объединить несколько PDF файлов в один',
+        'pdf_split_tool_title': 'Разделить PDF Файлы',
+        'pdf_split_tool_desc': 'Разделить PDF на несколько файлов',
         'share_title': 'Поделиться этим конвертером',
         'try_now': 'Попробовать сейчас'
     },
@@ -561,6 +631,16 @@ LANGUAGES = {
         'other_tools_subtitle': '满足您需求的更多转换工具',
         'pdf_tool_title': 'PDF转JPG / PNG',
         'pdf_tool_desc': '将PDF文件转换为图像',
+        'jpg_png_tool_title': 'JPG ⇄ PNG 转换器',
+        'jpg_png_tool_desc': '在JPG和PNG格式之间转换',
+        'image_pdf_tool_title': '图像转PDF',
+        'image_pdf_tool_desc': '将HEIC, PNG, JPG, WEBP, BMP转换为PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': '在PDF和Word文档之间转换',
+        'pdf_merge_tool_title': '合并PDF文件',
+        'pdf_merge_tool_desc': '将多个PDF文件合并为一个',
+        'pdf_split_tool_title': '拆分PDF文件',
+        'pdf_split_tool_desc': '将PDF拆分为多个文件',
         'share_title': '分享此转换器',
         'try_now': '立即尝试'
     },
@@ -625,12 +705,22 @@ LANGUAGES = {
         'png_to_jpg_download_button': 'Download JPG File',
         'total_converted_data': 'Total Converted Data',
         # Other Tools section
-        'other_tools_title': 'Other Tools',
-        'other_tools_subtitle': 'More conversion tools for your needs',
-        'pdf_tool_title': 'PDF to JPG / PNG',
-        'pdf_tool_desc': 'Convert PDF files to images',
-        'share_title': 'Share this converter',
-        'try_now': 'Try it now'
+        'other_tools_title': 'अन्य उपकरण',
+        'other_tools_subtitle': 'आपकी आवश्यकताओं के लिए और भी रूपांतरण उपकरण',
+        'pdf_tool_title': 'PDF से JPG / PNG',
+        'pdf_tool_desc': 'PDF फाइलों को छवियों में बदलें',
+        'jpg_png_tool_title': 'JPG ⇄ PNG कन्वर्टर',
+        'jpg_png_tool_desc': 'JPG और PNG प्रारूपों के बीच रूपांतरण',
+        'image_pdf_tool_title': 'छवि से PDF',
+        'image_pdf_tool_desc': 'HEIC, PNG, JPG, WEBP, BMP को PDF में बदलें',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'PDF और Word दस्तावेज़ों के बीच रूपांतरण',
+        'pdf_merge_tool_title': 'PDF फाइलें मर्ज करें',
+        'pdf_merge_tool_desc': 'कई PDF को एक फाइल में मिलाएं',
+        'pdf_split_tool_title': 'PDF फाइलें विभाजित करें',
+        'pdf_split_tool_desc': 'PDF को कई फाइलों में विभाजित करें',
+        'share_title': 'इस कन्वर्टर को साझा करें',
+        'try_now': 'अभी आज़माएं'
     }
 }
 
@@ -719,7 +809,7 @@ FAQ_DATA = {
         },
         {
             'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
-            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (este límite se puede ajustar en la configuración del administrador). Este tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
+            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (esta límite puede ser ajustado en la configuración del administrador). Esta tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
         }
     ],
     'de': [
@@ -751,7 +841,7 @@ FAQ_DATA = {
         },
         {
             'question': 'Le convertisseur en ligne d\'Image en PDF est-il sûr?',
-            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
+            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après conversion. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
         },
         {
             'question': 'Combien de temps prend la conversion d\'Image en PDF?',
@@ -1041,7 +1131,7 @@ PNG_TO_JPG_FAQ_DATA = {
         },
         {
             'question': 'Kya PNG ko JPG mein convert karte samay main image quality kho dunga?',
-            'answer': 'JPG lossy compression ka upyog karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
+            'answer': 'JPG upyog lossy compression ka karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
         },
         {
             'question': 'PNG ko JPG mein convert karte samay transparency ka kya hota hai?',
@@ -2391,7 +2481,7 @@ def save_multilingual_seo():
     """Handle multilingual site content and SEO settings"""
     try:
         settings = load_settings()
-        
+
         # Initialize dictionaries if they don't exist
         if 'language_titles' not in settings:
             settings['language_titles'] = {}
@@ -2399,24 +2489,24 @@ def save_multilingual_seo():
             settings['language_meta_descriptions'] = {}
         if 'language_keywords' not in settings:
             settings['language_keywords'] = {}
-        
+
         # Process each language
         for lang_code in LANGUAGES.keys():
             # Site titles
             title_field = f'site_title_{lang_code}'
             if request.form.get(title_field):
                 settings['language_titles'][lang_code] = request.form.get(title_field).strip()
-            
+
             # Meta descriptions
             desc_field = f'meta_description_{lang_code}'
             if request.form.get(desc_field):
-                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_field).strip()
-            
+                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_key)
+
             # Keywords
             keywords_field = f'keywords_{lang_code}'
             if request.form.get(keywords_field):
                 settings['language_keywords'][lang_code] = request.form.get(keywords_field).strip()
-        
+
         # Handle Open Graph and other meta settings
         settings['og_image_url'] = request.form.get('og_image_url', '')
         settings['og_image_width'] = request.form.get('og_image_width', '1200')
@@ -2425,13 +2515,13 @@ def save_multilingual_seo():
         settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
         settings['preload_fonts'] = request.form.get('preload_fonts', '')
         settings['preload_css'] = request.form.get('preload_css', '')
-        
+
         save_settings(settings)
         flash('Çok dilli içerik ayarları başarıyla kaydedildi!', 'success')
-        
+
     except Exception as e:
         flash(f'Çok dilli ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/save-settings', methods=['POST'])
