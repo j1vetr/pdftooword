@@ -1,6 +1,6 @@
 {
-  "total_conversions": 26,
-  "total_data_mb": 224.54,
+  "total_conversions": 27,
+  "total_data_mb": 224.55,
   "conversions": [
     {
       "timestamp": "2025-08-05T03:24:44.490281",
@@ -157,7 +157,13 @@
       "original_filename": "converted-27.jpg",
       "converted_filename": "converted-26.png",
       "file_size_mb": 0.3
+    },
+    {
+      "timestamp": "2025-08-11T04:05:36.804703",
+      "original_filename": "imagetoopdf_logo.png",
+      "converted_filename": "converted-27.pdf",
+      "file_size_mb": 0.01
     }
   ],
-  "last_updated": "2025-08-11T01:51:30.220385"
+  "last_updated": "2025-08-11T04:05:36.804722"
 }
