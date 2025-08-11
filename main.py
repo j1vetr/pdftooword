@@ -21,33 +21,33 @@ import uuid
 # Extended Multilingual content with 9 languages
 LANGUAGES = {
     'en': {
-        'title': 'JPG to PNG Converter - Free Online Tool',
-        'description': 'Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.',
-        'main_heading': 'JPG to PNG Converter',
-        'subtitle': 'Convert your JPG and JPEG files to PNG format',
-        'upload_button': 'Select File and Convert',
+        'title': 'Image to PDF Converter - Free Online Tool',
+        'description': 'Convert your JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files to PDF format quickly and securely. Completely free with no quality loss.',
+        'main_heading': 'Image to PDF Converter',
+        'subtitle': 'Convert your images to PDF format',
+        'upload_button': 'Select File(s) and Convert',
         'batch_upload_button': 'Batch Convert',
-        'drag_drop': 'Drag file here or click to select',
+        'drag_drop': 'Drag file(s) here or click to select',
         'drag_drop_batch': 'Drag files here or click to select (Batch)',
-        'supported_formats': 'Supported formats: JPG, JPEG',
+        'supported_formats': 'Supported formats: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'Maximum file size:',
         'max_files': 'Maximum files:',
         'single_mode': 'Single Convert',
         'batch_mode': 'Batch Convert',
         'feature1_title': '⚡ Fast Conversion',
-        'feature1_desc': 'Convert your files to PNG format in seconds',
+        'feature1_desc': 'Convert your files to PDF format in seconds',
         'feature2_title': '🔒 Secure Process',
         'feature2_desc': 'Your files are processed on secure servers and automatically deleted',
         'feature3_title': '💎 Quality Preserved',
         'feature3_desc': 'Image quality is preserved during conversion',
         'faq_title': 'Frequently Asked Questions',
-        'download_button': 'Download PNG File',
+        'download_button': 'Download PDF File',
         'language_selector': 'Language',
         # Post-conversion messages
         'conversion_completed': 'Conversion Completed! 🎉',
-        'file_converted_successfully': 'has been successfully converted to PNG format.',
+        'file_converted_successfully': 'has been successfully converted to PDF format.',
         'batch_conversion_completed': 'Batch Conversion Completed! 🎉',
-        'files_converted_successfully': 'files have been successfully converted to PNG format.',
+        'files_converted_successfully': 'files have been successfully converted to PDF format.',
         'total_size': 'Total size:',
         'new_conversion': 'New Conversion',
         'download_zip': 'Download ZIP File',
@@ -58,7 +58,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'Please select a file',
         'no_file_selected': 'No file selected',
-        'only_jpg_jpeg_accepted': 'Only JPG and JPEG files are accepted',
+        'only_jpg_jpeg_accepted': 'Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are accepted',
         'file_too_large': 'File size is too large. Maximum',
         'can_upload': 'MB can be uploaded.',
         'conversion_error': 'An error occurred during conversion:',
@@ -73,7 +73,7 @@ LANGUAGES = {
         'converting': 'Converting...',
         'converting_files': 'Converting files...',
         'per_file': 'per file',
-        # PNG to JPG specific texts
+        # PNG to JPG specific texts (kept for context if needed elsewhere)
         'png_to_jpg_title': 'PNG to JPG Converter - Free Online Tool',
         'png_to_jpg_main_heading': 'PNG to JPG Converter',
         'png_to_jpg_subtitle': 'Convert your PNG files to JPG format',
@@ -89,33 +89,33 @@ LANGUAGES = {
         'try_now': 'Try it now'
     },
     'tr': {
-        'title': 'JPG\'den PNG\'ye Dönüştürücü - Ücretsiz Online Araç',
-        'description': 'JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
-        'main_heading': 'JPG\'den PNG\'ye Dönüştürücü',
-        'subtitle': 'JPG ve JPEG dosylarınızı PNG formatına dönüştürün',
-        'upload_button': 'Dosya Seç ve Dönüştür',
+        'title': 'Resimden PDF\'ye Dönüştürücü - Ücretsiz Online Araç',
+        'description': 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyalarınızı PDF formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
+        'main_heading': 'Resimden PDF\'ye Dönüştürücü',
+        'subtitle': 'Resimlerinizi PDF formatına dönüştürün',
+        'upload_button': 'Dosya(lar)ı Seç ve Dönüştür',
         'batch_upload_button': 'Toplu Dönüştürme',
-        'drag_drop': 'Dosyayı buraya sürükleyin veya tıklayın',
+        'drag_drop': 'Dosya(lar)ı buraya sürükleyin veya tıklayın',
         'drag_drop_batch': 'Dosyaları buraya sürükleyin veya tıklayın (Toplu)',
-        'supported_formats': 'Desteklenen formatlar: JPG, JPEG',
+        'supported_formats': 'Desteklenen formatlar: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'Maksimum dosya boyutu:',
         'max_files': 'Maksimum dosya sayısı:',
         'single_mode': 'Tekli Dönüştürme',
         'batch_mode': 'Toplu Dönüştürme',
         'feature1_title': '⚡ Hızlı Dönüştürme',
-        'feature1_desc': 'Dosylarınızı saniyeler içinde PNG formatına dönüştürün',
+        'feature1_desc': 'Dosyalarınızı saniyeler içinde PDF formatına dönüştürün',
         'feature2_title': '🔒 Güvenli İşlem',
         'feature2_desc': 'Dosylarınız güvenli sunucularımızda işlenir ve otomatik silinir',
         'feature3_title': '💎 Kalite Korunur',
         'feature3_desc': 'Dönüştürme işlemi sırasında görüntü kalitesi korunur',
         'faq_title': 'Sıkça Sorulan Sorular',
-        'download_button': 'PNG Dosyasını İndir',
+        'download_button': 'PDF Dosyasını İndir',
         'language_selector': 'Dil',
         # Post-conversion messages
         'conversion_completed': 'Dönüştürme Tamamlandı! 🎉',
-        'file_converted_successfully': 'dosyanız başarıyla PNG formatına dönüştürüldü.',
+        'file_converted_successfully': 'dosyanız başarıyla PDF formatına dönüştürüldü.',
         'batch_conversion_completed': 'Toplu Dönüştürme Tamamlandı! 🎉',
-        'files_converted_successfully': 'dosya başarıyla PNG formatına dönüştürüldü.',
+        'files_converted_successfully': 'dosya başarıyla PDF formatına dönüştürüldü.',
         'total_size': 'Toplam boyut:',
         'new_conversion': 'Yeni Dönüştürme',
         'download_zip': 'ZIP Dosyasını İndir',
@@ -126,7 +126,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'Lütfen bir dosya seçin',
         'no_file_selected': 'Dosya seçilmedi',
-        'only_jpg_jpeg_accepted': 'Sadece JPG ve JPEG dosyları kabul edilmektedir',
+        'only_jpg_jpeg_accepted': 'Sadece JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyları kabul edilmektedir',
         'file_too_large': 'Dosya boyutu çok büyük. Maksimum',
         'can_upload': 'MB yükleyebilirsiniz.',
         'conversion_error': 'Dönüştürme sırasında hata oluştu:',
@@ -157,33 +157,33 @@ LANGUAGES = {
         'try_now': 'Şimdi deneyin'
     },
     'es': {
-        'title': 'Conversor JPG a PNG - Herramienta Online Gratuita',
-        'description': 'Convierte tus archivos JPG y JPEG a formato PNG de forma rápida y segura. Completamente gratis sin pérdida de calidad.',
-        'main_heading': 'Conversor JPG a PNG',
-        'subtitle': 'Convierte tus archivos JPG y JPEG a formato PNG',
-        'upload_button': 'Seleccionar Archivo y Convertir',
+        'title': 'Convertidor de Imagen a PDF - Herramienta Online Gratuita',
+        'description': 'Convierte tus archivos JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF a formato PDF de forma rápida y segura. Completamente gratis sin pérdida de calidad.',
+        'main_heading': 'Convertidor de Imagen a PDF',
+        'subtitle': 'Convierte tus imágenes a formato PDF',
+        'upload_button': 'Seleccionar Archivo(s) y Convertir',
         'batch_upload_button': 'Conversión por Lotes',
-        'drag_drop': 'Arrastra el archivo aquí o haz clic para seleccionar',
+        'drag_drop': 'Arrastra el archivo(s) aquí o haz clic para seleccionar',
         'drag_drop_batch': 'Arrastra archivos aquí o haz clic para seleccionar (Lotes)',
-        'supported_formats': 'Formatos compatibles: JPG, JPEG',
+        'supported_formats': 'Formatos compatibles: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'Tamaño máximo de archivo:',
         'max_files': 'Archivos máximos:',
         'single_mode': 'Conversión Individual',
         'batch_mode': 'Conversión por Lotes',
         'feature1_title': '⚡ Conversión Rápida',
-        'feature1_desc': 'Convierte tus archivos a formato PNG en segundos',
+        'feature1_desc': 'Convierte tus archivos a formato PDF en segundos',
         'feature2_title': '🔒 Proceso Seguro',
         'feature2_desc': 'Tus archivos se procesan en servidores seguros y se eliminan automáticamente',
         'feature3_title': '💎 Calidad Preservada',
         'feature3_desc': 'La calidad de imagen se preserva durante la conversión',
         'faq_title': 'Preguntas Frecuentes',
-        'download_button': 'Descargar Archivo PNG',
+        'download_button': 'Descargar Archivo PDF',
         'language_selector': 'Idioma',
         # Post-conversion messages
         'conversion_completed': 'Conversión Completada! 🎉',
-        'file_converted_successfully': 'ha sido convertido exitosamente a formato PNG.',
+        'file_converted_successfully': 'ha sido convertido exitosamente a formato PDF.',
         'batch_conversion_completed': 'Conversión por Lotes Completada! 🎉',
-        'files_converted_successfully': 'archivos han sido convertidos exitosamente a formato PNG.',
+        'files_converted_successfully': 'archivos han sido convertidos exitosamente a formato PDF.',
         'total_size': 'Tamaño total:',
         'new_conversion': 'Nueva Conversión',
         'download_zip': 'Descargar Archivo ZIP',
@@ -194,7 +194,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'Por favor selecciona un archivo',
         'no_file_selected': 'No se seleccionó archivo',
-        'only_jpg_jpeg_accepted': 'Solo se aceptan archivos JPG y JPEG',
+        'only_jpg_jpeg_accepted': 'Solo se aceptan archivos JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'file_too_large': 'El archivo es demasiado grande. Máximo',
         'can_upload': 'MB se puede subir.',
         'conversion_error': 'Ocurrió un error durante la conversión:',
@@ -225,33 +225,33 @@ LANGUAGES = {
         'try_now': 'Pruébalo ahora'
     },
     'de': {
-        'title': 'JPG zu PNG Konverter - Kostenloses Online-Tool',
-        'description': 'Konvertieren Sie Ihre JPG- und JPEG-Dateien schnell und sicher in das PNG-Format. Völlig kostenlos ohne Qualitätsverlust.',
-        'main_heading': 'JPG zu PNG Konverter',
-        'subtitle': 'Konvertieren Sie Ihre JPG- und JPEG-Dateien in das PNG-Format',
-        'upload_button': 'Datei Auswählen und Konvertieren',
+        'title': 'Bild zu PDF Konverter - Kostenloses Online-Tool',
+        'description': 'Konvertieren Sie Ihre JPG-, JPEG-, PNG-, HEIC-, WEBP-, BMP-, TIFF-Dateien schnell und sicher in das PDF-Format. Komplett kostenlos ohne Qualitätsverlust.',
+        'main_heading': 'Bild zu PDF Konverter',
+        'subtitle': 'Konvertieren Sie Ihre Bilder in das PDF-Format',
+        'upload_button': 'Datei(en) Auswählen und Konvertieren',
         'batch_upload_button': 'Stapel-Konvertierung',
-        'drag_drop': 'Datei hier hinziehen oder klicken zum Auswählen',
+        'drag_drop': 'Datei(en) hier hinziehen oder klicken zum Auswählen',
         'drag_drop_batch': 'Dateien hier hinziehen oder klicken zum Auswählen (Stapel)',
-        'supported_formats': 'Unterstützte Formate: JPG, JPEG',
+        'supported_formats': 'Unterstützte Formate: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'Maximale Dateigröße:',
         'max_files': 'Maximale Dateien:',
         'single_mode': 'Einzelkonvertierung',
         'batch_mode': 'Stapel-Konvertierung',
         'feature1_title': '⚡ Schnelle Konvertierung',
-        'feature1_desc': 'Konvertieren Sie Ihre Dateien in Sekunden ins PNG-Format',
+        'feature1_desc': 'Konvertieren Sie Ihre Dateien in Sekunden ins PDF-Format',
         'feature2_title': '🔒 Sicherer Prozess',
         'feature2_desc': 'Ihre Dateien werden auf sicheren Servern verarbeitet und automatisch gelöscht',
         'feature3_title': '💎 Qualität Erhalten',
         'feature3_desc': 'Die Bildqualität bleibt während der Konvertierung erhalten',
         'faq_title': 'Häufig Gestellte Fragen',
-        'download_button': 'PNG-Datei Herunterladen',
+        'download_button': 'PDF-Datei Herunterladen',
         'language_selector': 'Sprache',
         # Post-conversion messages
         'conversion_completed': 'Konvertierung Abgeschlossen! 🎉',
-        'file_converted_successfully': 'wurde erfolgreich in PNG-Format konvertiert.',
+        'file_converted_successfully': 'wurde erfolgreich in PDF-Format konvertiert.',
         'batch_conversion_completed': 'Stapel-Konvertierung Abgeschlossen! 🎉',
-        'files_converted_successfully': 'Dateien wurden erfolgreich in PNG-Format konvertiert.',
+        'files_converted_successfully': 'Dateien wurden erfolgreich in PDF-Format konvertiert.',
         'total_size': 'Gesamtgröße:',
         'new_conversion': 'Neue Konvertierung',
         'download_zip': 'ZIP-Datei Herunterladen',
@@ -262,7 +262,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'Bitte wählen Sie eine Datei',
         'no_file_selected': 'Keine Datei ausgewählt',
-        'only_jpg_jpeg_accepted': 'Nur JPG und JPEG Dateien werden akzeptiert',
+        'only_jpg_jpeg_accepted': 'Nur JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF Dateien werden akzeptiert',
         'file_too_large': 'Datei ist zu groß. Maximum',
         'can_upload': 'MB können hochgeladen werden.',
         'conversion_error': 'Ein Fehler ist bei der Konvertierung aufgetreten:',
@@ -293,33 +293,33 @@ LANGUAGES = {
         'try_now': 'Jetzt ausprobieren'
     },
     'fr': {
-        'title': 'Convertisseur JPG vers PNG - Outil en Ligne Gratuit',
-        'description': 'Convertissez vos fichiers JPG et JPEG au format PNG rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.',
-        'main_heading': 'Convertisseur JPG vers PNG',
-        'subtitle': 'Convertissez vos fichiers JPG et JPEG au format PNG',
-        'upload_button': 'Sélectionner un Fichier et Convertir',
+        'title': 'Convertisseur d\'Image en PDF - Outil en Ligne Gratuit',
+        'description': 'Convertissez vos fichiers JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF au format PDF rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.',
+        'main_heading': 'Convertisseur d\'Image en PDF',
+        'subtitle': 'Convertissez vos images au format PDF',
+        'upload_button': 'Sélectionner un ou plusieurs Fichiers et Convertir',
         'batch_upload_button': 'Conversion par Lots',
-        'drag_drop': 'Glissez le fichier ici ou cliquez pour sélectionner',
+        'drag_drop': 'Glissez le ou les fichier(s) ici ou cliquez pour sélectionner',
         'drag_drop_batch': 'Glissez les fichiers ici ou cliquez pour sélectionner (Lots)',
-        'supported_formats': 'Formats supportés: JPG, JPEG',
+        'supported_formats': 'Formats supportés: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'Taille maximale du fichier:',
         'max_files': 'Fichiers maximum:',
         'single_mode': 'Conversion Simple',
         'batch_mode': 'Conversion par Lots',
         'feature1_title': '⚡ Conversion Rapide',
-        'feature1_desc': 'Convertissez vos fichiers au format PNG en quelques secondes',
+        'feature1_desc': 'Convertissez vos fichiers au format PDF en quelques secondes',
         'feature2_title': '🔒 Processus Sécurisé',
         'feature2_desc': 'Vos fichiers sont traités sur des serveurs sécurisés et supprimés automatiquement',
         'feature3_title': '💎 Qualité Préservée',
         'feature3_desc': 'La qualité de l\'image est préservée pendant la conversion',
         'faq_title': 'Questions Fréquemment Posées',
-        'download_button': 'Télécharger le Fichier PNG',
+        'download_button': 'Télécharger le Fichier PDF',
         'language_selector': 'Langue',
         # Post-conversion messages
         'conversion_completed': 'Conversion Terminée! 🎉',
-        'file_converted_successfully': 'a été converti avec succès au format PNG.',
+        'file_converted_successfully': 'a été converti avec succès au format PDF.',
         'batch_conversion_completed': 'Conversion par Lots Terminée! 🎉',
-        'files_converted_successfully': 'fichiers ont été convertis avec succès au format PNG.',
+        'files_converted_successfully': 'fichiers ont été convertis avec succès au format PDF.',
         'total_size': 'Taille totale:',
         'new_conversion': 'Nouvelle Conversion',
         'download_zip': 'Télécharger le Fichier ZIP',
@@ -330,7 +330,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'Veuillez sélectionner un fichier',
         'no_file_selected': 'Aucun fichier sélectionné',
-        'only_jpg_jpeg_accepted': 'Seuls les fichiers JPG et JPEG sont acceptés',
+        'only_jpg_jpeg_accepted': 'Seuls les fichiers JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF sont acceptés',
         'file_too_large': 'Le fichier est trop volumineux. Maximum',
         'can_upload': 'MB peuvent être téléchargés.',
         'conversion_error': 'Une erreur est survenue lors de la conversion:',
@@ -361,33 +361,33 @@ LANGUAGES = {
         'try_now': 'Essayez maintenant'
     },
     'ar': {
-        'title': 'محول JPG إلى PNG - أداة مجانية عبر الإنترنت',
-        'description': 'قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.',
-        'main_heading': 'محول JPG إلى PNG',
-        'subtitle': 'قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG',
-        'upload_button': 'اختر ملف وحوّل',
+        'title': 'محول الصور إلى PDF - أداة مجانية عبر الإنترنت',
+        'description': 'قم بتحويل ملفات JPG، JPEG، PNG، HEIC، WEBP، BMP، TIFF إلى تنسيق PDF بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.',
+        'main_heading': 'محول الصور إلى PDF',
+        'subtitle': 'قم بتحويل صورك إلى تنسيق PDF',
+        'upload_button': 'اختر ملف (ملفات) وحوّل',
         'batch_upload_button': 'تحويل مجموعي',
-        'drag_drop': 'اسحب الملف هنا أو انقر للاختيار',
+        'drag_drop': 'اسحب ملف (ملفات) هنا أو انقر للاختيار',
         'drag_drop_batch': 'اسحب الملفات هنا أو انقر للاختيار (مجموعي)',
-        'supported_formats': 'التنسيقات المدعومة: JPG، JPEG',
+        'supported_formats': 'التنسيقات المدعومة: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'الحد الأقصى لحجم الملف:',
         'max_files': 'الحد الأقصى للملفات:',
         'single_mode': 'تحويل فردي',
         'batch_mode': 'تحويل مجموعي',
         'feature1_title': '⚡ تحويل سريع',
-        'feature1_desc': 'حوّل ملفاتك إلى تنسيق PNG في ثوانٍ',
+        'feature1_desc': 'حوّل ملفاتك إلى تنسيق PDF في ثوانٍ',
         'feature2_title': '🔒 عملية آمنة',
         'feature2_desc': 'تتم معالجة ملفاتك على خوادم آمنة وحذفها تلقائياً',
         'feature3_title': '💎 جودة محفوظة',
         'feature3_desc': 'جودة الصورة محفوظة أثناء التحويل',
         'faq_title': 'الأسئلة الشائعة',
-        'download_button': 'تحميل ملف PNG',
+        'download_button': 'تحميل ملف PDF',
         'language_selector': 'اللغة',
         # Post-conversion messages
         'conversion_completed': 'تم التحويل بنجاح! 🎉',
-        'file_converted_successfully': 'تم تحويله بنجاح إلى تنسيق PNG.',
+        'file_converted_successfully': 'تم تحويله بنجاح إلى تنسيق PDF.',
         'batch_conversion_completed': 'تم التحويل المجموعي بنجاح! 🎉',
-        'files_converted_successfully': 'ملفات تم تحويلها بنجاح إلى تنسيق PNG.',
+        'files_converted_successfully': 'ملفات تم تحويلها بنجاح إلى تنسيق PDF.',
         'total_size': 'الحجم الإجمالي:',
         'new_conversion': 'تحويل جديد',
         'download_zip': 'تحميل ملف ZIP',
@@ -398,7 +398,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'يرجى اختيار ملف',
         'no_file_selected': 'لم يتم اختيار ملف',
-        'only_jpg_jpeg_accepted': 'يتم قبول ملفات JPG و JPEG فقط',
+        'only_jpg_jpeg_accepted': 'يتم قبول ملفات JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF فقط',
         'file_too_large': 'حجم الملف كبير جداً. الحد الأقصى',
         'can_upload': 'ميجابايت يمكن رفعها.',
         'conversion_error': 'حدث خطأ أثناء التحويل:',
@@ -429,33 +429,33 @@ LANGUAGES = {
         'try_now': 'جربه الآن'
     },
     'ru': {
-        'title': 'Конвертер JPG в PNG - Бесплатный Онлайн Инструмент',
-        'description': 'Конвертируйте ваши JPG и JPEG файлы в формат PNG быстро и безопасно. Совершенно бесплатно без потери качества.',
-        'main_heading': 'Конвертер JPG в PNG',
-        'subtitle': 'Конвертируйте ваши JPG и JPEG файлы в формат PNG',
-        'upload_button': 'Выбрать Файл и Конвертировать',
+        'title': 'Конвертер Изображений в PDF - Бесплатный Онлайн Инструмент',
+        'description': 'Конвертируйте ваши JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF файлы в формат PDF быстро и безопасно. Совершенно бесплатно без потери качества.',
+        'main_heading': 'Конвертер Изображений в PDF',
+        'subtitle': 'Конвертируйте ваши изображения в формат PDF',
+        'upload_button': 'Выбрать Файл(ы) и Конвертировать',
         'batch_upload_button': 'Пакетная Конвертация',
-        'drag_drop': 'Перетащите файл сюда или нажмите для выбора',
+        'drag_drop': 'Перетащите файл(ы) сюда или нажмите для выбора',
         'drag_drop_batch': 'Перетащите файлы сюда или нажмите для выбора (Пакет)',
-        'supported_formats': 'Поддерживаемые форматы: JPG, JPEG',
+        'supported_formats': 'Поддерживаемые форматы: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': 'Максимальный размер файла:',
         'max_files': 'Максимум файлов:',
         'single_mode': 'Одиночная Конвертация',
         'batch_mode': 'Пакетная Конвертация',
         'feature1_title': '⚡ Быстрая Конвертация',
-        'feature1_desc': 'Конвертируйте ваши файлы в формат PNG за секунды',
+        'feature1_desc': 'Конвертируйте ваши файлы в формат PDF за секунды',
         'feature2_title': '🔒 Безопасный Процесс',
         'feature2_desc': 'Ваши файлы обрабатываются на безопасных серверах и автоматически удаляются',
         'feature3_title': '💎 Качество Сохранено',
         'feature3_desc': 'Качество изображения сохраняется во время конвертации',
         'faq_title': 'Часто Задаваемые Вопросы',
-        'download_button': 'Скачать PNG Файл',
+        'download_button': 'Скачать PDF Файл',
         'language_selector': 'Язык',
         # Post-conversion messages
         'conversion_completed': 'Конвертация Завершена! 🎉',
-        'file_converted_successfully': 'был успешно конвертирован в формат PNG.',
+        'file_converted_successfully': 'был успешно конвертирован в формат PDF.',
         'batch_conversion_completed': 'Пакетная Конвертация Завершена! 🎉',
-        'files_converted_successfully': 'файлов было успешно конвертировано в формат PNG.',
+        'files_converted_successfully': 'файлов было успешно конвертировано в формат PDF.',
         'total_size': 'Общий размер:',
         'new_conversion': 'Новая Конвертация',
         'download_zip': 'Скачать ZIP Файл',
@@ -466,7 +466,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': 'Пожалуйста, выберите файл',
         'no_file_selected': 'Файл не выбран',
-        'only_jpg_jpeg_accepted': 'Принимаются только файлы JPG и JPEG',
+        'only_jpg_jpeg_accepted': 'Принимаются только файлы JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'file_too_large': 'Файл слишком большой. Максимум',
         'can_upload': 'МБ можно загрузить.',
         'conversion_error': 'Произошла ошибка при конвертации:',
@@ -497,33 +497,33 @@ LANGUAGES = {
         'try_now': 'Попробовать сейчас'
     },
     'zh': {
-        'title': 'JPG转PNG转换器 - 免费在线工具',
-        'description': '快速安全地将您的JPG和JPEG文件转换为PNG格式。完全免费，无质量损失。',
-        'main_heading': 'JPG转PNG转换器',
-        'subtitle': '将您的JPG和JPEG文件转换为PNG格式',
-        'upload_button': '选择文件并转换',
+        'title': '图片转PDF转换器 - 免费在线工具',
+        'description': '快速安全地将您的JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF文件转换为PDF格式。完全免费，无质量损失。',
+        'main_heading': '图片转PDF转换器',
+        'subtitle': '将您的图片转换为PDF格式',
+        'upload_button': '选择文件(S)并转换',
         'batch_upload_button': '批量转换',
-        'drag_drop': '将文件拖到这里或点击选择',
-        'drag_drop_batch': '将文件拖到这里或点击选择（批量）',
-        'supported_formats': '支持的格式：JPG、JPEG',
+        'drag_drop': '将文件(S)拖到此处或点击选择',
+        'drag_drop_batch': '将文件拖到此处或点击选择（批量）',
+        'supported_formats': '支持的格式：JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
         'max_size': '最大文件大小：',
         'max_files': '最大文件数：',
         'single_mode': '单个转换',
         'batch_mode': '批量转换',
         'feature1_title': '⚡ 快速转换',
-        'feature1_desc': '在几秒钟内将您的文件转换为PNG格式',
+        'feature1_desc': '在几秒钟内将您的文件转换为PDF格式',
         'feature2_title': '🔒 安全过程',
         'feature2_desc': '您的文件在安全服务器上处理并自动删除',
         'feature3_title': '💎 质量保持',
         'feature3_desc': '转换过程中图像质量得到保持',
         'faq_title': '常见问题',
-        'download_button': '下载PNG文件',
+        'download_button': '下载PDF文件',
         'language_selector': '语言',
         # Post-conversion messages
         'conversion_completed': '转换完成！ 🎉',
-        'file_converted_successfully': '已成功转换为PNG格式。',
+        'file_converted_successfully': '已成功转换为PDF格式。',
         'batch_conversion_completed': '批量转换完成！ 🎉',
-        'files_converted_successfully': '个文件已成功转换为PNG格式。',
+        'files_converted_successfully': '个文件已成功转换为PDF格式。',
         'total_size': '总大小：',
         'new_conversion': '新转换',
         'download_zip': '下载ZIP文件',
@@ -534,7 +534,7 @@ LANGUAGES = {
         # Error messages
         'please_select_file': '请选择一个文件',
         'no_file_selected': '未选择文件',
-        'only_jpg_jpeg_accepted': '只接受JPG和JPEG文件',
+        'only_jpg_jpeg_accepted': '只接受JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF文件',
         'file_too_large': '文件太大。最大',
         'can_upload': 'MB可以上传。',
         'conversion_error': '转换过程中发生错误：',
@@ -565,72 +565,72 @@ LANGUAGES = {
         'try_now': '立即尝试'
     },
     'hi': {
-        'title': 'JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल',
-        'description': ' अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।',
-        'main_heading': 'JPG से PNG कन्वर्टर',
-        'subtitle': 'अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में कन्वर्ट करें',
-        'upload_button': 'फाइल चुनें और कन्वर्ट करें',
-        'batch_upload_button': 'बैच कन्वर्ट',
-        'drag_drop': 'फाइल को यहाँ खींचें या चुनने के लिए क्लिक करें',
-        'drag_drop_batch': 'फाइलों को यहाँ खींचें या चुनने के लिए क्लिक करें (बैच)',
-        'supported_formats': 'समर्थित फॉर्मेट: JPG, JPEG',
-        'max_size': 'अधिकतम फाइल आकार:',
-        'max_files': 'अधिकतम फाइलें:',
-        'single_mode': 'एकल कन्वर्ट',
-        'batch_mode': 'बैच कन्वर्ट',
-        'feature1_title': '⚡ तेज़ कन्वर्जन',
-        'feature1_desc': 'अपनी फाइलों को सेकंडों में PNG फॉर्मेट में कन्वर्ट करें',
-        'feature2_title': '🔒 सुरक्षित प्रक्रिया',
-        'feature2_desc': 'आपकी फाइलें सुरक्षित सर्वर पर प्रोसेस होती हैं और स्वचालित रूप से हटा दी जाती हैं',
-        'feature3_title': '💎 गुणवत्ता संरक्षित',
-        'feature3_desc': 'कन्वर्जन के दौरान इमेज की गुणवत्ता संरक्षित रहती है',
-        'faq_title': 'अक्सर पूछे जाने वाले प्रश्न',
-        'download_button': 'PNG फाइल डाउनलोड करें',
-        'language_selector': 'भाषा',
+        'title': 'Image to PDF Converter - Free Online Tool',
+        'description': 'अपनी JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF फ़ाइलों को PDF फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।',
+        'main_heading': 'Image to PDF Converter',
+        'subtitle': 'अपनी छवियों को PDF फॉर्मेट में कन्वर्ट करें',
+        'upload_button': 'Select File(s) and Convert',
+        'batch_upload_button': 'Batch Convert',
+        'drag_drop': 'Drag file(s) here or click to select',
+        'drag_drop_batch': 'Drag files here or click to select (Batch)',
+        'supported_formats': 'Supported formats: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'max_size': 'Maximum file size:',
+        'max_files': 'Maximum files:',
+        'single_mode': 'Single Convert',
+        'batch_mode': 'Batch Convert',
+        'feature1_title': '⚡ Fast Conversion',
+        'feature1_desc': 'Convert your files to PDF format in seconds',
+        'feature2_title': '🔒 Secure Process',
+        'feature2_desc': 'Your files are processed on secure servers and automatically deleted',
+        'feature3_title': '💎 Quality Preserved',
+        'feature3_desc': 'Image quality is preserved during conversion',
+        'faq_title': 'Frequently Asked Questions',
+        'download_button': 'Download PDF File',
+        'language_selector': 'Language',
         # Post-conversion messages
-        'conversion_completed': 'रूपांतरण पूरा हुआ! 🎉',
-        'file_converted_successfully': 'सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई है।',
-        'batch_conversion_completed': 'बैच रूपांतरण पूरा हुआ! 🎉',
-        'files_converted_successfully': 'फाइलें सफलतापूर्वक PNG प्रारूप में परिवर्तित हो गई हैं।',
-        'total_size': 'कुल आकार:',
-        'new_conversion': 'नया रूपांतरण',
-        'download_zip': 'ZIP फाइल डाउनलोड करें',
-        'converted_files': 'परिवर्तित फाइलें:',
-        'selected_file': 'चयनित फाइल:',
-        'selected_files': 'चयनित फाइलें:',
-        'files': 'फाइलें',
+        'conversion_completed': 'Conversion Completed! 🎉',
+        'file_converted_successfully': 'has been successfully converted to PDF format.',
+        'batch_conversion_completed': 'Batch Conversion Completed! 🎉',
+        'files_converted_successfully': 'files have been successfully converted to PDF format.',
+        'total_size': 'Total size:',
+        'new_conversion': 'New Conversion',
+        'download_zip': 'Download ZIP File',
+        'converted_files': 'Converted Files:',
+        'selected_file': 'Selected file:',
+        'selected_files': 'Selected files:',
+        'files': 'files',
         # Error messages
-        'please_select_file': 'कृपया एक फाइल चुनें',
-        'no_file_selected': 'कोई फाइल चयनित नहीं',
-        'only_jpg_jpeg_accepted': ' केवल JPG और JPEG फाइलें स्वीकार की जाती हैं',
-        'file_too_large': 'फाइल बहुत बड़ी है। अधिकतम',
-        'can_upload': 'MB अपलोड किया जा सकता है।',
-        'conversion_error': 'रूपांतरण के दौरान त्रुटि हुई:',
-        'batch_conversion_error': 'बैच रूपांतरण के दौरान त्रुटि हुई:',
-        'no_files_converted': 'कोई फाइल परिवर्तित नहीं हो सकी',
-        'max_files_exceeded': 'अधिकतम',
-        'files_can_be_selected': 'फाइलें चुनी जा सकती हैं',
-        'file_too_large_max': 'फाइल बहुत बड़ी (अधिकतम:',
-        'mb_per_file': 'MB प्रति फाइल)',
-        'conversion_error_for_file': 'रूपांतरण त्रुटि',
+        'please_select_file': 'Please select a file',
+        'no_file_selected': 'No file selected',
+        'only_jpg_jpeg_accepted': 'Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are accepted',
+        'file_too_large': 'File size is too large. Maximum',
+        'can_upload': 'MB can be uploaded.',
+        'conversion_error': 'An error occurred during conversion:',
+        'batch_conversion_error': 'An error occurred during batch conversion:',
+        'no_files_converted': 'No files could be converted',
+        'max_files_exceeded': 'Maximum',
+        'files_can_be_selected': 'files can be selected',
+        'file_too_large_max': 'File size too large (Max:',
+        'mb_per_file': 'MB per file)',
+        'conversion_error_for_file': 'Conversion error',
         # Dynamic content
-        'converting': 'रूपांतरित हो रहा है...',
-        'converting_files': 'फाइलें रूपांतरित हो रही हैं...',
-        'per_file': 'प्रति फाइल',
+        'converting': 'Converting...',
+        'converting_files': 'Converting files...',
+        'per_file': 'per file',
         # PNG to JPG specific texts
-        'png_to_jpg_title': 'PNG से JPG कन्वर्टर - मुफ्त ऑनलाइन टूल',
-        'png_to_jpg_main_heading': 'PNG से JPG कन्वर्टर',
-        'png_to_jpg_subtitle': 'अपनी PNG फाइलों को JPG प्रारूप में कन्वर्ट करें',
-        'png_to_jpg_supported_formats': 'समर्थित प्रारूप: PNG',
-        'png_to_jpg_download_button': 'JPG फाइल डाउनलोड करें',
-        'total_converted_data': 'कुल रूपांतरित डेटा',
+        'png_to_jpg_title': 'PNG to JPG Converter - Free Online Tool',
+        'png_to_jpg_main_heading': 'PNG to JPG Converter',
+        'png_to_jpg_subtitle': 'Convert your PNG files to JPG format',
+        'png_to_jpg_supported_formats': 'Supported format: PNG',
+        'png_to_jpg_download_button': 'Download JPG File',
+        'total_converted_data': 'Total Converted Data',
         # Other Tools section
-        'other_tools_title': 'अन्य उपकरण',
-        'other_tools_subtitle': 'आपकी आवश्यकताओं के लिए अधिक रूपांतरण उपकरण',
-        'pdf_tool_title': 'PDF से JPG / PNG',
-        'pdf_tool_desc': 'PDF फाइलों को छवियों में बदलें',
-        'share_title': 'इस कन्वर्टर को साझा करें',
-        'try_now': ' अभी कोशिश करें'
+        'other_tools_title': 'Other Tools',
+        'other_tools_subtitle': 'More conversion tools for your needs',
+        'pdf_tool_title': 'PDF to JPG / PNG',
+        'pdf_tool_desc': 'Convert PDF files to images',
+        'share_title': 'Share this converter',
+        'try_now': 'Try it now'
     }
 }
 
@@ -650,205 +650,205 @@ LANGUAGE_NAMES = {
 FAQ_DATA = {
     'en': [
         {
-            'question': 'What is JPG to PNG conversion and why is it needed?',
-            'answer': 'JPG to PNG conversion is the process of converting JPEG format image files to PNG format. PNG format uses lossless compression and supports transparency, making it preferred for logo design, web graphics and high-quality printing. PNG files may be larger than JPEG but image quality is perfectly preserved.'
+            'question': 'What is Image to PDF conversion and why is it needed?',
+            'answer': 'Image to PDF conversion is the process of converting various image file formats (like JPG, PNG, HEIC, etc.) into a PDF document. This is useful for combining multiple images into a single file, preserving document layout, or sharing images in a universally accessible format.'
         },
         {
-            'question': 'Is the online JPG PNG converter safe?',
-            'answer': 'Yes, our JPG PNG converter is completely safe. Your uploaded files are protected with SSL encryption and automatically deleted from our servers after processing. No files are stored or shared with third parties. Your privacy is our priority.'
+            'question': 'Is the online Image to PDF converter safe?',
+            'answer': 'Yes, our Image to PDF converter is completely safe. Your uploaded files are protected with SSL encryption and automatically deleted from our servers after processing. No files are stored or shared with third parties. Your privacy is our priority.'
         },
         {
-            'question': 'How long does JPG PNG conversion take?',
-            'answer': 'JPG to PNG conversion usually takes between 1-5 seconds. Processing time may vary depending on file size and your internet speed. Thanks to our fast servers, even large files are processed quickly.'
+            'question': 'How long does Image to PDF conversion take?',
+            'answer': 'Image to PDF conversion usually takes between 1-5 seconds per file. Processing time may vary depending on file size and your internet speed. Thanks to our fast servers, even large files are processed quickly.'
         },
         {
-            'question': 'What are the advantages of PNG format over JPG format?',
-            'answer': 'The main advantages of PNG format are: Perfect image quality with lossless compression, transparency support, better color depth, perfect compatibility in web browsers. PNG is ideal especially for logos, graphic design, screenshots and high-quality printing.'
+            'question': 'What are the advantages of PDF format for images?',
+            'answer': 'The main advantages of PDF format for images include: ability to combine multiple images into one document, preservation of layout and quality, universal accessibility across devices and operating systems, and often smaller file sizes compared to uncompressed image formats.'
         },
         {
             'question': 'What is the maximum file size I can upload?',
-            'answer': 'With our JPG PNG converter, you can upload files up to 10 MB at once. This size is sufficient for most photo and image files. For larger files, you can compress your file first or reduce its size.'
+            'answer': 'With our Image to PDF converter, you can upload files up to 10 MB at once (this limit can be adjusted in admin settings). This size is sufficient for most image files. For larger files, you might need to compress them first or use a batch conversion for multiple smaller files.'
         }
     ],
     'tr': [
         {
-            'question': 'JPG\'den PNG\'ye dönüştürme nedir ve neden gereklidir?',
-            'answer': 'JPG\'den PNG\'ye dönüştürme, JPEG formatındaki görüntü dosyalarını PNG formatına çevirme işlemidir. PNG formatı kayıpsız sıkıştırma kullanır ve şeffaflık destekler, bu nedenle logo tasarımı, web grafikleri ve kaliteli baskı işleri için tercih edilir. PNG dosyaları JPEG\'e göre daha büyük boyutta olabilir ancak görüntü kalitesi mükemmel korunur.'
+            'question': 'Resimden PDF\'ye dönüştürme nedir ve neden gereklidir?',
+            'answer': 'Resimden PDF\'ye dönüştürme, çeşitli resim dosyası formatlarını (JPG, PNG, HEIC vb. gibi) bir PDF belgesine dönüştürme işlemidir. Bu, birden fazla resmi tek bir dosyada birleştirmek, sayfa düzenini korumak veya resimleri evrensel olarak erişilebilir bir formatta paylaşmak için kullanışlıdır.'
         },
         {
-            'question': 'Online JPG PNG dönüştürücü güvenli midir?',
-            'answer': 'Evet, JPG PNG dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
+            'question': 'Online Resimden PDF\'ye dönüştürücü güvenli midir?',
+            'answer': 'Evet, Resimden PDF\'ye dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
         },
         {
-            'question': 'JPG PNG çevirme işlemi ne kadar sürer?',
-            'answer': 'JPG\'den PNG\'ye dönüştürme işlemi genellikle 1-5 saniye arasında tamamlanır. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
+            'question': 'Resimden PDF\'ye çevirme işlemi ne kadar sürer?',
+            'answer': 'Resimden PDF\'ye dönüştürme işlemi genellikle dosya başına 1-5 saniye sürer. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
         },
         {
-            'question': 'PNG formatının JPG formatına göre avantajları nelerdir?',
-            'answer': 'PNG formatının başlıca avantajları şunlardır: Kayıpsız sıkıştırma ile mükemmel görüntü kalitesi, şeffaflık desteği, daha iyi renk derinliği, web tarayıcılarında mükemmel uyumluluk. PNG özellikle logo, grafik tasarım, ekran görüntüleri ve kaliteli baskı işleri için ideal formattır.'
+            'question': 'Resimler için PDF formatının avantajları nelerdir?',
+            'answer': 'Resimler için PDF formatının başlıca avantajları şunlardır: Birden fazla resmi tek bir belgede birleştirme yeteneği, düzen ve kaliteyi koruma, cihazlar ve işletim sistemleri arasında evrensel erişilebilirlik ve genellikle sıkıştırılmamış görüntü formatlarına göre daha küçük dosya boyutları.'
         },
         {
             'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
-            'answer': 'JPG PNG dönüştürücümüz ile tek seferinde maksimum 10 MB boyutunda dosya yükleyebilirsiniz. Bu boyut çoğu fotoğraf ve görüntü dosyası için yeterlidir. Daha büyük dosyalar için dosyanızı önce sıkıştırabilir veya boyutunu küçültebilirsiniz.'
+            'answer': 'Resimden PDF\'ye dönüştürücümüz ile tek seferde maksimum 10 MB boyutunda dosya yükleyebilirsiniz (bu sınır yönetici ayarlarında ayarlanabilir). Bu boyut çoğu görüntü dosyası için yeterlidir. Daha büyük dosyalar için önce onları sıkıştırmanız veya birden fazla küçük dosya için toplu dönüştürme kullanmanız gerekebilir.'
         }
     ],
     'es': [
         {
-            'question': '¿Qué es la conversión de JPG a PNG y por qué es necesaria?',
-            'answer': 'La conversión de JPG a PNG es el proceso de convertir archivos de imagen en formato JPEG a formato PNG. El formato PNG utiliza compresión sin pérdidas y admite transparencia, por lo que es preferido para el diseño de logotipos, gráficos web e impresión de alta calidad. Los archivos PNG pueden ser más grandes que JPEG pero la calidad de imagen se conserva perfectamente.'
+            'question': '¿Qué es la conversión de Imagen a PDF y por qué es necesaria?',
+            'answer': 'La conversión de Imagen a PDF es el proceso de convertir varios formatos de archivo de imagen (como JPG, PNG, HEIC, etc.) en un documento PDF. Esto es útil para combinar múltiples imágenes en un solo archivo, preservar el diseño del documento o compartir imágenes en un formato universalmente accesible.'
         },
         {
-            'question': '¿Es seguro el convertidor en línea de JPG a PNG?',
-            'answer': 'Sí, nuestro convertidor de JPG a PNG es completamente seguro. Sus archivos cargados están protegidos con cifrado SSL y se eliminan automáticamente de nuestros servidores después del procesamiento. No se almacenan archivos ni se comparten con terceros. Su privacidad es nuestra prioridad.'
+            'question': '¿Es seguro el convertidor en línea de Imagen a PDF?',
+            'answer': 'Sí, nuestro convertidor de Imagen a PDF es completamente seguro. Sus archivos cargados están protegidos con cifrado SSL y se eliminan automáticamente de nuestros servidores después del procesamiento. No se almacenan archivos ni se comparten con terceros. Su privacidad es nuestra prioridad.'
         },
         {
-            'question': '¿Cuánto tiempo tarda la conversión de JPG a PNG?',
-            'answer': 'La conversión de JPG a PNG generalmente toma entre 1-5 segundos. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet. Gracias a nuestros servidores rápidos, even los archivos grandes se procesan rápidamente.'
+            'question': '¿Cuánto tiempo tarda la conversión de Imagen a PDF?',
+            'answer': 'La conversión de Imagen a PDF generalmente toma entre 1-5 segundos por archivo. El tiempo de procesamiento puede variar según el tamaño del archivo y la velocidad de su internet. Gracias a nuestros servidores rápidos, incluso los archivos grandes se procesan rápidamente.'
         },
         {
-            'question': '¿Cuáles son las ventajas del formato PNG sobre el formato JPG?',
-            'answer': 'Las principales ventajas del formato PNG son: Calidad de imagen perfecta con compresión sin pérdidas, soporte de transparencia, mejor profundidad de color, compatibilidad perfecta en navegadores web. PNG es ideal especialmente para logotipos, diseño gráfico, capturas de pantalla e impresión de alta calidad.'
+            'question': '¿Cuáles son las ventajas del formato PDF para imágenes?',
+            'answer': 'Las principales ventajas del formato PDF para imágenes incluyen: la capacidad de combinar múltiples imágenes en un solo documento, la preservación del diseño y la calidad, la accesibilidad universal en todos los dispositivos y sistemas operativos, y a menudo tamaños de archivo más pequeños en comparación con los formatos de imagen sin comprimir.'
         },
         {
             'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
-            'answer': 'Con nuestro convertidor de JPG a PNG, puede cargar archivos de hasta 10 MB de una vez. Este tamaño es suficiente para la mayoría de archivos de fotos e imágenes. Para archivos más grandes, puede comprimir su archivo primero o reducir su tamaño.'
+            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (este límite se puede ajustar en la configuración del administrador). Este tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
         }
     ],
     'de': [
         {
-            'question': 'Was ist JPG zu PNG Konvertierung und warum wird sie benötigt?',
-            'answer': 'JPG zu PNG Konvertierung ist der Prozess der Umwandlung von JPEG-Format Bilddateien in PNG-Format. PNG-Format verwendet verlustfreie Komprimierung und unterstützt Transparenz, wodurch es für Logo-Design, Web-Grafiken und hochwertigen Druck bevorzugt wird. PNG-Dateien können größer als JPEG sein, aber die Bildqualität bleibt perfekt erhalten.'
+            'question': 'Was ist die Konvertierung von Bildern in PDF und warum wird sie benötigt?',
+            'answer': 'Die Konvertierung von Bildern in PDF ist der Prozess der Umwandlung verschiedener Bilddateiformate (wie JPG, PNG, HEIC usw.) in ein PDF-Dokument. Dies ist nützlich, um mehrere Bilder in einer einzigen Datei zu kombinieren, das Layout des Dokuments zu erhalten oder Bilder in einem universell zugänglichen Format zu teilen.'
         },
         {
-            'question': 'Ist der Online JPG PNG Konverter sicher?',
-            'answer': 'Ja, unser JPG PNG Konverter ist völlig sicher. Ihre hochgeladenen Dateien sind mit SSL-Verschlüsselung geschützt und werden nach der Verarbeitung automatisch von unseren Servern gelöscht. Keine Dateien werden gespeichert oder mit Dritten geteilt. Ihr Datenschutz ist unsere Priorität.'
+            'question': 'Ist der Online-Konverter von Bildern in PDF sicher?',
+            'answer': 'Ja, unser Konverter von Bildern in PDF ist absolut sicher. Ihre hochgeladenen Dateien sind mit SSL-Verschlüsselung geschützt und werden nach der Verarbeitung automatisch von unseren Servern gelöscht. Keine Dateien werden gespeichert oder an Dritte weitergegeben. Ihre Privatsphäre ist unsere Priorität.'
         },
         {
-            'question': 'Wie lange dauert die JPG PNG Konvertierung?',
-            'answer': 'Die JPG zu PNG Konvertierung dauert normalerweise zwischen 1-5 Sekunden. Die Verarbeitungszeit kann je nach Dateigröße und Ihrer Internetgeschwindigkeit variieren. Dank unserer schnellen Server werden sogar große Dateien schnell verarbeitet.'
+            'question': 'Wie lange dauert die Konvertierung von Bildern in PDF?',
+            'answer': 'Die Konvertierung von Bildern in PDF dauert normalerweise zwischen 1-5 Sekunden pro Datei. Die Verarbeitungszeit kann je nach Dateigröße und Ihrer Internetgeschwindigkeit variieren. Dank unserer schnellen Server werden selbst große Dateien schnell verarbeitet.'
         },
         {
-            'question': 'Was sind die Vorteile des PNG-Formats gegenüber dem JPG-Format?',
-            'answer': 'Die Hauptvorteile des PNG-Formats sind: Perfekte Bildqualität mit verlustfreier Komprimierung, Transparenzunterstützung, bessere Farbtiefe, perfekte Kompatibilität in Webbrowsern. PNG ist ideal besonders für Logos, Grafikdesign, Screenshots und hochwertigen Druck.'
+            'question': 'Was sind die Vorteile des PDF-Formats für Bilder?',
+            'answer': 'Die Hauptvorteile des PDF-Formats für Bilder sind: die Möglichkeit, mehrere Bilder in einem einzigen Dokument zu kombinieren, die Beibehaltung von Layout und Qualität, universelle Zugänglichkeit über Geräte und Betriebssysteme hinweg und oft kleinere Dateigrößen im Vergleich zu unkomprimierten Bildformaten.'
         },
         {
             'question': 'Wie groß darf die Datei sein, die ich hochladen kann?',
-            'answer': 'Mit unserem JPG PNG Konverter können Sie Dateien bis zu 10 MB auf einmal hochladen. Diese Größe ist für die meisten Foto- und Bilddateien ausreichend. Für größere Dateien können Sie Ihre Datei zuerst komprimieren oder ihre Größe reduzieren.'
+            'answer': 'Mit unserem Konverter von Bildern in PDF können Sie Dateien bis zu 10 MB auf einmal hochladen (dieses Limit kann in den Admin-Einstellungen angepasst werden). Diese Größe ist für die meisten Bilddateien ausreichend. Für größere Dateien müssen Sie sie möglicherweise zuerst komprimieren oder eine Stapelkonvertierung für mehrere kleinere Dateien verwenden.'
         }
     ],
     'fr': [
         {
-            'question': 'Qu\'est-ce que la conversion JPG vers PNG et pourquoi est-elle nécessaire?',
-            'answer': 'La conversion JPG vers PNG est le processus de conversion des fichiers d\'image au format JPEG vers le format PNG. Le format PNG utilise une compression sans perte et prend en charge la transparence, ce qui le rend préféré pour la conception de logos, les graphiques web et l\'impression de haute qualité. Les fichiers PNG peuvent être plus volumineux que JPEG mais la qualité d\'image est parfaitement préservée.'
+            'question': 'Qu\'est-ce que la conversion d\'Image en PDF et pourquoi est-elle nécessaire?',
+            'answer': 'La conversion d\'Image en PDF est le processus de conversion de divers formats de fichiers image (tels que JPG, PNG, HEIC, etc.) en un document PDF. Ceci est utile pour combiner plusieurs images en un seul fichier, préserver la mise en page du document ou partager des images dans un format universellement accessible.'
         },
         {
-            'question': 'Le convertisseur en ligne JPG PNG est-il sûr?',
-            'answer': 'Oui, notre convertisseur JPG PNG est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et supprimés automatiquement de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
+            'question': 'Le convertisseur en ligne d\'Image en PDF est-il sûr?',
+            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
         },
         {
-            'question': 'Combien de temps prend la conversion JPG PNG?',
-            'answer': 'La conversion JPG vers PNG prend généralement entre 1-5 secondes. Le temps de traitement peut varier en fonction de la taille du fichier et de votre vitesse Internet. Grâce à nos serveurs rapides, même les gros fichiers sont traités rapidement.'
+            'question': 'Combien de temps prend la conversion d\'Image en PDF?',
+            'answer': 'La conversion d\'Image en PDF prend généralement entre 1 et 5 secondes par fichier. Le temps de traitement peut varier en fonction de la taille du fichier et de votre vitesse Internet. Grâce à nos serveurs rapides, même les gros fichiers sont traités rapidement.'
         },
         {
-            'question': 'Quels sont les avantages du format PNG par rapport au format JPG?',
-            'answer': 'Les principaux avantages du format PNG sont: Qualité d\'image parfaite avec compression sans perte, support de transparence, meilleure profondeur de couleur, compatibilité parfaite dans les navigateurs web. PNG est idéal surtout pour les logos, la conception graphique, les captures d\'écran et l\'impression de haute qualité.'
+            'question': 'Quels sont les avantages du format PDF pour les images?',
+            'answer': 'Les principaux avantages du format PDF pour les images incluent: la possibilité de combiner plusieurs images en un seul document, la préservation de la mise en page et de la qualité, l\'accessibilité universelle sur tous les appareils et systèmes d\'exploitation, et souvent des tailles de fichier plus petites par rapport aux formats d\'image non compressés.'
         },
         {
             'question': 'Quelle est la taille maximale de fichier que je peux télécharger?',
-            'answer': 'Avec notre convertisseur JPG PNG, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois. Cette taille est suffisante pour la plupart des fichiers de photos et d\'images. Pour des fichiers plus volumineux, vous pouvez d\'abord comprimer votre fichier ou réduire sa taille.'
+            'answer': 'Avec notre convertisseur d\'Image en PDF, vous pouvez télécharger des fichiers jusqu\'à 10 MB à la fois (cette limite peut être ajustée dans les paramètres d\'administration). Cette taille est suffisante pour la plupart des fichiers image. Pour des fichiers plus volumineux, vous devrez peut-être les compresser d\'abord ou utiliser une conversion par lots pour plusieurs fichiers plus petits.'
         }
     ],
     'ar': [
         {
-            'question': 'ما هو تحويل JPG إلى PNG ولماذا هو مطلوب؟',
-            'answer': 'تحويل JPG إلى PNG هو عملية تحويل ملفات الصور بتنسيق JPEG إلى تنسيق PNG. يستخدم تنسيق PNG ضغطًا بدون فقدان ويدعم الشفافية، مما يجعله مفضلاً لتصميم الشعارات والرسوم البيانية للويب والطباعة عالية الجودة. قد تكون ملفات PNG أكبر من JPEG ولكن جودة الصورة محفوظة بشكل مثالي.'
+            'question': 'ما هو تحويل الصورة إلى PDF ولماذا هو مطلوب؟',
+            'answer': 'تحويل الصورة إلى PDF هو عملية تحويل تنسيقات ملفات الصور المختلفة (مثل JPG، PNG، HEIC، إلخ) إلى مستند PDF. هذا مفيد لدمج صور متعددة في ملف واحد، والحفاظ على تخطيط المستند، أو مشاركة الصور بتنسيق يمكن الوصول إليه عالميًا.'
         },
         {
-            'question': 'هل محول JPG PNG عبر الإنترنت آمن؟',
-            'answer': 'نعم، محول JPG PNG الخاص بنا آمن تمامًا. ملفاتك المرفوعة محمية بتشفير SSL ويتم حذفها تلقائيًا من خوادمنا بعد المعالجة. لا يتم تخزين ملفات أو مشاركتها مع أطراف ثالثة. خصوصيتك هي أولويتنا.'
+            'question': 'هل محول الصور إلى PDF عبر الإنترنت آمن؟',
+            'answer': 'نعم، محول الصور إلى PDF الخاص بنا آمن تمامًا. ملفاتك المرفوعة محمية بتشفير SSL ويتم حذفها تلقائيًا من خوادمنا بعد المعالجة. لا يتم تخزين ملفات أو مشاركتها مع أطراف ثالثة. خصوصيتك هي أولويتنا.'
         },
         {
-            'question': 'كم من الوقت يستغرق تحويل JPG PNG؟',
-            'answer': 'يستغرق تحويل JPG إلى PNG عادة بين 1-5 ثواني. قد يختلف وقت المعالجة حسب حجم الملف وسرعة الإنترنت لديك. بفضل خوادمنا السريعة، حتى الملفات الكبيرة تتم معالجتها بسرعة.'
+            'question': 'كم من الوقت يستغرق تحويل الصور إلى PDF؟',
+            'answer': 'يستغرق تحويل الصور إلى PDF عادةً ما بين 1-5 ثوانٍ لكل ملف. قد يختلف وقت المعالجة حسب حجم الملف وسرعة الإنترنت لديك. بفضل خوادمنا السريعة، تتم معالجة الملفات الكبيرة بسرعة.'
         },
         {
-            'question': 'ما هي مزايا تنسيق PNG مقارنة بتنسيق JPG؟',
-            'answer': 'المزايا الرئيسية لتنسيق PNG هي: جودة صورة مثالية مع ضغط بدون فقدان، دعم الشفافية، عمق لوني أفضل، توافق مثالي في متصفحات الويب. PNG مثالي خاصة للشعارات والتصميم الجرافيكي ولقطات الشاشة والطباعة عالية الجودة.'
+            'question': 'ما هي مزايا تنسيق PDF للصور؟',
+            'answer': 'تشمل المزايا الرئيسية لتنسيق PDF للصور: القدرة على دمج صور متعددة في مستند واحد، والحفاظ على التخطيط والجودة، وإمكانية الوصول العالمية عبر الأجهزة وأنظمة التشغيل، وغالبًا ما تكون أحجام الملفات أصغر مقارنة بتنسيقات الصور غير المضغوطة.'
         },
         {
             'question': 'ما هو الحد الأقصى لحجم الملف الذي يمكنني رفعه؟',
-            'answer': 'مع محول JPG PNG الخاص بنا، يمكنك رفع ملفات تصل إلى 10 ميجابايت في المرة الواحدة. هذا الحجم كافٍ لمعظم ملفات الصور والرسوم. للملفات الأكبر، يمكنك ضغط ملفك أولاً أو تقليل حجمه.'
+            'answer': 'مع محول الصور إلى PDF الخاص بنا، يمكنك تحميل ملفات تصل إلى 10 ميجابايت في المرة الواحدة (يمكن تعديل هذا الحد في إعدادات المسؤول). هذا الحجم كافٍ لمعظم ملفات الصور. للملفات الأكبر، قد تحتاج إلى ضغطها أولاً أو استخدام تحويل مجمع لملفات أصغر متعددة.'
         }
     ],
     'ru': [
         {
-            'question': 'Что такое конвертация JPG в PNG и зачем она нужна?',
-            'answer': 'Конвертация JPG в PNG - это процесс преобразования файлов изображений формата JPEG в формат PNG. Формат PNG использует сжатие без потерь и поддерживает прозрачность, что делает его предпочтительным для дизайна логотипов, веб-графики и высококачественной печати. Файлы PNG могут быть больше чем JPEG, но качество изображения сохраняется идеально.'
+            'question': 'Что такое конвертация изображений в PDF и зачем она нужна?',
+            'answer': 'Конвертация изображений в PDF — это процесс преобразования различных форматов файлов изображений (таких как JPG, PNG, HEIC и т. д.) в документ PDF. Это полезно для объединения нескольких изображений в один файл, сохранения макета документа или обмена изображениями в универсально доступном формате.'
         },
         {
-            'question': 'Безопасен ли онлайн конвертер JPG PNG?',
-            'answer': 'Да, наш конвертер JPG PNG полностью безопасен. Ваши загруженные файлы защищены SSL-шифрованием и автоматически удаляются с наших серверов после обработки. Никакие файлы не сохраняются и не передаются третьим лицам. Ваша конфиденциальность - наш приоритет.'
+            'question': 'Безопасен ли онлайн-конвертер изображений в PDF?',
+            'answer': 'Да, наш конвертер изображений в PDF абсолютно безопасен. Ваши загруженные файлы защищены SSL-шифрованием и автоматически удаляются с наших серверов после обработки. Файлы не хранятся и не передаются третьим лицам. Ваша конфиденциальность — наш приоритет.'
         },
         {
-            'question': 'Сколько времени занимает конвертация JPG PNG?',
-            'answer': 'Конвертация JPG в PNG обычно занимает от 1 до 5 секунд. Время обработки может варьироваться в зависимости от размера файла и скорости вашего интернета. Благодаря нашим быстрым серверам, даже большие файлы обрабатываются быстро.'
+            'question': 'Сколько времени занимает конвертация изображений в PDF?',
+            'answer': 'Конвертация изображений в PDF обычно занимает от 1 до 5 секунд на файл. Время обработки может варьироваться в зависимости от размера файла и скорости вашего интернета. Благодаря нашим быстрым серверам даже большие файлы обрабатываются быстро.'
         },
         {
-            'question': 'Каковы преимущества формата PNG перед форматом JPG?',
-            'answer': 'Основные преимущества формата PNG: Идеальное качество изображения со сжатием без потерь, поддержка прозрачности, лучшая глубина цвета, идеальная совместимость в веб-браузерах. PNG идеален особенно для логотипов, графического дизайна, скриншотов и высококачественной печати.'
+            'question': 'Каковы преимущества формата PDF для изображений?',
+            'answer': 'Основные преимущества формата PDF для изображений включают: возможность объединения нескольких изображений в один документ, сохранение макета и качества, универсальную доступность на всех устройствах и операционных системах, а также часто меньшие размеры файлов по сравнению с несжатыми форматами изображений.'
         },
         {
             'question': 'Какой максимальный размер файла я могу загрузить?',
-            'answer': 'С нашим конвертером JPG PNG вы можете загружать файлы размером до 10 МБ за раз. Этого размера достаточно для большинства фото и изображений. Для более крупных файлов вы можете сначала сжать ваш файл или уменьшить его размер.'
+            'answer': 'С нашим конвертером изображений в PDF вы можете загружать файлы размером до 10 МБ за раз (этот предел можно изменить в настройках администратора). Этот размер достаточен для большинства файлов изображений. Для файлов большего размера вам может потребоваться сначала сжать их или использовать пакетную конвертацию для нескольких меньших файлов.'
         }
     ],
     'zh': [
         {
-            'question': '什么是JPG转PNG转换，为什么需要它？',
-            'answer': 'JPG转PNG转换是将JPEG格式图像文件转换为PNG格式的过程。PNG格式使用无损压缩并支持透明度，使其成为徽标设计、网络图形和高质量打印的首选。PNG文件可能比JPEG更大，但图像质量完美保存。'
+            'question': '什么是图片转PDF转换，为什么需要它？',
+            'answer': '图片转PDF转换是将各种图像文件格式（如JPG、PNG、HEIC等）转换为PDF文档的过程。这对于将多个图像合并到一个文件中、保留文档布局或以普遍可访问的格式共享图像非常有用。'
         },
         {
-            'question': '在线JPG PNG转换器安全吗？',
-            'answer': '是的，我们的JPG PNG转换器完全安全。您上传的文件受SSL加密保护，处理后会自动从我们的服务器中删除。不会存储文件或与第三方共享。您的隐私是我们的优先考虑。'
+            'question': '在线图片转PDF转换器安全吗？',
+            'answer': '是的，我们的图片转PDF转换器是完全安全的。您上传的文件受SSL加密保护，并在处理后自动从我们的服务器中删除。不会存储文件或与第三方共享。您的隐私是我们的优先考虑。'
         },
         {
-            'question': 'JPG PNG转换需要多长时间？',
-            'answer': 'JPG转PNG转换通常需要1-5秒。处理时间可能因文件大小和您的网络速度而有所不同。由于我们的快速服务器，即使是大文件也能快速处理。'
+            'question': '图片转PDF转换需要多长时间？',
+            'answer': '图片转PDF转换通常需要每文件1-5秒。处理时间可能因文件大小和您的网络速度而异。由于我们拥有快速的服务器，即使是大文件也能快速处理。'
         },
         {
-            'question': 'PNG格式相比JPG格式有什么优势？',
-            'answer': 'PNG格式的主要优势是：无损压缩的完美图像质量，透明度支持，更好的色彩深度，在网络浏览器中的完美兼容性。PNG特别适合徽标、图形设计、屏幕截图和高质量打印。'
+            'question': 'PDF格式对于图像有哪些优势？',
+            'answer': 'PDF格式对于图像的主要优势包括：能够将多个图像合并到一个文档中、保留布局和质量、跨设备和操作系统普遍可访问性，以及通常比未压缩的图像格式具有更小的文件大小。'
         },
         {
             'question': '我可以上传的最大文件大小是多少？',
-            'answer': '使用我们的JPG PNG转换器，您可以一次上传最大10 MB的文件。这个大小对于大多数照片和图像文件来说是足够的。对于更大的文件，您可以先压缩文件或减小其大小。'
+            'answer': '使用我们的图片转PDF转换器，一次最多可以上传10 MB的文件（此限制可在管理员设置中调整）。此大小对于大多数图像文件来说已足够。对于较大的文件，您可能需要先压缩它们，或为多个较小的文件使用批量转换。'
         }
     ],
     'hi': [
         {
-            'question': 'JPG से PNG रूपांतरण क्या है और यह क्यों आवश्यक है?',
-            'answer': 'JPG से PNG रूपांतरण JPEG प्रारूप की छवि फ़ाइलों को PNG प्रारूप में परिवर्तित करने की प्रक्रिया है। PNG प्रारूप हानिरहित संपीड़न का उपयोग करता है और पारदर्शिता का समर्थन करता है, जो इसे लोगो डिज़ाइन, वेब ग्राफिक्स और उच्च-गुणवत्ता मुद्रण के लिए पसंदीदा बनाता है। PNG फ़ाइलें JPEG से बड़ी हो सकती हैं लेकिन छवि गुणवत्ता पूर्ण रूप से संरक्षित रहती है।'
+            'question': 'Image to PDF conversion क्या है और इसकी आवश्यकता क्यों है?',
+            'answer': 'Image to PDF conversion विभिन्न छवि फ़ाइल स्वरूपों (जैसे JPG, PNG, HEIC, आदि) को PDF दस्तावेज़ में बदलने की प्रक्रिया है। यह कई छवियों को एक फ़ाइल में संयोजित करने, दस्तावेज़ लेआउट को बनाए रखने, या सार्वभौमिक रूप से सुलभ प्रारूप में छवियों को साझा करने के लिए उपयोगी है।'
         },
         {
-            'question': 'क्या ऑनलाइन JPG PNG कन्वर्टर सुरक्षित है?',
-            'answer': 'हां, हमारा JPG PNG कन्वर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फ़ाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं। कोई फ़ाइलें संग्रहीत नहीं की जातीं या तीसरे पक्ष के साथ साझा नहीं की जातीं। आपकी गोपनीयता हमारी प्राथमिकता है।'
+            'question': 'क्या ऑनलाइन Image to PDF कनवर्टर सुरक्षित है?',
+            'answer': 'हाँ, हमारा Image to PDF कनवर्टर पूरी तरह से सुरक्षित है। आपकी अपलोड की गई फ़ाइलें SSL एन्क्रिप्शन से सुरक्षित हैं और प्रसंस्करण के बाद हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं। कोई फ़ाइलें संग्रहीत नहीं की जाती हैं या तीसरे पक्ष के साथ साझा नहीं की जाती हैं। आपकी गोपनीयता हमारी प्राथमिकता है।'
         },
         {
-            'question': 'JPG PNG रूपांतरण में कितना समय लगता है?',
-            'answer': 'JPG से PNG रूपांतरण आमतौर पर 1-5 सेकंड के बीच पूरा होता है। प्रसंस्करण का समय फ़ाइल के आकार और आपकी इंटरनेट की गति के आधार पर भिन्न हो सकता है। हमारे तेज़ सर्वर की बदौलत, बड़ी फ़ाइलें भी जल्दी प्रोसेस हो जाती हैं।'
+            'question': 'Image to PDF conversion में कितना समय लगता है?',
+            'answer': 'Image to PDF conversion में आमतौर पर प्रति फ़ाइल 1-5 सेकंड लगते हैं। प्रसंस्करण का समय फ़ाइल के आकार और आपकी इंटरनेट की गति के आधार पर भिन्न हो सकता है। हमारे तेज़ सर्वर की बदौलत, बड़ी फ़ाइलें भी जल्दी प्रोसेस हो जाती हैं।'
         },
         {
-            'question': 'JPG प्रारूप की तुलना में PNG प्रारूप के क्या फायदे हैं?',
-            'answer': 'PNG प्रारूप के मुख्य फायदे हैं: हानिरहित संपीड़न के साथ पूर्ण छवि गुणवत्ता, पारदर्शिता समर्थन, बेहतर रंग गहराई, वेब ब्राउज़र में पूर्ण संगतता। PNG विशेष रूप से लोगो, ग्राफिक डिज़ाइन, स्क्रीनशॉट और उच्च-गुणवत्ता मुद्रण के लिए आदर्श है।'
+            'question': 'छवियों के लिए PDF प्रारूप के क्या लाभ हैं?',
+            'answer': 'छवियों के लिए PDF प्रारूप के मुख्य लाभों में शामिल हैं: कई छवियों को एक दस्तावेज़ में संयोजित करने की क्षमता, लेआउट और गुणवत्ता का संरक्षण, सभी उपकरणों और ऑपरेटिंग सिस्टम पर सार्वभौमिक पहुंच, और अक्सर बिना संपीड़ित छवि प्रारूपों की तुलना में छोटे फ़ाइल आकार।'
         },
         {
-            'question': 'मैं कितने MB तक की फ़ाइल अपलोड कर सकता हूं?',
-            'answer': 'हमारे JPG PNG कन्वर्टर के साथ, आप एक बार में 10 MB तक की फ़ाइलें अपलोड कर सकते हैं। यह आकार अधिकांश फोटो और छवि फ़ाइलों के लिए पर्याप्त है। बड़ी फ़ाइलों के लिए, आप पहले अपनी फ़ाइल को संपीड़ित कर सकते हैं या इसका आकार कम कर सकते हैं।'
+            'question': 'मैं अधिकतम कितना फ़ाइल आकार अपलोड कर सकता हूं?',
+            'answer': 'हमारे Image to PDF कनवर्टर के साथ, आप एक बार में 10 MB तक की फ़ाइलें अपलोड कर सकते हैं (यह सीमा व्यवस्थापक सेटिंग्स में समायोजित की जा सकती है)। यह आकार अधिकांश छवि फ़ाइलों के लिए पर्याप्त है। बड़ी फ़ाइलों के लिए, आपको उन्हें पहले संपीड़ित करने या कई छोटी फ़ाइलों के लिए बैच रूपांतरण का उपयोग करने की आवश्यकता हो सकती है।'
         }
     ]
 }
 
-# PNG to JPG specific FAQ data
+# PNG to JPG specific FAQ data (kept for context if needed elsewhere)
 PNG_TO_JPG_FAQ_DATA = {
     'en': [
         {
@@ -1028,24 +1028,24 @@ PNG_TO_JPG_FAQ_DATA = {
     ],
     'hi': [
         {
-            'question': 'PNG से JPG रूपांतरण क्या है और मुझे इसका उपयोग कब करना चाहिए?',
-            'answer': 'PNG से JPG रूपांतरण PNG प्रारूप की छवियों को JPEG प्रारूप में बदलता है। यह तब उपयोगी है जब आपको वेब अपलोड, ईमेल अटैचमेंट या स्टोरेज ऑप्टिमाइज़ेशन के लिए छोटे फ़ाइल आकार की आवश्यकता होती है। JPG फ़ाइलें PNG से काफी छोटी होती हैं लेकिन लॉसी कम्प्रेशन का उपयोग करती हैं।'
+            'question': 'PNG se JPG conversion kya hai aur mujhe iska upyog kab karna chahiye?',
+            'answer': 'PNG se JPG conversion PNG format ki chhaviyon ko JPEG format mein badalta hai. Yah tab upyogi hai jab aapko web upload, email attachment ya storage optimization ke liye chhote file size ki avashyakta hoti hai. JPG files PNG se kafi chhoti hoti hain lekin lossy compression ka upyog karti hain.'
         },
         {
-            'question': 'क्या PNG को JPG में कनवर्ट करते समय मैं इमेज क्वालिटी खो दूंगा?',
-            'answer': 'JPG लॉसी कम्प्रेशन का उपयोग करता है, इसलिए कुछ गुणवत्ता में कमी होगी। हालांकि, हमारा कन्वर्टर 85% गुणवत्ता को अनुकूलित करता है जो फ़ाइल साइज़ और विज़ुअल गुणवत्ता के बीच एक उत्कृष्ट संतुलन प्रदान करता है। अधिकांश उपयोगों के लिए, अंतर मुश्किल से ध्यान देने योग्य है।'
+            'question': 'Kya PNG ko JPG mein convert karte samay main image quality kho dunga?',
+            'answer': 'JPG lossy compression ka upyog karta hai, isliye kuchh gunavatta mein kami hogi. Halanki, hamara converter 85% gunavatta ko anukoolit karta hai jo file size aur visual gunavatta ke beech ek utkrisht santulan pradan karta hai. Adhikansh upyog ke liye, antar mushkil se dhyan dene yogya hai.'
         },
         {
-            'question': 'PNG को JPG में कनवर्ट करते समय पारदर्शिता का क्या होता है?',
-            'answer': 'JPG प्रारूप पारदर्शिता का समर्थन नहीं करता है। पारदर्शी पृष्ठभूमि वाली PNG फ़ाइलों को कनवर्ट करते समय, हमारा कन्वर्टर स्वचालित रूप से पारदर्शी क्षेत्रों को सफ़ेद पृष्ठभूमि से बदल देता है ताकि छवि सही तरीके से प्रदर्शित हो।'
+            'question': 'PNG ko JPG mein convert karte samay transparency ka kya hota hai?',
+            'answer': 'JPG format transparency ka samarthan nahin karta hai. Transparent background wali PNG files ko convert karte samay, hamara converter swatah transparent kshetron ko safed background se badal deta hai taki chhavi sahi tarike se pradarshit ho.'
         },
         {
-            'question': 'PNG से JPG रूपांतरण के बाद मेरी फ़ाइल कितनी छोटी होगी?',
-            'answer': 'आमतौर पर, JPG फ़ाइलें समकक्ष PNG फ़ाइलों से 50-80% छोटी होती हैं। सटीक कमी छवि सामग्री पर निर्भर करती है - कई रंगों वाली तस्वीरें कम रंगों वाले ग्राफिक्स से अधिक संपीड़ित होती हैं। यह JPG को तस्वीरों और वेब छवियों के लिए आदर्श बनाता है।'
+            'question': 'PNG se JPG conversion ke baad meri file kitni chhoti hogi?',
+            'answer': 'Aamtaur par, JPG files samakaksh PNG files se 50-80% chhoti hoti hain. Sahi kami chhavi samagri par nirbhar karti hai - anek rangon wali tasviren kam rangon wale graphics se adhik sampidit hoti hain. Yah JPG ko tasviron aur web chhaviyon ke liye adarsh banata hai.'
         },
         {
-            'question': 'क्या PNG से JPG रूपांतरण सभी प्रकार की छवियों के लिए उपयुक्त है?',
-            'answer': 'PNG से JPG तस्वीरों और कई रंगों वाली छवियों के लिए सबसे अच्छा काम करता है। लोगो, टेक्स्ट वाले ग्राफिक्स, या पारदर्शिता की आवश्यकता वाली छवियों के लिए, PNG प्रारूप को बनाए रखने की सिफारिश की जाती है। JPG तस्वीरों और जटिल छवियों के फ़ाइल आकार को कम करने के लिए बिल्कुल सही है.'
+            'question': 'Kya PNG se JPG conversion sabhi prakar ki chhaviyon ke liye upyukt hai?',
+            'answer': 'PNG se JPG tasviron aur anek rangon wali chhaviyon ke liye sabse achha kaam karta hai. Logos, text wale graphics, ya transparency ki avashyakta wali chhaviyon ke liye, PNG format ko banaye rakhne ki sifarish ki jati hai. JPG tasviron aur jatil chhaviyon ke file size ko kam karne ke liye bilkul sahi hai.'
         }
     ]
 }
@@ -1072,13 +1072,14 @@ for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER, STATIC_FOLDER, IMAG
 
 ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
 ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
+ALLOWED_EXTENSIONS_IMAGE_TO_PDF = {'jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff'}
 
 # Default configuration
 DEFAULT_CONFIG = {
     "max_upload_size_mb": 10,
-    "delete_after_minutes": 60,  # Changed from hours to minutes
+    "delete_after_minutes": 60,
     "ads_code": "",
-    "success_message": "🎉 Dosyanız başarıyla PNG formatına dönüştürüldü! Artık indirebilirsiniz."
+    "success_message": "🎉 Dosyanız başarıyla PDF formatına dönüştürüldü! Artık indirebilirsiniz."
 }
 
 # Default stats
@@ -1109,62 +1110,70 @@ DEFAULT_SETTINGS = {
     "ad_placement": "after_conversion",
     "custom_ad_code": "",
     "max_batch_files": 20,
-    "seo_title": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
-    "seo_description": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+    "seo_title": "Image to PDF Converter - Free Online Tool",
+    "seo_description": "Convert your JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files to PDF format quickly and securely. Completely free with no quality loss.",
     "google_analytics_id": "",
     "google_search_console_id": "",
     "enable_hreflang": True,
     "language_meta_descriptions": {
-        "en": "Convert your JPG and JPEG files to PNG format quickly and securely. Completely free with no quality loss.",
-        "tr": "JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
-        "es": "Convierte tus archivos JPG y JPEG a formato PNG de forma rápida y segura. Completamente gratis sin pérdida de calidad.",
-        "de": "Konvertieren Sie Ihre JPG- und JPEG-Dateien schnell und sicher in das PNG-Format. Völlig kostenlos ohne Qualitätsverlust.",
-        "fr": "Convertissez vos fichiers JPG et JPEG au format PNG rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.",
-        "ar": "قم بتحويل ملفات JPG و JPEG إلى تنسيق PNG بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.",
-        "ru": "Конвертируйте ваши JPG и JPEG файлы в формат PNG быстро и безопасно. Совершенно бесплатно без потери качества.",
-        "zh": "快速安全地将您的JPG和JPEG文件转换为PNG格式。完全免费，无质量损失。",
-        "hi": "अपनी JPG और JPEG फाइलों को PNG फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।"
+        "en": "Convert your JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files to PDF format quickly and securely. Completely free with no quality loss.",
+        "tr": "JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyalarınızı PDF formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
+        "es": "Convierte tus archivos JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF a formato PDF de forma rápida y segura. Completamente gratis sin pérdida de calidad.",
+        "de": "Konvertieren Sie Ihre JPG-, JPEG-, PNG-, HEIC-, WEBP-, BMP-, TIFF-Dateien schnell und sicher in das PDF-Format. Komplett kostenlos ohne Qualitätsverlust.",
+        "fr": "Convertissez vos fichiers JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF au format PDF rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.",
+        "ar": "قم بتحويل ملفات JPG، JPEG، PNG، HEIC، WEBP، BMP، TIFF إلى تنسيق PDF بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.",
+        "ru": "Конвертируйте ваши JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF файлы в формат PDF быстро и безопасно. Совершенно бесплатно без потери качества.",
+        "zh": "快速安全地将您的JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF文件转换为PDF格式。完全免费，无质量损失。",
+        "hi": "अपनी JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF फ़ाइलों को PDF फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।"
     },
     "language_titles": {
-        "en": "JPG to PNG Converter - Free Online Tool",
-        "tr": "JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç",
-        "es": "Conversor JPG a PNG - Herramienta Online Gratuita",
-        "de": "JPG zu PNG Konverter - Kostenloses Online-Tool",
-        "fr": "Convertisseur JPG vers PNG - Outil en Ligne Gratuit",
-        "ar": "محول JPG إلى PNG - أداة مجانية عبر الإنترنت",
-        "ru": "Конвертер JPG в PNG - Бесплатный Онлайн Инструмент",
-        "zh": "JPG转PNG转换器 - 免费在线工具",
-        "hi": "JPG से PNG कन्वर्टर - मुफ्त ऑनलाइन टूल"
+        "en": "Image to PDF Converter - Free Online Tool",
+        "tr": "Resimden PDF\'ye Dönüştürücü - Ücretsiz Online Araç",
+        "es": "Convertidor de Imagen a PDF - Herramienta Online Gratuita",
+        "de": "Bild zu PDF Konverter - Kostenloses Online-Tool",
+        "fr": "Convertisseur d\'Image en PDF - Outil en Ligne Gratuit",
+        "ar": "محول الصور إلى PDF - أداة مجانية عبر الإنترنت",
+        "ru": "Конвертер Изображений в PDF - Бесплатный Онлайн Инструмент",
+        "zh": "图片转PDF转换器 - 免费在线工具",
+        "hi": "Image to PDF Converter - Free Online Tool"
     },
     "language_keywords": {
-        "en": "jpg to png, jpeg to png, image converter, free online tool, photo conversion",
-        "tr": "jpg png dönüştürücü, jpeg png çevirici, resim dönüştürücü, ücretsiz online araç",
-        "es": "jpg a png, jpeg a png, convertidor de imágenes, herramienta gratuita en línea",
-        "de": "jpg zu png, jpeg zu png, bildkonverter, kostenloses online-tool",
-        "fr": "jpg vers png, jpeg vers png, convertisseur d'images, outil gratuit en ligne",
-        "ar": "jpg إلى png, jpeg إلى png, محول الصور, أداة مجانية عبر الإنترنت",
-        "ru": "jpg в png, jpeg в png, конвертер изображений, бесплатный онлайн инструмент",
-        "zh": "jpg转png, jpeg转png, 图像转换器, 免费在线工具",
-        "hi": "jpg से png, jpeg से png, इमेज कन्वर्टर, मुफ्त ऑनलाइन टूल"
+        "en": "image to pdf, jpg to pdf, png to pdf, heic to pdf, convert images to pdf, online pdf converter",
+        "tr": "resimden pdf\'ye, jpg pdf dönüştürücü, png pdf çevirici, online pdf dönüştürücü",
+        "es": "imagen a pdf, jpg a pdf, png a pdf, convertidor de imágenes a pdf",
+        "de": "bild zu pdf, jpg zu pdf, png zu pdf, bilder in pdf konverter",
+        "fr": "image en pdf, jpg en pdf, png en pdf, convertisseur d\'images en pdf",
+        "ar": "صورة إلى PDF, JPG إلى PDF, PNG إلى PDF, محول الصور إلى PDF",
+        "ru": "изображение в pdf, jpg в pdf, png в pdf, конвертер изображений в pdf",
+        "zh": "图片转PDF, JPG转PDF, PNG转PDF, 图片转PDF转换器",
+        "hi": "image to pdf, jpg to pdf, png to pdf, convert images to pdf"
     },
     "structured_data_software": "",
     "structured_data_faq": "",
     "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
     "preload_css": "",
-    "footer_text": "© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita",
+    "footer_text": "© 2025 Image to PDF Converter. All rights reserved. | Powered by Dijita",
     "favicon_url": "",
     "og_image_url": "",
     "og_image_width": "1200",
     "og_image_height": "630",
     "logo_url": "",
-    # Added default values for logo dimensions
     "logo_desktop_width": "200",
     "logo_desktop_height": "50",
     "logo_mobile_width": "150",
     "logo_mobile_height": "40",
     "site_name": "Dijita Panel",
     "site_subtitle": "Gelişmiş Kontrol Merkezi",
-    "admin_logo_url": ""
+    "admin_logo_url": "",
+    "auto_robots": True,
+    "robots_disallow": "/admin\n/login\n/logout\n/download/\n/uploads/\n/converted/",
+    "robots_allow": "/",
+    "robots_extra": "",
+    "auto_sitemap": True,
+    "homepage_priority": "1.0",
+    "sitemap_changefreq": "daily",
+    "sitemap_hreflang": True,
+    "sitemap_extra_pages": ""
 }
 
 def hash_password(password):
@@ -1499,8 +1508,8 @@ def get_meta_description(lang=None, conversion_type='jpg_to_png'):
     if conversion_type == 'png_to_jpg':
         # Return the specific meta description for PNG to JPG conversion
         return LANGUAGES.get(lang, LANGUAGES['en']).get('png_to_jpg_description', LANGUAGES['en']['description'])
-    else:  # jpg_to_png
-        return LANGUAGES.get(lang, LANGUAGES['en']).get('description', 'JPG and JPEG files to PNG format.')
+    else:  # jpg_to_png or image_to_pdf
+        return LANGUAGES.get(lang, LANGUAGES['en']).get('description', 'Image files to PDF format.')
 
 
 def cleanup_old_files():
@@ -1514,12 +1523,12 @@ def cleanup_old_files():
             for filename in os.listdir(folder):
                 file_path = os.path.join(folder, filename)
                 if os.path.isfile(file_path):
-                    file_time = datetime.fromtimestamp(os.path.getctime(file_path))
-                    if file_time < cutoff_time:
-                        try:
+                    try:
+                        file_creation_time = datetime.fromtimestamp(os.path.getctime(file_path))
+                        if file_creation_time < cutoff_time:
                             os.remove(file_path)
-                        except OSError:
-                            pass
+                    except OSError:
+                        pass # Ignore errors during cleanup
 
 def sanitize_turkish_filename(filename):
     """Replace Turkish characters with safe alternatives"""
@@ -1598,9 +1607,17 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
     if conversion_type == 'jpg_to_png':
         allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
         allowed_ext_str = 'JPG, JPEG'
-    else:
+    elif conversion_type == 'png_to_jpg':
         allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
         allowed_ext_str = 'PNG'
+    elif conversion_type == 'image_to_pdf':
+        allowed_exts = ALLOWED_EXTENSIONS_IMAGE_TO_PDF
+        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
+    else:
+        # Default or unsupported conversion type, allow common image types
+        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG | ALLOWED_EXTENSIONS_PNG_TO_JPG | {'heic', 'webp', 'bmp', 'tiff'}
+        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
+
 
     if file_ext not in allowed_exts:
         result['error_type'] = 'invalid_extension'
@@ -1676,7 +1693,7 @@ def index():
             })
 
     # Get language-specific meta description
-    meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'jpg_to_png')
+    meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'image_to_pdf')
 
     # Parse structured data from settings
     structured_data_software = ""
@@ -1743,7 +1760,7 @@ def handle_single_upload(config, settings, ip_address):
         max_size_mb = config.get('max_upload_size_mb', 10)
 
         # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
+        validation_result = validate_file_upload(file, 'image_to_pdf', max_size_mb)
 
         if not validation_result['valid']:
             # Log the error with detailed information
@@ -1759,7 +1776,7 @@ def handle_single_upload(config, settings, ip_address):
                                  language_names=LANGUAGE_NAMES,
                                  all_languages=LANGUAGES,
                                  faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
-                                 meta_description=get_meta_description(lang, 'jpg_to_png'),
+                                 meta_description=get_meta_description(lang, 'image_to_pdf'),
                                  upload_error=validation_result['error_message'],
                                  error_type=validation_result['error_type'],
                                  FAQ_DATA=FAQ_DATA)
@@ -1774,18 +1791,23 @@ def handle_single_upload(config, settings, ip_address):
         # Open and convert the image
         img = Image.open(file.stream)
 
-        # Convert to RGB if necessary
+        # Convert to RGB if necessary (required for PDF)
         if img.mode not in ('RGB', 'RGBA'):
             img = img.convert('RGB')
+        elif img.mode == 'RGBA':
+            # Create white background for transparent images
+            background = Image.new('RGB', img.size, (255, 255, 255))
+            background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+            img = background
 
         # Generate SEO-friendly output filename
         original_name = secure_filename(sanitized_filename)
         conversion_number = get_next_conversion_number()
-        output_filename = f"converted-{conversion_number}.png"
+        output_filename = f"converted-{conversion_number}.pdf"
         output_path = os.path.join(CONVERTED_FOLDER, output_filename)
 
-        # Save as PNG
-        img.save(output_path, 'PNG', optimize=True)
+        # Save as PDF
+        img.save(output_path, 'PDF', resolution=100.0, quality=95)
 
         # Calculate input file size in MB (from validation result)
         input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
@@ -1847,8 +1869,8 @@ def handle_batch_upload(config, settings, ip_address):
             # Use dynamic max size from admin config
             max_size_mb = config.get('max_upload_size_mb', 10)
 
-            # STRICT VALIDATION: Check each file size before ANY processing
-            validation_result = validate_file_upload(file, 'jpg_to_png', max_size_mb)
+            # Validate each file
+            validation_result = validate_file_upload(file, 'image_to_pdf', max_size_mb)
 
             if not validation_result['valid']:
                 # Log detailed error information
@@ -1870,18 +1892,23 @@ def handle_batch_upload(config, settings, ip_address):
                 # Open and convert the image
                 img = Image.open(file.stream)
 
-                # Convert to RGB if necessary
+                # Convert to RGB if necessary (required for PDF)
                 if img.mode not in ('RGB', 'RGBA'):
                     img = img.convert('RGB')
+                elif img.mode == 'RGBA':
+                    # Create white background for transparent images
+                    background = Image.new('RGB', img.size, (255, 255, 255))
+                    background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
+                    img = background
 
                 # Generate SEO-friendly output filename
                 original_name = secure_filename(sanitized_filename)
                 conversion_number = get_next_conversion_number()
-                output_filename = f"converted-{conversion_number}.png"
+                output_filename = f"converted-{conversion_number}.pdf"
                 output_path = os.path.join(batch_folder, output_filename)
 
-                # Save as PNG
-                img.save(output_path, 'PNG', optimize=True)
+                # Save as PDF
+                img.save(output_path, 'PDF', resolution=100.0, quality=95)
 
                 # Calculate input file size in MB (from validation result)
                 input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
@@ -2189,7 +2216,7 @@ def save_admin_config():
     try:
         config = {
             'max_upload_size_mb': float(request.form.get('max_upload_size_mb', 10)),
-            'delete_after_hours': int(request.form.get('delete_after_hours', 48)),
+            'delete_after_minutes': int(request.form.get('delete_after_minutes', 60)), # Changed from hours to minutes
             'ads_code': request.form.get('ads_code', ''),
             'success_message': request.form.get('success_message', DEFAULT_CONFIG['success_message'])
         }
@@ -2243,6 +2270,27 @@ def save_seo_settings():
             'seo_keywords': request.form.get('seo_keywords', '')
         })
 
+        # Multilingual SEO settings
+        for lang in LANGUAGES.keys():
+            title_key = f'seo_title_{lang}'
+            desc_key = f'meta_description_{lang}'
+            keywords_key = f'seo_keywords_{lang}'
+
+            if request.form.get(title_key):
+                if 'language_titles' not in settings:
+                    settings['language_titles'] = {}
+                settings['language_titles'][lang] = request.form.get(title_key)
+
+            if request.form.get(desc_key):
+                if 'language_meta_descriptions' not in settings:
+                    settings['language_meta_descriptions'] = {}
+                settings['language_meta_descriptions'][lang] = request.form.get(desc_key)
+
+            if request.form.get(keywords_key):
+                if 'language_keywords' not in settings:
+                    settings['language_keywords'] = {}
+                settings['language_keywords'][lang] = request.form.get(keywords_key)
+
         # Robots.txt settings
         settings.update({
             'auto_robots': request.form.get('auto_robots') == 'on',
@@ -2259,16 +2307,6 @@ def save_seo_settings():
             'sitemap_hreflang': request.form.get('sitemap_hreflang') == 'on',
             'sitemap_extra_pages': request.form.get('sitemap_extra_pages', '')
         })
-
-        # Language-specific meta descriptions
-        language_meta_descriptions = {}
-        for lang in LANGUAGES.keys():
-            desc_key = f'meta_description_{lang}'
-            if request.form.get(desc_key):
-                language_meta_descriptions[lang] = request.form.get(desc_key)
-
-        if language_meta_descriptions:
-            settings['language_meta_descriptions'] = language_meta_descriptions
 
         save_settings(settings)
         flash('SEO ayarları başarıyla kaydedildi!', 'success')
@@ -2596,7 +2634,7 @@ def download_stats_csv():
     writer = csv.writer(output)
 
     # Write header
-    writer.writerow(['Tarih', 'Saat', 'Orijinal Dosya', 'PNG Dosya', 'Boyut (MB)'])
+    writer.writerow(['Tarih', 'Saat', 'Orijinal Dosya', 'PDF Dosya', 'Boyut (MB)'])
 
     # Write data
     for conversion in stats['conversions']:
