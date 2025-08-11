@@ -596,39 +596,100 @@
 
         /* Compact Mode Toggle */
         .mode-toggle-compact {
-            background: rgba(15, 15, 35, 0.8);
-            border: 1px solid rgba(0, 255, 255, 0.2);
-            border-radius: 12px;
-            padding: 3px;
+            background: linear-gradient(135deg, rgba(15, 23, 42, 0.95) 0%, rgba(30, 41, 59, 0.9) 100%);
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            border-radius: 16px;
+            padding: 4px;
             display: flex;
-            gap: 2px;
+            gap: 3px;
+            position: relative;
+            box-shadow: 
+                0 4px 20px rgba(0, 0, 0, 0.4),
+                inset 0 1px 0 rgba(148, 163, 184, 0.1);
+        }
+
+        .mode-toggle-compact::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: 16px;
+            padding: 2px;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.6) 0%, 
+                rgba(147, 51, 234, 0.6) 25%, 
+                rgba(236, 72, 153, 0.6) 50%, 
+                rgba(251, 146, 60, 0.6) 75%, 
+                rgba(34, 197, 94, 0.6) 100%);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: xor;
+            animation: gradientBorder 3s ease-in-out infinite;
+        }
+
+        @keyframes gradientBorder {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; }
         }
 
         .mode-btn-compact {
-            padding: 6px 12px;
-            border-radius: 10px;
-            font-weight: 600;
-            transition: all 0.3s ease;
-            color: rgba(255, 255, 255, 0.7);
+            padding: 8px 16px;
+            border-radius: 12px;
+            font-weight: 700;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            color: rgba(255, 255, 255, 0.8);
             display: flex;
             align-items: center;
             justify-content: center;
             white-space: nowrap;
-            font-size: 0.75rem;
+            font-size: 0.8rem;
             border: none;
             background: transparent;
             cursor: pointer;
+            position: relative;
+            z-index: 1;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
         }
 
         .mode-btn-compact.active {
-            background: linear-gradient(135deg, #00ffff 0%, #0080ff 100%);
+            background: linear-gradient(135deg, 
+                #ff6b6b 0%, 
+                #ffd93d 25%, 
+                #6bcf7f 50%, 
+                #4d9fff 75%, 
+                #b084ff 100%);
+            background-size: 200% 200%;
+            animation: gradientShift 2s ease-in-out infinite;
             color: #000;
-            box-shadow: 0 0 15px rgba(0, 255, 255, 0.4);
+            font-weight: 800;
+            box-shadow: 
+                0 0 25px rgba(255, 107, 107, 0.5),
+                0 4px 15px rgba(0, 0, 0, 0.3),
+                inset 0 1px 0 rgba(255, 255, 255, 0.3);
+            transform: translateY(-1px);
+        }
+
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .mode-btn-compact:hover:not(.active) {
-            background: rgba(0, 255, 255, 0.1);
-            color: rgba(255, 255, 255, 0.9);
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.2) 0%, 
+                rgba(147, 51, 234, 0.2) 100%);
+            color: rgba(255, 255, 255, 1);
+            transform: translateY(-2px);
+            box-shadow: 
+                0 0 20px rgba(59, 130, 246, 0.3),
+                0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .mode-btn-compact svg {
+            filter: drop-shadow(0 1px 2px rgba(0, 0, 0, 0.3));
+        }
+
+        .mode-btn-compact.active svg {
+            filter: drop-shadow(0 1px 3px rgba(0, 0, 0, 0.6));
         }
 
         /* Responsive adjustments */
@@ -2111,8 +2172,10 @@
             }
         }
 
-        // Language dropdown functionality
+        // Initialize toggle buttons and language dropdown functionality
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize upload mode to single by default
+            toggleUploadMode(false);
             const dropdownBtn = document.getElementById('language-dropdown-btn');
             const dropdownContent = document.getElementById('language-dropdown-content');
             const dropdownArrow = document.getElementById('language-dropdown-arrow');
@@ -2364,8 +2427,14 @@
                 if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'filesInput');
                 if (batchModeInput) batchModeInput.value = 'true';
 
-                if (fileInput) fileInput.removeAttribute('required');
-                if (filesInput) filesInput.setAttribute('required', 'required');
+                if (fileInput) {
+                    fileInput.removeAttribute('required');
+                    fileInput.style.display = 'none';
+                }
+                if (filesInput) {
+                    filesInput.setAttribute('required', 'required');
+                    filesInput.style.display = 'block';
+                }
             } else {
                 // Switch to single mode
                 if (batchBtn) batchBtn.classList.remove('active');
@@ -2374,20 +2443,34 @@
                 if (dropZoneLabel) dropZoneLabel.setAttribute('for', 'fileInput');
                 if (batchModeInput) batchModeInput.value = 'false';
 
-                if (filesInput) filesInput.removeAttribute('required');
-                if (fileInput) fileInput.setAttribute('required', 'required');
+                if (filesInput) {
+                    filesInput.removeAttribute('required');
+                    filesInput.style.display = 'none';
+                }
+                if (fileInput) {
+                    fileInput.setAttribute('required', 'required');
+                    fileInput.style.display = 'block';
+                }
             }
 
             // Update dynamic content
             updateDynamicContent(currentLanguage);
 
-            // Clear file selections
+            // Clear file selections and reset inputs
             if (fileInput) fileInput.value = '';
             if (filesInput) filesInput.value = '';
+            
+            // Clear file info displays
             const fileInfoDiv = document.getElementById('fileInfo');
             if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
             const batchFileInfoDiv = document.getElementById('batchFileInfo');
             if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
+            
+            // Clear any existing error messages
+            const existingError = document.getElementById('clientUploadError');
+            if (existingError) {
+                existingError.remove();
+            }
             
             // Clear previews
             clearPreview();
