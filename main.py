@@ -29,7 +29,7 @@ LANGUAGES = {
         'batch_upload_button': 'Batch Convert to PDF',
         'drag_drop': 'Drag image files here or click to select',
         'drag_drop_batch': 'Drag multiple images here or click to select (Batch PDF Conversion)',
-        'supported_formats': 'Supported image formats: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'Supported image formats: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'Maximum file size:',
         'max_files': 'Maximum files:',
         'single_mode': 'Single Image to PDF',
@@ -107,7 +107,7 @@ LANGUAGES = {
         'batch_upload_button': 'Toplu PDF Dönüştürme',
         'drag_drop': 'Resim dosyalarını buraya sürükleyin veya tıklayın',
         'drag_drop_batch': 'Birden fazla resmi buraya sürükleyin veya tıklayın (Toplu PDF Dönüştürme)',
-        'supported_formats': 'Desteklenen resim formatları: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'Desteklenen resim formatları: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'Maksimum dosya boyutu:',
         'max_files': 'Maksimum dosya sayısı:',
         'single_mode': 'Tek Resim PDF\'ye',
@@ -185,7 +185,7 @@ LANGUAGES = {
         'batch_upload_button': 'Conversión Masiva a PDF',
         'drag_drop': 'Arrastra archivos de imagen aquí o haz clic para seleccionar',
         'drag_drop_batch': 'Arrastra múltiples imágenes aquí o haz clic para seleccionar (Conversión Masiva PDF)',
-        'supported_formats': 'Formatos de imagen compatibles: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'Formatos de imagen compatibles: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'Tamaño máximo de archivo:',
         'max_files': 'Archivos máximos:',
         'single_mode': 'Imagen Individual a PDF',
@@ -263,7 +263,7 @@ LANGUAGES = {
         'batch_upload_button': 'Stapel-PDF-Konvertierung',
         'drag_drop': 'Bilddateien hier hinziehen oder klicken zum Auswählen',
         'drag_drop_batch': 'Mehrere Bilder hier hinziehen oder klicken zum Auswählen (Stapel-PDF-Konvertierung)',
-        'supported_formats': 'Unterstützte Bildformate: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'Unterstützte Bildformate: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'Maximale Dateigröße:',
         'max_files': 'Maximale Dateien:',
         'single_mode': 'Einzelbild zu PDF',
@@ -341,7 +341,7 @@ LANGUAGES = {
         'batch_upload_button': 'Conversion Massive en PDF',
         'drag_drop': 'Glissez les fichiers d\'image ici ou cliquez pour sélectionner',
         'drag_drop_batch': 'Glissez plusieurs images ici ou cliquez pour sélectionner (Conversion Massive PDF)',
-        'supported_formats': 'Formats d\'image supportés: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'Formats d\'image supportés: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'Taille maximale du fichier:',
         'max_files': 'Fichiers maximum:',
         'single_mode': 'Image Unique en PDF',
@@ -419,7 +419,7 @@ LANGUAGES = {
         'batch_upload_button': 'تحويل مجموعي إلى PDF',
         'drag_drop': 'اسحب ملفات الصور هنا أو انقر للاختيار',
         'drag_drop_batch': 'اسحب عدة صور هنا أو انقر للاختيار (تحويل مجموعي PDF)',
-        'supported_formats': 'تنسيقات الصور المدعومة: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'تنسيقات الصور المدعومة: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'الحد الأقصى لحجم الملف:',
         'max_files': 'الحد الأقصى للملفات:',
         'single_mode': 'صورة واحدة إلى PDF',
@@ -497,7 +497,7 @@ LANGUAGES = {
         'batch_upload_button': 'Пакетная Конвертация в PDF',
         'drag_drop': 'Перетащите файлы изображений сюда или нажмите для выбора',
         'drag_drop_batch': 'Перетащите несколько изображений сюда или нажмите для выбора (Пакетная PDF Конвертация)',
-        'supported_formats': 'Поддерживаемые форматы изображений: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'Поддерживаемые форматы изображений: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'Максимальный размер файла:',
         'max_files': 'Максимум файлов:',
         'single_mode': 'Одно Изображение в PDF',
@@ -575,7 +575,7 @@ LANGUAGES = {
         'batch_upload_button': '批量PDF转换',
         'drag_drop': '将图片文件拖到此处或点击选择',
         'drag_drop_batch': '将多张图片拖到此处或点击选择（批量PDF转换）',
-        'supported_formats': '支持的图片格式：JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': '支持的图片格式：JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': '最大文件大小：',
         'max_files': '最大文件数：',
         'single_mode': '单张图片转PDF',
@@ -653,7 +653,7 @@ LANGUAGES = {
         'batch_upload_button': 'बैच PDF कन्वर्जन',
         'drag_drop': 'इमेज फाइलें यहाँ खींचें या चुनने के लिए क्लिक करें',
         'drag_drop_batch': 'कई इमेज यहाँ खींचें या चुनने के लिए क्लिक करें (बैच PDF कन्वर्जन)',
-        'supported_formats': 'समर्थित इमेज फॉर्मेट: JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF',
+        'supported_formats': 'समर्थित इमेज फॉर्मेट: JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF',
         'max_size': 'अधिकतम फाइल साइज़:',
         'max_files': 'अधिकतम फाइलें:',
         'single_mode': 'एकल इमेज से PDF',
@@ -1170,7 +1170,7 @@ for folder in [DATA_FOLDER, UPLOAD_FOLDER, CONVERTED_FOLDER, STATIC_FOLDER, IMAG
 
 ALLOWED_EXTENSIONS_JPG_TO_PNG = {'jpg', 'jpeg'}
 ALLOWED_EXTENSIONS_PNG_TO_JPG = {'png'}
-ALLOWED_EXTENSIONS_IMAGE_TO_PDF = {'jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff'}
+ALLOWED_EXTENSIONS_IMAGE_TO_PDF = {'jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'bmp', 'tiff'}
 
 # Default configuration
 DEFAULT_CONFIG = {
@@ -1710,11 +1710,11 @@ def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
         allowed_ext_str = 'PNG'
     elif conversion_type == 'image_to_pdf':
         allowed_exts = ALLOWED_EXTENSIONS_IMAGE_TO_PDF
-        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
+        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF'
     else:
         # Default or unsupported conversion type, allow common image types
-        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG | ALLOWED_EXTENSIONS_PNG_TO_JPG | {'heic', 'webp', 'bmp', 'tiff'}
-        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
+        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG | ALLOWED_EXTENSIONS_PNG_TO_JPG | {'heic', 'heif', 'webp', 'bmp', 'tiff'}
+        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF'
 
 
     if file_ext not in allowed_exts:

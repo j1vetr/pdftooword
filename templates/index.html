@@ -1207,7 +1207,7 @@
                                         type="file" 
                                         name="file" 
                                         id="fileInput" 
-                                        accept=".jpg,.jpeg,.png,.heic,.webp,.bmp,.tiff,.tif,image/*" 
+                                        accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.bmp,.tiff,.tif,image/*" 
                                         required 
                                         class="hidden"
                                         style="display: none !important; position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"
@@ -1221,7 +1221,7 @@
                                         type="file" 
                                         name="files" 
                                         id="filesInput" 
-                                        accept=".jpg,.jpeg,.png,.heic,.webp,.bmp,.tiff,.tif,image/*" 
+                                        accept=".jpg,.jpeg,.png,.heic,.heif,.webp,.bmp,.tiff,.tif,image/*" 
                                         multiple
                                         class="hidden"
                                         style="display: none !important; position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0;"
@@ -1243,8 +1243,7 @@
                                             </div>
                                             <div>
                                                 <p class="text-xl font-semibold text-white mb-2" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
-                                                <p class="text-gray-400 compact-text" data-translate="supported_formats">{{ texts.supported_formats }}</p>
-                                                <p class="text-sm text-gray-500 mt-2" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
+                                                <p class="text-gray-400 compact-text" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
                                             </div>
                                         </div>
                                     </label>
@@ -2456,10 +2455,10 @@
                 }
 
                 // Check file extension only if size is valid
-                const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff', 'tif'];
+                const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'bmp', 'tiff', 'tif'];
                 if (!hasError && !allowedExtensions.includes(fileExt)) {
                     hasError = true;
-                    errorMessage = `${getTranslation('only_jpg_jpeg_accepted', currentLanguage).replace('JPG, JPEG', 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF')} (.${fileExt.toUpperCase()})`;
+                    errorMessage = `${getTranslation('only_jpg_jpeg_accepted', currentLanguage).replace('JPG, JPEG', 'JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF')} (.${fileExt.toUpperCase()})`;
                     errorHint = 'Please select a supported image file format and try again.';
                 }
 
@@ -2481,7 +2480,7 @@
                                     <div class="mt-3 p-2 bg-red-600/20 rounded-lg">
                                         <p class="text-red-100 text-xs">
                                             <strong>Tip:</strong> Maximum file size is {{ config.max_upload_size_mb }} MB. 
-                                            Supported formats: JPG, PNG, HEIC, WEBP, BMP, TIFF
+                                            Supported formats: JPG, PNG, HEIC, HEIF, WEBP, BMP, TIFF
                                         </p>
                                     </div>
                                 </div>
@@ -2757,19 +2756,19 @@
                         }
 
                         // MIME type validation (primary check)
-                        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/bmp', 'image/tiff', 'image/heic'];
+                        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/bmp', 'image/tiff', 'image/heic', 'image/heif'];
                         if (file.type && !allowedMimeTypes.includes(file.type)) {
                             hasError = true;
-                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed.`;
+                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF files are allowed.`;
                             errorHint = 'Please select a supported image file format.';
                             break;
                         }
 
                         // Fallback file extension check if MIME type is missing or generic
-                        const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff', 'tif'];
+                        const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'bmp', 'tiff', 'tif'];
                         if ((!file.type || file.type === 'application/octet-stream') && !allowedExtensions.includes(fileExt)) {
                             hasError = true;
-                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed.`;
+                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF files are allowed.`;
                             errorHint = 'Please select a supported image file format.';
                             break;
                         }
@@ -2808,7 +2807,7 @@
                                             <strong>Batch Processing Limits:</strong><br>
                                             • Maximum {{ config.max_upload_size_mb }} MB per file<br>
                                             • Maximum ${maxFiles} files per batch<br>
-                                            • Supported formats: JPG, PNG, HEIC, WEBP, BMP, TIFF
+                                            • Supported formats: JPG, PNG, HEIC, HEIF, WEBP, BMP, TIFF
                                         </p>
                                     </div>
                                 </div>
