@@ -1988,15 +1988,16 @@ def sitemap():
     """Generate dynamic sitemap.xml based on settings"""
     settings = load_settings()
     base_url = request.url_root.rstrip('/')
+    current_date = datetime.now().strftime('%Y-%m-%d')
 
     # Check if auto sitemap is enabled
     if not settings.get('auto_sitemap', True):
         # Return basic sitemap.xml if disabled
-        sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+        sitemap_xml = f'''<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
     <url>
-        <loc>''' + base_url + '''</loc>
-        <lastmod>''' + datetime.now().strftime('%Y-%m-%d') + '''</lastmod>
+        <loc>{base_url}/</loc>
+        <lastmod>{current_date}</lastmod>
         <changefreq>daily</changefreq>
         <priority>1.0</priority>
     </url>
@@ -2008,9 +2009,9 @@ def sitemap():
     changefreq = settings.get('sitemap_changefreq', 'daily')
     include_hreflang = settings.get('sitemap_hreflang', True) and settings.get('enable_hreflang', True)
 
-    # Define all routes with their priorities and change frequencies
-    routes = [
-        {'url': '', 'priority': homepage_priority, 'changefreq': changefreq},  # Homepage
+    # Define main routes with their priorities
+    main_routes = [
+        {'path': '/', 'priority': homepage_priority, 'changefreq': changefreq},
     ]
 
     # Add extra pages from settings
@@ -2019,53 +2020,57 @@ def sitemap():
         for page in extra_pages.split('\n'):
             page = page.strip()
             if page and not page.startswith('#'):  # Skip comments
-                page_url = page.lstrip('/')  # Remove leading slash if present
-                routes.append({
-                    'url': page_url,
+                # Ensure page starts with /
+                if not page.startswith('/'):
+                    page = '/' + page
+                main_routes.append({
+                    'path': page,
                     'priority': '0.6',
                     'changefreq': 'monthly'
                 })
 
-    # Get enabled languages from settings
+    # Get enabled languages
     enabled_languages = list(LANGUAGES.keys())
 
-    # Start sitemap XML
-    sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'''
-
+    # Start sitemap XML with proper namespace declarations
+    sitemap_xml = '<?xml version="1.0" encoding="UTF-8"?>\n'
+    sitemap_xml += '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'
+    
     if include_hreflang:
-        sitemap_xml += '''
-        xmlns:xhtml="http://www.w3.org/1999/xhtml"'''
+        sitemap_xml += ' xmlns:xhtml="http://www.w3.org/1999/xhtml"'
+    
+    sitemap_xml += '>\n'
 
-    sitemap_xml += '>'
-
-    for route in routes:
+    # Generate URLs for each route and language combination
+    for route in main_routes:
         for lang in enabled_languages:
-            if route['url']:
-                url = f"{base_url}/{route['url']}?lang={lang}"
+            # Build the main URL
+            if route['path'] == '/':
+                main_url = f"{base_url}/?lang={lang}"
             else:
-                url = f"{base_url}/?lang={lang}"
-
+                main_url = f"{base_url}{route['path']}?lang={lang}"
+            
+            # Start URL entry
+            sitemap_xml += '    <url>\n'
+            sitemap_xml += f'        <loc>{main_url}</loc>\n'
+            sitemap_xml += f'        <lastmod>{current_date}</lastmod>\n'
+            sitemap_xml += f'        <changefreq>{route["changefreq"]}</changefreq>\n'
+            sitemap_xml += f'        <priority>{route["priority"]}</priority>\n'
+            
             # Add hreflang alternates if enabled
-            alternates = ""
             if include_hreflang:
                 for alt_lang in enabled_languages:
-                    if route['url']:
-                        alt_url = f"{base_url}/{route['url']}?lang={alt_lang}"
-                    else:
+                    if route['path'] == '/':
                         alt_url = f"{base_url}/?lang={alt_lang}"
-                    alternates += f'\n        <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>'
+                    else:
+                        alt_url = f"{base_url}{route['path']}?lang={alt_lang}"
+                    sitemap_xml += f'        <xhtml:link rel="alternate" hreflang="{alt_lang}" href="{alt_url}"/>\n'
+            
+            # Close URL entry
+            sitemap_xml += '    </url>\n'
 
-            sitemap_xml += f'''
-    <url>
-        <loc>{url}</loc>
-        <lastmod>{datetime.now().strftime('%Y-%m-%d')}</lastmod>
-        <changefreq>{route['changefreq']}</changefreq>
-        <priority>{route['priority']}</priority>{alternates}
-    </url>'''
-
-    sitemap_xml += '''
-</urlset>'''
+    # Close sitemap
+    sitemap_xml += '</urlset>'
 
     return Response(sitemap_xml, mimetype='application/xml')
 
@@ -2676,6 +2681,64 @@ def clear_stats():
         flash(f'İstatistikler temizlenirken hata oluştu: {str(e)}', 'error')
 
     return redirect(url_for('admin_panel'))
+
+@app.route('/admin/regenerate-sitemap', methods=['POST'])
+@login_required
+def regenerate_sitemap():
+    """Force regenerate sitemap.xml"""
+    try:
+        # Force sitemap generation by calling the sitemap route internally
+        with app.test_request_context('/sitemap.xml'):
+            sitemap_response = sitemap()
+        
+        if sitemap_response.status_code == 200:
+            flash('Sitemap.xml başarıyla yeniden oluşturuldu!', 'success')
+        else:
+            flash('Sitemap.xml oluşturulurken hata oluştu!', 'error')
+    except Exception as e:
+        flash(f'Sitemap.xml oluşturulurken hata oluştu: {str(e)}', 'error')
+    
+    return jsonify({'success': True, 'message': 'Sitemap regenerated'})
+
+@app.route('/admin/regenerate-robots', methods=['POST'])
+@login_required
+def regenerate_robots():
+    """Force regenerate robots.txt"""
+    try:
+        # Force robots generation by calling the robots route internally
+        with app.test_request_context('/robots.txt'):
+            robots_response = robots()
+        
+        if robots_response.status_code == 200:
+            flash('Robots.txt başarıyla yeniden oluşturuldu!', 'success')
+        else:
+            flash('Robots.txt oluşturulurken hata oluştu!', 'error')
+    except Exception as e:
+        flash(f'Robots.txt oluşturulurken hata oluştu: {str(e)}', 'error')
+    
+    return jsonify({'success': True, 'message': 'Robots.txt regenerated'})
+
+@app.route('/admin/regenerate-seo-files', methods=['POST'])
+@login_required
+def regenerate_seo_files():
+    """Force regenerate both sitemap.xml and robots.txt"""
+    try:
+        # Regenerate sitemap
+        with app.test_request_context('/sitemap.xml'):
+            sitemap_response = sitemap()
+        
+        # Regenerate robots
+        with app.test_request_context('/robots.txt'):
+            robots_response = robots()
+        
+        if sitemap_response.status_code == 200 and robots_response.status_code == 200:
+            flash('SEO dosyaları (sitemap.xml ve robots.txt) başarıyla yeniden oluşturuldu!', 'success')
+        else:
+            flash('SEO dosyaları oluşturulurken hata oluştu!', 'error')
+    except Exception as e:
+        flash(f'SEO dosyaları oluşturulurken hata oluştu: {str(e)}', 'error')
+    
+    return jsonify({'success': True, 'message': 'SEO files regenerated'})
 
 # Error handlers
 @app.errorhandler(404)
