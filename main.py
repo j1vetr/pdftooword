@@ -703,7 +703,7 @@ FAQ_DATA = {
     'es': [
         {
             'question': '¿Qué es la conversión de Imagen a PDF y por qué es necesaria?',
-            'answer': 'La conversión de Imagen a PDF es el proceso de convertir varios formatos de archivo de imagen (como JPG, PNG, HEIC, etc.) en un documento PDF. Esto es útil para combinar múltiples imágenes en un solo archivo, preservar el diseño del documento o compartir imágenes en un formato universalmente accesible.'
+            'answer': 'La conversión de Imagen a PDF es el proceso de convertir varios formats de archivo de imagen (como JPG, PNG, HEIC, etc.) en un documento PDF. Esto es útil para combinar múltiples imágenes en un solo archivo, preservar el diseño del documento o compartir imágenes en un formato universalmente accesible.'
         },
         {
             'question': '¿Es seguro el convertidor en línea de Imagen a PDF?',
@@ -719,7 +719,7 @@ FAQ_DATA = {
         },
         {
             'question': '¿Cuál es el tamaño máximo de archivo que puedo cargar?',
-            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (este límite se puede ajustar en la configuración del administrador). Este tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
+            'answer': 'Con nuestro convertidor de Imagen a PDF, puede cargar archivos de hasta 10 MB de una vez (esta límite puede ser ajustado en las configuraciones de administración). Esta tamaño es suficiente para la mayoría de los archivos de imagen. Para archivos más grandes, es posible que deba comprimirlos primero o utilizar una conversión por lotes para varios archivos más pequeños.'
         }
     ],
     'de': [
@@ -751,7 +751,7 @@ FAQ_DATA = {
         },
         {
             'question': 'Le convertisseur en ligne d\'Image en PDF est-il sûr?',
-            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après traitement. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
+            'answer': 'Oui, notre convertisseur d\'Image en PDF est entièrement sûr. Vos fichiers téléchargés sont protégés par un cryptage SSL et automatiquement supprimés de nos serveurs après conversion. Aucun fichier n\'est stocké ou partagé avec des tiers. Votre confidentialité est notre priorité.'
         },
         {
             'question': 'Combien de temps prend la conversion d\'Image en PDF?',
@@ -1562,424 +1562,304 @@ def get_file_extension(filename):
         return filename.rsplit('.', 1)[1].lower()
     return ''
 
-def validate_file_upload(file, conversion_type='jpg_to_png', max_size_mb=10):
-    """Validate file upload and return validation result with specific error messages"""
-    result = {
-        'valid': False,
-        'error_type': None,
-        'error_message': None,
-        'file_size': 0
+def allowed_file_image_to_pdf(filename):
+    """Check if file extension is allowed for image to PDF conversion"""
+    return '.' in filename and \
+           filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS_IMAGE_TO_PDF
+
+def get_file_size_mb(file_obj):
+    """Get file size in MB"""
+    file_obj.seek(0, 2)  # Seek to end
+    size = file_obj.tell()
+    file_obj.seek(0)     # Seek back to beginning
+    return size / (1024 * 1024)
+
+def validate_file_upload(file, max_size_mb, lang='en'):
+    """Validate a single file upload and return error message if invalid"""
+    if not file or file.filename == '':
+        return get_error_message('no_file_selected', lang)
+
+    # Check file type
+    if not allowed_file_image_to_pdf(file.filename):
+        supported_extensions = ', '.join(ALLOWED_EXTENSIONS_IMAGE_TO_PDF).upper()
+        return f"{get_error_message('only_jpg_jpeg_accepted', lang)} ({supported_extensions})"
+
+    # Check file size
+    file_size_mb = get_file_size_mb(file)
+    if file_size_mb > max_size_mb:
+        return f"{get_error_message('file_too_large', lang)} {file_size_mb:.1f} MB. {get_error_message('file_too_large_max', lang)} {max_size_mb} MB)"
+
+    return None  # No errors
+
+def get_error_message(key, lang='en'):
+    """Get error message in specified language"""
+    error_messages = {
+        'en': {
+            'no_file_selected': 'No file selected',
+            'only_jpg_jpeg_accepted': 'Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are accepted',
+            'file_too_large': 'File size is too large:',
+            'file_too_large_max': 'Maximum:',
+            'max_files_exceeded': 'Maximum 20 files can be selected',
+            'conversion_error': 'Conversion error:'
+        },
+        'tr': {
+            'no_file_selected': 'Dosya seçilmedi',
+            'only_jpg_jpeg_accepted': 'Sadece JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyaları kabul edilmektedir',
+            'file_too_large': 'Dosya boyutu çok büyük:',
+            'file_too_large_max': 'Maksimum:',
+            'max_files_exceeded': 'En fazla 20 dosya seçebilirsiniz',
+            'conversion_error': 'Dönüştürme hatası:'
+        }
     }
 
-    if not file or file.filename == '':
-        result['error_type'] = 'no_file'
-        result['error_message'] = get_text('please_select_file')
-        return result
+    messages = error_messages.get(lang, error_messages['en'])
+    return messages.get(key, key)
 
-    # CRITICAL: Check file size FIRST before any other operations
+def clean_old_files():
+    """Clean old files based on configuration"""
     try:
-        # Get current position
-        current_pos = file.stream.tell()
-        # Seek to end to get size
-        file.stream.seek(0, 2)
-        file_size = file.stream.tell()
-        # Reset to original position
-        file.stream.seek(current_pos)
-        result['file_size'] = file_size
+        config = load_config()
+        delete_after_minutes = config.get('delete_after_minutes', 60)
+        current_time = datetime.now()
 
-        # Use dynamic max size from admin settings
-        max_size_bytes = max_size_mb * 1024 * 1024
-        if file_size > max_size_bytes:
-            result['error_type'] = 'file_too_large'
-            result['error_message'] = f"{get_text('file_too_large')} {max_size_mb} {get_text('mb_per_file')}"
-            return result
+        # Clean converted files
+        for filename in os.listdir(CONVERTED_FOLDER):
+            file_path = os.path.join(CONVERTED_FOLDER, filename)
+            if os.path.isfile(file_path):
+                file_time = datetime.fromtimestamp(os.path.getctime(file_path))
+                if current_time - file_time > timedelta(minutes=delete_after_minutes):
+                    os.remove(file_path)
 
-        # Also check for zero-size files
-        if file_size == 0:
-            result['error_type'] = 'empty_file'
-            result['error_message'] = get_text('no_file_selected')
-            return result
+        # Clean uploaded files
+        for filename in os.listdir(UPLOAD_FOLDER):
+            file_path = os.path.join(UPLOAD_FOLDER, filename)
+            if os.path.isfile(file_path):
+                file_time = datetime.fromtimestamp(os.path.getctime(file_path))
+                if current_time - file_time > timedelta(minutes=delete_after_minutes):
+                    os.remove(file_path)
 
     except Exception as e:
-        result['error_type'] = 'file_read_error'
-        result['error_message'] = f'Unable to read file: {str(e)}'
-        return result
-
-    # Check file extension after size validation
-    file_ext = get_file_extension(file.filename)
-    if not file_ext:
-        result['error_type'] = 'no_extension'
-        result['error_message'] = 'File must have a valid extension'
-        return result
-
-    if conversion_type == 'jpg_to_png':
-        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG
-        allowed_ext_str = 'JPG, JPEG'
-    elif conversion_type == 'png_to_jpg':
-        allowed_exts = ALLOWED_EXTENSIONS_PNG_TO_JPG
-        allowed_ext_str = 'PNG'
-    elif conversion_type == 'image_to_pdf':
-        allowed_exts = ALLOWED_EXTENSIONS_IMAGE_TO_PDF
-        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
-    else:
-        # Default or unsupported conversion type, allow common image types
-        allowed_exts = ALLOWED_EXTENSIONS_JPG_TO_PNG | ALLOWED_EXTENSIONS_PNG_TO_JPG | {'heic', 'webp', 'bmp', 'tiff'}
-        allowed_ext_str = 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF'
-
-
-    if file_ext not in allowed_exts:
-        result['error_type'] = 'invalid_extension'
-        result['error_message'] = get_text('only_jpg_jpeg_accepted').replace('JPG and JPEG', allowed_ext_str)
-        return result
-
-    result['valid'] = True
-    return result
-
-def allowed_image_file(filename):
-    """Check if file is an allowed image type for favicon/OG images"""
-    ALLOWED_IMAGE_EXTENSIONS = {'png', 'jpg', 'jpeg', 'ico', 'svg'}
-    return '.' in filename and \
-           filename.rsplit('.', 1)[1].lower() in ALLOWED_IMAGE_EXTENSIONS
-
-def save_uploaded_image(file, image_type):
-    """Save uploaded image and return URL"""
-    if file and allowed_image_file(file.filename):
-        # Generate unique filename
-        file_ext = file.filename.rsplit('.', 1)[1].lower()
-        unique_filename = f"{image_type}_{uuid.uuid4().hex}.{file_ext}"
-        file_path = os.path.join(IMAGES_FOLDER, unique_filename)
-
-        # Save file
-        file.save(file_path)
-
-        # Return relative URL
-        return f"/static/images/{unique_filename}"
-    return None
-
-
-
-@app.before_request
-def before_request():
-    """Clean up old files before each request"""
-    cleanup_old_files()
-
-@app.route('/api/translations')
-def get_translations():
-    """API endpoint to get all translations for client-side use"""
-    return jsonify({
-        'languages': LANGUAGES,
-        'language_names': LANGUAGE_NAMES
-    })
-
-@app.route('/')
-def index():
-    config = load_config()
-    settings = load_settings()
-
-    # Handle language selection
-    lang = request.args.get('lang', detect_language())
-    if lang in LANGUAGES:
-        session['language'] = lang
-    else:
-        lang = 'en'
-
-    # Log visitor
-    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
-    if ip_address:
-        ip_address = ip_address.split(',')[0].strip()
-    country = get_country_from_ip(ip_address)
-    log_visitor(ip_address, country)
-
-    # Generate hreflang tags
-    hreflang_tags = []
-    if settings.get('enable_hreflang', True):
-        base_url = request.url_root.rstrip('/')
-        for lang_code in LANGUAGES.keys():
-            hreflang_tags.append({
-                'lang': lang_code,
-                'url': f"{base_url}/?lang={lang_code}"
-            })
-
-    # Get language-specific meta description
-    meta_desc = settings.get('language_meta_descriptions', {}).get(lang) or get_meta_description(lang, 'image_to_pdf')
-
-    # Parse structured data from settings
-    structured_data_software = ""
-    structured_data_faq = ""
-
-    if settings.get('structured_data_software'):
-        try:
-            structured_data_software = json.loads(settings['structured_data_software'])
-        except:
-            structured_data_software = ""
-
-    if settings.get('structured_data_faq'):
-        try:
-            structured_data_faq = json.loads(settings['structured_data_faq'])
-        except:
-            structured_data_faq = ""
-
-    return render_template('index.html',
-                         config=config,
-                         settings=settings,
-                         stats=get_stats_summary(),
-                         lang=lang,
-                         texts=LANGUAGES[lang],
-                         faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
-                         language_names=LANGUAGE_NAMES,
-                         all_languages=LANGUAGES,
-                         meta_description=meta_desc,
-                         hreflang_tags=hreflang_tags,
-                         structured_data_software=structured_data_software,
-                         structured_data_faq=structured_data_faq,
-                         FAQ_DATA=FAQ_DATA)
+        print(f"Error cleaning files: {e}")
 
 @app.route('/upload', methods=['POST'])
 def upload_file():
-    config = load_config()
-    settings = load_settings()
-    ip_address = request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
-    if ip_address:
-        ip_address = ip_address.split(',')[0].strip()
-
+    """Handle file uploads for image to PDF conversion"""
     try:
-        # Check if it's batch upload
+        clean_old_files()
+        config = load_config()
+        max_size_mb = config.get('max_upload_size_mb', 10)
+        lang = detect_language()
+
+        # Check if it's batch mode
         batch_mode = request.form.get('batch_mode') == 'true'
 
         if batch_mode:
-            return handle_batch_upload(config, settings, ip_address)
-        else:
-            return handle_single_upload(config, settings, ip_address)
+            # Handle batch upload
+            files = request.files.getlist('files')
 
-    except Exception as e:
-        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
-        log_error('conversion_error', str(e), None, ip_address)
-        flash(error_msg, 'error')
-        return redirect(url_for('index'))
+            # Filter out empty files
+            files = [f for f in files if f.filename != '']
 
-def handle_single_upload(config, settings, ip_address):
-    lang = session.get('language', 'en')
-    texts = LANGUAGES.get(lang, LANGUAGES['en'])
+            if not files:
+                flash(get_error_message('no_file_selected', lang), 'error')
+                return redirect(url_for('index'))
 
-    try:
-        file = request.files.get('file')
+            if len(files) > 20:  # Max batch files limit
+                flash(get_error_message('max_files_exceeded', lang), 'error')
+                return redirect(url_for('index'))
 
-        # Use dynamic max size from admin config
-        max_size_mb = config.get('max_upload_size_mb', 10)
+            # Validate all files first
+            for file in files:
+                error_msg = validate_file_upload(file, max_size_mb, lang)
+                if error_msg:
+                    flash(f"{error_msg} ({file.filename})", 'error')
+                    return redirect(url_for('index'))
 
-        # STRICT VALIDATION: Check file size and type BEFORE any processing
-        validation_result = validate_file_upload(file, 'image_to_pdf', max_size_mb)
+            converted_files = []
+            total_size = 0
 
-        if not validation_result['valid']:
-            # Log the error with detailed information
-            error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
-            log_error('upload_validation_failed', error_details, file.filename if file else None, ip_address)
+            # Process all files
+            for file in files:
+                file_size_mb = get_file_size_mb(file)
+                total_size += file_size_mb
 
-            # Return immediately with user-friendly error on same page
-            return render_template('index.html',
-                                 config=config,
-                                 settings=settings,
-                                 lang=lang,
-                                 texts=texts,
-                                 language_names=LANGUAGE_NAMES,
+                # Create unique filename with conversion number
+                conversion_number = get_next_conversion_number()
+                filename = secure_filename(file.filename)
+                name_without_ext = os.path.splitext(filename)[0]
+
+                # Save uploaded file
+                upload_path = os.path.join(UPLOAD_FOLDER, filename)
+                file.save(upload_path)
+
+                try:
+                    # Convert to PDF using ReportLab
+                    output_filename = f"{name_without_ext}_converted_{conversion_number}.pdf"
+                    output_path = os.path.join(CONVERTED_FOLDER, output_filename)
+
+                    # Open and convert image
+                    with Image.open(upload_path) as img:
+                        # Convert to RGB if needed
+                        if img.mode in ('RGBA', 'LA', 'P'):
+                            img = img.convert('RGB')
+
+                        # Create PDF
+                        img_width, img_height = img.size
+                        aspect_ratio = img_height / img_width
+
+                        # Calculate page size (fit to A4 with margins)
+                        max_width = 500  # points (about 7 inches)
+                        max_height = 700  # points (about 9.7 inches)
+
+                        if img_width > img_height:
+                            pdf_width = min(max_width, img_width * 72 / 300)  # Assuming 300 DPI
+                            pdf_height = pdf_width * aspect_ratio
+                        else:
+                            pdf_height = min(max_height, img_height * 72 / 300)  # Assuming 300 DPI
+                            pdf_width = pdf_height / aspect_ratio
+
+                        from reportlab.pdfgen import canvas
+                        from reportlab.lib.utils import ImageReader
+
+                        c = canvas.Canvas(output_path, pagesize=(pdf_width, pdf_height))
+                        c.drawImage(ImageReader(img), 0, 0, pdf_width, pdf_height)
+                        c.save()
+
+                    # Update statistics
+                    update_stats(filename, output_filename, file_size_mb)
+
+                    converted_files.append({
+                        'original': filename,
+                        'converted': output_filename,
+                        'size_mb': round(file_size_mb, 2)
+                    })
+
+                    # Clean up uploaded file
+                    os.remove(upload_path)
+
+                except Exception as e:
+                    # Clean up on error
+                    if os.path.exists(upload_path):
+                        os.remove(upload_path)
+                    log_error("batch_conversion", str(e), filename)
+                    flash(f"{get_error_message('conversion_error', lang)} ({filename}): {str(e)}", 'error')
+                    return redirect(url_for('index'))
+
+            # Create ZIP file
+            zip_filename = f"converted_images_{datetime.now().strftime('%Y%m%d_%H%M%S')}.zip"
+            zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
+
+            with zipfile.ZipFile(zip_path, 'w') as zipf:
+                for file_info in converted_files:
+                    pdf_path = os.path.join(CONVERTED_FOLDER, file_info['converted'])
+                    if os.path.exists(pdf_path):
+                        zipf.write(pdf_path, file_info['converted'])
+
+            batch_info = {
+                'file_count': len(converted_files),
+                'files': converted_files,
+                'total_size_mb': round(total_size, 2)
+            }
+
+            return render_template('index.html', 
+                                 converted_zip=zip_filename,
+                                 batch_info=batch_info,
+                                 lang=lang, 
+                                 texts=get_texts(lang),
                                  all_languages=LANGUAGES,
-                                 faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']),
-                                 meta_description=get_meta_description(lang, 'image_to_pdf'),
-                                 upload_error=validation_result['error_message'],
-                                 error_type=validation_result['error_type'],
-                                 FAQ_DATA=FAQ_DATA)
+                                 language_names=LANGUAGE_NAMES,
+                                 meta_description=get_texts(lang)['description'],
+                                 stats=get_stats_summary(),
+                                 config=config,
+                                 settings=load_settings(),
+                                 faq_data=FAQ_DATA.get(lang, []),
+                                 hreflang_tags=get_hreflang_tags())
 
-        # Only proceed if validation passes
-        # Sanitize Turkish characters in filename after validation passes
-        sanitized_filename = sanitize_turkish_filename(file.filename)
+        else:
+            # Handle single file upload
+            file = request.files.get('file')
 
-        # Reset file stream position before reading
-        file.stream.seek(0)
+            # Validate file
+            error_msg = validate_file_upload(file, max_size_mb, lang)
+            if error_msg:
+                flash(error_msg, 'error')
+                return redirect(url_for('index'))
 
-        # Open and convert the image
-        img = Image.open(file.stream)
+            file_size_mb = get_file_size_mb(file)
 
-        # Convert to RGB if necessary (required for PDF)
-        if img.mode not in ('RGB', 'RGBA'):
-            img = img.convert('RGB')
-        elif img.mode == 'RGBA':
-            # Create white background for transparent images
-            background = Image.new('RGB', img.size, (255, 255, 255))
-            background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
-            img = background
+            # Create unique filename with conversion number
+            conversion_number = get_next_conversion_number()
+            filename = secure_filename(file.filename)
+            name_without_ext = os.path.splitext(filename)[0]
 
-        # Generate SEO-friendly output filename
-        original_name = secure_filename(sanitized_filename)
-        conversion_number = get_next_conversion_number()
-        output_filename = f"converted-{conversion_number}.pdf"
-        output_path = os.path.join(CONVERTED_FOLDER, output_filename)
-
-        # Save as PDF
-        img.save(output_path, 'PDF', resolution=100.0, quality=95)
-
-        # Calculate input file size in MB (from validation result)
-        input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
-
-        # Update statistics with input file size
-        update_stats(original_name, output_filename, input_file_size_mb)
-
-        lang = session.get('language', 'en')
-        texts = LANGUAGES.get(lang, LANGUAGES['en'])
-        success_message = f"🎉 {original_name} {texts['file_converted_successfully']}"
-        flash(success_message, 'success')
-
-        return render_template('index.html',
-                             converted_file=output_filename,
-                             original_filename=original_name,
-                             config=config,
-                             settings=settings,
-                             stats=get_stats_summary(),
-                             lang=lang,
-                             texts=LANGUAGES[lang],
-                             language_names=LANGUAGE_NAMES,
-                             all_languages=LANGUAGES,
-                             faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']))
-
-    except Exception as e:
-        error_msg = f'Dönüştürme sırasında hata oluştu: {str(e)}'
-        log_error('conversion_error', str(e), file.filename if 'file' in locals() else None, ip_address)
-        flash(error_msg, 'error')
-        return redirect(url_for('index'))
-
-def handle_batch_upload(config, settings, ip_address):
-    lang = session.get('language', 'en')
-    texts = LANGUAGES.get(lang, LANGUAGES['en'])
-
-    try:
-        files = request.files.getlist('files')
-        max_batch_files = settings.get('max_batch_files', 20)
-
-        if not files or len(files) == 0:
-            flash(texts['please_select_file'], 'error')
-            return redirect(url_for('index'))
-
-        if len(files) > max_batch_files:
-            flash(f"{texts['max_files_exceeded']} {max_batch_files} {texts['files_can_be_selected']}", 'error')
-            return redirect(url_for('index'))
-
-        converted_files = []
-        total_size_mb = 0
-
-        # Create a unique batch folder
-        batch_id = int(time.time())
-        batch_folder = os.path.join(CONVERTED_FOLDER, f'batch_{batch_id}')
-        os.makedirs(batch_folder, exist_ok=True)
-
-        for file in files:
-            if file.filename == '':
-                continue
-
-            # Use dynamic max size from admin config
-            max_size_mb = config.get('max_upload_size_mb', 10)
-
-            # Validate each file
-            validation_result = validate_file_upload(file, 'image_to_pdf', max_size_mb)
-
-            if not validation_result['valid']:
-                # Log detailed error information
-                error_details = f"{validation_result['error_message']} (Size: {validation_result.get('file_size', 0) / (1024*1024):.1f} MB, Limit: {max_size_mb} MB)"
-                log_error('batch_upload_validation_failed', error_details, file.filename, ip_address)
-
-                # Show user-friendly error message
-                flash(f'{file.filename}: {validation_result["error_message"]}', 'error')
-                continue
-
-            # Only proceed if validation passes
-            # Sanitize Turkish characters in filename after validation passes
-            sanitized_filename = sanitize_turkish_filename(file.filename)
+            # Save uploaded file
+            upload_path = os.path.join(UPLOAD_FOLDER, filename)
+            file.save(upload_path)
 
             try:
-                # Reset file stream position before reading
-                file.stream.seek(0)
+                # Convert to PDF using ReportLab
+                output_filename = f"{name_without_ext}_converted_{conversion_number}.pdf"
+                output_path = os.path.join(CONVERTED_FOLDER, output_filename)
 
-                # Open and convert the image
-                img = Image.open(file.stream)
+                # Open and convert image
+                with Image.open(upload_path) as img:
+                    # Convert to RGB if needed
+                    if img.mode in ('RGBA', 'LA', 'P'):
+                        img = img.convert('RGB')
 
-                # Convert to RGB if necessary (required for PDF)
-                if img.mode not in ('RGB', 'RGBA'):
-                    img = img.convert('RGB')
-                elif img.mode == 'RGBA':
-                    # Create white background for transparent images
-                    background = Image.new('RGB', img.size, (255, 255, 255))
-                    background.paste(img, mask=img.split()[-1] if img.mode == 'RGBA' else None)
-                    img = background
+                    # Create PDF
+                    img_width, img_height = img.size
+                    aspect_ratio = img_height / img_width
 
-                # Generate SEO-friendly output filename
-                original_name = secure_filename(sanitized_filename)
-                conversion_number = get_next_conversion_number()
-                output_filename = f"converted-{conversion_number}.pdf"
-                output_path = os.path.join(batch_folder, output_filename)
+                    # Calculate page size (fit to A4 with margins)
+                    max_width = 500  # points (about 7 inches)
+                    max_height = 700  # points (about 9.7 inches)
 
-                # Save as PDF
-                img.save(output_path, 'PDF', resolution=100.0, quality=95)
+                    if img_width > img_height:
+                        pdf_width = min(max_width, img_width * 72 / 300)  # Assuming 300 DPI
+                        pdf_height = pdf_width * aspect_ratio
+                    else:
+                        pdf_height = min(max_height, img_height * 72 / 300)  # Assuming 300 DPI
+                        pdf_width = pdf_height / aspect_ratio
 
-                # Calculate input file size in MB (from validation result)
-                input_file_size_mb = validation_result['file_size'] / (1024 * 1024)
-                total_size_mb += input_file_size_mb
+                    from reportlab.pdfgen import canvas
+                    from reportlab.lib.utils import ImageReader
 
-                # Update statistics with input file size
-                update_stats(original_name, output_filename, input_file_size_mb)
+                    c = canvas.Canvas(output_path, pagesize=(pdf_width, pdf_height))
+                    c.drawImage(ImageReader(img), 0, 0, pdf_width, pdf_height)
+                    c.save()
 
-                converted_files.append({
-                    'original': original_name,
-                    'converted': output_filename,
-                    'size_mb': input_file_size_mb
-                })
+                # Update statistics
+                update_stats(filename, output_filename, file_size_mb)
+
+                # Clean up uploaded file
+                os.remove(upload_path)
+
+                return render_template('index.html', 
+                                     converted_file=output_filename,
+                                     original_filename=filename,
+                                     lang=lang, 
+                                     texts=get_texts(lang),
+                                     all_languages=LANGUAGES,
+                                     language_names=LANGUAGE_NAMES,
+                                     meta_description=get_texts(lang)['description'],
+                                     stats=get_stats_summary(),
+                                     config=config,
+                                     settings=load_settings(),
+                                     faq_data=FAQ_DATA.get(lang, []),
+                                     hreflang_tags=get_hreflang_tags())
 
             except Exception as e:
-                log_error('batch_conversion_error', str(e), file.filename, ip_address)
-                flash(f'{file.filename}: {texts["conversion_error_for_file"]} - {str(e)}', 'error')
-                continue
-
-        if not converted_files:
-            flash(texts['no_files_converted'], 'error')
-            # Clean up empty batch folder
-            if os.path.exists(batch_folder):
-                shutil.rmtree(batch_folder)
-            return redirect(url_for('index'))
-
-        # Create ZIP file
-        zip_filename = f'converted_images_{batch_id}.zip'
-        zip_path = os.path.join(CONVERTED_FOLDER, zip_filename)
-
-        with zipfile.ZipFile(zip_path, 'w', zipfile.ZIP_DEFLATED) as zipf:
-            for converted_file in converted_files:
-                file_path = os.path.join(batch_folder, converted_file['converted'])
-                zipf.write(file_path, converted_file['converted'])
-
-        # Clean up individual files
-        shutil.rmtree(batch_folder)
-
-        lang = session.get('language', 'en')
-        texts = LANGUAGES.get(lang, LANGUAGES['en'])
-        success_message = f'🎉 {len(converted_files)} {texts["files_converted_successfully"]} {texts["download_zip"]}!'
-        flash(success_message, 'success')
-
-        return render_template('index.html',
-                             converted_zip=zip_filename,
-                             batch_info={
-                                 'file_count': len(converted_files),
-                                 'total_size_mb': round(total_size_mb, 2),
-                                 'files': converted_files
-                             },
-                             config=config,
-                             settings=settings,
-                             stats=get_stats_summary(),
-                             lang=lang,
-                             texts=LANGUAGES[lang],
-                             language_names=LANGUAGE_NAMES,
-                             all_languages=LANGUAGES,
-                             faq_data=FAQ_DATA.get(lang, FAQ_DATA['en']))
+                # Clean up on error
+                if os.path.exists(upload_path):
+                    os.remove(upload_path)
+                log_error("conversion", str(e), filename)
+                flash(f"{get_error_message('conversion_error', lang)} {str(e)}", 'error')
+                return redirect(url_for('index'))
 
     except Exception as e:
-        error_msg = f'Toplu dönüştürme sırasında hata oluştu: {str(e)}'
-        log_error('batch_conversion_error', str(e), None, ip_address)
-        flash(error_msg, 'error')
+        log_error("upload", str(e))
+        flash(f"Upload error: {str(e)}", 'error')
         return redirect(url_for('index'))
 
 # SITEMAP AND ROBOTS.TXT GENERATION
@@ -2250,7 +2130,7 @@ def save_admin_settings():
             'max_batch_files': int(request.form.get('max_batch_files', 20)),
             'seo_title': request.form.get('seo_title', DEFAULT_SETTINGS['seo_title']),
             'seo_description': request.form.get('seo_description', DEFAULT_SETTINGS['seo_description']),
-            'footer_text': request.form.get('footer_text', DEFAULT_SETTINGS['footer_text'])
+            'footer_text': request.form.get('footer_text', '')
         })
 
         save_settings(settings)
@@ -2389,9 +2269,9 @@ def edit_user(user_id):
 @login_required
 def save_multilingual_seo():
     """Handle multilingual site content and SEO settings"""
+    settings = load_settings()
+
     try:
-        settings = load_settings()
-        
         # Initialize dictionaries if they don't exist
         if 'language_titles' not in settings:
             settings['language_titles'] = {}
@@ -2399,24 +2279,24 @@ def save_multilingual_seo():
             settings['language_meta_descriptions'] = {}
         if 'language_keywords' not in settings:
             settings['language_keywords'] = {}
-        
+
         # Process each language
         for lang_code in LANGUAGES.keys():
             # Site titles
             title_field = f'site_title_{lang_code}'
             if request.form.get(title_field):
                 settings['language_titles'][lang_code] = request.form.get(title_field).strip()
-            
+
             # Meta descriptions
             desc_field = f'meta_description_{lang_code}'
             if request.form.get(desc_field):
-                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_field).strip()
-            
+                settings['language_meta_descriptions'][lang_code] = request.form.get(desc_key)
+
             # Keywords
             keywords_field = f'keywords_{lang_code}'
             if request.form.get(keywords_field):
                 settings['language_keywords'][lang_code] = request.form.get(keywords_field).strip()
-        
+
         # Handle Open Graph and other meta settings
         settings['og_image_url'] = request.form.get('og_image_url', '')
         settings['og_image_width'] = request.form.get('og_image_width', '1200')
@@ -2425,13 +2305,13 @@ def save_multilingual_seo():
         settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
         settings['preload_fonts'] = request.form.get('preload_fonts', '')
         settings['preload_css'] = request.form.get('preload_css', '')
-        
+
         save_settings(settings)
         flash('Çok dilli içerik ayarları başarıyla kaydedildi!', 'success')
-        
+
     except Exception as e:
         flash(f'Çok dilli ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
-    
+
     return redirect(url_for('admin_panel'))
 
 @app.route('/admin/save-settings', methods=['POST'])
