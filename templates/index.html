@@ -876,6 +876,13 @@
             }
         }
 
+        /* Shake animation for error feedback */
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            10%, 30%, 50%, 70%, 90% { transform: translateX(-5px); }
+            20%, 40%, 60%, 80% { transform: translateX(5px); }
+        }
+
         /* Responsive Logo Styles */
         .responsive-logo {
             transition: all 0.3s ease;
@@ -2340,42 +2347,52 @@
                 let errorMessage = '';
                 let errorHint = '';
 
-                // Check file size
+                // Check file size FIRST - this is the main validation we want to catch early
                 if (file.size > maxSize) {
                     hasError = true;
-                    errorMessage = `File size (${(file.size / (1024*1024)).toFixed(1)} MB) exceeds the maximum limit of {{ config.max_upload_size_mb }} MB`;
-                    errorHint = 'Try compressing your image or select a smaller file.';
+                    const fileSizeMB = (file.size / (1024*1024)).toFixed(1);
+                    const maxSizeMB = {{ config.max_upload_size_mb }};
+                    errorMessage = getTranslation('file_too_large_max', currentLanguage) + ` ${fileSizeMB} MB). ` + 
+                                  getTranslation('max_size', currentLanguage) + ` ${maxSizeMB} MB`;
+                    errorHint = 'Please try compressing your image or select a smaller file. Large files can slow down the conversion process.';
                 }
 
                 // Check for empty files
                 if (!hasError && file.size === 0) {
                     hasError = true;
-                    errorMessage = 'The selected file is empty.';
-                    errorHint = 'Please choose a valid image file.';
+                    errorMessage = getTranslation('no_file_selected', currentLanguage);
+                    errorHint = 'Please choose a valid image file with content.';
                 }
 
                 // Check file extension only if size is valid
                 const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'webp', 'bmp', 'tiff', 'tif'];
                 if (!hasError && !allowedExtensions.includes(fileExt)) {
                     hasError = true;
-                    errorMessage = `Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed. You selected a .${fileExt.toUpperCase()} file.`;
-                    errorHint = 'Please select a supported image file and try again.';
+                    errorMessage = `${getTranslation('only_jpg_jpeg_accepted', currentLanguage).replace('JPG, JPEG', 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF')} (.${fileExt.toUpperCase()})`;
+                    errorHint = 'Please select a supported image file format and try again.';
                 }
 
                 if (hasError) {
-                    // Show error message
+                    // Show prominent inline error message with file size warning
                     const errorDiv = document.createElement('div');
                     errorDiv.id = 'clientUploadError';
                     errorDiv.className = 'mt-4 animate-slideUp';
                     errorDiv.innerHTML = `
-                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
-                            <div class="flex items-center">
-                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400 shadow-lg">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-red-400 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
                                 </svg>
                                 <div class="flex-1">
-                                    <p class="text-red-300 font-medium">${errorMessage}</p>
-                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                    <p class="text-red-300 font-semibold text-base mb-2">⚠️ File Upload Error</p>
+                                    <p class="text-red-200 font-medium mb-2">${errorMessage}</p>
+                                    <p class="text-red-100 text-sm leading-relaxed">${errorHint}</p>
+                                    <div class="mt-3 p-2 bg-red-600/20 rounded-lg">
+                                        <p class="text-red-100 text-xs">
+                                            <strong>Tip:</strong> Maximum file size is {{ config.max_upload_size_mb }} MB. 
+                                            Supported formats: JPG, PNG, HEIC, WEBP, BMP, TIFF
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2383,6 +2400,12 @@
 
                     const dropZone = document.getElementById('dropZone');
                     dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+
+                    // Shake animation for the drop zone to draw attention
+                    dropZone.style.animation = 'shake 0.5s ease-in-out';
+                    setTimeout(() => {
+                        dropZone.style.animation = '';
+                    }, 500);
 
                     // Clear the file input and preview
                     input.value = '';
@@ -2609,12 +2632,13 @@
                 let hasError = false;
                 let errorMessage = '';
                 let errorHint = '';
+                let oversizedFiles = [];
 
                 // Check file count first
                 if (files.length > maxFiles) {
                     hasError = true;
-                    errorMessage = `Too many files selected. Maximum ${maxFiles} files allowed, but you selected ${files.length} files.`;
-                    errorHint = `Please select ${maxFiles} files or fewer.`;
+                    errorMessage = `${getTranslation('max_files_exceeded', currentLanguage)} ${maxFiles} ${getTranslation('files_can_be_selected', currentLanguage)}. You selected ${files.length} files.`;
+                    errorHint = `Please select ${maxFiles} files or fewer for batch processing.`;
                 }
 
                 // Check each file
@@ -2622,20 +2646,22 @@
                     for (let i = 0; i < files.length; i++) {
                         const file = files[i];
                         const fileExt = file.name.split('.').pop().toLowerCase();
+                        const fileSizeMB = (file.size / (1024*1024)).toFixed(1);
 
-                        // Check file size
+                        // Check file size - collect all oversized files
                         if (file.size > maxSize) {
-                            hasError = true;
-                            errorMessage = `File "${file.name}" is too large (${(file.size / (1024*1024)).toFixed(1)} MB). Maximum size is {{ config.max_upload_size_mb }} MB per file.`;
-                            errorHint = 'Please compress the file or select a smaller one.';
-                            break;
+                            oversizedFiles.push({
+                                name: file.name,
+                                size: fileSizeMB
+                            });
+                            continue;
                         }
 
                         // Check for empty files
                         if (file.size === 0) {
                             hasError = true;
                             errorMessage = `File "${file.name}" is empty.`;
-                            errorHint = 'Please select valid image files.';
+                            errorHint = 'Please select valid image files with content.';
                             break;
                         }
 
@@ -2644,7 +2670,7 @@
                         if (file.type && !allowedMimeTypes.includes(file.type)) {
                             hasError = true;
                             errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed.`;
-                            errorHint = 'Please select a supported image file.';
+                            errorHint = 'Please select a supported image file format.';
                             break;
                         }
 
@@ -2653,26 +2679,47 @@
                         if ((!file.type || file.type === 'application/octet-stream') && !allowedExtensions.includes(fileExt)) {
                             hasError = true;
                             errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files are allowed.`;
-                            errorHint = 'Please select a supported image file.';
+                            errorHint = 'Please select a supported image file format.';
                             break;
+                        }
+                    }
+
+                    // Handle oversized files
+                    if (!hasError && oversizedFiles.length > 0) {
+                        hasError = true;
+                        const maxSizeMB = {{ config.max_upload_size_mb }};
+                        if (oversizedFiles.length === 1) {
+                            errorMessage = `File "${oversizedFiles[0].name}" is too large (${oversizedFiles[0].size} MB). Maximum size is ${maxSizeMB} MB per file.`;
+                        } else {
+                            errorMessage = `${oversizedFiles.length} files exceed the ${maxSizeMB} MB size limit:`;
+                            errorHint = oversizedFiles.map(f => `• ${f.name} (${f.size} MB)`).join('\n') + '\n\nPlease compress these files or select smaller ones.';
                         }
                     }
                 }
 
                 if (hasError) {
-                    // Show error message
+                    // Show detailed batch error message
                     const errorDiv = document.createElement('div');
                     errorDiv.id = 'clientUploadError';
                     errorDiv.className = 'mt-4 animate-slideUp';
                     errorDiv.innerHTML = `
-                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400">
-                            <div class="flex items-center">
-                                <svg class="w-5 h-5 text-red-400 mr-3 flex-shrink-0" fill="currentColor" viewBox="0 0 20 20">
+                        <div class="bg-red-500/20 border border-red-400/40 rounded-xl p-4 border-l-4 border-l-red-400 shadow-lg">
+                            <div class="flex items-start">
+                                <svg class="w-6 h-6 text-red-400 mr-3 flex-shrink-0 mt-0.5" fill="currentColor" viewBox="0 0 20 20">
                                     <path fill-rule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clip-rule="evenodd"/>
                                 </svg>
                                 <div class="flex-1">
-                                    <p class="text-red-300 font-medium">${errorMessage}</p>
-                                    <p class="text-red-200 text-sm mt-1">${errorHint}</p>
+                                    <p class="text-red-300 font-semibold text-base mb-2">⚠️ Batch Upload Error</p>
+                                    <p class="text-red-200 font-medium mb-2">${errorMessage}</p>
+                                    ${errorHint ? `<pre class="text-red-100 text-sm leading-relaxed mb-3 whitespace-pre-wrap">${errorHint}</pre>` : ''}
+                                    <div class="mt-3 p-3 bg-red-600/20 rounded-lg">
+                                        <p class="text-red-100 text-xs leading-relaxed">
+                                            <strong>Batch Processing Limits:</strong><br>
+                                            • Maximum {{ config.max_upload_size_mb }} MB per file<br>
+                                            • Maximum ${maxFiles} files per batch<br>
+                                            • Supported formats: JPG, PNG, HEIC, WEBP, BMP, TIFF
+                                        </p>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -2680,6 +2727,12 @@
 
                     const dropZone = document.getElementById('dropZone');
                     dropZone.parentNode.insertBefore(errorDiv, dropZone.nextSibling);
+
+                    // Shake animation for the drop zone
+                    dropZone.style.animation = 'shake 0.5s ease-in-out';
+                    setTimeout(() => {
+                        dropZone.style.animation = '';
+                    }, 500);
 
                     // Clear the file input
                     input.value = '';
