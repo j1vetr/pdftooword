@@ -442,13 +442,53 @@
                         </div>
                     </div>
                     <div class="category-items ml-6 space-y-1 hidden" id="seo-optimization-items">
-                        <!-- SEO Ayarları -->
-                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo')" id="nav-seo">
+                        <!-- Genel SEO -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-general')" id="nav-seo-general">
                             <div class="flex items-center space-x-3">
                                 <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
                                 </svg>
-                                <span class="text-gray-300 text-sm">SEO Ayarları</span>
+                                <span class="text-gray-300 text-sm">Genel SEO</span>
+                            </div>
+                        </div>
+
+                        <!-- Meta Etiketler -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-meta')" id="nav-seo-meta">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Meta Etiketler</span>
+                            </div>
+                        </div>
+
+                        <!-- Arama Motoru Dosyaları -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-files')" id="nav-seo-files">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Robots & Sitemap</span>
+                            </div>
+                        </div>
+
+                        <!-- Analitik Araçları -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-analytics')" id="nav-seo-analytics">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Analitik Araçları</span>
+                            </div>
+                        </div>
+
+                        <!-- Çok Dilli SEO -->
+                        <div class="sidebar-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-multilingual')" id="nav-seo-multilingual">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Çok Dilli SEO</span>
                             </div>
                         </div>
                     </div>
@@ -615,12 +655,48 @@
                         </div>
                     </div>
                     <div class="category-items ml-6 space-y-1 hidden" id="mobile-seo-optimization-items">
-                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo')" data-tab="seo">
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-general')" data-tab="seo-general">
                             <div class="flex items-center space-x-3">
                                 <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
                                 </svg>
-                                <span class="text-gray-300 text-sm">SEO Ayarları</span>
+                                <span class="text-gray-300 text-sm">Genel SEO</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-meta')" data-tab="seo-meta">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Meta Etiketler</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-files')" data-tab="seo-files">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Robots & Sitemap</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-analytics')" data-tab="seo-analytics">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Analitik Araçları</span>
+                            </div>
+                        </div>
+
+                        <div class="sidebar-item mobile-nav-item px-4 py-2 rounded-lg cursor-pointer hover:bg-gray-800/30" onclick="showTab('seo-multilingual')" data-tab="seo-multilingual">
+                            <div class="flex items-center space-x-3">
+                                <svg class="w-4 h-4 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                                </svg>
+                                <span class="text-gray-300 text-sm">Çok Dilli SEO</span>
                             </div>
                         </div>
                     </div>
@@ -1138,244 +1214,141 @@
                     </div>
                 </div>
 
-                <!-- SEO Settings Tab -->
-                <div id="tab-seo" class="tab-content hidden">
-                    <div class="max-w-6xl mx-auto space-y-8">
+                <!-- SEO General Tab -->
+                <div id="tab-seo-general" class="tab-content hidden">
+                    <div class="max-w-4xl mx-auto">
                         <div class="glass-panel p-8 rounded-xl">
-                            <h3 class="text-2xl font-bold text-white mb-6">SEO Optimizasyonu</h3>
+                            <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                                <svg class="w-8 h-8 mr-3 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
+                                </svg>
+                                Genel SEO Ayarları
+                            </h3>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-6">
+                                <input type="hidden" name="settings_type" value="seo">
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Site Başlığı</label>
+                                    <input type="text" name="seo_title" 
+                                           value="{{ settings.seo_title or '' }}"
+                                           class="cyber-input form-input"
+                                           placeholder="JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Meta Açıklama</label>
+                                    <textarea name="seo_description" rows="3" 
+                                              class="cyber-input form-input"
+                                              placeholder="JPG ve JPEG dosyalarınızı PNG formatına hızlı ve güvenli bir şekilde dönüştürün.">{{ settings.seo_description or '' }}</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Genel Anahtar Kelimeler</label>
+                                    <input type="text" name="seo_keywords" 
+                                           value="{{ settings.seo_keywords or '' }}"
+                                           class="cyber-input form-input"
+                                           placeholder="jpg, png, converter, online, free">
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Genel SEO Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Meta Tags Tab -->
+                <div id="tab-seo-meta" class="tab-content hidden">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                                <svg class="w-8 h-8 mr-3 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                Meta Etiketler ve Yapılandırılmış Veri
+                            </h3>
                             
                             <form action="/admin/save-settings" method="post" class="space-y-8">
                                 <input type="hidden" name="settings_type" value="seo">
                                 
-                                <!-- Global SEO Settings -->
+                                <!-- Open Graph Settings -->
                                 <div class="space-y-6">
-                                    <h4 class="text-lg font-bold text-cyber-blue">Genel SEO Ayarları</h4>
+                                    <h4 class="text-lg font-bold text-cyber-blue">Open Graph ve Twitter Card</h4>
                                     
                                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
                                         <div class="form-group">
-                                            <label class="form-label">Google Analytics ID</label>
-                                            <input type="text" name="google_analytics_id" 
-                                                   value="{{ settings.google_analytics_id or '' }}"
+                                            <label class="form-label">OG Image URL</label>
+                                            <input type="text" name="og_image_url" 
+                                                   value="{{ settings.og_image_url or '' }}"
                                                    class="cyber-input form-input"
-                                                   placeholder="G-XXXXXXXXXX">
+                                                   placeholder="https://domain.com/og-image.jpg">
                                         </div>
                                         
                                         <div class="form-group">
-                                            <label class="form-label">Google Search Console</label>
-                                            <input type="text" name="google_search_console_id" 
-                                                   value="{{ settings.google_search_console_id or '' }}"
-                                                   class="cyber-input form-input"
-                                                   placeholder="google-site-verification kodu">
-                                        </div>
-                                    </div>
-                                    
-                                    <div class="form-group">
-                                        <label class="form-label">Genel Anahtar Kelimeler</label>
-                                        <input type="text" name="seo_keywords" 
-                                               value="{{ settings.seo_keywords or '' }}"
-                                               class="cyber-input form-input"
-                                               placeholder="jpg, png, converter, online, free">
-                                    </div>
-                                </div>
-
-                                <!-- Robots.txt and Sitemap Configuration -->
-                                <div class="space-y-6">
-                                    <h4 class="text-lg font-bold text-cyber-green flex items-center">
-                                        <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/>
-                                        </svg>
-                                        Arama Motoru Dosyaları
-                                    </h4>
-                                    
-                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                        <!-- Robots.txt Configuration -->
-                                        <div class="glass-panel p-6 rounded-lg border border-cyber-green/20">
-                                            <h5 class="text-md font-bold text-cyber-green mb-4 flex items-center">
-                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
-                                                </svg>
-                                                Robots.txt Ayarları
-                                            </h5>
-                                            
-                                            <div class="space-y-4">
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Otomatik Robots.txt</label>
-                                                    <div class="flex items-center space-x-3">
-                                                        <input type="checkbox" name="auto_robots" 
-                                                               {{ 'checked' if settings.get('auto_robots', True) else '' }}
-                                                               class="w-4 h-4 text-cyber-green bg-dark-surface border-gray-600 rounded focus:ring-cyber-green/50">
-                                                        <span class="text-gray-300 text-sm">Otomatik oluştur ve güncelle</span>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Engellenen Yollar</label>
-                                                    <textarea name="robots_disallow" rows="3" 
-                                                              class="cyber-input form-input text-sm font-mono"
-                                                              placeholder="/admin&#10;/login&#10;/private">{{ settings.get('robots_disallow', '/admin\n/login\n/logout\n/download/\n/uploads/\n/converted/') }}</textarea>
-                                                    <div class="text-xs text-gray-400 mt-1">Her satıra bir yol yazın</div>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">İzin Verilen Yollar</label>
-                                                    <textarea name="robots_allow" rows="2" 
-                                                              class="cyber-input form-input text-sm font-mono"
-                                                              placeholder="/">{{ settings.get('robots_allow', '/\n/png-to-jpg') }}</textarea>
-                                                    <div class="text-xs text-gray-400 mt-1">Her satıra bir yol yazın</div>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Ek Robots.txt İçeriği</label>
-                                                    <textarea name="robots_extra" rows="3" 
-                                                              class="cyber-input form-input text-sm font-mono"
-                                                              placeholder="Crawl-delay: 1&#10;# Özel kurallar">{{ settings.get('robots_extra', '') }}</textarea>
-                                                    <div class="text-xs text-gray-400 mt-1">Özel robots.txt direktifleri</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        
-                                        <!-- Sitemap Configuration -->
-                                        <div class="glass-panel p-6 rounded-lg border border-cyber-blue/20">
-                                            <h5 class="text-md font-bold text-cyber-blue mb-4 flex items-center">
-                                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
-                                                </svg>
-                                                Sitemap.xml Ayarları
-                                            </h5>
-                                            
-                                            <div class="space-y-4">
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Otomatik Sitemap</label>
-                                                    <div class="flex items-center space-x-3">
-                                                        <input type="checkbox" name="auto_sitemap" 
-                                                               {{ 'checked' if settings.get('auto_sitemap', True) else '' }}
-                                                               class="w-4 h-4 text-cyber-blue bg-dark-surface border-gray-600 rounded focus:ring-cyber-blue/50">
-                                                        <span class="text-gray-300 text-sm">Otomatik oluştur ve güncelle</span>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Ana Sayfa Önceliği</label>
-                                                    <select name="homepage_priority" class="cyber-input form-select text-sm">
-                                                        <option value="1.0" {{ 'selected' if settings.get('homepage_priority', '1.0') == '1.0' else '' }}>1.0 (En Yüksek)</option>
-                                                        <option value="0.9" {{ 'selected' if settings.get('homepage_priority', '1.0') == '0.9' else '' }}>0.9</option>
-                                                        <option value="0.8" {{ 'selected' if settings.get('homepage_priority', '1.0') == '0.8' else '' }}>0.8</option>
-                                                        <option value="0.7" {{ 'selected' if settings.get('homepage_priority', '1.0') == '0.7' else '' }}>0.7</option>
-                                                    </select>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Sayfa Güncelleme Sıklığı</label>
-                                                    <select name="sitemap_changefreq" class="cyber-input form-select text-sm">
-                                                        <option value="daily" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'daily' else '' }}>Günlük</option>
-                                                        <option value="weekly" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'weekly' else '' }}>Haftalık</option>
-                                                        <option value="monthly" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'monthly' else '' }}>Aylık</option>
-                                                        <option value="yearly" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'yearly' else '' }}>Yıllık</option>
-                                                    </select>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Hreflang Dahil Et</label>
-                                                    <div class="flex items-center space-x-3">
-                                                        <input type="checkbox" name="sitemap_hreflang" 
-                                                               {{ 'checked' if settings.get('sitemap_hreflang', True) else '' }}
-                                                               class="w-4 h-4 text-cyber-purple bg-dark-surface border-gray-600 rounded focus:ring-cyber-purple/50">
-                                                        <span class="text-gray-300 text-sm">Çok dilli alternatifleri dahil et</span>
-                                                    </div>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Ek Sayfalar</label>
-                                                    <textarea name="sitemap_extra_pages" rows="3" 
-                                                              class="cyber-input form-input text-sm font-mono"
-                                                              placeholder="/about&#10;/contact&#10;/privacy">{{ settings.get('sitemap_extra_pages', '') }}</textarea>
-                                                    <div class="text-xs text-gray-400 mt-1">Manuel eklenecek sayfalar (her satıra bir URL)</div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                    
-                                    <!-- SEO Files Status -->
-                                    <div class="glass-panel p-6 rounded-lg border border-cyber-orange/20">
-                                        <h5 class="text-md font-bold text-cyber-orange mb-4 flex items-center">
-                                            <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
-                                            </svg>
-                                            SEO Dosyaları Durumu
-                                        </h5>
-                                        
-                                        <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
-                                            <div class="bg-dark-surface rounded-lg p-4">
-                                                <div class="flex items-center justify-between">
-                                                    <div>
-                                                        <div class="text-white font-medium">robots.txt</div>
-                                                        <div class="text-sm text-gray-400">Arama motoru kuralları</div>
-                                                    </div>
-                                                    <div class="flex items-center space-x-2">
-                                                        <span class="px-2 py-1 bg-cyber-green/20 text-cyber-green rounded text-xs">Aktif</span>
-                                                        <button type="button" onclick="previewRobots()" class="cyber-btn px-3 py-1 text-xs">Önizle</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                            
-                                            <div class="bg-dark-surface rounded-lg p-4">
-                                                <div class="flex items-center justify-between">
-                                                    <div>
-                                                        <div class="text-white font-medium">sitemap.xml</div>
-                                                        <div class="text-sm text-gray-400">Site haritası</div>
-                                                    </div>
-                                                    <div class="flex items-center space-x-2">
-                                                        <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded text-xs">Dinamik</span>
-                                                        <button type="button" onclick="previewSitemap()" class="cyber-btn px-3 py-1 text-xs">Önizle</button>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                        
-                                        <div class="mt-4 text-xs text-gray-400">
-                                            <div class="flex items-center">
-                                                <svg class="w-3 h-3 mr-1 text-cyan-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
-                                                </svg>
-                                                robots.txt: <a href="/robots.txt" target="_blank" class="text-cyber-blue hover:underline">/robots.txt</a> | 
-                                                sitemap.xml: <a href="/sitemap.xml" target="_blank" class="text-cyber-blue hover:underline">/sitemap.xml</a>
+                                            <label class="form-label">OG Image Boyutları</label>
+                                            <div class="flex space-x-2">
+                                                <input type="number" name="og_image_width" 
+                                                       value="{{ settings.og_image_width or '1200' }}"
+                                                       class="cyber-input form-input"
+                                                       placeholder="1200">
+                                                <span class="text-gray-400 self-center">x</span>
+                                                <input type="number" name="og_image_height" 
+                                                       value="{{ settings.og_image_height or '630' }}"
+                                                       class="cyber-input form-input"
+                                                       placeholder="630">
                                             </div>
                                         </div>
                                     </div>
                                 </div>
-
-                                <!-- Multilingual SEO Settings -->
+                                
+                                <!-- Structured Data -->
                                 <div class="space-y-6">
-                                    <h4 class="text-lg font-bold text-cyber-green">Çok Dilli SEO Ayarları</h4>
+                                    <h4 class="text-lg font-bold text-cyber-purple">Yapılandırılmış Veri (JSON-LD)</h4>
                                     
                                     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
-                                        {% for lang_code, lang_name in language_names.items() %}
-                                        <div class="glass-panel p-6 rounded-lg border border-gray-700">
-                                            <h5 class="text-md font-bold text-white mb-4">{{ lang_name }} ({{ lang_code }})</h5>
-                                            
-                                            <div class="space-y-4">
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Başlık</label>
-                                                    <input type="text" name="seo_title_{{ lang_code }}" 
-                                                           value="{{ settings.language_titles.get(lang_code, '') if settings.language_titles else '' }}"
-                                                           class="cyber-input form-input text-sm">
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Meta Açıklama</label>
-                                                    <textarea name="seo_description_{{ lang_code }}" rows="2" 
-                                                              class="cyber-input form-input text-sm">{{ settings.language_meta_descriptions.get(lang_code, '') if settings.language_meta_descriptions else '' }}</textarea>
-                                                </div>
-                                                
-                                                <div class="form-group">
-                                                    <label class="form-label text-sm">Anahtar Kelimeler</label>
-                                                    <input type="text" name="seo_keywords_{{ lang_code }}" 
-                                                           value="{{ settings.language_keywords.get(lang_code, '') if settings.language_keywords else '' }}"
-                                                           class="cyber-input form-input text-sm">
-                                                </div>
-                                            </div>
+                                        <div class="form-group">
+                                            <label class="form-label">Software Schema</label>
+                                            <textarea name="structured_data_software" rows="8" 
+                                                      class="cyber-input form-input font-mono text-sm"
+                                                      placeholder='{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "JPG to PNG Converter"}'>{{ settings.structured_data_software or '' }}</textarea>
                                         </div>
-                                        {% endfor %}
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">FAQ Schema</label>
+                                            <textarea name="structured_data_faq" rows="8" 
+                                                      class="cyber-input form-input font-mono text-sm"
+                                                      placeholder='{"@context": "https://schema.org", "@type": "FAQPage"}'>{{ settings.structured_data_faq or '' }}</textarea>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- Preload Resources -->
+                                <div class="space-y-6">
+                                    <h4 class="text-lg font-bold text-cyber-orange">Preload Kaynakları</h4>
+                                    
+                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                        <div class="form-group">
+                                            <label class="form-label">Preload Fonts</label>
+                                            <input type="text" name="preload_fonts" 
+                                                   value="{{ settings.preload_fonts or '' }}"
+                                                   class="cyber-input form-input"
+                                                   placeholder="https://fonts.googleapis.com/css2?family=Inter">
+                                        </div>
+                                        
+                                        <div class="form-group">
+                                            <label class="form-label">Preload CSS</label>
+                                            <input type="text" name="preload_css" 
+                                                   value="{{ settings.preload_css or '' }}"
+                                                   class="cyber-input form-input"
+                                                   placeholder="/static/css/critical.css">
+                                        </div>
                                     </div>
                                 </div>
                                 
@@ -1384,7 +1357,333 @@
                                         <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                                         </svg>
-                                        SEO Ayarlarını Kaydet
+                                        Meta Ayarlarını Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Files Tab -->
+                <div id="tab-seo-files" class="tab-content hidden">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                                <svg class="w-8 h-8 mr-3 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                                </svg>
+                                Robots.txt ve Sitemap.xml Yönetimi
+                            </h3>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-8">
+                                <input type="hidden" name="settings_type" value="seo">
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <!-- Robots.txt Configuration -->
+                                    <div class="glass-panel p-6 rounded-lg border border-cyber-green/20">
+                                        <h4 class="text-lg font-bold text-cyber-green mb-4 flex items-center">
+                                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                                            </svg>
+                                            Robots.txt Ayarları
+                                        </h4>
+                                        
+                                        <div class="space-y-4">
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Otomatik Robots.txt</label>
+                                                <div class="flex items-center space-x-3">
+                                                    <input type="checkbox" name="auto_robots" 
+                                                           {{ 'checked' if settings.get('auto_robots', True) else '' }}
+                                                           class="w-4 h-4 text-cyber-green bg-dark-surface border-gray-600 rounded focus:ring-cyber-green/50">
+                                                    <span class="text-gray-300 text-sm">Otomatik oluştur ve güncelle</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Engellenen Yollar</label>
+                                                <textarea name="robots_disallow" rows="4" 
+                                                          class="cyber-input form-input text-sm font-mono"
+                                                          placeholder="/admin&#10;/login&#10;/private">{{ settings.get('robots_disallow', '/admin\n/login\n/logout\n/download/\n/uploads/\n/converted/') }}</textarea>
+                                                <div class="text-xs text-gray-400 mt-1">Her satıra bir yol yazın</div>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">İzin Verilen Yollar</label>
+                                                <textarea name="robots_allow" rows="3" 
+                                                          class="cyber-input form-input text-sm font-mono"
+                                                          placeholder="/">{{ settings.get('robots_allow', '/\n/png-to-jpg') }}</textarea>
+                                                <div class="text-xs text-gray-400 mt-1">Her satıra bir yol yazın</div>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Ek Robots.txt İçeriği</label>
+                                                <textarea name="robots_extra" rows="3" 
+                                                          class="cyber-input form-input text-sm font-mono"
+                                                          placeholder="Crawl-delay: 1&#10;# Özel kurallar">{{ settings.get('robots_extra', '') }}</textarea>
+                                                <div class="text-xs text-gray-400 mt-1">Özel robots.txt direktifleri</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    
+                                    <!-- Sitemap Configuration -->
+                                    <div class="glass-panel p-6 rounded-lg border border-cyber-blue/20">
+                                        <h4 class="text-lg font-bold text-cyber-blue mb-4 flex items-center">
+                                            <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 20l-5.447-2.724A1 1 0 013 16.382V5.618a1 1 0 011.447-.894L9 7m0 13l6-3m-6 3V7m6 10l4.553 2.276A1 1 0 0021 18.382V7.618a1 1 0 00-.553-.894L15 4m0 13V4m0 0L9 7"/>
+                                            </svg>
+                                            Sitemap.xml Ayarları
+                                        </h4>
+                                        
+                                        <div class="space-y-4">
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Otomatik Sitemap</label>
+                                                <div class="flex items-center space-x-3">
+                                                    <input type="checkbox" name="auto_sitemap" 
+                                                           {{ 'checked' if settings.get('auto_sitemap', True) else '' }}
+                                                           class="w-4 h-4 text-cyber-blue bg-dark-surface border-gray-600 rounded focus:ring-cyber-blue/50">
+                                                    <span class="text-gray-300 text-sm">Otomatik oluştur ve güncelle</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Ana Sayfa Önceliği</label>
+                                                <select name="homepage_priority" class="cyber-input form-select text-sm">
+                                                    <option value="1.0" {{ 'selected' if settings.get('homepage_priority', '1.0') == '1.0' else '' }}>1.0 (En Yüksek)</option>
+                                                    <option value="0.9" {{ 'selected' if settings.get('homepage_priority', '1.0') == '0.9' else '' }}>0.9</option>
+                                                    <option value="0.8" {{ 'selected' if settings.get('homepage_priority', '1.0') == '0.8' else '' }}>0.8</option>
+                                                    <option value="0.7" {{ 'selected' if settings.get('homepage_priority', '1.0') == '0.7' else '' }}>0.7</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Sayfa Güncelleme Sıklığı</label>
+                                                <select name="sitemap_changefreq" class="cyber-input form-select text-sm">
+                                                    <option value="daily" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'daily' else '' }}>Günlük</option>
+                                                    <option value="weekly" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'weekly' else '' }}>Haftalık</option>
+                                                    <option value="monthly" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'monthly' else '' }}>Aylık</option>
+                                                    <option value="yearly" {{ 'selected' if settings.get('sitemap_changefreq', 'daily') == 'yearly' else '' }}>Yıllık</option>
+                                                </select>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Hreflang Dahil Et</label>
+                                                <div class="flex items-center space-x-3">
+                                                    <input type="checkbox" name="sitemap_hreflang" 
+                                                           {{ 'checked' if settings.get('sitemap_hreflang', True) else '' }}
+                                                           class="w-4 h-4 text-cyber-purple bg-dark-surface border-gray-600 rounded focus:ring-cyber-purple/50">
+                                                    <span class="text-gray-300 text-sm">Çok dilli alternatifleri dahil et</span>
+                                                </div>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Ek Sayfalar</label>
+                                                <textarea name="sitemap_extra_pages" rows="4" 
+                                                          class="cyber-input form-input text-sm font-mono"
+                                                          placeholder="/about&#10;/contact&#10;/privacy">{{ settings.get('sitemap_extra_pages', '') }}</textarea>
+                                                <div class="text-xs text-gray-400 mt-1">Manuel eklenecek sayfalar (her satıra bir URL)</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <!-- SEO Files Status -->
+                                <div class="glass-panel p-6 rounded-lg border border-cyber-orange/20">
+                                    <h4 class="text-lg font-bold text-cyber-orange mb-4 flex items-center">
+                                        <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                        </svg>
+                                        SEO Dosyaları Durumu
+                                    </h4>
+                                    
+                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                        <div class="bg-dark-surface rounded-lg p-4">
+                                            <div class="flex items-center justify-between">
+                                                <div>
+                                                    <div class="text-white font-medium">robots.txt</div>
+                                                    <div class="text-sm text-gray-400">Arama motoru kuralları</div>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="px-2 py-1 bg-cyber-green/20 text-cyber-green rounded text-xs">Aktif</span>
+                                                    <a href="/robots.txt" target="_blank" class="cyber-btn px-3 py-1 text-xs">Görüntüle</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="bg-dark-surface rounded-lg p-4">
+                                            <div class="flex items-center justify-between">
+                                                <div>
+                                                    <div class="text-white font-medium">sitemap.xml</div>
+                                                    <div class="text-sm text-gray-400">Site haritası</div>
+                                                </div>
+                                                <div class="flex items-center space-x-2">
+                                                    <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded text-xs">Dinamik</span>
+                                                    <a href="/sitemap.xml" target="_blank" class="cyber-btn px-3 py-1 text-xs">Görüntüle</a>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Dosya Ayarlarını Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Analytics Tab -->
+                <div id="tab-seo-analytics" class="tab-content hidden">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                                <svg class="w-8 h-8 mr-3 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                </svg>
+                                Analitik ve İzleme Araçları
+                            </h3>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-6">
+                                <input type="hidden" name="settings_type" value="seo">
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Google Analytics ID</label>
+                                        <input type="text" name="google_analytics_id" 
+                                               value="{{ settings.google_analytics_id or '' }}"
+                                               class="cyber-input form-input"
+                                               placeholder="G-XXXXXXXXXX">
+                                        <div class="text-xs text-gray-400 mt-1">Google Analytics 4 tracking ID'si</div>
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Google Search Console</label>
+                                        <input type="text" name="google_search_console_id" 
+                                               value="{{ settings.google_search_console_id or '' }}"
+                                               class="cyber-input form-input"
+                                               placeholder="google-site-verification kodu">
+                                        <div class="text-xs text-gray-400 mt-1">Site doğrulama meta etiketi için</div>
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Hreflang Desteği</label>
+                                    <div class="flex items-center space-x-3">
+                                        <input type="checkbox" name="enable_hreflang" 
+                                               {{ 'checked' if settings.get('enable_hreflang', True) else '' }}
+                                               class="w-4 h-4 text-cyber-blue bg-dark-surface border-gray-600 rounded focus:ring-cyber-blue/50">
+                                        <span class="text-gray-300">Çok dilli hreflang etiketlerini etkinleştir</span>
+                                    </div>
+                                    <div class="text-xs text-gray-400 mt-1">Sitemap ve HTML'de hreflang etiketleri oluşturur</div>
+                                </div>
+                                
+                                <!-- Analytics Status -->
+                                <div class="glass-panel p-6 rounded-lg border border-cyber-green/20">
+                                    <h4 class="text-lg font-bold text-cyber-green mb-4">Analitik Durumu</h4>
+                                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
+                                        <div class="bg-dark-surface rounded-lg p-4">
+                                            <div class="flex items-center justify-between">
+                                                <div>
+                                                    <div class="text-white font-medium">Google Analytics</div>
+                                                    <div class="text-sm text-gray-400">Ziyaretçi izleme</div>
+                                                </div>
+                                                <div>
+                                                    {% if settings.google_analytics_id %}
+                                                    <span class="px-2 py-1 bg-cyber-green/20 text-cyber-green rounded text-xs">Aktif</span>
+                                                    {% else %}
+                                                    <span class="px-2 py-1 bg-gray-600/20 text-gray-400 rounded text-xs">Pasif</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                        
+                                        <div class="bg-dark-surface rounded-lg p-4">
+                                            <div class="flex items-center justify-between">
+                                                <div>
+                                                    <div class="text-white font-medium">Search Console</div>
+                                                    <div class="text-sm text-gray-400">Site doğrulama</div>
+                                                </div>
+                                                <div>
+                                                    {% if settings.google_search_console_id %}
+                                                    <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded text-xs">Aktif</span>
+                                                    {% else %}
+                                                    <span class="px-2 py-1 bg-gray-600/20 text-gray-400 rounded text-xs">Pasif</span>
+                                                    {% endif %}
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Analitik Ayarlarını Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Multilingual Tab -->
+                <div id="tab-seo-multilingual" class="tab-content hidden">
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6 flex items-center">
+                                <svg class="w-8 h-8 mr-3 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5h12M9 3v2m1.048 9.5A18.022 18.022 0 016.412 9m6.088 9h7M11 21l5-10 5 10M12.751 5C11.783 10.77 8.07 15.61 3 18.129"/>
+                                </svg>
+                                Çok Dilli SEO Ayarları
+                            </h3>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-8">
+                                <input type="hidden" name="settings_type" value="seo">
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    {% for lang_code, lang_name in language_names.items() %}
+                                    <div class="glass-panel p-6 rounded-lg border border-gray-700">
+                                        <h4 class="text-lg font-bold text-white mb-4">{{ lang_name }} ({{ lang_code }})</h4>
+                                        
+                                        <div class="space-y-4">
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Başlık</label>
+                                                <input type="text" name="seo_title_{{ lang_code }}" 
+                                                       value="{{ settings.language_titles.get(lang_code, '') if settings.language_titles else '' }}"
+                                                       class="cyber-input form-input text-sm">
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Meta Açıklama</label>
+                                                <textarea name="seo_description_{{ lang_code }}" rows="3" 
+                                                          class="cyber-input form-input text-sm">{{ settings.language_meta_descriptions.get(lang_code, '') if settings.language_meta_descriptions else '' }}</textarea>
+                                            </div>
+                                            
+                                            <div class="form-group">
+                                                <label class="form-label text-sm">Anahtar Kelimeler</label>
+                                                <input type="text" name="seo_keywords_{{ lang_code }}" 
+                                                       value="{{ settings.language_keywords.get(lang_code, '') if settings.language_keywords else '' }}"
+                                                       class="cyber-input form-input text-sm">
+                                            </div>
+                                        </div>
+                                    </div>
+                                    {% endfor %}
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Çok Dilli SEO Kaydet
                                     </button>
                                 </div>
                             </form>
@@ -1719,7 +2018,11 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
                 'branding': 'Site Branding',
                 'logo': 'Logo Ayarları',
                 'site': 'Site Ayarları',
-                'seo': 'SEO Optimizasyonu',
+                'seo-general': 'Genel SEO',
+                'seo-meta': 'Meta Etiketler',
+                'seo-files': 'Robots & Sitemap',
+                'seo-analytics': 'Analitik Araçları',
+                'seo-multilingual': 'Çok Dilli SEO',
                 'system': 'Sistem Ayarları',
                 'users': 'Kullanıcı Yönetimi',
                 'logs': 'Sistem Logları'
