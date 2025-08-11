@@ -19,7 +19,7 @@
     "zh": "免费在线将JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF图片转换为PDF。快速安全的图片转PDF转换，无文件大小限制。批量转换多张图片为PDF。",
     "hi": "JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF इमेज को मुफ्त में ऑनलाइन PDF में कन्वर्ट करें। तेज़, सुरक्षित इमेज-से-PDF कन्वर्जन बिना साइज़ लिमिट। एक साथ कई इमेज को PDF में बैच कन्वर्ट करें।"
   },
-  "structured_data_software": "",
+  "structured_data_software": "<script type=\"application/ld+json\">\r\n{\r\n  \"@context\": \"https://schema.org\",\r\n  \"@type\": \"SoftwareApplication\",\r\n  \"name\": \"Image to PDF Converter\",\r\n  \"operatingSystem\": \"Web\",\r\n  \"applicationCategory\": \"UtilityApplication\",\r\n  \"description\": \"Convert JPG, JPEG, PNG, HEIC, WEBP, BMP, and TIFF images to high-quality PDF instantly. Simple, fast, and free online converter with multi-language support.\",\r\n  \"url\": \"https://imagetoopdf.com\",\r\n  \"image\": \"https://imagetoopdf.com/logo.png\",\r\n  \"author\": {\r\n    \"@type\": \"Organization\",\r\n    \"name\": \"Dijita Web Solutions\",\r\n    \"url\": \"https://dijita.com.tr\"\r\n  },\r\n  \"offers\": {\r\n    \"@type\": \"Offer\",\r\n    \"price\": \"0.00\",\r\n    \"priceCurrency\": \"USD\"\r\n  },\r\n  \"featureList\": [\r\n    \"JPG to PDF\",\r\n    \"PNG to PDF\",\r\n    \"HEIC to PDF\",\r\n    \"WEBP to PDF\",\r\n    \"BMP to PDF\",\r\n    \"TIFF to PDF\",\r\n    \"Multi-language Support\",\r\n    \"Batch Conversion\"\r\n  ],\r\n  \"aggregateRating\": {\r\n    \"@type\": \"AggregateRating\",\r\n    \"ratingValue\": \"4.9\",\r\n    \"ratingCount\": \"1347\"\r\n  }\r\n}\r\n</script>\r\n",
   "structured_data_faq": "",
   "preload_fonts": "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap",
   "preload_css": "",
@@ -56,5 +56,8 @@
     "ru": "jpg в png, png в jpg, конвертер изображений, бесплатный конвертер, онлайн конвертация jpg png, быстрая конвертация изображений",
     "zh": "jpg转png, png转jpg, 图片转换器, 免费转换器, 在线jpg png转换, 快速图片转换",
     "hi": "jpg से png, png से jpg, इमेज कनवर्टर, मुफ्त कनवर्टर, ऑनलाइन jpg png बदलें, तेज़ इमेज कन्वर्ज़न"
-  }
+  },
+  "og_image_url": "",
+  "og_image_width": "1200",
+  "og_image_height": "630"
 }
