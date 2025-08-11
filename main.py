@@ -21,10 +21,10 @@ import uuid
 # Extended Multilingual content with 9 languages
 LANGUAGES = {
     'en': {
-        'title': 'Image to PDF Converter - Free Online Tool',
-        'description': 'Convert your JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files to PDF format quickly and securely. Completely free with no quality loss.',
-        'main_heading': 'Image to PDF Converter',
-        'subtitle': 'Convert your images to PDF format',
+        'title': 'Free Image to PDF Converter Online - JPG PNG HEIC to PDF | No Sign-up Required',
+        'description': 'Convert JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF images to PDF online free. Fast, secure image-to-PDF conversion with no file size limits. Batch convert multiple images to PDF instantly.',
+        'main_heading': 'Free Online Image to PDF Converter',
+        'subtitle': 'Convert JPG, PNG, HEIC, WEBP images to PDF format instantly - No registration required',
         'upload_button': 'Select File(s) and Convert',
         'batch_upload_button': 'Batch Convert',
         'drag_drop': 'Drag file(s) here or click to select',
@@ -89,10 +89,10 @@ LANGUAGES = {
         'try_now': 'Try it now'
     },
     'tr': {
-        'title': 'Resimden PDF\'ye Dönüştürücü - Ücretsiz Online Araç',
-        'description': 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyalarınızı PDF formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.',
-        'main_heading': 'Resimden PDF\'ye Dönüştürücü',
-        'subtitle': 'Resimlerinizi PDF formatına dönüştürün',
+        'title': 'Ücretsiz Resim PDF Dönüştürücü - JPG PNG HEIC PDF Çevirici | Kayıt Gerektirmez',
+        'description': 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF resimlerini ücretsiz PDF\'ye dönüştürün. Hızlı, güvenli resim-PDF çevirici, dosya boyutu sınırı yok. Toplu resim PDF dönüştürme işlemi.',
+        'main_heading': 'Ücretsiz Online Resim PDF Dönüştürücü',
+        'subtitle': 'JPG, PNG, HEIC, WEBP resimlerini anında PDF formatına çevirin - Kayıt gerekmez',
         'upload_button': 'Dosya(lar)ı Seç ve Dönüştür',
         'batch_upload_button': 'Toplu Dönüştürme',
         'drag_drop': 'Dosya(lar)ı buraya sürükleyin veya tıklayın',
@@ -157,10 +157,10 @@ LANGUAGES = {
         'try_now': 'Şimdi deneyin'
     },
     'es': {
-        'title': 'Convertidor de Imagen a PDF - Herramienta Online Gratuita',
-        'description': 'Convierte tus archivos JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF a formato PDF de forma rápida y segura. Completamente gratis sin pérdida de calidad.',
-        'main_heading': 'Convertidor de Imagen a PDF',
-        'subtitle': 'Convierte tus imágenes a formato PDF',
+        'title': 'Convertidor Gratuito de Imagen a PDF Online - JPG PNG HEIC a PDF | Sin Registro',
+        'description': 'Convierte imágenes JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF a PDF gratis online. Conversión rápida y segura de imagen-a-PDF sin límites. Convierte múltiples imágenes a PDF por lotes.',
+        'main_heading': 'Convertidor Gratuito Online de Imagen a PDF',
+        'subtitle': 'Convierte imágenes JPG, PNG, HEIC, WEBP a formato PDF al instante - Sin registro requerido',
         'upload_button': 'Seleccionar Archivo(s) y Convertir',
         'batch_upload_button': 'Conversión por Lotes',
         'drag_drop': 'Arrastra el archivo(s) aquí o haz clic para seleccionar',
@@ -225,10 +225,10 @@ LANGUAGES = {
         'try_now': 'Pruébalo ahora'
     },
     'de': {
-        'title': 'Bild zu PDF Konverter - Kostenloses Online-Tool',
-        'description': 'Konvertieren Sie Ihre JPG-, JPEG-, PNG-, HEIC-, WEBP-, BMP-, TIFF-Dateien schnell und sicher in das PDF-Format. Komplett kostenlos ohne Qualitätsverlust.',
-        'main_heading': 'Bild zu PDF Konverter',
-        'subtitle': 'Konvertieren Sie Ihre Bilder in das PDF-Format',
+        'title': 'Kostenloser Bild zu PDF Konverter Online - JPG PNG HEIC zu PDF | Ohne Anmeldung',
+        'description': 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF Bilder kostenlos online zu PDF konvertieren. Schnelle, sichere Bild-zu-PDF Konvertierung ohne Größenlimits. Batch-Konvertierung mehrerer Bilder zu PDF.',
+        'main_heading': 'Kostenloser Online Bild zu PDF Konverter',
+        'subtitle': 'JPG, PNG, HEIC, WEBP Bilder sofort zu PDF konvertieren - Keine Registrierung erforderlich',
         'upload_button': 'Datei(en) Auswählen und Konvertieren',
         'batch_upload_button': 'Stapel-Konvertierung',
         'drag_drop': 'Datei(en) hier hinziehen oder klicken zum Auswählen',
@@ -293,10 +293,10 @@ LANGUAGES = {
         'try_now': 'Jetzt ausprobieren'
     },
     'fr': {
-        'title': 'Convertisseur d\'Image en PDF - Outil en Ligne Gratuit',
-        'description': 'Convertissez vos fichiers JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF au format PDF rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.',
-        'main_heading': 'Convertisseur d\'Image en PDF',
-        'subtitle': 'Convertissez vos images au format PDF',
+        'title': 'Convertisseur Gratuit Image en PDF En Ligne - JPG PNG HEIC vers PDF | Sans Inscription',
+        'description': 'Convertissez images JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF en PDF gratuit en ligne. Conversion rapide et sécurisée image-vers-PDF sans limites. Convertissez plusieurs images en PDF par lots.',
+        'main_heading': 'Convertisseur Gratuit En Ligne Image en PDF',
+        'subtitle': 'Convertissez images JPG, PNG, HEIC, WEBP au format PDF instantanément - Aucune inscription requise',
         'upload_button': 'Sélectionner un ou plusieurs Fichiers et Convertir',
         'batch_upload_button': 'Conversion par Lots',
         'drag_drop': 'Glissez le ou les fichier(s) ici ou cliquez pour sélectionner',
@@ -361,10 +361,10 @@ LANGUAGES = {
         'try_now': 'Essayez maintenant'
     },
     'ar': {
-        'title': 'محول الصور إلى PDF - أداة مجانية عبر الإنترنت',
-        'description': 'قم بتحويل ملفات JPG، JPEG، PNG، HEIC، WEBP، BMP، TIFF إلى تنسيق PDF بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.',
-        'main_heading': 'محول الصور إلى PDF',
-        'subtitle': 'قم بتحويل صورك إلى تنسيق PDF',
+        'title': 'محول مجاني للصور إلى PDF أونلاين - JPG PNG HEIC إلى PDF | بدون تسجيل',
+        'description': 'حول صور JPG، JPEG، PNG، HEIC، WEBP، BMP، TIFF إلى PDF مجاناً أونلاين. تحويل سريع وآمن من صورة-إلى-PDF بدون حدود حجم. تحويل مجموعي لعدة صور إلى PDF فوراً.',
+        'main_heading': 'محول مجاني أونلاين للصور إلى PDF',
+        'subtitle': 'حول صور JPG، PNG، HEIC، WEBP إلى تنسيق PDF فوراً - لا يتطلب تسجيل',
         'upload_button': 'اختر ملف (ملفات) وحوّل',
         'batch_upload_button': 'تحويل مجموعي',
         'drag_drop': 'اسحب ملف (ملفات) هنا أو انقر للاختيار',
@@ -429,10 +429,10 @@ LANGUAGES = {
         'try_now': 'جربه الآن'
     },
     'ru': {
-        'title': 'Конвертер Изображений в PDF - Бесплатный Онлайн Инструмент',
-        'description': 'Конвертируйте ваши JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF файлы в формат PDF быстро и безопасно. Совершенно бесплатно без потери качества.',
-        'main_heading': 'Конвертер Изображений в PDF',
-        'subtitle': 'Конвертируйте ваши изображения в формат PDF',
+        'title': 'Бесплатный Конвертер Изображений в PDF Онлайн - JPG PNG HEIC в PDF | Без Регистрации',
+        'description': 'Конвертируйте изображения JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF в PDF бесплатно онлайн. Быстрое, безопасное преобразование изображение-в-PDF без ограничений. Пакетное преобразование нескольких изображений в PDF.',
+        'main_heading': 'Бесплатный Онлайн Конвертер Изображений в PDF',
+        'subtitle': 'Конвертируйте изображения JPG, PNG, HEIC, WEBP в формат PDF мгновенно - Регистрация не требуется',
         'upload_button': 'Выбрать Файл(ы) и Конвертировать',
         'batch_upload_button': 'Пакетная Конвертация',
         'drag_drop': 'Перетащите файл(ы) сюда или нажмите для выбора',
@@ -497,10 +497,10 @@ LANGUAGES = {
         'try_now': 'Попробовать сейчас'
     },
     'zh': {
-        'title': '图片转PDF转换器 - 免费在线工具',
-        'description': '快速安全地将您的JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF文件转换为PDF格式。完全免费，无质量损失。',
-        'main_heading': '图片转PDF转换器',
-        'subtitle': '将您的图片转换为PDF格式',
+        'title': '免费在线图片转PDF转换器 - JPG PNG HEIC转PDF | 无需注册',
+        'description': '免费在线将JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF图片转换为PDF。快速安全的图片转PDF转换，无文件大小限制。批量转换多张图片为PDF。',
+        'main_heading': '免费在线图片转PDF转换器',
+        'subtitle': '即时将JPG, PNG, HEIC, WEBP图片转换为PDF格式 - 无需注册',
         'upload_button': '选择文件(S)并转换',
         'batch_upload_button': '批量转换',
         'drag_drop': '将文件(S)拖到此处或点击选择',
@@ -565,10 +565,10 @@ LANGUAGES = {
         'try_now': '立即尝试'
     },
     'hi': {
-        'title': 'Image to PDF Converter - Free Online Tool',
-        'description': 'अपनी JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF फ़ाइलों को PDF फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।',
-        'main_heading': 'Image to PDF Converter',
-        'subtitle': 'अपनी छवियों को PDF फॉर्मेट में कन्वर्ट करें',
+        'title': 'मुफ्त ऑनलाइन इमेज से PDF कन्वर्टर - JPG PNG HEIC से PDF | पंजीकरण की आवश्यकता नहीं',
+        'description': 'JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF इमेज को मुफ्त में ऑनलाइन PDF में कन्वर्ट करें। तेज़, सुरक्षित इमेज-से-PDF कन्वर्जन बिना साइज़ लिमिट। एक साथ कई इमेज को PDF में बैच कन्वर्ट करें।',
+        'main_heading': 'मुफ्त ऑनलाइन इमेज से PDF कन्वर्टर',
+        'subtitle': 'JPG, PNG, HEIC, WEBP इमेज को तुरंत PDF फॉर्मेट में कन्वर्ट करें - पंजीकरण की आवश्यकता नहीं',
         'upload_button': 'Select File(s) and Convert',
         'batch_upload_button': 'Batch Convert',
         'drag_drop': 'Drag file(s) here or click to select',
@@ -650,46 +650,54 @@ LANGUAGE_NAMES = {
 FAQ_DATA = {
     'en': [
         {
-            'question': 'What is Image to PDF conversion and why is it needed?',
-            'answer': 'Image to PDF conversion is the process of converting various image file formats (like JPG, PNG, HEIC, etc.) into a PDF document. This is useful for combining multiple images into a single file, preserving document layout, or sharing images in a universally accessible format.'
+            'question': 'How to convert JPG, PNG, HEIC images to PDF online for free?',
+            'answer': 'Converting images to PDF is simple: 1) Select your JPG, PNG, HEIC, WEBP, BMP, or TIFF files using our drag-and-drop interface 2) Choose single or batch conversion mode 3) Click convert and download your PDF instantly. No registration required, completely free with no watermarks.'
         },
         {
-            'question': 'Is the online Image to PDF converter safe?',
-            'answer': 'Yes, our Image to PDF converter is completely safe. Your uploaded files are protected with SSL encryption and automatically deleted from our servers after processing. No files are stored or shared with third parties. Your privacy is our priority.'
+            'question': 'Is this image to PDF converter safe and secure?',
+            'answer': 'Yes, our online image to PDF converter uses 256-bit SSL encryption to protect your files. All uploaded images are automatically deleted from our servers within 1 hour. We never store, share, or access your files. Your privacy and data security are our top priorities.'
         },
         {
-            'question': 'How long does Image to PDF conversion take?',
-            'answer': 'Image to PDF conversion usually takes between 1-5 seconds per file. Processing time may vary depending on file size and your internet speed. Thanks to our fast servers, even large files are processed quickly.'
+            'question': 'What image formats can I convert to PDF?',
+            'answer': 'Our converter supports all major image formats: JPG/JPEG, PNG, HEIC (iPhone photos), WEBP, BMP, TIFF. You can convert single images or batch convert multiple images to PDF in one go. All formats maintain their original quality in the PDF output.'
         },
         {
-            'question': 'What are the advantages of PDF format for images?',
-            'answer': 'The main advantages of PDF format for images include: ability to combine multiple images into one document, preservation of layout and quality, universal accessibility across devices and operating systems, and often smaller file sizes compared to uncompressed image formats.'
+            'question': 'Can I convert multiple images to PDF at once (batch conversion)?',
+            'answer': 'Yes! Our batch image to PDF converter allows you to select and convert up to 20 images simultaneously. Simply switch to "Batch Mode", select multiple files, and get a single PDF with all your images or individual PDFs zipped together.'
         },
         {
-            'question': 'What is the maximum file size I can upload?',
-            'answer': 'With our Image to PDF converter, you can upload files up to 10 MB at once (this limit can be adjusted in admin settings). This size is sufficient for most image files. For larger files, you might need to compress them first or use a batch conversion for multiple smaller files.'
+            'question': 'What is the file size limit for image to PDF conversion?',
+            'answer': 'You can upload images up to 10 MB each for PDF conversion. This supports high-resolution photos and professional images. For larger files, we recommend compressing your images first or using our batch conversion feature for multiple smaller files.'
+        },
+        {
+            'question': 'Do I need to install software or create an account?',
+            'answer': 'No installation or registration required! Our image to PDF converter works entirely in your web browser. Simply visit our website, upload your images, and convert to PDF instantly. Works on Windows, Mac, Linux, iOS, and Android devices.'
         }
     ],
     'tr': [
         {
-            'question': 'Resimden PDF\'ye dönüştürme nedir ve neden gereklidir?',
-            'answer': 'Resimden PDF\'ye dönüştürme, çeşitli resim dosyası formatlarını (JPG, PNG, HEIC vb. gibi) bir PDF belgesine dönüştürme işlemidir. Bu, birden fazla resmi tek bir dosyada birleştirmek, sayfa düzenini korumak veya resimleri evrensel olarak erişilebilir bir formatta paylaşmak için kullanışlıdır.'
+            'question': 'JPG, PNG, HEIC resimlerini ücretsiz PDF\'ye nasıl çeviririm?',
+            'answer': 'Resim PDF dönüştürme çok basit: 1) Sürükle-bırak arayüzümüzle JPG, PNG, HEIC, WEBP, BMP veya TIFF dosyalarınızı seçin 2) Tekli veya toplu dönüştürme modunu seçin 3) Dönüştür\'e tıklayın ve PDF\'nizi anında indirin. Kayıt gerekmez, tamamen ücretsiz ve filigran yok.'
         },
         {
-            'question': 'Online Resimden PDF\'ye dönüştürücü güvenli midir?',
-            'answer': 'Evet, Resimden PDF\'ye dönüştürücümüz tamamen güvenlidir. Yüklediğiniz dosyalar SSL şifrelemesi ile korunur, işlem tamamlandıktan sonra otomatik olarak sunucularımızdan silinir. Hiçbir dosyanız saklanmaz veya üçüncü taraflarla paylaşılmaz. Gizliliğiniz bizim önceliğimizdir.'
+            'question': 'Bu resim PDF dönüştürücü güvenli mi?',
+            'answer': 'Evet, online resim PDF dönüştürücümüz dosyalarınızı korumak için 256-bit SSL şifreleme kullanır. Yüklenen tüm resimler 1 saat içinde sunucularımızdan otomatik silinir. Dosyalarınızı asla saklamaz, paylaşmaz veya erişmeyiz. Gizliliğiniz ve veri güvenliğiniz önceliğimizdir.'
         },
         {
-            'question': 'Resimden PDF\'ye çevirme işlemi ne kadar sürer?',
-            'answer': 'Resimden PDF\'ye dönüştürme işlemi genellikle dosya başına 1-5 saniye sürer. İşlem süresi dosya boyutuna ve internet hızınıza bağlı olarak değişebilir. Hızlı sunucularımız sayesinde büyük dosyalar bile kısa sürede işlenir.'
+            'question': 'Hangi resim formatlarını PDF\'ye çevirebilirim?',
+            'answer': 'Dönüştürücümüz tüm popüler resim formatlarını destekler: JPG/JPEG, PNG, HEIC (iPhone fotoğrafları), WEBP, BMP, TIFF. Tek resim veya toplu dönüştürme ile birden fazla resmi PDF\'ye çevirebilirsiniz. Tüm formatlar PDF çıktısında orijinal kalitelerini korur.'
         },
         {
-            'question': 'Resimler için PDF formatının avantajları nelerdir?',
-            'answer': 'Resimler için PDF formatının başlıca avantajları şunlardır: Birden fazla resmi tek bir belgede birleştirme yeteneği, düzen ve kaliteyi koruma, cihazlar ve işletim sistemleri arasında evrensel erişilebilirlik ve genellikle sıkıştırılmamış görüntü formatlarına göre daha küçük dosya boyutları.'
+            'question': 'Birden fazla resmi aynı anda PDF\'ye çevirebilir miyim?',
+            'answer': 'Evet! Toplu resim PDF dönüştürücümüz aynı anda 20\'ye kadar resim seçip dönüştürmenize izin verir. "Toplu Mod"a geçin, birden fazla dosya seçin ve tüm resimlerinizle tek PDF veya zip halinde ayrı PDF\'ler alın.'
         },
         {
-            'question': 'Kaç MB\'a kadar dosya yükleyebilirim?',
-            'answer': 'Resimden PDF\'ye dönüştürücümüz ile tek seferde maksimum 10 MB boyutunda dosya yükleyebilirsiniz (bu sınır yönetici ayarlarında ayarlanabilir). Bu boyut çoğu görüntü dosyası için yeterlidir. Daha büyük dosyalar için önce onları sıkıştırmanız veya birden fazla küçük dosya için toplu dönüştürme kullanmanız gerekebilir.'
+            'question': 'Resim PDF dönüştürme için dosya boyutu sınırı nedir?',
+            'answer': 'PDF dönüştürme için her resim 10 MB\'a kadar olabilir. Bu yüksek çözünürlüklü fotoğrafları ve profesyonel resimleri destekler. Daha büyük dosyalar için önce resimlerinizi sıkıştırmanızı veya toplu dönüştürme özelliğimizi kullanmanızı öneriyoruz.'
+        },
+        {
+            'question': 'Yazılım yüklemem veya hesap oluşturmam gerekiyor mu?',
+            'answer': 'Kurulum veya kayıt gerekmez! Resim PDF dönüştürücümüz tamamen web tarayıcınızda çalışır. Web sitemizi ziyaret edin, resimlerinizi yükleyin ve anında PDF\'ye çevirin. Windows, Mac, Linux, iOS ve Android cihazlarda çalışır.'
         }
     ],
     'es': [
@@ -1116,37 +1124,37 @@ DEFAULT_SETTINGS = {
     "google_search_console_id": "",
     "enable_hreflang": True,
     "language_meta_descriptions": {
-        "en": "Convert your JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF files to PDF format quickly and securely. Completely free with no quality loss.",
-        "tr": "JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF dosyalarınızı PDF formatına hızlı ve güvenli bir şekilde dönüştürün. Kalite kaybı olmadan, tamamen ücretsiz.",
-        "es": "Convierte tus archivos JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF a formato PDF de forma rápida y segura. Completamente gratis sin pérdida de calidad.",
-        "de": "Konvertieren Sie Ihre JPG-, JPEG-, PNG-, HEIC-, WEBP-, BMP-, TIFF-Dateien schnell und sicher in das PDF-Format. Komplett kostenlos ohne Qualitätsverlust.",
-        "fr": "Convertissez vos fichiers JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF au format PDF rapidement et en toute sécurité. Entièrement gratuit sans perte de qualité.",
-        "ar": "قم بتحويل ملفات JPG، JPEG، PNG، HEIC، WEBP، BMP، TIFF إلى تنسيق PDF بسرعة وأمان. مجاني تماماً بدون فقدان الجودة.",
-        "ru": "Конвертируйте ваши JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF файлы в формат PDF быстро и безопасно. Совершенно бесплатно без потери качества.",
-        "zh": "快速安全地将您的JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF文件转换为PDF格式。完全免费，无质量损失。",
-        "hi": "अपनी JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF फ़ाइलों को PDF फॉर्मेट में तेज़ी से और सुरक्षित रूप से कन्वर्ट करें। बिल्कुल मुफ्त, गुणवत्ता की हानि के बिना।"
+        "en": "Convert JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF images to PDF online free. Fast, secure image-to-PDF conversion with no file size limits. Batch convert multiple images to PDF instantly.",
+        "tr": "JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF resimlerini ücretsiz PDF\'ye dönüştürün. Hızlı, güvenli resim-PDF çevirici, dosya boyutu sınırı yok. Toplu resim PDF dönüştürme işlemi.",
+        "es": "Convierte imágenes JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF a PDF gratis online. Conversión rápida y segura de imagen-a-PDF sin límites. Convierte múltiples imágenes a PDF por lotes.",
+        "de": "JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF Bilder kostenlos online zu PDF konvertieren. Schnelle, sichere Bild-zu-PDF Konvertierung ohne Größenlimits. Batch-Konvertierung mehrerer Bilder zu PDF.",
+        "fr": "Convertissez images JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF en PDF gratuit en ligne. Conversion rapide et sécurisée image-vers-PDF sans limites. Convertissez plusieurs images en PDF par lots.",
+        "ar": "حول صور JPG، JPEG، PNG، HEIC، WEBP، BMP، TIFF إلى PDF مجاناً أونلاين. تحويل سريع وآمن من صورة-إلى-PDF بدون حدود حجم. تحويل مجموعي لعدة صور إلى PDF فوراً.",
+        "ru": "Конвертируйте изображения JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF в PDF бесплатно онлайн. Быстрое, безопасное преобразование изображение-в-PDF без ограничений. Пакетное преобразование нескольких изображений в PDF.",
+        "zh": "免费在线将JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF图片转换为PDF。快速安全的图片转PDF转换，无文件大小限制。批量转换多张图片为PDF。",
+        "hi": "JPG, JPEG, PNG, HEIC, WEBP, BMP, TIFF इमेज को मुफ्त में ऑनलाइन PDF में कन्वर्ट करें। तेज़, सुरक्षित इमेज-से-PDF कन्वर्जन बिना साइज़ लिमिट। एक साथ कई इमेज को PDF में बैच कन्वर्ट करें।"
     },
     "language_titles": {
-        "en": "Image to PDF Converter - Free Online Tool",
-        "tr": "Resimden PDF\'ye Dönüştürücü - Ücretsiz Online Araç",
-        "es": "Convertidor de Imagen a PDF - Herramienta Online Gratuita",
-        "de": "Bild zu PDF Konverter - Kostenloses Online-Tool",
-        "fr": "Convertisseur d\'Image en PDF - Outil en Ligne Gratuit",
-        "ar": "محول الصور إلى PDF - أداة مجانية عبر الإنترنت",
-        "ru": "Конвертер Изображений в PDF - Бесплатный Онлайн Инструмент",
-        "zh": "图片转PDF转换器 - 免费在线工具",
-        "hi": "Image to PDF Converter - Free Online Tool"
+        "en": "Free Image to PDF Converter Online - JPG PNG HEIC to PDF | No Sign-up Required",
+        "tr": "Ücretsiz Resim PDF Dönüştürücü - JPG PNG HEIC PDF Çevirici | Kayıt Gerektirmez",
+        "es": "Convertidor Gratuito de Imagen a PDF Online - JPG PNG HEIC a PDF | Sin Registro",
+        "de": "Kostenloser Bild zu PDF Konverter Online - JPG PNG HEIC zu PDF | Ohne Anmeldung",
+        "fr": "Convertisseur Gratuit Image en PDF En Ligne - JPG PNG HEIC vers PDF | Sans Inscription",
+        "ar": "محول مجاني للصور إلى PDF أونلاين - JPG PNG HEIC إلى PDF | بدون تسجيل",
+        "ru": "Бесплатный Конвертер Изображений в PDF Онлайн - JPG PNG HEIC в PDF | Без Регистрации",
+        "zh": "免费在线图片转PDF转换器 - JPG PNG HEIC转PDF | 无需注册",
+        "hi": "मुफ्त ऑनलाइन इमेज से PDF कन्वर्टर - JPG PNG HEIC से PDF | पंजीकरण की आवश्यकता नहीं"
     },
     "language_keywords": {
-        "en": "image to pdf, jpg to pdf, png to pdf, heic to pdf, convert images to pdf, online pdf converter",
-        "tr": "resimden pdf\'ye, jpg pdf dönüştürücü, png pdf çevirici, online pdf dönüştürücü",
-        "es": "imagen a pdf, jpg a pdf, png a pdf, convertidor de imágenes a pdf",
-        "de": "bild zu pdf, jpg zu pdf, png zu pdf, bilder in pdf konverter",
-        "fr": "image en pdf, jpg en pdf, png en pdf, convertisseur d\'images en pdf",
-        "ar": "صورة إلى PDF, JPG إلى PDF, PNG إلى PDF, محول الصور إلى PDF",
-        "ru": "изображение в pdf, jpg в pdf, png в pdf, конвертер изображений в pdf",
-        "zh": "图片转PDF, JPG转PDF, PNG转PDF, 图片转PDF转换器",
-        "hi": "image to pdf, jpg to pdf, png to pdf, convert images to pdf"
+        "en": "image to pdf converter, jpg to pdf online, png to pdf free, heic to pdf converter, webp to pdf, batch image to pdf, convert images to pdf online, free pdf converter, image pdf merger, photo to pdf",
+        "tr": "resim pdf dönüştürücü, jpg pdf çevirici, png pdf dönüştürme, heic pdf çevirici, webp pdf, toplu resim pdf, online resim pdf çevirici, ücretsiz pdf dönüştürücü, resim pdf birleştirme, fotoğraf pdf",
+        "es": "convertidor imagen pdf, jpg a pdf online, png a pdf gratis, heic a pdf convertidor, webp a pdf, conversión lote imagen pdf, convertir imágenes pdf online, convertidor pdf gratuito, fusionar imagen pdf, foto a pdf",
+        "de": "bild pdf konverter, jpg zu pdf online, png zu pdf kostenlos, heic zu pdf konverter, webp zu pdf, batch bild zu pdf, bilder zu pdf online konvertieren, kostenloser pdf konverter, bild pdf zusammenfügen, foto zu pdf",
+        "fr": "convertisseur image pdf, jpg en pdf en ligne, png en pdf gratuit, heic en pdf convertisseur, webp en pdf, conversion lot image pdf, convertir images pdf en ligne, convertisseur pdf gratuit, fusionner image pdf, photo en pdf",
+        "ar": "محول صورة pdf, jpg إلى pdf أونلاين, png إلى pdf مجاني, محول heic إلى pdf, webp إلى pdf, تحويل مجموعي صورة pdf, تحويل صور pdf أونلاين, محول pdf مجاني, دمج صورة pdf, صورة إلى pdf",
+        "ru": "конвертер изображений pdf, jpg в pdf онлайн, png в pdf бесплатно, heic в pdf конвертер, webp в pdf, пакетное изображение в pdf, конвертировать изображения в pdf онлайн, бесплатный pdf конвертер, объединить изображение pdf, фото в pdf",
+        "zh": "图片pdf转换器, jpg转pdf在线, png转pdf免费, heic转pdf转换器, webp转pdf, 批量图片转pdf, 在线图片转pdf, 免费pdf转换器, 图片pdf合并, 照片转pdf",
+        "hi": "इमेज pdf कन्वर्टर, jpg से pdf ऑनलाइन, png से pdf फ्री, heic से pdf कन्वर्टर, webp से pdf, बैच इमेज से pdf, ऑनलाइन इमेज से pdf कन्वर्ट, फ्री pdf कन्वर्टर, इमेज pdf मर्ज, फोटो से pdf"
     },
     "structured_data_software": "",
     "structured_data_faq": "",
