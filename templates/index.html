@@ -1352,7 +1352,6 @@
                         </div>
 
                         <!-- Other Tools Section -->
-                        {% if tools and tools|selectattr('active')|list %}
                         <div class="mt-6 pt-6 border-t border-gray-700">
                             <div class="text-center mb-4">
                                 <h4 class="text-white font-semibold mb-2" id="other-tools-success-title">
@@ -1367,18 +1366,23 @@
                                        'हमारे अन्य उपकरण आज़माएं' }}
                                 </h4>
                             </div>
-                            <div class="flex justify-center flex-wrap gap-4">
-                                {% for tool in tools if tool.active %}
-                                <a href="{{ tool.link }}" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
-                                    <span class="text-xl mr-2">{{ tool.icon }}</span>
-                                    <span class="font-medium">
-                                        {{ tool.title.get(lang, tool.title.get('en', 'Tool')) }}
+                            <div class="flex justify-center">
+                                <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
+                                    <span class="text-xl mr-2">📄</span>
+                                    <span class="font-medium" id="other-tools-link-text-success">
+                                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                                           'PDF a JPG / PNG' if lang == 'es' else
+                                           'PDF zu JPG / PNG' if lang == 'de' else
+                                           'PDF vers JPG / PNG' if lang == 'fr' else
+                                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                                           'PDF в JPG / PNG' if lang == 'ru' else
+                                           'PDF转JPG / PNG' if lang == 'zh' else
+                                           'PDF से JPG / PNG' }}
                                     </span>
                                 </a>
-                                {% endfor %}
                             </div>
                         </div>
-                        {% endif %}
 
                         <!-- Social Media Sharing -->
                         <div class="mt-6 pt-6 border-t border-gray-700">
@@ -1470,7 +1474,6 @@
                         </div>
 
                         <!-- Other Tools Section -->
-                        {% if tools and tools|selectattr('active')|list %}
                         <div class="mt-8 pt-6 border-t border-gray-700">
                             <div class="text-center mb-4">
                                 <h4 class="text-white font-semibold mb-2" id="other-tools-batch-title">
@@ -1485,18 +1488,23 @@
                                        'हमारे अन्य उपकरण आज़माएं' }}
                                 </h4>
                             </div>
-                            <div class="flex justify-center flex-wrap gap-4">
-                                {% for tool in tools if tool.active %}
-                                <a href="{{ tool.link }}" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
-                                    <span class="text-xl mr-2">{{ tool.icon }}</span>
+                            <div class="flex justify-center">
+                                <a href="https://pdftooimage.com" target="_blank" class="inline-flex items-center px-6 py-3 bg-gradient-to-r from-pink-500 to-purple-500 hover:from-pink-600 hover:to-purple-600 text-white rounded-lg transition-all duration-200 transform hover:scale-105">
+                                    <span class="text-xl mr-2">📄</span>
                                     <span class="font-medium" id="other-tools-link-text-batch">
-                                        {{ tool.title.get(lang, tool.title.get('en', 'Tool')) }}
+                                        {{ 'PDF to JPG / PNG' if lang == 'en' else
+                                           'PDF\'den JPG / PNG\'ye' if lang == 'tr' else
+                                           'PDF a JPG / PNG' if lang == 'es' else
+                                           'PDF zu JPG / PNG' if lang == 'de' else
+                                           'PDF vers JPG / PNG' if lang == 'fr' else
+                                           'PDF إلى JPG / PNG' if lang == 'ar' else
+                                           'PDF в JPG / PNG' if lang == 'ru' else
+                                           'PDF转JPG / PNG' if lang == 'zh' else
+                                           'PDF से JPG / PNG' }}
                                     </span>
                                 </a>
-                                {% endfor %}
                             </div>
                         </div>
-                        {% endif %}
 
                         <!-- Social Media Sharing -->
                         <div class="mt-8 pt-6 border-t border-gray-700">
@@ -1587,55 +1595,35 @@
         </div>
 
         <!-- Other Tools Section -->
-        {% if tools and tools|selectattr('active')|list %}
         <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
             <div class="text-center mb-8">
-                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron animate-fadeIn" id="other-tools-title">
-                    {{ 'Other Tools' if lang == 'en' else
-                       'Diğer Araçlar' if lang == 'tr' else
-                       'Otras Herramientas' if lang == 'es' else
-                       'Andere Tools' if lang == 'de' else
-                       'Autres Outils' if lang == 'fr' else
-                       'أدوات أخرى' if lang == 'ar' else
-                       'Другие Инструменты' if lang == 'ru' else
-                       '其他工具' if lang == 'zh' else
-                       'अन्य उपकरण' }}
+                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron animate-fadeIn" id="other-tools-title" data-translate="other_tools_title">
+                    Other Tools
                 </h2>
-                <p class="text-gray-400 compact-text animate-fadeIn" id="other-tools-subtitle" style="animation-delay: 0.1s;">
-                    {{ 'More conversion tools for your needs' if lang == 'en' else
-                       'İhtiyaçlarınız için daha fazla dönüştürme aracı' if lang == 'tr' else
-                       'Más herramientas de conversión para tus necesidades' if lang == 'es' else
-                       'Weitere Konvertierungstools für Ihre Bedürfnisse' if lang == 'de' else
-                       'Plus d\'outils de conversion pour vos besoins' if lang == 'fr' else
-                       'المزيد من أدوات التحويل لاحتياجاتك' if lang == 'ar' else
-                       'Больше инструментов конвертации для ваших нужд' if lang == 'ru' else
-                       '满足您需求的更多转换工具' if lang == 'zh' else
-                       'आपकी आवश्यकताओं के लिए और भी रूपांतरण उपकरण' }}
+                <p class="text-gray-400 compact-text animate-fadeIn" id="other-tools-subtitle" data-translate="other_tools_subtitle" style="animation-delay: 0.1s;">
+                    More conversion tools for your needs
                 </p>
             </div>
 
             <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-                {% for tool in tools if tool.active %}
-                <a href="{{ tool.link }}" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-pink-400 group tool-card animate-slideUp relative" style="animation-delay: 0.{{ loop.index }}s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">{{ tool.icon }}</div>
-                    <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-pink-300 transition-colors duration-300">
-                        {{ tool.title.get(lang, tool.title.get('en', 'Tool')) }}
+                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-pink-400 group tool-card animate-slideUp" style="animation-delay: 0.2s;">
+                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📄</div>
+                    <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-pink-300 transition-colors duration-300" id="pdf-tool-title" data-translate="pdf_tool_title">
+                        PDF to JPG / PNG
                     </h3>
-                    <p class="text-gray-400 compact-text group-hover:text-gray-300 transition-colors duration-300">
-                        {{ tool.description.get(lang, tool.description.get('en', 'Tool description')) }}
+                    <p class="text-gray-400 compact-text group-hover:text-gray-300 transition-colors duration-300" id="pdf-tool-desc" data-translate="pdf_tool_desc">
+                        Convert PDF files to images
                     </p>
-                    <div class="mt-4 inline-flex items-center text-pink-400 text-sm font-medium group-hover:text-pink-300 transition-colors duration-300 tool-cta">
-                        <span class="mr-2">{{ tool.button_text.get(lang, tool.button_text.get('en', 'Try it now')) }}</span>
+                    <div class="mt-4 inline-flex items-center text-pink-400 text-sm font-medium group-hover:text-pink-300 transition-colors duration-300 tool-cta" id="try-now-text" data-translate="try_now">
+                        <span class="mr-2">Try it now</span>
                         <svg class="w-4 h-4 transform group-hover:translate-x-1 transition-transform duration-300" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/>
                         </svg>
                     </div>
                     <div class="absolute inset-0 bg-gradient-to-r from-pink-500/0 to-purple-500/0 group-hover:from-pink-500/5 group-hover:to-purple-500/5 rounded-xl transition-all duration-500 opacity-0 group-hover:opacity-100"></div>
                 </a>
-                {% endfor %}
             </div>
         </section>
-        {% endif %}
 
         <!-- FAQ Section - Only show on initial landing page -->
         {% if not converted_file and not converted_zip %}
