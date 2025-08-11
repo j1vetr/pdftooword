@@ -2305,44 +2305,60 @@ def download_file(filename):
 @app.route('/admin')
 @login_required
 def admin_panel():
-    config = load_config()
-    stats = get_stats_summary()
-    settings = load_settings()
-    users_data = load_users()
+    """Admin panel with statistics and controls"""
+    try:
+        stats = load_stats()
+        settings = load_settings()
+        config = load_config()
 
-    # Get error logs
-    error_logs = []
-    if os.path.exists(ERROR_LOG_FILE):
-        with open(ERROR_LOG_FILE, 'r', encoding='utf-8') as f:
-            error_logs = json.load(f)[-10:]  # Last 10 errors
+        # Calculate additional statistics
+        total_disk_usage = get_folder_size(UPLOAD_FOLDER) + get_folder_size(CONVERTED_FOLDER)
 
+        # Get last 5 conversions
+        recent_conversions = []
+        if stats.get('conversions'):
+            recent_conversions = sorted(stats['conversions'], 
+                                     key=lambda x: x['timestamp'], reverse=True)[:5]
 
+        # Calculate daily stats for chart (last 7 days)
+        daily_stats = []
+        end_date = datetime.now()
 
-    # Get disk usage
-    uploads_size_mb = get_folder_size(UPLOAD_FOLDER)
-    converted_size_mb = get_folder_size(CONVERTED_FOLDER)
-    total_disk_usage = uploads_size_mb + converted_size_mb
+        for i in range(6, -1, -1):  # Last 7 days
+            date = end_date - timedelta(days=i)
+            date_str = date.strftime('%Y-%m-%d')
 
-    # Get daily conversion data for chart
-    daily_stats = get_daily_conversion_stats()
+            # Count conversions for this date
+            count = 0
+            if stats.get('conversions'):
+                count = len([c for c in stats['conversions'] 
+                           if c['timestamp'].startswith(date_str)])
 
-    # Get country statistics
-    country_stats = get_country_stats()
+            daily_stats.append({
+                'date': date_str,
+                'count': count
+            })
 
-    return render_template('admin.html',
-                         config=config,
-                         stats=stats,
-                         settings=settings,
-                         users=users_data['users'],
-                         current_user=session.get('username'),
-                         error_logs=error_logs,
-                         uploads_size_mb=round(uploads_size_mb, 2),
-                         converted_size_mb=round(converted_size_mb, 2),
-                         total_disk_usage=round(total_disk_usage, 2),
-                         daily_stats=daily_stats,
-                         country_stats=country_stats,
-                         languages=LANGUAGES,
-                         language_names=LANGUAGE_NAMES)
+        # Prepare stats with additional info
+        enhanced_stats = {
+            'total_conversions': stats.get('total_conversions', 0),
+            'total_data_mb': round(stats.get('total_data_mb', 0), 2),
+            'average_size_mb': round(stats.get('total_data_mb', 0) / max(stats.get('total_conversions', 1), 1), 2),
+            'last_5_conversions': recent_conversions,
+            'last_updated': stats.get('last_updated', datetime.now().isoformat())
+        }
+
+        return render_template('admin.html',
+                             current_user=session.get('username'),
+                             stats=enhanced_stats,
+                             daily_stats=daily_stats,
+                             total_disk_usage=round(total_disk_usage, 2),
+                             settings=settings,
+                             config=config)
+
+    except Exception as e:
+        flash(f'Admin panel yüklenirken hata oluştu: {str(e)}', 'error')
+        return redirect(url_for('login'))
 
 @app.route('/admin/kaydet', methods=['POST'])
 @login_required

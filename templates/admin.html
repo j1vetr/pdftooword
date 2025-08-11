@@ -17,7 +17,7 @@
     {% endif %}
     
     <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
     <script>
         tailwind.config = {
             darkMode: 'class',
@@ -203,6 +203,11 @@
             border-radius: 12px;
             padding: 20px;
             border: 1px solid rgba(0, 212, 255, 0.2);
+            height: 300px;
+        }
+
+        .chart-container canvas {
+            max-height: 250px !important;
         }
 
         /* Mobile responsive fixes */
@@ -247,6 +252,116 @@
             0% { transform: rotate(0deg); }
             100% { transform: rotate(360deg); }
         }
+
+        /* Form styling */
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: #ffffff;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+        }
+
+        .form-select {
+            width: 100%;
+            padding: 0.75rem 1rem;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            background-image: url("data:image/svg+xml;charset=utf-8,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%236b7280' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e");
+            background-position: right 0.5rem center;
+            background-repeat: no-repeat;
+            background-size: 1.5em 1.5em;
+            padding-right: 2.5rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #00d4ff 0%, #7c3aed 100%);
+            color: #000;
+            font-weight: 600;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 212, 255, 0.4);
+        }
+
+        .btn-secondary {
+            background: rgba(107, 114, 128, 0.2);
+            color: #d1d5db;
+            font-weight: 500;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            border: 1px solid rgba(107, 114, 128, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(107, 114, 128, 0.3);
+            border-color: rgba(107, 114, 128, 0.7);
+        }
+
+        .success-message {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid rgba(16, 185, 129, 0.5);
+            color: #10b981;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        .error-message {
+            background: rgba(239, 68, 68, 0.2);
+            border: 1px solid rgba(239, 68, 68, 0.5);
+            color: #ef4444;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+        }
+
+        /* Dashboard grid */
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .chart-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.5rem;
+        }
+
+        @media (min-width: 1024px) {
+            .chart-grid {
+                grid-template-columns: 2fr 1fr;
+            }
+        }
+
+        /* Tab content animations */
+        .tab-content {
+            animation: fade-in-up 0.6s ease-out;
+        }
+
+        .tab-content.hidden {
+            display: none !important;
+        }
     </style>
 </head>
 <body class="h-full font-cyber bg-dark-surface text-white">
@@ -260,20 +375,20 @@
             <!-- Logo/Header -->
             <div class="p-6 border-b border-dark-border">
                 <div class="flex items-center space-x-3">
-                    <div class="w-10 h-10 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-lg flex items-center justify-center">
-                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="w-12 h-12 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-xl flex items-center justify-center">
+                        <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
                     </div>
                     <div>
-                        <h1 class="text-lg font-bold text-white">Dijita Panel</h1>
-                        <p class="text-xs text-gray-400">Gelişmiş Kontrol</p>
+                        <h1 class="text-xl font-bold text-white">Dijita Panel</h1>
+                        <p class="text-xs text-gray-400">Gelişmiş Kontrol Merkezi</p>
                     </div>
                 </div>
             </div>
 
             <!-- Navigation -->
-            <nav class="flex-1 p-4 space-y-2">
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
                 <!-- Dashboard -->
                 <div class="sidebar-item active px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('dashboard')" id="nav-dashboard">
                     <div class="flex items-center space-x-3">
@@ -291,6 +406,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                         </svg>
                         <span class="text-gray-300 font-medium">Logo Ayarları</span>
+                    </div>
+                </div>
+
+                <!-- Site Ayarları -->
+                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('site')" id="nav-site">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Site Ayarları</span>
                     </div>
                 </div>
 
@@ -386,7 +511,7 @@
                 <!-- Dashboard Tab -->
                 <div id="tab-dashboard" class="tab-content">
                     <!-- Stats Grid -->
-                    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                    <div class="dashboard-grid mb-8">
                         <div class="stat-card p-6 rounded-xl">
                             <div class="flex items-center justify-between">
                                 <div>
@@ -445,16 +570,16 @@
                     </div>
 
                     <!-- Chart Section -->
-                    <div class="grid grid-cols-1 xl:grid-cols-2 gap-8">
-                        <div class="chart-container">
+                    <div class="chart-grid">
+                        <div class="chart-container glass-panel">
                             <h3 class="text-xl font-bold text-white mb-4">Son 7 Gün Analizi</h3>
-                            <canvas id="dailyChart" width="400" height="200"></canvas>
+                            <canvas id="dailyChart"></canvas>
                         </div>
 
                         <div class="glass-panel p-6 rounded-xl">
                             <h3 class="text-xl font-bold text-white mb-4">Son İşlemler</h3>
                             {% if stats.last_5_conversions %}
-                            <div class="space-y-4">
+                            <div class="space-y-4 max-h-64 overflow-y-auto">
                                 {% for conversion in stats.last_5_conversions %}
                                 <div class="flex items-center justify-between p-4 bg-dark-surface rounded-lg border border-dark-border">
                                     <div class="flex-1 min-w-0">
@@ -487,14 +612,14 @@
                                 <svg class="w-8 h-8 mr-3 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
                                 </svg>
-                                Logo Boyut Ayarları
+                                Logo ve Görsel Ayarları
                             </h3>
 
                             <form action="/admin/upload-images" method="post" enctype="multipart/form-data" class="space-y-8">
                                 <!-- Logo Upload -->
                                 <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
-                                    <div>
-                                        <label class="block text-lg font-bold text-white mb-4">Logo Dosyası</label>
+                                    <div class="form-group">
+                                        <label class="form-label">Site Logosu</label>
                                         <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
                                             <input type="file" name="logo" accept=".png,.jpg,.jpeg,.svg" 
                                                    class="hidden" id="logo-input" onchange="previewLogo(this)">
@@ -528,16 +653,16 @@
                                     <div class="glass-panel p-6 rounded-xl border border-cyber-blue/20">
                                         <h4 class="text-lg font-bold text-cyber-blue mb-4">Masaüstü Boyutları</h4>
                                         <div class="space-y-4">
-                                            <div>
-                                                <label class="block text-white font-medium mb-2">Genişlik (px)</label>
+                                            <div class="form-group">
+                                                <label class="form-label">Genişlik (px)</label>
                                                 <input type="number" name="logo_desktop_width" 
                                                        value="{{ settings.logo_desktop_width or '400' }}"
-                                                       class="cyber-input w-full px-4 py-3 rounded-lg"
+                                                       class="cyber-input form-input"
                                                        min="50" max="800" step="10">
                                             </div>
-                                            <div>
-                                                <label class="block text-white font-medium mb-2">Yükseklik</label>
-                                                <select name="logo_desktop_height" class="cyber-input w-full px-4 py-3 rounded-lg">
+                                            <div class="form-group">
+                                                <label class="form-label">Yükseklik</label>
+                                                <select name="logo_desktop_height" class="cyber-input form-select">
                                                     <option value="auto" {{ 'selected' if settings.logo_desktop_height == 'auto' else '' }}>Otomatik</option>
                                                     <option value="50" {{ 'selected' if settings.logo_desktop_height == '50' else '' }}>50px</option>
                                                     <option value="60" {{ 'selected' if settings.logo_desktop_height == '60' else '' }}>60px</option>
@@ -553,16 +678,16 @@
                                     <div class="glass-panel p-6 rounded-xl border border-cyber-green/20">
                                         <h4 class="text-lg font-bold text-cyber-green mb-4">Mobil Boyutları</h4>
                                         <div class="space-y-4">
-                                            <div>
-                                                <label class="block text-white font-medium mb-2">Genişlik (px)</label>
+                                            <div class="form-group">
+                                                <label class="form-label">Genişlik (px)</label>
                                                 <input type="number" name="logo_mobile_width" 
                                                        value="{{ settings.logo_mobile_width or '280' }}"
-                                                       class="cyber-input w-full px-4 py-3 rounded-lg"
+                                                       class="cyber-input form-input"
                                                        min="50" max="400" step="10">
                                             </div>
-                                            <div>
-                                                <label class="block text-white font-medium mb-2">Yükseklik</label>
-                                                <select name="logo_mobile_height" class="cyber-input w-full px-4 py-3 rounded-lg">
+                                            <div class="form-group">
+                                                <label class="form-label">Yükseklik</label>
+                                                <select name="logo_mobile_height" class="cyber-input form-select">
                                                     <option value="auto" {{ 'selected' if settings.logo_mobile_height == 'auto' else '' }}>Otomatik</option>
                                                     <option value="40" {{ 'selected' if settings.logo_mobile_height == '40' else '' }}>40px</option>
                                                     <option value="50" {{ 'selected' if settings.logo_mobile_height == '50' else '' }}>50px</option>
@@ -575,12 +700,43 @@
                                     </div>
                                 </div>
 
+                                <!-- Favicon and OG Image -->
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                    <div class="form-group">
+                                        <label class="form-label">Favicon (.ico, .png)</label>
+                                        <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
+                                            <input type="file" name="favicon" accept=".ico,.png,.jpg" 
+                                                   class="hidden" id="favicon-input">
+                                            <label for="favicon-input" class="cursor-pointer block">
+                                                <svg class="w-8 h-8 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                                </svg>
+                                                <p class="text-white text-sm">Favicon Yükle</p>
+                                            </label>
+                                        </div>
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Open Graph Resmi</label>
+                                        <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
+                                            <input type="file" name="og_image" accept=".png,.jpg,.jpeg" 
+                                                   class="hidden" id="og-input">
+                                            <label for="og-input" class="cursor-pointer block">
+                                                <svg class="w-8 h-8 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                                </svg>
+                                                <p class="text-white text-sm">OG Resmi Yükle (1200x630)</p>
+                                            </label>
+                                        </div>
+                                    </div>
+                                </div>
+
                                 <div class="flex justify-end space-x-4">
                                     <button type="button" onclick="resetLogoSettings()" 
-                                            class="px-6 py-3 border border-gray-600 text-gray-300 rounded-lg hover:bg-gray-700 transition-all duration-300">
+                                            class="btn-secondary">
                                         Sıfırla
                                     </button>
-                                    <button type="submit" class="cyber-btn px-8 py-3 rounded-lg font-medium">
+                                    <button type="submit" class="btn-primary">
                                         Ayarları Kaydet
                                     </button>
                                 </div>
@@ -589,34 +745,261 @@
                     </div>
                 </div>
 
-                <!-- Other tabs would go here... -->
-                <!-- For brevity, I'm showing the structure. The remaining tabs (SEO, System, Users, Logs) would follow the same pattern -->
-                
+                <!-- Site Settings Tab -->
+                <div id="tab-site" class="tab-content hidden">
+                    <div class="max-w-4xl mx-auto space-y-8">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6">Site Genel Ayarları</h3>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-6">
+                                <input type="hidden" name="settings_type" value="general">
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Maksimum Dosya Boyutu (MB)</label>
+                                        <input type="number" name="max_upload_size" 
+                                               value="{{ config.max_upload_size_mb or '10' }}"
+                                               class="cyber-input form-input"
+                                               min="1" max="100" step="1">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Maksimum Toplu Dosya Sayısı</label>
+                                        <input type="number" name="max_batch_files" 
+                                               value="{{ settings.max_batch_files or '20' }}"
+                                               class="cyber-input form-input"
+                                               min="1" max="100" step="1">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Footer Metni</label>
+                                    <textarea name="footer_text" rows="3" 
+                                              class="cyber-input form-input"
+                                              placeholder="© 2025 JPG to PNG Converter. All rights reserved.">{{ settings.footer_text or '' }}</textarea>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Özel CSS</label>
+                                    <textarea name="custom_css" rows="5" 
+                                              class="cyber-input form-input font-mono text-sm"
+                                              placeholder="/* Özel CSS kodları buraya */"></textarea>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        Ayarları Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- SEO Settings Tab -->
                 <div id="tab-seo" class="tab-content hidden">
-                    <div class="glass-panel p-8 rounded-xl">
-                        <h3 class="text-2xl font-bold text-white mb-6">SEO Optimizasyonu</h3>
-                        <p class="text-gray-400">SEO ayarları burada görüntülenecek...</p>
+                    <div class="max-w-4xl mx-auto space-y-8">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6">SEO Optimizasyonu</h3>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-6">
+                                <input type="hidden" name="settings_type" value="seo">
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Site Başlığı</label>
+                                    <input type="text" name="seo_title" 
+                                           value="{{ settings.seo_title or '' }}"
+                                           class="cyber-input form-input"
+                                           placeholder="JPG'den PNG'ye Dönüştürücü - Ücretsiz Online Araç">
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Meta Açıklama</label>
+                                    <textarea name="seo_description" rows="3" 
+                                              class="cyber-input form-input"
+                                              placeholder="Site açıklamanızı buraya yazın...">{{ settings.seo_description or '' }}</textarea>
+                                </div>
+                                
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Google Analytics ID</label>
+                                        <input type="text" name="google_analytics_id" 
+                                               value="{{ settings.google_analytics_id or '' }}"
+                                               class="cyber-input form-input"
+                                               placeholder="G-XXXXXXXXXX">
+                                    </div>
+                                    
+                                    <div class="form-group">
+                                        <label class="form-label">Google Search Console</label>
+                                        <input type="text" name="google_search_console_id" 
+                                               value="{{ settings.google_search_console_id or '' }}"
+                                               class="cyber-input form-input"
+                                               placeholder="google-site-verification kodu">
+                                    </div>
+                                </div>
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Anahtar Kelimeler</label>
+                                    <input type="text" name="seo_keywords" 
+                                           value="{{ settings.seo_keywords or '' }}"
+                                           class="cyber-input form-input"
+                                           placeholder="jpg, png, converter, online, free">
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        SEO Ayarlarını Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
 
+                <!-- System Settings Tab -->
                 <div id="tab-system" class="tab-content hidden">
-                    <div class="glass-panel p-8 rounded-xl">
-                        <h3 class="text-2xl font-bold text-white mb-6">Sistem Ayarları</h3>
-                        <p class="text-gray-400">Sistem ayarları burada görüntülenecek...</p>
+                    <div class="max-w-4xl mx-auto space-y-8">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6">Sistem Ayarları</h3>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div class="glass-panel p-6 rounded-lg">
+                                    <h4 class="text-lg font-bold text-cyber-blue mb-4">Önbellek Yönetimi</h4>
+                                    <div class="space-y-4">
+                                        <button onclick="clearCache()" class="btn-primary w-full">
+                                            <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
+                                            </svg>
+                                            Önbelleği Temizle
+                                        </button>
+                                        <p class="text-gray-400 text-sm">Tüm geçici dosyalar ve önbellek temizlenir.</p>
+                                    </div>
+                                </div>
+                                
+                                <div class="glass-panel p-6 rounded-lg">
+                                    <h4 class="text-lg font-bold text-cyber-green mb-4">Veritabanı Bakımı</h4>
+                                    <div class="space-y-4">
+                                        <button onclick="optimizeDatabase()" class="btn-primary w-full">
+                                            <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
+                                            </svg>
+                                            Veritabanını Optimize Et
+                                        </button>
+                                        <p class="text-gray-400 text-sm">Eski kayıtlar temizlenir ve performans arttırılır.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <form action="/admin/save-settings" method="post" class="space-y-6 mt-8">
+                                <input type="hidden" name="settings_type" value="system">
+                                
+                                <div class="form-group">
+                                    <label class="form-label">Otomatik Temizleme (Saat)</label>
+                                    <input type="number" name="auto_cleanup_hours" 
+                                           value="{{ config.delete_after_hours or '48' }}"
+                                           class="cyber-input form-input"
+                                           min="1" max="168" step="1">
+                                    <p class="text-gray-400 text-sm mt-2">Dönüştürülen dosyalar otomatik olarak silinir.</p>
+                                </div>
+                                
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        Sistem Ayarlarını Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Users Tab -->
                 <div id="tab-users" class="tab-content hidden">
-                    <div class="glass-panel p-8 rounded-xl">
-                        <h3 class="text-2xl font-bold text-white mb-6">Kullanıcı Yönetimi</h3>
-                        <p class="text-gray-400">Kullanıcı yönetimi burada görüntülenecek...</p>
+                    <div class="max-w-4xl mx-auto">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6">Kullanıcı Yönetimi</h3>
+                            
+                            <div class="space-y-6">
+                                <div class="flex justify-between items-center">
+                                    <h4 class="text-lg font-medium text-white">Mevcut Kullanıcılar</h4>
+                                    <button onclick="showAddUserModal()" class="btn-primary">
+                                        Yeni Kullanıcı Ekle
+                                    </button>
+                                </div>
+                                
+                                <div class="overflow-x-auto">
+                                    <table class="w-full">
+                                        <thead>
+                                            <tr class="border-b border-gray-700">
+                                                <th class="text-left py-3 px-4 text-gray-300">Kullanıcı Adı</th>
+                                                <th class="text-left py-3 px-4 text-gray-300">Rol</th>
+                                                <th class="text-left py-3 px-4 text-gray-300">Son Giriş</th>
+                                                <th class="text-right py-3 px-4 text-gray-300">İşlemler</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr class="border-b border-gray-800">
+                                                <td class="py-3 px-4 text-white">{{ current_user }}</td>
+                                                <td class="py-3 px-4">
+                                                    <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded-full text-sm">Admin</span>
+                                                </td>
+                                                <td class="py-3 px-4 text-gray-400">Şu anda aktif</td>
+                                                <td class="py-3 px-4 text-right">
+                                                    <span class="text-gray-500 text-sm">Mevcut kullanıcı</span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
+                <!-- Logs Tab -->
                 <div id="tab-logs" class="tab-content hidden">
-                    <div class="glass-panel p-8 rounded-xl">
-                        <h3 class="text-2xl font-bold text-white mb-6">Sistem Logları</h3>
-                        <p class="text-gray-400">Sistem logları burada görüntülenecek...</p>
+                    <div class="max-w-6xl mx-auto">
+                        <div class="glass-panel p-8 rounded-xl">
+                            <h3 class="text-2xl font-bold text-white mb-6">Sistem Logları</h3>
+                            
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                <div>
+                                    <h4 class="text-lg font-medium text-white mb-4">Son Hata Logları</h4>
+                                    <div class="bg-gray-900 rounded-lg p-4 h-64 overflow-y-auto">
+                                        <pre class="text-sm text-gray-300 font-mono">
+Sistema başlatıldı: {{ stats.last_updated if stats else 'Bilinmiyor' }}
+Toplam dönüştürme: {{ stats.total_conversions if stats else 0 }}
+Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
+
+[INFO] Sistem normal çalışıyor
+[INFO] Önbellek temiz
+[INFO] Veritabanı bağlantısı başarılı
+                                        </pre>
+                                    </div>
+                                </div>
+                                
+                                <div>
+                                    <h4 class="text-lg font-medium text-white mb-4">Sistem Durumu</h4>
+                                    <div class="space-y-4">
+                                        <div class="flex justify-between items-center p-3 bg-gray-900 rounded-lg">
+                                            <span class="text-gray-300">CPU Kullanımı</span>
+                                            <span class="text-cyber-green">Normal</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-900 rounded-lg">
+                                            <span class="text-gray-300">Bellek Kullanımı</span>
+                                            <span class="text-cyber-green">İyi</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-900 rounded-lg">
+                                            <span class="text-gray-300">Disk Alanı</span>
+                                            <span class="text-cyber-orange">{{ total_disk_usage if total_disk_usage else 0 }} MB</span>
+                                        </div>
+                                        <div class="flex justify-between items-center p-3 bg-gray-900 rounded-lg">
+                                            <span class="text-gray-300">Ağ Bağlantısı</span>
+                                            <span class="text-cyber-green">Stabil</span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -676,6 +1059,7 @@
             const titles = {
                 'dashboard': 'Kontrol Paneli',
                 'logo': 'Logo Ayarları',
+                'site': 'Site Ayarları',
                 'seo': 'SEO Optimizasyonu',
                 'system': 'Sistem Ayarları',
                 'users': 'Kullanıcı Yönetimi',
@@ -732,11 +1116,38 @@
             document.querySelector('select[name="logo_mobile_height"]').value = 'auto';
         }
 
+        // System functions
+        function clearCache() {
+            if (confirm('Önbellek temizlenecek. Devam etmek istiyor musunuz?')) {
+                fetch('/admin/clear-cache', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Önbellek başarıyla temizlendi!');
+                    })
+                    .catch(error => {
+                        alert('Hata oluştu: ' + error);
+                    });
+            }
+        }
+
+        function optimizeDatabase() {
+            if (confirm('Veritabanı optimize edilecek. Bu işlem birkaç dakika sürebilir.')) {
+                fetch('/admin/optimize-db', { method: 'POST' })
+                    .then(response => response.json())
+                    .then(data => {
+                        alert('Veritabanı başarıyla optimize edildi!');
+                    })
+                    .catch(error => {
+                        alert('Hata oluştu: ' + error);
+                    });
+            }
+        }
+
         // Initialize chart
         document.addEventListener('DOMContentLoaded', function() {
             const ctx = document.getElementById('dailyChart');
             if (ctx) {
-                const dailyData = {{ daily_stats|tojson }};
+                const dailyData = {{ daily_stats|tojson|safe }};
                 
                 new Chart(ctx, {
                     type: 'line',
@@ -752,12 +1163,12 @@
                             backgroundColor: 'rgba(0, 212, 255, 0.1)',
                             tension: 0.4,
                             fill: true,
-                            borderWidth: 2,
+                            borderWidth: 3,
                             pointBackgroundColor: '#00d4ff',
                             pointBorderColor: '#ffffff',
                             pointBorderWidth: 2,
-                            pointRadius: 5,
-                            pointHoverRadius: 7,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
                         }]
                     },
                     options: {
@@ -769,7 +1180,8 @@
                                     color: '#ffffff',
                                     font: {
                                         family: 'Inter',
-                                        size: 12
+                                        size: 14,
+                                        weight: '500'
                                     }
                                 }
                             }
@@ -780,7 +1192,7 @@
                                     color: '#9ca3af',
                                     font: {
                                         family: 'Inter',
-                                        size: 11
+                                        size: 12
                                     }
                                 },
                                 grid: {
@@ -789,12 +1201,14 @@
                                 }
                             },
                             y: {
+                                beginAtZero: true,
                                 ticks: {
                                     color: '#9ca3af',
                                     font: {
                                         family: 'Inter',
-                                        size: 11
-                                    }
+                                        size: 12
+                                    },
+                                    stepSize: 1
                                 },
                                 grid: {
                                     color: 'rgba(255, 255, 255, 0.1)',

@@ -227,7 +227,7 @@
             80% { transform: translate(120px, -100px) scale(0.7); }
         }
 
-        /* Dark Mode Compatible Geometric Pattern Overlay */
+        /* Dark Compatible Geometric Pattern Overlay */
         .geometric-overlay {
             position: fixed;
             top: 0;
@@ -656,15 +656,15 @@
                 max-width: 350px;
                 padding: 1rem;
             }
-            
+
             .digital-number {
                 font-size: 2.5rem;
             }
-            
+
             .digital-unit {
                 font-size: 1.5rem;
             }
-            
+
             .digital-icon svg {
                 width: 2.5rem;
                 height: 2.5rem;
@@ -805,7 +805,7 @@
                 <div class="flex-shrink-0 flex items-center justify-center md:justify-start px-4 md:px-0">
                     {% if settings.logo_url %}
                     <a href="{{ url_for('index') }}?lang={{ lang }}" class="block">
-                        <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-20 md:h-14 lg:h-16 w-auto max-w-[400px] md:max-w-[350px] lg:max-w-[400px] object-contain mx-auto md:mx-0 hover:opacity-80 transition-opacity duration-200">
+                        <img src="{{ settings.logo_url }}" alt="Image Converter" class="h-20 md:h-14 lg:h-16 w-auto max-w-[400px] md:max-w-[350px] lg:max-w-[400px] object-contain mx-auto md:mx-0 hover:opacity-80 transition-opacity duration-200" data-desktop-width="400" data-desktop-height="auto" data-mobile-width="280" data-mobile-height="auto">
                     </a>
                     {% else %}
                     <a href="{{ url_for('index') }}?lang={{ lang }}" class="block">
@@ -834,7 +834,7 @@
                     <!-- Language Selector (Right) -->
                     <div class="flex-shrink-0 ml-10 lg:ml-12">
                         <div class="relative dropdown">
-                            <button id="language-dropdown-btn" class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-300">
+                            <button id="language-dropdown-btn" class="flex items-center px-5 py-2.5 bg-gray-900/80 hover:bg-gray-800/80 text-white rounded-lg border border-gray-700 hover:border-cyan-400/50 transition-all duration-200">
                                 <span class="flag-emoji mr-2">
                                     {% if lang == 'en' %}🇺🇸{% elif lang == 'tr' %}🇹🇷{% elif lang == 'es' %}🇪🇸{% elif lang == 'de' %}🇩🇪{% elif lang == 'fr' %}🇫🇷{% elif lang == 'ar' %}🇸🇦{% elif lang == 'ru' %}🇷🇺{% elif lang == 'zh' %}🇨🇳{% elif lang == 'hi' %}🇮🇳{% endif %}
                                 </span>
@@ -946,7 +946,7 @@
                 {{ texts.main_heading }}
             </h1>
             <p class="text-lg text-gray-300 font-light max-w-xl mx-auto compact-text" id="subtitle">{{ texts.subtitle }}</p>
-            
+
             <!-- Digital Counter Widget -->
             <div class="mt-8 mb-4 flex justify-center">
                 <div class="digital-counter-widget glass-card rounded-2xl p-6 border-2 border-cyan-400/30 bg-gradient-to-br from-gray-900/80 to-black/90 backdrop-blur-md shadow-2xl">
@@ -2042,7 +2042,7 @@
         function updateDigitalCounterLabels(lang) {
             const counterLabel = document.getElementById('counter-label');
             const counterSubtitle = document.getElementById('counter-subtitle');
-            
+
             const fileCounterLabels = {
                 'en': 'Files Converted',
                 'tr': 'Dönüştürülen Dosya',
@@ -2079,7 +2079,7 @@
         // Animate counter update when new conversion happens
         function animateCounterUpdate(newFileCount) {
             const fileCounter = document.getElementById('fileCounter');
-            
+
             if (fileCounter) {
                 fileCounter.classList.add('counter-update');
                 fileCounter.textContent = newFileCount;
@@ -2130,6 +2130,36 @@
         }
     </script>
 
+    <script>
+        // Logo responsive resize function
+        function applyLogoSettings() {
+            const logoImg = document.querySelector('img[data-desktop-width]');
+            if (!logoImg) return;
+
+            const isMobile = window.innerWidth < 768;
+            const desktopWidth = logoImg.dataset.desktopWidth || '400';
+            const desktopHeight = logoImg.dataset.desktopHeight || 'auto';
+            const mobileWidth = logoImg.dataset.mobileWidth || '280';
+            const mobileHeight = logoImg.dataset.mobileHeight || 'auto';
+
+            if (isMobile) {
+                logoImg.style.width = `${mobileWidth}px`;
+                logoImg.style.height = mobileHeight === 'auto' ? 'auto' : `${mobileHeight}px`;
+                logoImg.style.maxHeight = '80px';
+            } else {
+                logoImg.style.width = `${desktopWidth}px`;
+                logoImg.style.height = desktopHeight === 'auto' ? 'auto' : `${desktopHeight}px`;
+                logoImg.style.maxHeight = 'none';
+            }
+        }
+
+        // Apply logo settings on load and resize
+        document.addEventListener('DOMContentLoaded', applyLogoSettings);
+        window.addEventListener('resize', applyLogoSettings);
+
+        // Mobile menu toggle
+        document.getElementById('mobile-menu-button').addEventListener('click', function() {
+</script>
     <script>
         // Drag and drop functionality
         const dropZone = document.getElementById('dropZone');
@@ -2239,7 +2269,7 @@
             if (fileInfoDiv) fileInfoDiv.classList.add('hidden');
             const batchFileInfoDiv = document.getElementById('batchFileInfo');
             if (batchFileInfoDiv) batchFileInfoDiv.classList.add('hidden');
-            
+
             // Clear previews
             clearPreview();
         }
@@ -2249,7 +2279,7 @@
 
         function showSinglePreview(file) {
             clearPreview();
-            
+
             const imagePreview = document.getElementById('imagePreview');
             const singlePreview = document.getElementById('singlePreview');
             const bulkPreview = document.getElementById('bulkPreview');
@@ -2271,7 +2301,7 @@
 
         function showBulkPreviews(files) {
             clearPreview();
-            
+
             const imagePreview = document.getElementById('imagePreview');
             const singlePreview = document.getElementById('singlePreview');
             const bulkPreview = document.getElementById('bulkPreview');
@@ -2310,15 +2340,15 @@
             if (filesInput && filesInput.files) {
                 const dt = new DataTransfer();
                 const files = Array.from(filesInput.files);
-                
+
                 files.forEach((file, i) => {
                     if (i !== index) {
                         dt.items.add(file);
                     }
                 });
-                
+
                 filesInput.files = dt.files;
-                
+
                 if (dt.files.length === 0) {
                     clearPreview();
                     const batchFileInfo = document.getElementById('batchFileInfo');
@@ -2341,12 +2371,12 @@
 
         function clearAllPreviews() {
             clearPreview();
-            
+
             const filesInput = document.getElementById('filesInput');
             if (filesInput) {
                 filesInput.value = '';
             }
-            
+
             const batchFileInfo = document.getElementById('batchFileInfo');
             if (batchFileInfo) {
                 batchFileInfo.classList.add('hidden');
@@ -2497,7 +2527,7 @@
                 }
 
                 if (batchFileInfo) batchFileInfo.classList.remove('hidden');
-                    
+
                     // Show bulk image previews
                     showBulkPreviews(files);
             } else {
@@ -2579,7 +2609,7 @@
                     // Show file info if valid
                     fileName.textContent = file.name;
                     fileInfo.classList.remove('hidden');
-                    
+
                     // Show single image preview
                     showSinglePreview(file);
                 }
@@ -2610,7 +2640,7 @@
             });
         }
 
-        // Mobile menu functionality
+        // Mobile menu toggle
         const mobileMenuButton = document.getElementById('mobile-menu-button');
         const mobileMenu = document.getElementById('mobile-menu');
         const hamburgerIcon = document.getElementById('hamburger-icon');
@@ -2660,52 +2690,6 @@
                 }
             });
         }
-
-        // Language switch handlers - Mobile dropdown
-        document.querySelectorAll('.mobile-lang-option[data-lang]').forEach(link => {
-            link.addEventListener('click', function(e) {
-                e.preventDefault();
-                const lang = this.getAttribute('data-lang');
-                if (lang) {
-                    changeLanguage(lang, e);
-                    // Close mobile menu after selection
-                    const mobileMenu = document.getElementById('mobile-menu');
-                    const hamburgerIcon = document.getElementById('hamburger-icon');
-                    const closeIcon = document.getElementById('close-icon');
-
-                    if (mobileMenu && !mobileMenu.classList.contains('hidden')) {
-                        mobileMenu.classList.add('hidden');
-                        if (hamburgerIcon && closeIcon) {
-                            hamburgerIcon.classList.remove('hidden');
-                            closeIcon.classList.add('hidden');
-                        }
-                    }
-                }
-            });
-        });
-
-        // Close dropdowns and mobile menu when clicking outside
-        document.addEventListener('click', function(e) {
-            // Close language dropdown
-            if (languageDropdownContent && languageDropdownBtn && 
-                !languageDropdownContent.contains(e.target) && !languageDropdownBtn.contains(e.target)) {
-                if (languageDropdownContent.classList.contains('show')) {
-                    languageDropdownContent.classList.remove('show');
-                    if (languageDropdownArrow) languageDropdownArrow.style.transform = 'rotate(0deg)';
-                }
-            }
-
-            // Close mobile menu
-            if (mobileMenu && mobileMenuButton && !mobileMenu.contains(e.target) && !mobileMenuButton.contains(e.target)) {
-                if (!mobileMenu.classList.contains('hidden')) {
-                    mobileMenu.classList.add('hidden');
-                    if (hamburgerIcon && closeIcon) {
-                        hamburgerIcon.classList.remove('hidden');
-                        closeIcon.classList.add('hidden');
-                    }
-                }
-            }
-        });
 
         // Social media sharing functions
         function shareWhatsApp() {
