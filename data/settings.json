@@ -30,5 +30,6 @@
   "logo_mobile_width": "250",
   "logo_mobile_height": "auto",
   "site_name": "JPGtooPNG",
-  "site_subtitle": "Gelişmiş Kontrol Merkezi"
+  "site_subtitle": "Gelişmiş Kontrol Merkezi",
+  "admin_logo_url": "/static/images/admin_logo_78f8b1939f95494eb9f021977da6a9f8.png"
 }
