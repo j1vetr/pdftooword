@@ -1,21 +1,20 @@
-
 <!DOCTYPE html>
 <html lang="tr" class="h-full dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dijita Yönetim Paneli - Gelişmiş Kontrol Merkezi</title>
+    <title>{{ settings.site_name or 'Dijita Yönetim Paneli' }} - Gelişmiş Kontrol Merkezi</title>
     <meta name="description" content="Dijita görsel dönüştürücü gelişmiş yönetim paneli - Sistem kontrolü ve optimizasyon">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-    
+
     <!-- Dynamic Favicon -->
     {% if settings and settings.favicon_url %}
     <link rel="icon" type="image/x-icon" href="{{ settings.favicon_url }}">
     <link rel="shortcut icon" href="{{ settings.favicon_url }}">
     {% endif %}
-    
+
     <script src="https://cdn.tailwindcss.com"></script>
     <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.min.js"></script>
     <script>
@@ -43,7 +42,6 @@
                         'slide-in-right': 'slide-in-right 0.5s ease-out',
                         'slide-in-left': 'slide-in-left 0.5s ease-out',
                         'fade-in-up': 'fade-in-up 0.6s ease-out',
-                        'matrix-rain': 'matrix-rain 20s linear infinite',
                     },
                     keyframes: {
                         'glow-pulse': {
@@ -67,10 +65,6 @@
                         'fade-in-up': {
                             '0%': { transform: 'translateY(20px)', opacity: '0' },
                             '100%': { transform: 'translateY(0)', opacity: '1' },
-                        },
-                        'matrix-rain': {
-                            '0%': { transform: 'translateY(-100%)' },
-                            '100%': { transform: 'translateY(100vh)' },
                         }
                     }
                 }
@@ -138,22 +132,14 @@
             transform: translateY(-2px);
         }
 
-        .cyber-btn:active {
-            transform: translateY(0);
+        /* Mobile sidebar */
+        .mobile-sidebar {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease-in-out;
         }
 
-        /* Cyber inputs */
-        .cyber-input {
-            background: rgba(15, 15, 15, 0.8);
-            border: 1px solid rgba(51, 51, 51, 0.8);
-            color: #ffffff;
-            transition: all 0.3s ease;
-        }
-
-        .cyber-input:focus {
-            border-color: rgba(0, 212, 255, 0.6);
-            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
-            outline: none;
+        .mobile-sidebar.open {
+            transform: translateX(0);
         }
 
         /* Sidebar styles */
@@ -172,7 +158,51 @@
             border-left: 3px solid rgba(0, 212, 255, 0.5);
         }
 
-        /* Stats cards */
+        /* Chart container */
+        .chart-container {
+            position: relative;
+            background: rgba(15, 15, 15, 0.9);
+            border-radius: 12px;
+            padding: 20px;
+            border: 1px solid rgba(0, 212, 255, 0.2);
+            height: 300px;
+        }
+
+        .chart-container canvas {
+            max-height: 250px !important;
+        }
+
+        /* Responsive design */
+        @media (max-width: 1024px) {
+            .dashboard-grid {
+                grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            }
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .chart-grid {
+                grid-template-columns: 1fr !important;
+            }
+        }
+
+        /* Other existing styles */
+        .cyber-input {
+            background: rgba(15, 15, 15, 0.8);
+            border: 1px solid rgba(51, 51, 51, 0.8);
+            color: #ffffff;
+            transition: all 0.3s ease;
+        }
+
+        .cyber-input:focus {
+            border-color: rgba(0, 212, 255, 0.6);
+            box-shadow: 0 0 15px rgba(0, 212, 255, 0.3);
+            outline: none;
+        }
+
         .stat-card {
             background: linear-gradient(135deg, rgba(26, 26, 26, 0.9) 0%, rgba(42, 42, 42, 0.9) 100%);
             border: 1px solid rgba(0, 212, 255, 0.2);
@@ -196,64 +226,6 @@
             100% { left: 100%; }
         }
 
-        /* Chart container */
-        .chart-container {
-            position: relative;
-            background: rgba(15, 15, 15, 0.9);
-            border-radius: 12px;
-            padding: 20px;
-            border: 1px solid rgba(0, 212, 255, 0.2);
-            height: 300px;
-        }
-
-        .chart-container canvas {
-            max-height: 250px !important;
-        }
-
-        /* Mobile responsive fixes */
-        @media (max-width: 768px) {
-            .sidebar-mobile {
-                position: fixed;
-                top: 0;
-                left: 0;
-                width: 100%;
-                height: 100%;
-                background: rgba(0, 0, 0, 0.95);
-                z-index: 1000;
-                transform: translateX(-100%);
-                transition: transform 0.3s ease;
-            }
-
-            .sidebar-mobile.open {
-                transform: translateX(0);
-            }
-        }
-
-        /* Logo preview styles */
-        .logo-preview {
-            border: 2px dashed rgba(0, 212, 255, 0.3);
-            background: rgba(15, 15, 15, 0.5);
-            transition: all 0.3s ease;
-        }
-
-        .logo-preview:hover {
-            border-color: rgba(0, 212, 255, 0.6);
-            background: rgba(15, 15, 15, 0.8);
-        }
-
-        /* Loading animation */
-        .loading-spinner {
-            border: 2px solid rgba(0, 212, 255, 0.2);
-            border-left: 2px solid #00d4ff;
-            animation: spin 1s linear infinite;
-        }
-
-        @keyframes spin {
-            0% { transform: rotate(0deg); }
-            100% { transform: rotate(360deg); }
-        }
-
-        /* Form styling */
         .form-group {
             margin-bottom: 1.5rem;
         }
@@ -316,25 +288,6 @@
             border-color: rgba(107, 114, 128, 0.7);
         }
 
-        .success-message {
-            background: rgba(16, 185, 129, 0.2);
-            border: 1px solid rgba(16, 185, 129, 0.5);
-            color: #10b981;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-        }
-
-        .error-message {
-            background: rgba(239, 68, 68, 0.2);
-            border: 1px solid rgba(239, 68, 68, 0.5);
-            color: #ef4444;
-            padding: 1rem;
-            border-radius: 8px;
-            margin-bottom: 1rem;
-        }
-
-        /* Dashboard grid */
         .dashboard-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -354,7 +307,6 @@
             }
         }
 
-        /* Tab content animations */
         .tab-content {
             animation: fade-in-up 0.6s ease-out;
         }
@@ -367,22 +319,26 @@
 <body class="h-full font-cyber bg-dark-surface text-white">
     <!-- Cyber Grid Background -->
     <div class="cyber-grid"></div>
-    
+
     <!-- Main Container -->
     <div class="flex h-screen overflow-hidden">
-        <!-- Sidebar -->
-        <aside id="sidebar" class="w-80 bg-dark-surface-2 border-r border-dark-border flex-shrink-0 hidden lg:flex flex-col">
+        <!-- Desktop Sidebar -->
+        <aside id="desktop-sidebar" class="w-80 bg-dark-surface-2 border-r border-dark-border flex-shrink-0 hidden lg:flex flex-col">
             <!-- Logo/Header -->
             <div class="p-6 border-b border-dark-border">
                 <div class="flex items-center space-x-3">
+                    {% if settings.admin_logo_url %}
+                    <img src="{{ settings.admin_logo_url }}" alt="Logo" class="w-12 h-12 rounded-xl object-cover">
+                    {% else %}
                     <div class="w-12 h-12 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-xl flex items-center justify-center">
                         <svg class="w-7 h-7 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
                         </svg>
                     </div>
+                    {% endif %}
                     <div>
-                        <h1 class="text-xl font-bold text-white">Dijita Panel</h1>
-                        <p class="text-xs text-gray-400">Gelişmiş Kontrol Merkezi</p>
+                        <h1 class="text-xl font-bold text-white">{{ settings.site_name or 'Dijita Panel' }}</h1>
+                        <p class="text-xs text-gray-400">{{ settings.site_subtitle or 'Gelişmiş Kontrol Merkezi' }}</p>
                     </div>
                 </div>
             </div>
@@ -396,6 +352,16 @@
                             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                         </svg>
                         <span class="text-white font-medium">Kontrol Paneli</span>
+                    </div>
+                </div>
+
+                <!-- Site Branding -->
+                <div class="sidebar-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('branding')" id="nav-branding">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Site Branding</span>
                     </div>
                 </div>
 
@@ -472,10 +438,127 @@
             </div>
         </aside>
 
+        <!-- Mobile Sidebar -->
+        <aside id="mobile-sidebar" class="fixed inset-y-0 left-0 w-80 bg-dark-surface-2 border-r border-dark-border z-50 lg:hidden mobile-sidebar">
+            <!-- Mobile Header -->
+            <div class="p-6 border-b border-dark-border flex items-center justify-between">
+                <div class="flex items-center space-x-3">
+                    {% if settings.admin_logo_url %}
+                    <img src="{{ settings.admin_logo_url }}" alt="Logo" class="w-10 h-10 rounded-lg object-cover">
+                    {% else %}
+                    <div class="w-10 h-10 bg-gradient-to-r from-cyber-blue to-cyber-purple rounded-lg flex items-center justify-center">
+                        <svg class="w-6 h-6 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+                        </svg>
+                    </div>
+                    {% endif %}
+                    <div>
+                        <h1 class="text-lg font-bold text-white">{{ settings.site_name or 'Dijita Panel' }}</h1>
+                        <p class="text-xs text-gray-400">{{ settings.site_subtitle or 'Gelişmiş Kontrol Merkezi' }}</p>
+                    </div>
+                </div>
+                <button id="close-mobile-menu" class="cyber-btn p-2 rounded-lg">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Mobile Navigation (same as desktop) -->
+            <nav class="flex-1 p-4 space-y-2 overflow-y-auto">
+                <!-- Same navigation items as desktop -->
+                <div class="sidebar-item mobile-nav-item active px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('dashboard')" data-tab="dashboard">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                        </svg>
+                        <span class="text-white font-medium">Kontrol Paneli</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('branding')" data-tab="branding">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Site Branding</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('logo')" data-tab="logo">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Logo Ayarları</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('site')" data-tab="site">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9v-9m0-9v9m0 9c-5 0-9-4-9-9s4-9 9-9"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Site Ayarları</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('seo')" data-tab="seo">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">SEO Optimizasyonu</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('system')" data-tab="system">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"/>
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Sistem Ayarları</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('users')" data-tab="users">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197m13.5-9a2.5 2.5 0 11-5 0 2.5 2.5 0 015 0z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Kullanıcı Yönetimi</span>
+                    </div>
+                </div>
+
+                <div class="sidebar-item mobile-nav-item px-4 py-3 rounded-lg cursor-pointer" onclick="showTab('logs')" data-tab="logs">
+                    <div class="flex items-center space-x-3">
+                        <svg class="w-5 h-5 text-gray-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                        <span class="text-gray-300 font-medium">Sistem Logları</span>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Mobile Footer -->
+            <div class="p-4 border-t border-dark-border">
+                <a href="/logout" class="flex items-center space-x-3 px-4 py-3 text-red-400 hover:bg-red-500/10 rounded-lg transition-all duration-300">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+                    </svg>
+                    <span class="font-medium">Güvenli Çıkış</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Mobile Overlay -->
+        <div id="mobile-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
+
         <!-- Main Content -->
         <main class="flex-1 flex flex-col overflow-hidden">
             <!-- Top Bar -->
-            <header class="bg-dark-surface-2 border-b border-dark-border px-6 py-4">
+            <header class="bg-dark-surface-2 border-b border-dark-border px-4 lg:px-6 py-4">
                 <div class="flex items-center justify-between">
                     <!-- Mobile Menu Button -->
                     <button id="mobile-menu-btn" class="lg:hidden cyber-btn p-2 rounded-lg">
@@ -486,7 +569,7 @@
 
                     <!-- Page Title -->
                     <div class="flex items-center space-x-4">
-                        <h2 id="page-title" class="text-2xl font-bold text-white">Kontrol Paneli</h2>
+                        <h2 id="page-title" class="text-xl lg:text-2xl font-bold text-white">Kontrol Paneli</h2>
                         <div class="hidden sm:flex items-center space-x-2">
                             <div class="w-2 h-2 bg-cyber-green rounded-full animate-pulse"></div>
                             <span class="text-sm text-gray-400">Sistem Aktif</span>
@@ -494,12 +577,12 @@
                     </div>
 
                     <!-- User Info -->
-                    <div class="flex items-center space-x-4">
+                    <div class="flex items-center space-x-2 lg:space-x-4">
                         <div class="hidden sm:block text-right">
                             <p class="text-sm font-medium text-white">{{ current_user }}</p>
                             <p class="text-xs text-gray-400">Sistem Yöneticisi</p>
                         </div>
-                        <a href="/" class="cyber-btn px-4 py-2 rounded-lg text-sm font-medium">
+                        <a href="/" class="cyber-btn px-3 lg:px-4 py-2 rounded-lg text-sm font-medium">
                             Ana Sayfa
                         </a>
                     </div>
@@ -507,7 +590,7 @@
             </header>
 
             <!-- Content Area -->
-            <div class="flex-1 overflow-auto p-6">
+            <div class="flex-1 overflow-auto p-4 lg:p-6">
                 <!-- Dashboard Tab -->
                 <div id="tab-dashboard" class="tab-content">
                     <!-- Stats Grid -->
@@ -516,10 +599,10 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <p class="text-gray-400 text-sm font-medium">Toplam Dönüştürme</p>
-                                    <p class="text-3xl font-bold text-cyber-blue mt-2">{{ stats.total_conversions }}</p>
+                                    <p class="text-2xl lg:text-3xl font-bold text-cyber-blue mt-2">{{ stats.total_conversions }}</p>
                                 </div>
-                                <div class="w-12 h-12 bg-cyber-blue/20 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-cyber-blue/20 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 lg:w-6 lg:h-6 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                     </svg>
                                 </div>
@@ -530,10 +613,10 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <p class="text-gray-400 text-sm font-medium">İşlenen Veri</p>
-                                    <p class="text-3xl font-bold text-cyber-green mt-2">{{ stats.total_data_mb }} MB</p>
+                                    <p class="text-2xl lg:text-3xl font-bold text-cyber-green mt-2">{{ stats.total_data_mb }} MB</p>
                                 </div>
-                                <div class="w-12 h-12 bg-cyber-green/20 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-cyber-green/20 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 lg:w-6 lg:h-6 text-cyber-green" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
                                     </svg>
                                 </div>
@@ -544,10 +627,10 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <p class="text-gray-400 text-sm font-medium">Ortalama Boyut</p>
-                                    <p class="text-3xl font-bold text-cyber-purple mt-2">{{ stats.average_size_mb }} MB</p>
+                                    <p class="text-2xl lg:text-3xl font-bold text-cyber-purple mt-2">{{ stats.average_size_mb }} MB</p>
                                 </div>
-                                <div class="w-12 h-12 bg-cyber-purple/20 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-cyber-purple/20 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 lg:w-6 lg:h-6 text-cyber-purple" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                                     </svg>
                                 </div>
@@ -558,10 +641,10 @@
                             <div class="flex items-center justify-between">
                                 <div>
                                     <p class="text-gray-400 text-sm font-medium">Disk Kullanımı</p>
-                                    <p class="text-3xl font-bold text-cyber-orange mt-2">{{ total_disk_usage }} MB</p>
+                                    <p class="text-2xl lg:text-3xl font-bold text-cyber-orange mt-2">{{ total_disk_usage }} MB</p>
                                 </div>
-                                <div class="w-12 h-12 bg-cyber-orange/20 rounded-lg flex items-center justify-center">
-                                    <svg class="w-6 h-6 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <div class="w-10 h-10 lg:w-12 lg:h-12 bg-cyber-orange/20 rounded-lg flex items-center justify-center">
+                                    <svg class="w-5 h-5 lg:w-6 lg:h-6 text-cyber-orange" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4"/>
                                     </svg>
                                 </div>
@@ -572,21 +655,21 @@
                     <!-- Chart Section -->
                     <div class="chart-grid">
                         <div class="chart-container glass-panel">
-                            <h3 class="text-xl font-bold text-white mb-4">Son 7 Gün Analizi</h3>
+                            <h3 class="text-lg lg:text-xl font-bold text-white mb-4">Son 7 Gün Analizi</h3>
                             <canvas id="dailyChart"></canvas>
                         </div>
 
                         <div class="glass-panel p-6 rounded-xl">
-                            <h3 class="text-xl font-bold text-white mb-4">Son İşlemler</h3>
+                            <h3 class="text-lg lg:text-xl font-bold text-white mb-4">Son İşlemler</h3>
                             {% if stats.last_5_conversions %}
                             <div class="space-y-4 max-h-64 overflow-y-auto">
                                 {% for conversion in stats.last_5_conversions %}
                                 <div class="flex items-center justify-between p-4 bg-dark-surface rounded-lg border border-dark-border">
                                     <div class="flex-1 min-w-0">
-                                        <p class="text-white font-medium truncate">{{ conversion.original_filename }}</p>
-                                        <p class="text-gray-400 text-sm">{{ conversion.timestamp.split('T')[0] }}</p>
+                                        <p class="text-white font-medium truncate text-sm lg:text-base">{{ conversion.original_filename }}</p>
+                                        <p class="text-gray-400 text-xs lg:text-sm">{{ conversion.timestamp.split('T')[0] }}</p>
                                     </div>
-                                    <span class="ml-4 px-3 py-1 bg-cyber-green/20 text-cyber-green rounded-full text-sm font-medium">
+                                    <span class="ml-4 px-2 lg:px-3 py-1 bg-cyber-green/20 text-cyber-green rounded-full text-xs lg:text-sm font-medium">
                                         {{ conversion.file_size_mb }} MB
                                     </span>
                                 </div>
@@ -594,7 +677,7 @@
                             </div>
                             {% else %}
                             <div class="text-center py-12">
-                                <svg class="w-16 h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-12 h-12 lg:w-16 lg:h-16 mx-auto text-gray-600 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                 </svg>
                                 <p class="text-gray-400">Henüz işlem kaydı bulunmuyor</p>
@@ -603,6 +686,72 @@
                         </div>
                     </div>
                 </div>
+
+                <!-- Site Branding Tab -->
+                <div id="tab-branding" class="tab-content hidden">
+                    <div class="max-w-4xl mx-auto">
+                        <div class="glass-panel p-6 lg:p-8 rounded-xl">
+                            <h3 class="text-xl lg:text-2xl font-bold text-white mb-6 flex items-center">
+                                <svg class="w-6 h-6 lg:w-8 lg:h-8 mr-3 text-cyber-blue" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/>
+                                </svg>
+                                Site Branding Ayarları
+                            </h3>
+
+                            <form action="/admin/save-branding" method="post" enctype="multipart/form-data" class="space-y-6">
+                                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                                    <div class="form-group">
+                                        <label class="form-label">Site Adı</label>
+                                        <input type="text" name="site_name" 
+                                               value="{{ settings.site_name or 'Dijita Panel' }}"
+                                               class="cyber-input form-input"
+                                               placeholder="Panel Adı">
+                                    </div>
+
+                                    <div class="form-group">
+                                        <label class="form-label">Site Alt Başlığı</label>
+                                        <input type="text" name="site_subtitle" 
+                                               value="{{ settings.site_subtitle or 'Gelişmiş Kontrol Merkezi' }}"
+                                               class="cyber-input form-input"
+                                               placeholder="Alt Başlık">
+                                    </div>
+                                </div>
+
+                                <div class="form-group">
+                                    <label class="form-label">Admin Panel Logosu</label>
+                                    <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
+                                        <input type="file" name="admin_logo" accept=".png,.jpg,.jpeg,.svg" 
+                                               class="hidden" id="admin-logo-input" onchange="previewAdminLogo(this)">
+                                        <label for="admin-logo-input" class="cursor-pointer block">
+                                            <svg class="w-8 h-8 lg:w-12 lg:h-12 mx-auto text-gray-400 mb-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                            </svg>
+                                            <p class="text-white font-medium">Admin Logo Yükle</p>
+                                            <p class="text-gray-400 text-sm mt-2">PNG, JPG, JPEG, SVG</p>
+                                        </label>
+                                    </div>
+
+                                    {% if settings.admin_logo_url %}
+                                    <div class="mt-4 text-center">
+                                        <img id="admin-logo-preview" src="{{ settings.admin_logo_url }}" alt="Admin Logo" class="max-w-24 max-h-24 mx-auto object-contain rounded-lg">
+                                        <p class="text-gray-400 text-sm mt-2">Mevcut Logo</p>
+                                    </div>
+                                    {% endif %}
+                                </div>
+
+                                <div class="flex justify-end">
+                                    <button type="submit" class="btn-primary">
+                                        <svg class="w-4 h-4 mr-2 inline" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
+                                        </svg>
+                                        Branding Ayarlarını Kaydet
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
 
                 <!-- Logo Settings Tab -->
                 <div id="tab-logo" class="tab-content hidden">
@@ -632,7 +781,7 @@
                                             </label>
                                         </div>
                                     </div>
-
+                                    
                                     <div class="logo-preview rounded-xl p-6 flex items-center justify-center min-h-[200px]">
                                         {% if settings.logo_url %}
                                         <img id="logo-preview" src="{{ settings.logo_url }}" alt="Logo Önizlemesi" class="max-w-full max-h-32 object-contain">
@@ -673,7 +822,7 @@
                                             </div>
                                         </div>
                                     </div>
-
+                                    
                                     <!-- Mobile Settings -->
                                     <div class="glass-panel p-6 rounded-xl border border-cyber-green/20">
                                         <h4 class="text-lg font-bold text-cyber-green mb-4">Mobil Boyutları</h4>
@@ -715,7 +864,7 @@
                                             </label>
                                         </div>
                                     </div>
-
+                                    
                                     <div class="form-group">
                                         <label class="form-label">Open Graph Resmi</label>
                                         <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
@@ -1092,15 +1241,12 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
         </main>
     </div>
 
-    <!-- Mobile Sidebar Overlay -->
-    <div id="mobile-sidebar-overlay" class="fixed inset-0 bg-black bg-opacity-50 z-40 lg:hidden hidden"></div>
-
     <!-- Flash Messages -->
     {% with messages = get_flashed_messages(with_categories=true) %}
         {% if messages %}
             <div id="flash-messages" class="fixed top-4 right-4 z-50 space-y-2">
                 {% for category, message in messages %}
-                    <div class="glass-panel p-4 rounded-lg border-l-4 {{ 'border-cyber-green' if category == 'success' else 'border-red-500' }} animate-slide-in-right">
+                    <div class="glass-panel p-4 rounded-lg border-l-4 {{ 'border-cyber-green' if category == 'success' else 'border-red-500' }} animate-slide-in-right max-w-sm lg:max-w-md">
                         <div class="flex items-center">
                             <div class="w-5 h-5 mr-3">
                                 {% if category == 'error' %}
@@ -1113,7 +1259,7 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
                                 </svg>
                                 {% endif %}
                             </div>
-                            <span class="text-white font-medium">{{ message }}</span>
+                            <span class="text-white font-medium text-sm lg:text-base">{{ message }}</span>
                         </div>
                     </div>
                 {% endfor %}
@@ -1124,8 +1270,9 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
     <script>
         // Global state
         let currentTab = 'dashboard';
+        let dailyChart = null;
 
-        // Tab switching
+        // Tab switching function
         function showTab(tabName) {
             // Hide all tabs
             document.querySelectorAll('.tab-content').forEach(tab => {
@@ -1133,17 +1280,33 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
             });
 
             // Show selected tab
-            document.getElementById(`tab-${tabName}`).classList.remove('hidden');
+            const selectedTab = document.getElementById(`tab-${tabName}`);
+            if (selectedTab) {
+                selectedTab.classList.remove('hidden');
+            }
 
-            // Update navigation
-            document.querySelectorAll('.sidebar-item').forEach(item => {
+            // Update navigation for desktop
+            document.querySelectorAll('#desktop-sidebar .sidebar-item').forEach(item => {
                 item.classList.remove('active');
             });
-            document.getElementById(`nav-${tabName}`).classList.add('active');
+            const desktopNavItem = document.getElementById(`nav-${tabName}`);
+            if (desktopNavItem) {
+                desktopNavItem.classList.add('active');
+            }
+
+            // Update navigation for mobile
+            document.querySelectorAll('#mobile-sidebar .mobile-nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            const mobileNavItem = document.querySelector(`#mobile-sidebar .mobile-nav-item[data-tab="${tabName}"]`);
+            if (mobileNavItem) {
+                mobileNavItem.classList.add('active');
+            }
 
             // Update page title
             const titles = {
                 'dashboard': 'Kontrol Paneli',
+                'branding': 'Site Branding',
                 'logo': 'Logo Ayarları',
                 'site': 'Site Ayarları',
                 'seo': 'SEO Optimizasyonu',
@@ -1151,31 +1314,209 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
                 'users': 'Kullanıcı Yönetimi',
                 'logs': 'Sistem Logları'
             };
-            document.getElementById('page-title').textContent = titles[tabName] || 'Kontrol Paneli';
+            const titleElement = document.getElementById('page-title');
+            if (titleElement) {
+                titleElement.textContent = titles[tabName] || 'Kontrol Paneli';
+            }
+
+            // Close mobile menu if open
+            closeMobileMenu();
 
             currentTab = tabName;
+
+            // Initialize chart if switching to dashboard
+            if (tabName === 'dashboard') {
+                setTimeout(initializeChart, 100);
+            }
         }
 
-        // Mobile menu toggle
-        document.getElementById('mobile-menu-btn').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('mobile-sidebar-overlay');
-            
-            sidebar.classList.toggle('sidebar-mobile');
-            sidebar.classList.toggle('open');
-            overlay.classList.toggle('hidden');
+        // Mobile menu functions
+        function openMobileMenu() {
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+
+            if (sidebar && overlay) {
+                sidebar.classList.add('open');
+                overlay.classList.remove('hidden');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeMobileMenu() {
+            const sidebar = document.getElementById('mobile-sidebar');
+            const overlay = document.getElementById('mobile-overlay');
+
+            if (sidebar && overlay) {
+                sidebar.classList.remove('open');
+                overlay.classList.add('hidden');
+                document.body.style.overflow = 'auto';
+            }
+        }
+
+        // Event listeners for mobile menu
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const closeMobileMenuBtn = document.getElementById('close-mobile-menu');
+            const mobileOverlay = document.getElementById('mobile-overlay');
+
+            if (mobileMenuBtn) {
+                mobileMenuBtn.addEventListener('click', openMobileMenu);
+            }
+
+            if (closeMobileMenuBtn) {
+                closeMobileMenuBtn.addEventListener('click', closeMobileMenu);
+            }
+
+            if (mobileOverlay) {
+                mobileOverlay.addEventListener('click', closeMobileMenu);
+            }
+
+            // Close mobile menu when clicking on nav items
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.addEventListener('click', () => {
+                    setTimeout(closeMobileMenu, 150);
+                });
+            });
+
+            // Initialize chart
+            initializeChart();
+
+            // Auto-hide flash messages
+            setTimeout(function() {
+                const flashMessages = document.getElementById('flash-messages');
+                if (flashMessages) {
+                    flashMessages.style.opacity = '0';
+                    flashMessages.style.transform = 'translateX(100%)';
+                    setTimeout(() => flashMessages.remove(), 300);
+                }
+            }, 5000);
         });
 
-        // Close mobile menu when clicking overlay
-        document.getElementById('mobile-sidebar-overlay').addEventListener('click', function() {
-            const sidebar = document.getElementById('sidebar');
-            const overlay = document.getElementById('mobile-sidebar-overlay');
-            
-            sidebar.classList.remove('open');
-            overlay.classList.add('hidden');
-        });
+        // Chart initialization function
+        function initializeChart() {
+            const ctx = document.getElementById('dailyChart');
+            if (!ctx) return;
 
-        // Logo preview
+            // Destroy existing chart if it exists
+            if (dailyChart) {
+                dailyChart.destroy();
+            }
+
+            try {
+                const dailyData = {{ daily_stats|tojson|safe }};
+
+                dailyChart = new Chart(ctx, {
+                    type: 'line',
+                    data: {
+                        labels: dailyData.map(d => {
+                            const date = new Date(d.date);
+                            return date.toLocaleDateString('tr-TR', { month: 'short', day: 'numeric' });
+                        }),
+                        datasets: [{
+                            label: 'Günlük Dönüştürme',
+                            data: dailyData.map(d => d.count),
+                            borderColor: '#00d4ff',
+                            backgroundColor: 'rgba(0, 212, 255, 0.1)',
+                            tension: 0.4,
+                            fill: true,
+                            borderWidth: 3,
+                            pointBackgroundColor: '#00d4ff',
+                            pointBorderColor: '#ffffff',
+                            pointBorderWidth: 2,
+                            pointRadius: 6,
+                            pointHoverRadius: 8,
+                        }]
+                    },
+                    options: {
+                        responsive: true,
+                        maintainAspectRatio: false,
+                        plugins: {
+                            legend: {
+                                labels: {
+                                    color: '#ffffff',
+                                    font: {
+                                        family: 'Inter',
+                                        size: 14,
+                                        weight: '500'
+                                    }
+                                }
+                            }
+                        },
+                        scales: {
+                            x: {
+                                ticks: {
+                                    color: '#9ca3af',
+                                    font: {
+                                        family: 'Inter',
+                                        size: 12
+                                    }
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)',
+                                    drawBorder: false,
+                                }
+                            },
+                            y: {
+                                beginAtZero: true,
+                                ticks: {
+                                    color: '#9ca3af',
+                                    font: {
+                                        family: 'Inter',
+                                        size: 12
+                                    },
+                                    stepSize: 1
+                                },
+                                grid: {
+                                    color: 'rgba(255, 255, 255, 0.1)',
+                                    drawBorder: false,
+                                }
+                            }
+                        },
+                        elements: {
+                            point: {
+                                hoverBackgroundColor: '#00d4ff',
+                                hoverBorderColor: '#ffffff',
+                            }
+                        },
+                        interaction: {
+                            intersect: false,
+                            mode: 'index'
+                        }
+                    }
+                });
+            } catch (error) {
+                console.error('Chart initialization error:', error);
+            }
+        }
+
+        // Admin logo preview function
+        function previewAdminLogo(input) {
+            const preview = document.getElementById('admin-logo-preview');
+
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+
+                reader.onload = function(e) {
+                    if (preview) {
+                        preview.src = e.target.result;
+                    } else {
+                        // Create preview element if it doesn't exist
+                        const container = input.closest('.form-group');
+                        const previewDiv = document.createElement('div');
+                        previewDiv.className = 'mt-4 text-center';
+                        previewDiv.innerHTML = `
+                            <img id="admin-logo-preview" src="${e.target.result}" alt="Admin Logo Preview" class="max-w-24 max-h-24 mx-auto object-contain rounded-lg">
+                            <p class="text-gray-400 text-sm mt-2">Yeni Logo Önizlemesi</p>
+                        `;
+                        container.appendChild(previewDiv);
+                    }
+                };
+
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // Logo preview function for site logo
         function previewLogo(input) {
             const preview = document.getElementById('logo-preview');
             
@@ -1314,102 +1655,11 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
             }
         }
 
-        // Initialize chart
-        document.addEventListener('DOMContentLoaded', function() {
-            const ctx = document.getElementById('dailyChart');
-            if (ctx) {
-                const dailyData = {{ daily_stats|tojson|safe }};
-                
-                new Chart(ctx, {
-                    type: 'line',
-                    data: {
-                        labels: dailyData.map(d => {
-                            const date = new Date(d.date);
-                            return date.toLocaleDateString('tr-TR', { month: 'short', day: 'numeric' });
-                        }),
-                        datasets: [{
-                            label: 'Günlük Dönüştürme',
-                            data: dailyData.map(d => d.count),
-                            borderColor: '#00d4ff',
-                            backgroundColor: 'rgba(0, 212, 255, 0.1)',
-                            tension: 0.4,
-                            fill: true,
-                            borderWidth: 3,
-                            pointBackgroundColor: '#00d4ff',
-                            pointBorderColor: '#ffffff',
-                            pointBorderWidth: 2,
-                            pointRadius: 6,
-                            pointHoverRadius: 8,
-                        }]
-                    },
-                    options: {
-                        responsive: true,
-                        maintainAspectRatio: false,
-                        plugins: {
-                            legend: {
-                                labels: {
-                                    color: '#ffffff',
-                                    font: {
-                                        family: 'Inter',
-                                        size: 14,
-                                        weight: '500'
-                                    }
-                                }
-                            }
-                        },
-                        scales: {
-                            x: {
-                                ticks: {
-                                    color: '#9ca3af',
-                                    font: {
-                                        family: 'Inter',
-                                        size: 12
-                                    }
-                                },
-                                grid: {
-                                    color: 'rgba(255, 255, 255, 0.1)',
-                                    drawBorder: false,
-                                }
-                            },
-                            y: {
-                                beginAtZero: true,
-                                ticks: {
-                                    color: '#9ca3af',
-                                    font: {
-                                        family: 'Inter',
-                                        size: 12
-                                    },
-                                    stepSize: 1
-                                },
-                                grid: {
-                                    color: 'rgba(255, 255, 255, 0.1)',
-                                    drawBorder: false,
-                                }
-                            }
-                        },
-                        elements: {
-                            point: {
-                                hoverBackgroundColor: '#00d4ff',
-                                hoverBorderColor: '#ffffff',
-                            }
-                        },
-                        interaction: {
-                            intersect: false,
-                            mode: 'index'
-                        }
-                    }
-                });
+        // Responsive handling
+        window.addEventListener('resize', function() {
+            if (window.innerWidth >= 1024) {
+                closeMobileMenu();
             }
-
-            // Auto-hide flash messages
-            setTimeout(function() {
-                const flashMessages = document.getElementById('flash-messages');
-                if (flashMessages) {
-                    flashMessages.style.opacity = '0';
-                    flashMessages.style.transform = 'translateX(100%)';
-                    setTimeout(() => flashMessages.remove(), 300);
-                }
-            }, 5000);
         });
     </script>
 </body>
