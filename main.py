@@ -2269,22 +2269,60 @@ def upload_png_to_jpg():
 
 @app.route('/sitemap.xml')
 def sitemap():
-    """Generate dynamic sitemap.xml with automatic language detection"""
+    """Generate dynamic sitemap.xml based on settings"""
     settings = load_settings()
     base_url = request.url_root.rstrip('/')
 
+    # Check if auto sitemap is enabled
+    if not settings.get('auto_sitemap', True):
+        # Return basic sitemap.xml if disabled
+        sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+    <url>
+        <loc>''' + base_url + '''</loc>
+        <lastmod>''' + datetime.now().strftime('%Y-%m-%d') + '''</lastmod>
+        <changefreq>daily</changefreq>
+        <priority>1.0</priority>
+    </url>
+</urlset>'''
+        return Response(sitemap_xml, mimetype='application/xml')
+
+    # Get configuration from settings
+    homepage_priority = settings.get('homepage_priority', '1.0')
+    changefreq = settings.get('sitemap_changefreq', 'daily')
+    include_hreflang = settings.get('sitemap_hreflang', True) and settings.get('enable_hreflang', True)
+    
     # Define all routes with their priorities and change frequencies
     routes = [
-        {'url': '', 'priority': '1.0', 'changefreq': 'daily'},  # Homepage
+        {'url': '', 'priority': homepage_priority, 'changefreq': changefreq},  # Homepage
         {'url': 'png-to-jpg', 'priority': '0.8', 'changefreq': 'weekly'},  # PNG to JPG
     ]
+    
+    # Add extra pages from settings
+    extra_pages = settings.get('sitemap_extra_pages', '').strip()
+    if extra_pages:
+        for page in extra_pages.split('\n'):
+            page = page.strip()
+            if page and not page.startswith('#'):  # Skip comments
+                page_url = page.lstrip('/')  # Remove leading slash if present
+                routes.append({
+                    'url': page_url,
+                    'priority': '0.6',
+                    'changefreq': 'monthly'
+                })
 
     # Get enabled languages from settings
     enabled_languages = list(LANGUAGES.keys())
     
+    # Start sitemap XML
     sitemap_xml = '''<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
-        xmlns:xhtml="http://www.w3.org/1999/xhtml">'''
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"'''
+    
+    if include_hreflang:
+        sitemap_xml += '''
+        xmlns:xhtml="http://www.w3.org/1999/xhtml"'''
+    
+    sitemap_xml += '>'
 
     for route in routes:
         for lang in enabled_languages:
@@ -2295,7 +2333,7 @@ def sitemap():
 
             # Add hreflang alternates if enabled
             alternates = ""
-            if settings.get('enable_hreflang', True):
+            if include_hreflang:
                 for alt_lang in enabled_languages:
                     if route['url']:
                         alt_url = f"{base_url}/{route['url']}?lang={alt_lang}"
@@ -2318,21 +2356,41 @@ def sitemap():
 
 @app.route('/robots.txt')
 def robots():
-    """Generate dynamic robots.txt"""
+    """Generate dynamic robots.txt based on settings"""
+    settings = load_settings()
     base_url = request.url_root
     sitemap_url = urljoin(base_url, 'sitemap.xml')
 
-    robots_txt = f'''User-agent: *
+    # Check if auto robots is enabled
+    if not settings.get('auto_robots', True):
+        # Return basic robots.txt if disabled
+        robots_txt = f'''User-agent: *
 Allow: /
-Allow: /png-to-jpg
-Disallow: /admin
-Disallow: /login
-Disallow: /logout
-Disallow: /download/
-Disallow: /uploads/
-Disallow: /converted/
 
 Sitemap: {sitemap_url}'''
+        return Response(robots_txt, mimetype='text/plain')
+
+    robots_txt = 'User-agent: *\n'
+    
+    # Add allowed paths
+    allow_paths = settings.get('robots_allow', '/\n/png-to-jpg').strip().split('\n')
+    for path in allow_paths:
+        if path.strip():
+            robots_txt += f'Allow: {path.strip()}\n'
+    
+    # Add disallowed paths
+    disallow_paths = settings.get('robots_disallow', '/admin\n/login\n/logout\n/download/\n/uploads/\n/converted/').strip().split('\n')
+    for path in disallow_paths:
+        if path.strip():
+            robots_txt += f'Disallow: {path.strip()}\n'
+    
+    # Add extra content
+    extra_content = settings.get('robots_extra', '').strip()
+    if extra_content:
+        robots_txt += f'\n{extra_content}\n'
+    
+    # Add sitemap URL
+    robots_txt += f'\nSitemap: {sitemap_url}'
 
     return Response(robots_txt, mimetype='text/plain')
 
@@ -2501,7 +2559,25 @@ def save_seo_settings():
             'structured_data_software': request.form.get('structured_data_software', ''),
             'structured_data_faq': request.form.get('structured_data_faq', ''),
             'preload_fonts': request.form.get('preload_fonts', ''),
-            'preload_css': request.form.get('preload_css', '')
+            'preload_css': request.form.get('preload_css', ''),
+            'seo_keywords': request.form.get('seo_keywords', '')
+        })
+
+        # Robots.txt settings
+        settings.update({
+            'auto_robots': request.form.get('auto_robots') == 'on',
+            'robots_disallow': request.form.get('robots_disallow', ''),
+            'robots_allow': request.form.get('robots_allow', ''),
+            'robots_extra': request.form.get('robots_extra', '')
+        })
+
+        # Sitemap.xml settings
+        settings.update({
+            'auto_sitemap': request.form.get('auto_sitemap') == 'on',
+            'homepage_priority': request.form.get('homepage_priority', '1.0'),
+            'sitemap_changefreq': request.form.get('sitemap_changefreq', 'daily'),
+            'sitemap_hreflang': request.form.get('sitemap_hreflang') == 'on',
+            'sitemap_extra_pages': request.form.get('sitemap_extra_pages', '')
         })
 
         # Language-specific meta descriptions
