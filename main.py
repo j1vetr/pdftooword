@@ -1174,7 +1174,7 @@ ALLOWED_EXTENSIONS_IMAGE_TO_PDF = {'jpg', 'jpeg', 'png', 'heic', 'heif', 'webp',
 
 # Default configuration
 DEFAULT_CONFIG = {
-    "max_upload_size_mb": 10,
+    "max_upload_size_mb": 200,
     "delete_after_minutes": 60,
     "ads_code": "",
     "success_message": "🎉 Dosyanız başarıyla PDF formatına dönüştürüldü! Artık indirebilirsiniz."
