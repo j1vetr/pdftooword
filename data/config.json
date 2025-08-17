@@ -1,5 +1,5 @@
 {
-  "max_upload_size_mb": 50.0,
+  "max_upload_size_mb": 40.0,
   "delete_after_minutes": 30,
   "ads_code": "",
   "success_message": "🎉 Dosyanız başarıyla PNG formatına dönüştürüldü! Artık indirebilirsiniz."
