@@ -2208,7 +2208,8 @@ def admin_panel():
                              languages=LANGUAGES,
                              language_names=LANGUAGE_NAMES,
                              daily_stats=daily_stats,
-                             ip_logs=ip_logs)
+                             ip_logs=ip_logs,
+                             get_text=get_text)
 
     except Exception as e:
         flash(f'Admin panel yüklenirken hata oluştu: {str(e)}', 'error')
