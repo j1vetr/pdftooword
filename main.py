@@ -1909,26 +1909,18 @@ def save_branding():
         # Update branding settings
         settings['site_name'] = request.form.get('site_name', 'Dijita Panel')
         settings['site_subtitle'] = request.form.get('site_subtitle', 'Gelişmiş Kontrol Merkezi')
-        settings['footer_text'] = request.form.get('footer_text', '© 2025 PDF to Word Converter. All rights reserved.')
-        settings['favicon_url'] = request.form.get('favicon_url', '')
-        settings['og_image_url'] = request.form.get('og_image_url', '')
         
-        # Handle file uploads
-        if 'favicon' in request.files:
-            favicon_file = request.files['favicon']
-            if favicon_file.filename:
-                favicon_filename = f"favicon_{uuid.uuid4().hex[:32]}.{favicon_file.filename.rsplit('.', 1)[1]}"
-                favicon_path = os.path.join(IMAGES_FOLDER, favicon_filename)
-                favicon_file.save(favicon_path)
-                settings['favicon_url'] = f"/static/images/{favicon_filename}"
-        
-        if 'og_image' in request.files:
-            og_file = request.files['og_image']
-            if og_file.filename:
-                og_filename = f"og_image_{uuid.uuid4().hex[:32]}.{og_file.filename.rsplit('.', 1)[1]}"
-                og_path = os.path.join(IMAGES_FOLDER, og_filename)
-                og_file.save(og_path)
-                settings['og_image_url'] = f"/static/images/{og_filename}"
+        # Handle admin logo upload
+        if 'admin_logo' in request.files:
+            admin_logo_file = request.files['admin_logo']
+            if admin_logo_file.filename:
+                try:
+                    admin_logo_filename = f"admin_logo_{uuid.uuid4().hex[:8]}.{admin_logo_file.filename.rsplit('.', 1)[1].lower()}"
+                    admin_logo_path = os.path.join(IMAGES_FOLDER, admin_logo_filename)
+                    admin_logo_file.save(admin_logo_path)
+                    settings['admin_logo_url'] = f"/static/images/{admin_logo_filename}"
+                except Exception as e:
+                    flash(f'Admin logo yükleme hatası: {str(e)}', 'error')
         
         save_settings(settings)
         flash('Branding ayarları başarıyla kaydedildi!', 'success')
@@ -1938,75 +1930,173 @@ def save_branding():
     
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/save-logo', methods=['POST'])
+@app.route('/admin/upload-images', methods=['POST'])
 @login_required
-def save_logo():
-    """Save logo settings"""
+def upload_images():
+    """Upload and save logo/image settings"""
     try:
         settings = load_settings()
         
-        settings['logo_url'] = request.form.get('logo_url', '')
-        settings['admin_logo_url'] = request.form.get('admin_logo_url', '')
+        # Logo boyut ayarları
+        settings['logo_desktop_width'] = request.form.get('logo_desktop_width', '400')
+        settings['logo_desktop_height'] = request.form.get('logo_desktop_height', 'auto')
+        settings['logo_mobile_width'] = request.form.get('logo_mobile_width', '280')
+        settings['logo_mobile_height'] = request.form.get('logo_mobile_height', 'auto')
         
-        # Handle logo uploads
+        # Ana logo yüklemesi
         if 'logo' in request.files:
             logo_file = request.files['logo']
             if logo_file.filename:
-                logo_filename = f"logo_{uuid.uuid4().hex[:32]}.{logo_file.filename.rsplit('.', 1)[1]}"
-                logo_path = os.path.join(IMAGES_FOLDER, logo_filename)
-                logo_file.save(logo_path)
-                settings['logo_url'] = f"/static/images/{logo_filename}"
+                try:
+                    logo_filename = f"logo_{uuid.uuid4().hex[:8]}.{logo_file.filename.rsplit('.', 1)[1].lower()}"
+                    logo_path = os.path.join(IMAGES_FOLDER, logo_filename)
+                    logo_file.save(logo_path)
+                    settings['logo_url'] = f"/static/images/{logo_filename}"
+                except Exception as e:
+                    flash(f'Logo yükleme hatası: {str(e)}', 'error')
         
-        if 'admin_logo' in request.files:
-            admin_logo_file = request.files['admin_logo']
-            if admin_logo_file.filename:
-                admin_logo_filename = f"admin_logo_{uuid.uuid4().hex[:32]}.{admin_logo_file.filename.rsplit('.', 1)[1]}"
-                admin_logo_path = os.path.join(IMAGES_FOLDER, admin_logo_filename)
-                admin_logo_file.save(admin_logo_path)
-                settings['admin_logo_url'] = f"/static/images/{admin_logo_filename}"
+        # Favicon yüklemesi
+        if 'favicon' in request.files:
+            favicon_file = request.files['favicon']
+            if favicon_file.filename:
+                try:
+                    favicon_filename = f"favicon_{uuid.uuid4().hex[:8]}.{favicon_file.filename.rsplit('.', 1)[1].lower()}"
+                    favicon_path = os.path.join(IMAGES_FOLDER, favicon_filename)
+                    favicon_file.save(favicon_path)
+                    settings['favicon_url'] = f"/static/images/{favicon_filename}"
+                except Exception as e:
+                    flash(f'Favicon yükleme hatası: {str(e)}', 'error')
+        
+        # OG Image yüklemesi
+        if 'og_image' in request.files:
+            og_file = request.files['og_image']
+            if og_file.filename:
+                try:
+                    og_filename = f"og_image_{uuid.uuid4().hex[:8]}.{og_file.filename.rsplit('.', 1)[1].lower()}"
+                    og_path = os.path.join(IMAGES_FOLDER, og_filename)
+                    og_file.save(og_path)
+                    settings['og_image_url'] = f"/static/images/{og_filename}"
+                except Exception as e:
+                    flash(f'OG Image yükleme hatası: {str(e)}', 'error')
         
         save_settings(settings)
-        flash('Logo ayarları başarıyla kaydedildi!', 'success')
+        flash('Logo ve görsel ayarları başarıyla kaydedildi!', 'success')
         
     except Exception as e:
         flash(f'Logo ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
     
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/save-seo', methods=['POST'])
+@app.route('/admin/save-settings', methods=['POST'])
 @login_required
-def save_seo():
-    """Save SEO settings"""
+def save_admin_settings():
+    """Save various admin settings based on settings_type"""
+    try:
+        settings = load_settings()
+        config = load_config()
+        settings_type = request.form.get('settings_type', 'general')
+        
+        if settings_type == 'seo':
+            # SEO ayarları
+            settings['seo_title'] = request.form.get('seo_title', '')
+            settings['seo_description'] = request.form.get('seo_description', '')
+            settings['seo_keywords'] = request.form.get('seo_keywords', '')
+            settings['google_analytics_id'] = request.form.get('google_analytics_id', '')
+            settings['google_search_console_id'] = request.form.get('google_search_console_id', '')
+            settings['enable_hreflang'] = request.form.get('enable_hreflang') == 'on'
+            
+            # Robots ve Sitemap ayarları
+            settings['auto_robots'] = request.form.get('auto_robots') == 'on'
+            settings['robots_disallow'] = request.form.get('robots_disallow', '')
+            settings['robots_allow'] = request.form.get('robots_allow', '')
+            settings['robots_extra'] = request.form.get('robots_extra', '')
+            settings['auto_sitemap'] = request.form.get('auto_sitemap') == 'on'
+            settings['homepage_priority'] = request.form.get('homepage_priority', '1.0')
+            settings['sitemap_changefreq'] = request.form.get('sitemap_changefreq', 'daily')
+            settings['sitemap_hreflang'] = request.form.get('sitemap_hreflang') == 'on'
+            settings['sitemap_extra_pages'] = request.form.get('sitemap_extra_pages', '')
+            
+            # Open Graph ayarları
+            settings['og_image_url'] = request.form.get('og_image_url', '')
+            settings['og_image_width'] = request.form.get('og_image_width', '1200')
+            settings['og_image_height'] = request.form.get('og_image_height', '630')
+            settings['structured_data_software'] = request.form.get('structured_data_software', '')
+            settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
+            settings['preload_fonts'] = request.form.get('preload_fonts', '')
+            settings['preload_css'] = request.form.get('preload_css', '')
+            
+            # Çok dilli SEO ayarları
+            for lang in LANGUAGES.keys():
+                title_key = f'seo_title_{lang}'
+                desc_key = f'seo_description_{lang}'
+                keywords_key = f'seo_keywords_{lang}'
+                
+                if title_key in request.form:
+                    if 'language_titles' not in settings:
+                        settings['language_titles'] = {}
+                    settings['language_titles'][lang] = request.form.get(title_key, '')
+                
+                if desc_key in request.form:
+                    if 'language_meta_descriptions' not in settings:
+                        settings['language_meta_descriptions'] = {}
+                    settings['language_meta_descriptions'][lang] = request.form.get(desc_key, '')
+                
+                if keywords_key in request.form:
+                    if 'language_keywords' not in settings:
+                        settings['language_keywords'] = {}
+                    settings['language_keywords'][lang] = request.form.get(keywords_key, '')
+            
+            save_settings(settings)
+            flash('SEO ayarları başarıyla kaydedildi!', 'success')
+            
+        elif settings_type == 'general':
+            # Genel site ayarları
+            config['max_upload_size_mb'] = float(request.form.get('max_upload_size', 10))
+            settings['max_batch_files'] = int(request.form.get('max_batch_files', 20))
+            settings['footer_text'] = request.form.get('footer_text', '')
+            settings['custom_css'] = request.form.get('custom_css', '')
+            
+            save_config(config)
+            save_settings(settings)
+            flash('Genel ayarlar başarıyla kaydedildi!', 'success')
+            
+        elif settings_type == 'system':
+            # Sistem ayarları
+            config['delete_after_minutes'] = int(request.form.get('auto_cleanup_minutes', 60))
+            
+            save_config(config)
+            flash('Sistem ayarları başarıyla kaydedildi!', 'success')
+        
+    except Exception as e:
+        flash(f'Ayarlar kaydedilirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/save-multilingual-seo', methods=['POST'])
+@login_required
+def save_multilingual_seo():
+    """Save multilingual SEO settings"""
     try:
         settings = load_settings()
         
-        settings['seo_title'] = request.form.get('seo_title', '')
-        settings['seo_description'] = request.form.get('seo_description', '')
-        settings['google_analytics_id'] = request.form.get('google_analytics_id', '')
-        settings['google_search_console_id'] = request.form.get('google_search_console_id', '')
-        settings['enable_hreflang'] = request.form.get('enable_hreflang') == 'on'
+        # Open Graph ayarları
+        settings['og_image_url'] = request.form.get('og_image_url', '')
+        settings['og_image_width'] = request.form.get('og_image_width', '1200')
+        settings['og_image_height'] = request.form.get('og_image_height', '630')
         
-        # Update language meta descriptions
-        for lang in LANGUAGES.keys():
-            meta_key = f'meta_description_{lang}'
-            if meta_key in request.form:
-                if 'language_meta_descriptions' not in settings:
-                    settings['language_meta_descriptions'] = {}
-                settings['language_meta_descriptions'][lang] = request.form.get(meta_key, '')
+        # Structured Data
+        settings['structured_data_software'] = request.form.get('structured_data_software', '')
+        settings['structured_data_faq'] = request.form.get('structured_data_faq', '')
         
-        # Update language titles
-        for lang in LANGUAGES.keys():
-            title_key = f'title_{lang}'
-            if title_key in request.form:
-                if 'language_titles' not in settings:
-                    settings['language_titles'] = {}
-                settings['language_titles'][lang] = request.form.get(title_key, '')
+        # Preload Resources
+        settings['preload_fonts'] = request.form.get('preload_fonts', '')
+        settings['preload_css'] = request.form.get('preload_css', '')
         
         save_settings(settings)
-        flash('SEO ayarları başarıyla kaydedildi!', 'success')
+        flash('Çok dilli içerik başarıyla kaydedildi!', 'success')
         
     except Exception as e:
-        flash(f'SEO ayarları kaydedilirken hata oluştu: {str(e)}', 'error')
+        flash(f'Çok dilli içerik kaydedilirken hata oluştu: {str(e)}', 'error')
     
     return redirect(url_for('admin_panel'))
 
@@ -2030,14 +2120,13 @@ def save_config():
     
     return redirect(url_for('admin_panel'))
 
-@app.route('/admin/save-user', methods=['POST'])
+@app.route('/admin/kullanici-ekle', methods=['POST'])
 @login_required
-def save_user():
-    """Add or update user"""
+def add_user():
+    """Add new user"""
     try:
         users_data = load_users()
         
-        user_id = request.form.get('user_id')
         username = request.form.get('username', '').strip()
         password = request.form.get('password', '').strip()
         role = request.form.get('role', 'user')
@@ -2046,34 +2135,129 @@ def save_user():
             flash('Kullanıcı adı ve şifre boş olamaz!', 'error')
             return redirect(url_for('admin_panel'))
         
-        if user_id:  # Update existing user
-            user_id = int(user_id)
-            for user in users_data['users']:
-                if user['id'] == user_id:
-                    user['username'] = username
-                    if password:  # Only update password if provided
-                        user['password'] = password
-                    user['role'] = role
-                    break
-        else:  # Add new user
-            new_id = max([u['id'] for u in users_data['users']], default=0) + 1
-            new_user = {
-                'id': new_id,
-                'username': username,
-                'password': password,
-                'role': role,
-                'created_at': datetime.now().isoformat(),
-                'last_login': None
-            }
-            users_data['users'].append(new_user)
+        # Check if username already exists
+        for user in users_data['users']:
+            if user['username'] == username:
+                flash('Bu kullanıcı adı zaten mevcut!', 'error')
+                return redirect(url_for('admin_panel'))
+        
+        # Add new user
+        new_id = max([u['id'] for u in users_data['users']], default=0) + 1
+        new_user = {
+            'id': new_id,
+            'username': username,
+            'password': password,
+            'role': role,
+            'created_at': datetime.now().isoformat(),
+            'last_login': None
+        }
+        users_data['users'].append(new_user)
         
         save_users(users_data)
-        flash('Kullanıcı başarıyla kaydedildi!', 'success')
+        flash('Kullanıcı başarıyla eklendi!', 'success')
         
     except Exception as e:
-        flash(f'Kullanıcı kaydedilirken hata oluştu: {str(e)}', 'error')
+        flash(f'Kullanıcı eklenirken hata oluştu: {str(e)}', 'error')
     
     return redirect(url_for('admin_panel'))
+
+@app.route('/admin/kullanici-duzenle/<int:user_id>', methods=['POST'])
+@login_required
+def edit_user(user_id):
+    """Edit existing user"""
+    try:
+        users_data = load_users()
+        
+        username = request.form.get('username', '').strip()
+        password = request.form.get('password', '').strip()
+        role = request.form.get('role', 'user')
+        
+        if not username:
+            flash('Kullanıcı adı boş olamaz!', 'error')
+            return redirect(url_for('admin_panel'))
+        
+        # Find and update user
+        for user in users_data['users']:
+            if user['id'] == user_id:
+                user['username'] = username
+                if password:  # Only update password if provided
+                    user['password'] = password
+                user['role'] = role
+                break
+        
+        save_users(users_data)
+        flash('Kullanıcı başarıyla güncellendi!', 'success')
+        
+    except Exception as e:
+        flash(f'Kullanıcı güncellenirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/kullanici-sil/<int:user_id>', methods=['POST'])
+@login_required
+def delete_user_route(user_id):
+    """Delete user"""
+    try:
+        # Prevent deleting yourself
+        if session.get('user_id') == user_id:
+            flash('Kendi hesabınızı silemezsiniz!', 'error')
+            return redirect(url_for('admin_panel'))
+        
+        users_data = load_users()
+        users_data['users'] = [u for u in users_data['users'] if u['id'] != user_id]
+        save_users(users_data)
+        
+        flash('Kullanıcı başarıyla silindi!', 'success')
+        
+    except Exception as e:
+        flash(f'Kullanıcı silinirken hata oluştu: {str(e)}', 'error')
+    
+    return redirect(url_for('admin_panel'))
+
+@app.route('/admin/clear-cache', methods=['POST'])
+@login_required
+def clear_cache():
+    """Clear cache and temporary files"""
+    try:
+        # Clear upload folder
+        for filename in os.listdir(UPLOAD_FOLDER):
+            file_path = os.path.join(UPLOAD_FOLDER, filename)
+            if os.path.isfile(file_path):
+                os.remove(file_path)
+        
+        flash('Önbellek başarıyla temizlendi!', 'success')
+        return jsonify({'status': 'success'})
+        
+    except Exception as e:
+        flash(f'Önbellek temizlenirken hata oluştu: {str(e)}', 'error')
+        return jsonify({'status': 'error', 'message': str(e)})
+
+@app.route('/admin/optimize-db', methods=['POST'])
+@login_required
+def optimize_database():
+    """Optimize database by cleaning old entries"""
+    try:
+        # Clean old stats entries
+        stats = load_stats()
+        if len(stats.get('conversions', [])) > 50:
+            stats['conversions'] = stats['conversions'][-50:]
+        save_stats(stats)
+        
+        # Clean old visitor logs
+        if os.path.exists(VISITOR_LOG_FILE):
+            with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+                visitor_log = json.load(f)
+            if len(visitor_log) > 500:
+                visitor_log = visitor_log[-500:]
+                with open(VISITOR_LOG_FILE, 'w', encoding='utf-8') as f:
+                    json.dump(visitor_log, f, ensure_ascii=False, indent=2)
+        
+        flash('Veritabanı başarıyla optimize edildi!', 'success')
+        return jsonify({'status': 'success'})
+        
+    except Exception as e:
+        flash(f'Veritabanı optimize edilirken hata oluştu: {str(e)}', 'error')
+        return jsonify({'status': 'error', 'message': str(e)})
 
 @app.route('/admin/delete-user/<int:user_id>', methods=['POST'])
 @login_required

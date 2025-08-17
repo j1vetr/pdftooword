@@ -1987,17 +1987,17 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
     {% endwith %}
 
     <script>
-        // Global variables
+        // Global variables - Fixed with proper escaping
         window.translations = {
-            main_heading: "{{ get_text('main_heading') }}",
-            subtitle: "{{ get_text('subtitle') }}",
-            upload_button: "{{ get_text('upload_button') }}",
-            supported_formats: "{{ get_text('supported_formats') }}",
-            max_size: "{{ get_text('max_size') }}",
-            converting: "{{ get_text('converting') }}",
-            conversion_completed: "{{ get_text('conversion_completed') }}",
-            download_button: "{{ get_text('download_button') }}",
-            new_conversion: "{{ get_text('new_conversion') }}"
+            main_heading: {{ get_text('main_heading')|tojson|safe }},
+            subtitle: {{ get_text('subtitle')|tojson|safe }},
+            upload_button: {{ get_text('upload_button')|tojson|safe }},
+            supported_formats: {{ get_text('supported_formats')|tojson|safe }},
+            max_size: {{ get_text('max_size')|tojson|safe }},
+            converting: {{ get_text('converting')|tojson|safe }},
+            conversion_completed: {{ get_text('conversion_completed')|tojson|safe }},
+            download_button: {{ get_text('download_button')|tojson|safe }},
+            new_conversion: {{ get_text('new_conversion')|tojson|safe }}
         };
 
         // Tab switching functionality
