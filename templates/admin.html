@@ -1995,6 +1995,19 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
             totalConversions: {{ stats.total_conversions|tojson|safe }}
         };
 
+        // Admin translations
+        window.translations = {
+            main_heading: 'PDF to Word Converter',
+            subtitle: 'Convert PDF files to Word format',
+            upload_button: 'Upload File',
+            supported_formats: 'PDF files only',
+            max_size: 'Max file size',
+            converting: 'Converting...',
+            conversion_completed: 'Conversion completed!',
+            download_button: 'Download',
+            new_conversion: 'New conversion'
+        };
+
         // Tab switching functionality
         function showTab(tabName) {
             // Hide all tab contents
