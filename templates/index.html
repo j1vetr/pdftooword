@@ -1811,45 +1811,9 @@
 
         // Update dynamic content based on language
         function updateDynamicContent(lang) {
-            const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
-            // This maxSize is for UI text, the actual validation is done in handleFileSelect and handleBatchFileSelect
-            const maxSizeMB = {{ config.max_upload_size_mb }};
-
-            // Update conversion title and subtitle
-            const conversionTitle = document.getElementById('conversion-title');
-            const conversionSubtitle = document.getElementById('conversion-subtitle');
-
-            const titleTexts = {
-                'en': 'Transform PDF to Word Instantly!',
-                'tr': 'PDF\'leri Anında Word\'e Dönüştürün!',
-                'es': '¡Transforma PDF a Word al Instante!',
-                'de': 'PDF sofort in Word umwandeln!',
-                'fr': 'Transformez PDF en Word instantanément!',
-                'ar': 'حوّل PDF إلى Word فوراً!',
-                'ru': 'Мгновенно преобразуйте PDF в Word!',
-                'zh': '立即将PDF转换为Word！',
-                'hi': 'PDF को तुरंत Word में बदलें!'
-            };
-
-            const subtitleTexts = {
-                'en': 'Single files or batch processing - Choose your preferred mode below',
-                'tr': 'Tek dosya veya toplu işleme - Aşağıdan tercih ettiğiniz modu seçin',
-                'es': 'Archivos individuales o procesamiento por lotes - Elige tu modo preferido abajo',
-                'de': 'Einzeldateien oder Stapelverarbeitung - Wählen Sie unten Ihren bevorzugten Modus',
-                'fr': 'Fichiers individuels ou traitement par lots - Choisissez votre mode préféré ci-dessous',
-                'ar': 'ملفات فردية أو معالجة مجمعة - اختر الوضع المفضل أدناه',
-                'ru': 'Отдельные файлы или пакетная обработка - Выберите предпочитаемый режим ниже',
-                'zh': '单个文件或批量处理 - 在下方选择您喜欢的模式',
-                'hi': 'एकल फाइलें या बैच प्रसंस्करण - नीचे अपना पसंदीदा मोड चुनें'
-            };
-
-            if (conversionTitle) {
-                conversionTitle.textContent = titleTexts[lang] || titleTexts['en'];
-            }
-
-            if (conversionSubtitle) {
-                conversionSubtitle.textContent = subtitleTexts[lang] || subtitleTexts['en'];
-            } 
+            // Configuration from backend
+            const maxSizeMB = {{ config.max_upload_size_mb }};  // Maximum file size in MB from admin settings
+            const maxBatchFiles = {{ settings.max_batch_files or 20 }}; // Maximum number of files for batch upload from admin settings
 
             // Update limit text
             const limitText = document.getElementById('limitText');
@@ -2075,6 +2039,7 @@
 
         // Initialize toggle buttons and language dropdown functionality
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize toggle buttons and language dropdown functionality
             // Initialize upload mode to single by default
             toggleUploadMode(false);
             const dropdownBtn = document.getElementById('language-dropdown-btn');
@@ -2193,6 +2158,8 @@
 
             if (files && files.length > 0) {
                 if (isBatchMode) {
+                    // Configuration from backend
+                    const maxBatchFiles = {{ settings.max_batch_files or 20 }}; // Maximum number of files for batch upload from admin settings
                     if (files.length > maxBatchFiles) {
                         alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
                         return;
@@ -2220,6 +2187,7 @@
             if (input.files && input.files[0]) {
                 const file = input.files[0];
                 const fileExt = file.name.split('.').pop().toLowerCase();
+                // Configuration from backend
                 const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024; // Dynamic limit from admin config
 
                 // Hide any existing error
@@ -2325,7 +2293,6 @@
 
         // Batch upload mode toggle
         let isBatchMode = false;
-        const maxBatchFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
 
         function toggleUploadMode(batchMode) {
             isBatchMode = batchMode;
@@ -2505,8 +2472,9 @@
         function handleBatchFileSelect(input) {
             if (input.files && input.files.length > 0) {
                 const files = Array.from(input.files);
+                // Configuration from backend
                 const maxSize = {{ config.max_upload_size_mb }} * 1024 * 1024;
-                const maxFiles = {{ settings.max_batch_files if settings and settings.max_batch_files else 20 }};
+                const maxFiles = {{ settings.max_batch_files or 20 }};
 
                 // Hide any existing error
                 const existingError = document.getElementById('clientUploadError');
