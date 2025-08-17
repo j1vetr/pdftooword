@@ -1331,7 +1331,7 @@ def get_text(key, lang=None):
     return LANGUAGES.get(lang, LANGUAGES['en']).get(key, key)
 
 def convert_pdf_to_word(pdf_path, output_path):
-    """Convert PDF to Word document using pdfplumber for text extraction"""
+    """Convert PDF to Word document with improved formatting and structure preservation"""
     try:
         # Create a new Word document
         doc = Document()
@@ -1343,33 +1343,106 @@ def convert_pdf_to_word(pdf_path, output_path):
                 if page_num > 0:
                     doc.add_page_break()
 
-                # Extract text from the page
-                text = page.extract_text()
-
+                # Extract text with layout information
+                text = page.extract_text(layout=True, x_tolerance=3, y_tolerance=3)
+                
                 if text:
-                    # Split text into paragraphs and add to document
-                    paragraphs = text.split('\n\n')
-                    for paragraph in paragraphs:
-                        if paragraph.strip():
-                            # Clean up the paragraph
-                            clean_paragraph = paragraph.strip().replace('\n', ' ')
-                            doc.add_paragraph(clean_paragraph)
+                    # Process text line by line to preserve structure
+                    lines = text.split('\n')
+                    current_paragraph = []
+                    
+                    for line in lines:
+                        line = line.strip()
+                        
+                        # Skip empty lines but use them as paragraph breaks
+                        if not line:
+                            if current_paragraph:
+                                # Join current paragraph and add to document
+                                paragraph_text = ' '.join(current_paragraph).strip()
+                                if paragraph_text:
+                                    # Detect if this looks like a header/title
+                                    if (len(paragraph_text) < 100 and 
+                                        (paragraph_text.isupper() or 
+                                         any(char.isdigit() and '.' in paragraph_text for char in paragraph_text[:10]))):
+                                        # Add as heading
+                                        doc.add_heading(paragraph_text, level=2)
+                                    else:
+                                        # Add as regular paragraph
+                                        para = doc.add_paragraph(paragraph_text)
+                                        # Preserve some basic formatting
+                                        if paragraph_text.startswith('• ') or paragraph_text.startswith('- '):
+                                            para.style = 'List Bullet'
+                                current_paragraph = []
+                            continue
+                        
+                        # Detect potential list items
+                        if (line.startswith('•') or line.startswith('-') or 
+                            line.startswith('*') or 
+                            (len(line) > 2 and line[0].isdigit() and line[1] in '.)')):
+                            # If we have accumulated text, add it first
+                            if current_paragraph:
+                                paragraph_text = ' '.join(current_paragraph).strip()
+                                if paragraph_text:
+                                    doc.add_paragraph(paragraph_text)
+                                current_paragraph = []
+                            # Add list item
+                            list_text = line.lstrip('•-*').lstrip('0123456789.)').strip()
+                            if list_text:
+                                para = doc.add_paragraph(list_text)
+                                para.style = 'List Bullet'
+                        else:
+                            # Regular text line - accumulate for paragraph
+                            current_paragraph.append(line)
+                    
+                    # Handle any remaining paragraph
+                    if current_paragraph:
+                        paragraph_text = ' '.join(current_paragraph).strip()
+                        if paragraph_text:
+                            if (len(paragraph_text) < 100 and 
+                                (paragraph_text.isupper() or 
+                                 any(char.isdigit() and '.' in paragraph_text for char in paragraph_text[:10]))):
+                                doc.add_heading(paragraph_text, level=2)
+                            else:
+                                doc.add_paragraph(paragraph_text)
 
-                # Try to extract tables
+                # Extract tables only if they are clearly structured
                 try:
-                    tables = page.extract_tables()
+                    tables = page.extract_tables(table_settings={
+                        "vertical_strategy": "lines_strict",
+                        "horizontal_strategy": "lines_strict",
+                        "min_words_vertical": 3,
+                        "min_words_horizontal": 3
+                    })
+                    
                     for table in tables:
-                        if table:
-                            # Add table to Word document
-                            word_table = doc.add_table(rows=len(table), cols=len(table[0]))
-                            word_table.style = 'Table Grid'
-
-                            for i, row in enumerate(table):
-                                for j, cell in enumerate(row):
-                                    if cell:
-                                        word_table.cell(i, j).text = str(cell)
-
-                            doc.add_paragraph()  # Add space after table
+                        if table and len(table) > 1 and len(table[0]) > 1:
+                            # Only create table if it has meaningful structure
+                            non_empty_cells = sum(1 for row in table for cell in row if cell and str(cell).strip())
+                            total_cells = len(table) * len(table[0])
+                            
+                            # Only create table if more than 30% of cells have content
+                            if non_empty_cells / total_cells > 0.3:
+                                doc.add_paragraph()  # Add space before table
+                                word_table = doc.add_table(rows=len(table), cols=len(table[0]))
+                                word_table.style = 'Light List Accent 1'
+                                
+                                for i, row in enumerate(table):
+                                    for j, cell in enumerate(row):
+                                        if cell and str(cell).strip():
+                                            cell_text = str(cell).strip()
+                                            word_table.cell(i, j).text = cell_text
+                                            # Make first row bold (header)
+                                            if i == 0:
+                                                word_table.cell(i, j).paragraphs[0].runs[0].bold = True
+                                
+                                doc.add_paragraph()  # Add space after table
+                            else:
+                                # If not a good table, treat as regular text
+                                for row in table:
+                                    row_text = ' '.join(str(cell).strip() for cell in row if cell and str(cell).strip())
+                                    if row_text:
+                                        doc.add_paragraph(row_text)
+                                        
                 except Exception:
                     pass  # Skip table extraction if it fails
 
