@@ -28,6 +28,8 @@ LANGUAGES = {
         'description': 'Convert PDF files to Word documents online free. Fast, secure PDF-to-Word conversion with perfect formatting preservation. Batch convert multiple PDFs to DOCX instantly.',
         'main_heading': 'Free Online PDF to Word Converter',
         'subtitle': 'Convert PDF files to Word DOCX format instantly - No registration required',
+        'conversion_title': 'PDF to Word Converter',
+        'conversion_subtitle': 'Convert PDF files to Word DOCX format instantly - No registration required',
         'upload_button': 'Select PDF and Convert to Word',
         'batch_upload_button': 'Batch Convert to Word',
         'drag_drop': 'Drag PDF files here or click to select',
@@ -85,8 +87,8 @@ LANGUAGES = {
         'jpg_png_tool_desc': 'Convert between JPG and PNG formats',
         'image_pdf_tool_title': 'Image to PDF',
         'image_pdf_tool_desc': 'Convert HEIC, PNG, JPG, WEBP, BMP to PDF',
-        'word_pdf_tool_title': 'Word to PDF',
-        'word_pdf_tool_desc': 'Convert Word documents to PDF format',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Convert between PDF and Word documents',
         'pdf_merge_tool_title': 'Merge PDF Files',
         'pdf_merge_tool_desc': 'Combine multiple PDF files into one',
         'pdf_split_tool_title': 'Split PDF Files',
@@ -99,6 +101,8 @@ LANGUAGES = {
         'description': 'PDF dosyalarını ücretsiz Word belgelerine dönüştürün. Hızlı, güvenli PDF-Word çevirici, mükemmel format koruması. Toplu PDF Word dönüştürme işlemi.',
         'main_heading': 'Ücretsiz Online PDF to Word Dönüştürücü',
         'subtitle': 'PDF dosyalarını anında Word DOCX formatına çevirin - Kayıt gerekmez',
+        'conversion_title': 'PDF Word Dönüştürücü',
+        'conversion_subtitle': 'PDF dosyalarını anında Word DOCX formatına çevirin - Kayıt gerekmez',
         'upload_button': 'PDF Seç ve Word\'e Dönüştür',
         'batch_upload_button': 'Toplu Word Dönüştürme',
         'drag_drop': 'PDF dosyalarını buraya sürükleyin veya tıklayın',
@@ -156,21 +160,539 @@ LANGUAGES = {
         'jpg_png_tool_desc': 'JPG ve PNG formatları arasında dönüştürme',
         'image_pdf_tool_title': 'Resimden PDF\'e',
         'image_pdf_tool_desc': 'HEIC, PNG, JPG, WEBP, BMP\'yi PDF\'ye dönüştürün',
-        'word_pdf_tool_title': 'Word\'den PDF\'e',
-        'word_pdf_tool_desc': 'Word belgelerini PDF formatına dönüştürün',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'PDF ve Word belgeleri arasında dönüştürme',
         'pdf_merge_tool_title': 'PDF Dosyalarını Birleştir',
         'pdf_merge_tool_desc': 'Birden fazla PDF dosyasını tek bir dosyada birleştirin',
         'pdf_split_tool_title': 'PDF Dosyalarını Böl',
         'pdf_split_tool_desc': 'PDF\'yi birden fazla dosyaya bölün',
         'share_title': 'Bu dönüştürücüyü paylaş',
         'try_now': 'Şimdi deneyin'
+    },
+    'es': {
+        'title': 'Convertidor Gratuito de PDF a Word Online - PDF DOCX | Sin Registro',
+        'description': 'Convierte archivos PDF a documentos Word gratis online. Conversión rápida y segura de PDF a Word con preservación perfecta del formato. Convierte múltiples PDFs a DOCX al instante.',
+        'main_heading': 'Convertidor Gratuito de PDF a Word Online',
+        'subtitle': 'Convierte archivos PDF a formato Word DOCX al instante - Sin registro requerido',
+        'conversion_title': 'Convertidor de PDF a Word',
+        'conversion_subtitle': 'Convierte archivos PDF a formato Word DOCX al instante - Sin registro requerido',
+        'upload_button': 'Seleccionar PDF y Convertir a Word',
+        'batch_upload_button': 'Conversión por Lotes a Word',
+        'drag_drop': 'Arrastra archivos PDF aquí o haz clic para seleccionar',
+        'drag_drop_batch': 'Arrastra múltiples PDFs aquí o haz clic para seleccionar (Conversión por Lotes a Word)',
+        'supported_formats': 'Formatos soportados: PDF',
+        'max_size': 'Tamaño máximo de archivo:',
+        'max_files': 'Máximo de archivos:',
+        'single_mode': 'PDF Individual a Word',
+        'batch_mode': 'PDF por Lotes a Word',
+        'feature1_title': '⚡ Conversión a Word Ultra Rápida',
+        'feature1_desc': 'Convierte tus archivos PDF a formato Word de alta calidad en segundos con nuestro motor de procesamiento optimizado',
+        'feature2_title': '🔒 100% Seguro y Privado',
+        'feature2_desc': 'Tus archivos se procesan en servidores seguros con cifrado SSL y se eliminan automáticamente después de la conversión para completa privacidad',
+        'feature3_title': '💎 Formato Perfectamente Preservado',
+        'feature3_desc': 'El formato de texto original, diseño y estructura se preservan perfectamente durante el proceso de conversión a Word',
+        'faq_title': 'Preguntas Frecuentes sobre Conversión de PDF a Word',
+        'download_button': 'Descargar Archivo Word Convertido',
+        'language_selector': 'Idioma',
+        # Post-conversion messages
+        'conversion_completed': '¡Conversión Completada! 🎉',
+        'file_converted_successfully': 'ha sido convertido exitosamente a formato Word.',
+        'batch_conversion_completed': '¡Conversión por Lotes Completada! 🎉',
+        'files_converted_successfully': 'archivos han sido convertidos exitosamente a formato Word.',
+        'total_size': 'Tamaño total:',
+        'new_conversion': 'Nueva Conversión',
+        'download_zip': 'Descargar Archivo ZIP',
+        'converted_files': 'Archivos Convertidos:',
+        'selected_file': 'Archivo seleccionado:',
+        'selected_files': 'Archivos seleccionados:',
+        'files': 'archivos',
+        # Error messages
+        'please_select_file': 'Por favor selecciona un archivo',
+        'no_file_selected': 'No se seleccionó archivo',
+        'only_pdf_accepted': 'Solo se aceptan archivos PDF',
+        'file_too_large': 'El tamaño del archivo es muy grande. Máximo',
+        'can_upload': 'MB se pueden subir.',
+        'conversion_error': 'Ocurrió un error durante la conversión:',
+        'batch_conversion_error': 'Ocurrió un error durante la conversión por lotes:',
+        'no_files_converted': 'No se pudieron convertir archivos',
+        'max_files_exceeded': 'Máximo',
+        'files_can_be_selected': 'archivos pueden ser seleccionados',
+        'file_too_large_max': 'Tamaño de archivo muy grande (Máx:',
+        'mb_per_file': 'MB por archivo)',
+        'conversion_error_for_file': 'Error de conversión',
+        # Dynamic content
+        'converting': 'Convirtiendo...',
+        'converting_files': 'Convirtiendo archivos...',
+        'per_file': 'por archivo',
+        # Other Tools section
+        'other_tools_title': 'Otras Herramientas',
+        'other_tools_subtitle': 'Más herramientas de conversión para tus necesidades',
+        'pdf_tool_title': 'PDF a JPG / PNG',
+        'pdf_tool_desc': 'Convierte archivos PDF a imágenes',
+        'jpg_png_tool_title': 'Convertidor JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'Convierte entre formatos JPG y PNG',
+        'image_pdf_tool_title': 'Imagen a PDF',
+        'image_pdf_tool_desc': 'Convierte HEIC, PNG, JPG, WEBP, BMP a PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Convierte entre documentos PDF y Word',
+        'pdf_merge_tool_title': 'Combinar Archivos PDF',
+        'pdf_merge_tool_desc': 'Combina múltiples archivos PDF en uno',
+        'pdf_split_tool_title': 'Dividir Archivos PDF',
+        'pdf_split_tool_desc': 'Divide PDF en múltiples archivos',
+        'share_title': 'Comparte este convertidor',
+        'try_now': 'Pruébalo ahora'
+    },
+    'de': {
+        'title': 'Kostenloser PDF zu Word Konverter Online - PDF DOCX | Keine Anmeldung Erforderlich',
+        'description': 'PDF-Dateien kostenlos online in Word-Dokumente konvertieren. Schnelle, sichere PDF-zu-Word-Konvertierung mit perfekter Formaterhaltung. Mehrere PDFs sofort zu DOCX stapelkonvertieren.',
+        'main_heading': 'Kostenloser Online PDF zu Word Konverter',
+        'subtitle': 'PDF-Dateien sofort in Word DOCX-Format konvertieren - Keine Registrierung erforderlich',
+        'conversion_title': 'PDF zu Word Konverter',
+        'conversion_subtitle': 'PDF-Dateien sofort in Word DOCX-Format konvertieren - Keine Registrierung erforderlich',
+        'upload_button': 'PDF Auswählen und zu Word Konvertieren',
+        'batch_upload_button': 'Stapel-Konvertierung zu Word',
+        'drag_drop': 'PDF-Dateien hier hinziehen oder klicken zum Auswählen',
+        'drag_drop_batch': 'Mehrere PDFs hier hinziehen oder klicken zum Auswählen (Stapel-Word-Konvertierung)',
+        'supported_formats': 'Unterstützte Formate: PDF',
+        'max_size': 'Maximale Dateigröße:',
+        'max_files': 'Maximale Dateien:',
+        'single_mode': 'Einzel-PDF zu Word',
+        'batch_mode': 'Stapel-PDF zu Word',
+        'feature1_title': '⚡ Blitzschnelle Word-Konvertierung',
+        'feature1_desc': 'Konvertiere deine PDF-Dateien in Sekunden zu hochwertigem Word-Format mit unserer optimierten Verarbeitungs-Engine',
+        'feature2_title': '🔒 100% Sicher & Privat',
+        'feature2_desc': 'Deine Dateien werden auf sicheren SSL-verschlüsselten Servern verarbeitet und nach der Konvertierung automatisch gelöscht für komplette Privatsphäre',
+        'feature3_title': '💎 Perfekte Formatierung Erhalten',
+        'feature3_desc': 'Ursprüngliche Textformatierung, Layout und Struktur werden während des Konvertierungsprozesses zu Word perfekt erhalten',
+        'faq_title': 'Häufig Gestellte Fragen zur PDF zu Word Konvertierung',
+        'download_button': 'Konvertierte Word-Datei Herunterladen',
+        'language_selector': 'Sprache',
+        # Post-conversion messages
+        'conversion_completed': 'Konvertierung Abgeschlossen! 🎉',
+        'file_converted_successfully': 'wurde erfolgreich in Word-Format konvertiert.',
+        'batch_conversion_completed': 'Stapel-Konvertierung Abgeschlossen! 🎉',
+        'files_converted_successfully': 'Dateien wurden erfolgreich in Word-Format konvertiert.',
+        'total_size': 'Gesamtgröße:',
+        'new_conversion': 'Neue Konvertierung',
+        'download_zip': 'ZIP-Datei Herunterladen',
+        'converted_files': 'Konvertierte Dateien:',
+        'selected_file': 'Ausgewählte Datei:',
+        'selected_files': 'Ausgewählte Dateien:',
+        'files': 'Dateien',
+        # Error messages
+        'please_select_file': 'Bitte wähle eine Datei aus',
+        'no_file_selected': 'Keine Datei ausgewählt',
+        'only_pdf_accepted': 'Nur PDF-Dateien werden akzeptiert',
+        'file_too_large': 'Dateigröße ist zu groß. Maximum',
+        'can_upload': 'MB können hochgeladen werden.',
+        'conversion_error': 'Ein Fehler ist während der Konvertierung aufgetreten:',
+        'batch_conversion_error': 'Ein Fehler ist während der Stapel-Konvertierung aufgetreten:',
+        'no_files_converted': 'Keine Dateien konnten konvertiert werden',
+        'max_files_exceeded': 'Maximum',
+        'files_can_be_selected': 'Dateien können ausgewählt werden',
+        'file_too_large_max': 'Dateigröße zu groß (Max:',
+        'mb_per_file': 'MB pro Datei)',
+        'conversion_error_for_file': 'Konvertierungsfehler',
+        # Dynamic content
+        'converting': 'Konvertiere...',
+        'converting_files': 'Konvertiere Dateien...',
+        'per_file': 'pro Datei',
+        # Other Tools section
+        'other_tools_title': 'Andere Tools',
+        'other_tools_subtitle': 'Weitere Konvertierungstools für deine Bedürfnisse',
+        'pdf_tool_title': 'PDF zu JPG / PNG',
+        'pdf_tool_desc': 'PDF-Dateien zu Bildern konvertieren',
+        'jpg_png_tool_title': 'JPG ⇄ PNG Konverter',
+        'jpg_png_tool_desc': 'Zwischen JPG und PNG Formaten konvertieren',
+        'image_pdf_tool_title': 'Bild zu PDF',
+        'image_pdf_tool_desc': 'HEIC, PNG, JPG, WEBP, BMP zu PDF konvertieren',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Zwischen PDF und Word Dokumenten konvertieren',
+        'pdf_merge_tool_title': 'PDF-Dateien Zusammenführen',
+        'pdf_merge_tool_desc': 'Mehrere PDF-Dateien zu einer kombinieren',
+        'pdf_split_tool_title': 'PDF-Dateien Aufteilen',
+        'pdf_split_tool_desc': 'PDF in mehrere Dateien aufteilen',
+        'share_title': 'Diesen Konverter teilen',
+        'try_now': 'Jetzt ausprobieren'
+    },
+    'fr': {
+        'title': 'Convertisseur PDF vers Word Gratuit en Ligne - PDF DOCX | Aucune Inscription Requise',
+        'description': 'Convertissez des fichiers PDF en documents Word gratuitement en ligne. Conversion PDF vers Word rapide et sécurisée avec préservation parfaite du format. Convertissez plusieurs PDFs en DOCX instantanément.',
+        'main_heading': 'Convertisseur PDF vers Word Gratuit en Ligne',
+        'subtitle': 'Convertissez des fichiers PDF au format Word DOCX instantanément - Aucune inscription requise',
+        'conversion_title': 'Convertisseur PDF vers Word',
+        'conversion_subtitle': 'Convertissez des fichiers PDF au format Word DOCX instantanément - Aucune inscription requise',
+        'upload_button': 'Sélectionner PDF et Convertir vers Word',
+        'batch_upload_button': 'Conversion par Lots vers Word',
+        'drag_drop': 'Glissez les fichiers PDF ici ou cliquez pour sélectionner',
+        'drag_drop_batch': 'Glissez plusieurs PDFs ici ou cliquez pour sélectionner (Conversion par Lots vers Word)',
+        'supported_formats': 'Formats supportés: PDF',
+        'max_size': 'Taille maximale de fichier:',
+        'max_files': 'Fichiers maximum:',
+        'single_mode': 'PDF Unique vers Word',
+        'batch_mode': 'PDF par Lots vers Word',
+        'feature1_title': '⚡ Conversion Word Ultra-Rapide',
+        'feature1_desc': 'Convertissez vos fichiers PDF en format Word de haute qualité en secondes avec notre moteur de traitement optimisé',
+        'feature2_title': '🔒 100% Sécurisé et Privé',
+        'feature2_desc': 'Vos fichiers sont traités sur des serveurs sécurisés cryptés SSL et automatiquement supprimés après conversion pour une confidentialité complète',
+        'feature3_title': '💎 Formatage Parfaitement Préservé',
+        'feature3_desc': 'Le formatage de texte original, la mise en page et la structure sont parfaitement préservés pendant le processus de conversion vers Word',
+        'faq_title': 'Questions Fréquemment Posées sur la Conversion PDF vers Word',
+        'download_button': 'Télécharger le Fichier Word Converti',
+        'language_selector': 'Langue',
+        # Post-conversion messages
+        'conversion_completed': 'Conversion Terminée! 🎉',
+        'file_converted_successfully': 'a été converti avec succès au format Word.',
+        'batch_conversion_completed': 'Conversion par Lots Terminée! 🎉',
+        'files_converted_successfully': 'fichiers ont été convertis avec succès au format Word.',
+        'total_size': 'Taille totale:',
+        'new_conversion': 'Nouvelle Conversion',
+        'download_zip': 'Télécharger le Fichier ZIP',
+        'converted_files': 'Fichiers Convertis:',
+        'selected_file': 'Fichier sélectionné:',
+        'selected_files': 'Fichiers sélectionnés:',
+        'files': 'fichiers',
+        # Error messages
+        'please_select_file': 'Veuillez sélectionner un fichier',
+        'no_file_selected': 'Aucun fichier sélectionné',
+        'only_pdf_accepted': 'Seuls les fichiers PDF sont acceptés',
+        'file_too_large': 'La taille du fichier est trop grande. Maximum',
+        'can_upload': 'MB peuvent être téléchargés.',
+        'conversion_error': 'Une erreur s\'est produite pendant la conversion:',
+        'batch_conversion_error': 'Une erreur s\'est produite pendant la conversion par lots:',
+        'no_files_converted': 'Aucun fichier n\'a pu être converti',
+        'max_files_exceeded': 'Maximum',
+        'files_can_be_selected': 'fichiers peuvent être sélectionnés',
+        'file_too_large_max': 'Taille de fichier trop grande (Max:',
+        'mb_per_file': 'MB par fichier)',
+        'conversion_error_for_file': 'Erreur de conversion',
+        # Dynamic content
+        'converting': 'Conversion en cours...',
+        'converting_files': 'Conversion des fichiers...',
+        'per_file': 'par fichier',
+        # Other Tools section
+        'other_tools_title': 'Autres Outils',
+        'other_tools_subtitle': 'Plus d\'outils de conversion pour vos besoins',
+        'pdf_tool_title': 'PDF vers JPG / PNG',
+        'pdf_tool_desc': 'Convertir des fichiers PDF en images',
+        'jpg_png_tool_title': 'Convertisseur JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'Convertir entre les formats JPG et PNG',
+        'image_pdf_tool_title': 'Image vers PDF',
+        'image_pdf_tool_desc': 'Convertir HEIC, PNG, JPG, WEBP, BMP vers PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Convertir entre documents PDF et Word',
+        'pdf_merge_tool_title': 'Fusionner Fichiers PDF',
+        'pdf_merge_tool_desc': 'Combiner plusieurs fichiers PDF en un',
+        'pdf_split_tool_title': 'Diviser Fichiers PDF',
+        'pdf_split_tool_desc': 'Diviser PDF en plusieurs fichiers',
+        'share_title': 'Partager ce convertisseur',
+        'try_now': 'Essayez maintenant'
+    },
+    'ar': {
+        'title': 'محول PDF إلى Word مجاني عبر الإنترنت - PDF DOCX | لا يتطلب تسجيل',
+        'description': 'تحويل ملفات PDF إلى مستندات Word مجانًا عبر الإنترنت. تحويل سريع وآمن من PDF إلى Word مع الحفاظ على التنسيق المثالي. تحويل متعدد لملفات PDF إلى DOCX فورًا.',
+        'main_heading': 'محول PDF إلى Word مجاني عبر الإنترنت',
+        'subtitle': 'تحويل ملفات PDF إلى تنسيق Word DOCX فورًا - لا يتطلب تسجيل',
+        'conversion_title': 'محول PDF إلى Word',
+        'conversion_subtitle': 'تحويل ملفات PDF إلى تنسيق Word DOCX فورًا - لا يتطلب تسجيل',
+        'upload_button': 'اختر PDF وحوّل إلى Word',
+        'batch_upload_button': 'تحويل مجموعي إلى Word',
+        'drag_drop': 'اسحب ملفات PDF هنا أو انقر للاختيار',
+        'drag_drop_batch': 'اسحب عدة ملفات PDF هنا أو انقر للاختيار (التحويل المجموعي إلى Word)',
+        'supported_formats': 'التنسيقات المدعومة: PDF',
+        'max_size': 'الحد الأقصى لحجم الملف:',
+        'max_files': 'الحد الأقصى للملفات:',
+        'single_mode': 'PDF واحد إلى Word',
+        'batch_mode': 'PDF مجموعي إلى Word',
+        'feature1_title': '⚡ تحويل Word سريع البرق',
+        'feature1_desc': 'حوّل ملفات PDF الخاصة بك إلى تنسيق Word عالي الجودة في ثوان مع محرك المعالجة المحسن لدينا',
+        'feature2_title': '🔒 آمن وخاص 100%',
+        'feature2_desc': 'تتم معالجة ملفاتك على خوادم آمنة مشفرة بـ SSL وحذفها تلقائيًا بعد التحويل للخصوصية الكاملة',
+        'feature3_title': '💎 التنسيق محفوظ تمامًا',
+        'feature3_desc': 'تنسيق النص الأصلي والتخطيط والهيكل محفوظة تمامًا خلال عملية التحويل إلى Word',
+        'faq_title': 'الأسئلة الشائعة حول تحويل PDF إلى Word',
+        'download_button': 'تحميل ملف Word المحول',
+        'language_selector': 'اللغة',
+        # Post-conversion messages
+        'conversion_completed': 'التحويل مكتمل! 🎉',
+        'file_converted_successfully': 'تم تحويله بنجاح إلى تنسيق Word.',
+        'batch_conversion_completed': 'التحويل المجموعي مكتمل! 🎉',
+        'files_converted_successfully': 'ملفات تم تحويلها بنجاح إلى تنسيق Word.',
+        'total_size': 'الحجم الإجمالي:',
+        'new_conversion': 'تحويل جديد',
+        'download_zip': 'تحميل ملف ZIP',
+        'converted_files': 'الملفات المحولة:',
+        'selected_file': 'الملف المحدد:',
+        'selected_files': 'الملفات المحددة:',
+        'files': 'ملفات',
+        # Error messages
+        'please_select_file': 'يرجى اختيار ملف',
+        'no_file_selected': 'لم يتم اختيار ملف',
+        'only_pdf_accepted': 'فقط ملفات PDF مقبولة',
+        'file_too_large': 'حجم الملف كبير جدًا. الحد الأقصى',
+        'can_upload': 'ميجابايت يمكن رفعها.',
+        'conversion_error': 'حدث خطأ أثناء التحويل:',
+        'batch_conversion_error': 'حدث خطأ أثناء التحويل المجموعي:',
+        'no_files_converted': 'لا يمكن تحويل أي ملفات',
+        'max_files_exceeded': 'الحد الأقصى',
+        'files_can_be_selected': 'ملفات يمكن اختيارها',
+        'file_too_large_max': 'حجم الملف كبير جدًا (الحد الأقصى:',
+        'mb_per_file': 'ميجابايت لكل ملف)',
+        'conversion_error_for_file': 'خطأ في التحويل',
+        # Dynamic content
+        'converting': 'جاري التحويل...',
+        'converting_files': 'جاري تحويل الملفات...',
+        'per_file': 'لكل ملف',
+        # Other Tools section
+        'other_tools_title': 'أدوات أخرى',
+        'other_tools_subtitle': 'المزيد من أدوات التحويل لاحتياجاتك',
+        'pdf_tool_title': 'PDF إلى JPG / PNG',
+        'pdf_tool_desc': 'تحويل ملفات PDF إلى صور',
+        'jpg_png_tool_title': 'محول JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'التحويل بين تنسيقات JPG و PNG',
+        'image_pdf_tool_title': 'صورة إلى PDF',
+        'image_pdf_tool_desc': 'تحويل HEIC, PNG, JPG, WEBP, BMP إلى PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'التحويل بين مستندات PDF و Word',
+        'pdf_merge_tool_title': 'دمج ملفات PDF',
+        'pdf_merge_tool_desc': 'دمج عدة ملفات PDF في واحد',
+        'pdf_split_tool_title': 'تقسيم ملفات PDF',
+        'pdf_split_tool_desc': 'تقسيم PDF إلى عدة ملفات',
+        'share_title': 'شارك هذا المحول',
+        'try_now': 'جربه الآن'
+    },
+    'ru': {
+        'title': 'Бесплатный Конвертер PDF в Word Онлайн - PDF DOCX | Без Регистрации',
+        'description': 'Конвертируйте PDF файлы в документы Word бесплатно онлайн. Быстрая, безопасная конвертация PDF в Word с идеальным сохранением форматирования. Пакетная конвертация нескольких PDF в DOCX мгновенно.',
+        'main_heading': 'Бесплатный Онлайн Конвертер PDF в Word',
+        'subtitle': 'Конвертируйте PDF файлы в формат Word DOCX мгновенно - Регистрация не требуется',
+        'conversion_title': 'Конвертер PDF в Word',
+        'conversion_subtitle': 'Конвертируйте PDF файлы в формат Word DOCX мгновенно - Регистрация не требуется',
+        'upload_button': 'Выбрать PDF и Конвертировать в Word',
+        'batch_upload_button': 'Пакетная Конвертация в Word',
+        'drag_drop': 'Перетащите PDF файлы сюда или нажмите для выбора',
+        'drag_drop_batch': 'Перетащите несколько PDF сюда или нажмите для выбора (Пакетная Конвертация в Word)',
+        'supported_formats': 'Поддерживаемые форматы: PDF',
+        'max_size': 'Максимальный размер файла:',
+        'max_files': 'Максимум файлов:',
+        'single_mode': 'Один PDF в Word',
+        'batch_mode': 'Пакет PDF в Word',
+        'feature1_title': '⚡ Молниеносная Конвертация в Word',
+        'feature1_desc': 'Конвертируйте ваши PDF файлы в высококачественный формат Word за секунды с нашим оптимизированным движком обработки',
+        'feature2_title': '🔒 100% Безопасно и Приватно',
+        'feature2_desc': 'Ваши файлы обрабатываются на безопасных серверах с SSL шифрованием и автоматически удаляются после конвертации для полной конфиденциальности',
+        'feature3_title': '💎 Идеально Сохраненное Форматирование',
+        'feature3_desc': 'Оригинальное форматирование текста, макет и структура идеально сохраняются во время процесса конвертации в Word',
+        'faq_title': 'Часто Задаваемые Вопросы о Конвертации PDF в Word',
+        'download_button': 'Скачать Конвертированный Word Файл',
+        'language_selector': 'Язык',
+        # Post-conversion messages
+        'conversion_completed': 'Конвертация Завершена! 🎉',
+        'file_converted_successfully': 'был успешно конвертирован в формат Word.',
+        'batch_conversion_completed': 'Пакетная Конвертация Завершена! 🎉',
+        'files_converted_successfully': 'файлов было успешно конвертировано в формат Word.',
+        'total_size': 'Общий размер:',
+        'new_conversion': 'Новая Конвертация',
+        'download_zip': 'Скачать ZIP Файл',
+        'converted_files': 'Конвертированные Файлы:',
+        'selected_file': 'Выбранный файл:',
+        'selected_files': 'Выбранные файлы:',
+        'files': 'файлов',
+        # Error messages
+        'please_select_file': 'Пожалуйста, выберите файл',
+        'no_file_selected': 'Файл не выбран',
+        'only_pdf_accepted': 'Принимаются только PDF файлы',
+        'file_too_large': 'Размер файла слишком большой. Максимум',
+        'can_upload': 'МБ можно загрузить.',
+        'conversion_error': 'Произошла ошибка во время конвертации:',
+        'batch_conversion_error': 'Произошла ошибка во время пакетной конвертации:',
+        'no_files_converted': 'Не удалось конвертировать файлы',
+        'max_files_exceeded': 'Максимум',
+        'files_can_be_selected': 'файлов можно выбрать',
+        'file_too_large_max': 'Размер файла слишком большой (Макс:',
+        'mb_per_file': 'МБ на файл)',
+        'conversion_error_for_file': 'Ошибка конвертации',
+        # Dynamic content
+        'converting': 'Конвертирую...',
+        'converting_files': 'Конвертирую файлы...',
+        'per_file': 'на файл',
+        # Other Tools section
+        'other_tools_title': 'Другие Инструменты',
+        'other_tools_subtitle': 'Больше инструментов конвертации для ваших нужд',
+        'pdf_tool_title': 'PDF в JPG / PNG',
+        'pdf_tool_desc': 'Конвертировать PDF файлы в изображения',
+        'jpg_png_tool_title': 'Конвертер JPG ⇄ PNG',
+        'jpg_png_tool_desc': 'Конвертация между форматами JPG и PNG',
+        'image_pdf_tool_title': 'Изображение в PDF',
+        'image_pdf_tool_desc': 'Конвертировать HEIC, PNG, JPG, WEBP, BMP в PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'Конвертация между документами PDF и Word',
+        'pdf_merge_tool_title': 'Объединить PDF Файлы',
+        'pdf_merge_tool_desc': 'Объединить несколько PDF файлов в один',
+        'pdf_split_tool_title': 'Разделить PDF Файлы',
+        'pdf_split_tool_desc': 'Разделить PDF на несколько файлов',
+        'share_title': 'Поделиться этим конвертером',
+        'try_now': 'Попробовать сейчас'
+    },
+    'zh': {
+        'title': '免费在线PDF转Word转换器 - PDF DOCX | 无需注册',
+        'description': '免费在线将PDF文件转换为Word文档。快速、安全的PDF转Word转换，完美保留格式。批量转换多个PDF为DOCX格式。',
+        'main_heading': '免费在线PDF转Word转换器',
+        'subtitle': '即时将PDF文件转换为Word DOCX格式 - 无需注册',
+        'conversion_title': 'PDF转Word转换器',
+        'conversion_subtitle': '即时将PDF文件转换为Word DOCX格式 - 无需注册',
+        'upload_button': '选择PDF并转换为Word',
+        'batch_upload_button': '批量转换为Word',
+        'drag_drop': '将PDF文件拖拽到此处或点击选择',
+        'drag_drop_batch': '将多个PDF拖拽到此处或点击选择（批量Word转换）',
+        'supported_formats': '支持格式：PDF',
+        'max_size': '最大文件大小：',
+        'max_files': '最大文件数：',
+        'single_mode': '单个PDF转Word',
+        'batch_mode': '批量PDF转Word',
+        'feature1_title': '⚡ 闪电般快速Word转换',
+        'feature1_desc': '使用我们优化的处理引擎，在几秒钟内将您的PDF文件转换为高质量的Word格式',
+        'feature2_title': '🔒 100%安全私密',
+        'feature2_desc': '您的文件在安全的SSL加密服务器上处理，转换后自动删除以确保完全隐私',
+        'feature3_title': '💎 完美保留格式',
+        'feature3_desc': '在转换为Word的过程中，原始文本格式、布局和结构得到完美保留',
+        'faq_title': '关于PDF转Word转换的常见问题',
+        'download_button': '下载转换后的Word文件',
+        'language_selector': '语言',
+        # Post-conversion messages
+        'conversion_completed': '转换完成！🎉',
+        'file_converted_successfully': '已成功转换为Word格式。',
+        'batch_conversion_completed': '批量转换完成！🎉',
+        'files_converted_successfully': '个文件已成功转换为Word格式。',
+        'total_size': '总大小：',
+        'new_conversion': '新转换',
+        'download_zip': '下载ZIP文件',
+        'converted_files': '转换后的文件：',
+        'selected_file': '选择的文件：',
+        'selected_files': '选择的文件：',
+        'files': '个文件',
+        # Error messages
+        'please_select_file': '请选择文件',
+        'no_file_selected': '未选择文件',
+        'only_pdf_accepted': '只接受PDF文件',
+        'file_too_large': '文件大小过大。最大',
+        'can_upload': 'MB可以上传。',
+        'conversion_error': '转换过程中发生错误：',
+        'batch_conversion_error': '批量转换过程中发生错误：',
+        'no_files_converted': '没有文件可以转换',
+        'max_files_exceeded': '最多',
+        'files_can_be_selected': '个文件可以选择',
+        'file_too_large_max': '文件大小过大（最大：',
+        'mb_per_file': 'MB每个文件）',
+        'conversion_error_for_file': '转换错误',
+        # Dynamic content
+        'converting': '转换中...',
+        'converting_files': '转换文件中...',
+        'per_file': '每个文件',
+        # Other Tools section
+        'other_tools_title': '其他工具',
+        'other_tools_subtitle': '更多满足您需求的转换工具',
+        'pdf_tool_title': 'PDF转JPG / PNG',
+        'pdf_tool_desc': '将PDF文件转换为图片',
+        'jpg_png_tool_title': 'JPG ⇄ PNG转换器',
+        'jpg_png_tool_desc': '在JPG和PNG格式之间转换',
+        'image_pdf_tool_title': '图片转PDF',
+        'image_pdf_tool_desc': '将HEIC、PNG、JPG、WEBP、BMP转换为PDF',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': '在PDF和Word文档之间转换',
+        'pdf_merge_tool_title': '合并PDF文件',
+        'pdf_merge_tool_desc': '将多个PDF文件合并为一个',
+        'pdf_split_tool_title': '拆分PDF文件',
+        'pdf_split_tool_desc': '将PDF拆分为多个文件',
+        'share_title': '分享此转换器',
+        'try_now': '立即试用'
+    },
+    'hi': {
+        'title': 'मुफ्त ऑनलाइन PDF से Word कन्वर्टर - PDF DOCX | पंजीकरण की आवश्यकता नहीं',
+        'description': 'PDF फाइलों को मुफ्त में ऑनलाइन Word दस्तावेजों में परिवर्तित करें। तेज़, सुरक्षित PDF-से-Word रूपांतरण के साथ परफेक्ट फॉर्मेटिंग संरक्षण। तुरंत कई PDFs को DOCX में बैच कन्वर्ट करें।',
+        'main_heading': 'मुफ्त ऑनलाइन PDF से Word कन्वर्टर',
+        'subtitle': 'PDF फाइलों को तुरंत Word DOCX फॉर्मेट में कन्वर्ट करें - पंजीकरण की आवश्यकता नहीं',
+        'conversion_title': 'PDF से Word कन्वर्टर',
+        'conversion_subtitle': 'PDF फाइलों को तुरंत Word DOCX फॉर्मेट में कन्वर्ट करें - पंजीकरण की आवश्यकता नहीं',
+        'upload_button': 'PDF चुनें और Word में कन्वर्ट करें',
+        'batch_upload_button': 'बैच Word कन्वर्टर',
+        'drag_drop': 'PDF फाइलों को यहाँ खींचें या चुनने के लिए क्लिक करें',
+        'drag_drop_batch': 'कई PDFs को यहाँ खींचें या चुनने के लिए क्लिक करें (बैच Word कन्वर्जन)',
+        'supported_formats': 'समर्थित फॉर्मेट: PDF',
+        'max_size': 'अधिकतम फाइल साइज:',
+        'max_files': 'अधिकतम फाइलें:',
+        'single_mode': 'एकल PDF से Word',
+        'batch_mode': 'बैच PDF से Word',
+        'feature1_title': '⚡ बिजली तेज़ Word कन्वर्जन',
+        'feature1_desc': 'हमारे अनुकूलित प्रोसेसिंग इंजन के साथ अपनी PDF फाइलों को सेकंडों में उच्च गुणवत्ता वाले Word फॉर्मेट में कन्वर्ट करें',
+        'feature2_title': '🔒 100% सुरक्षित और निजी',
+        'feature2_desc': 'आपकी फाइलें सुरक्षित SSL एन्क्रिप्टेड सर्वर पर प्रोसेस होती हैं और पूर्ण गोपनीयता के लिए कन्वर्जन के बाद स्वचालित रूप से हटा दी जाती हैं',
+        'feature3_title': '💎 परफेक्ट फॉर्मेटिंग संरक्षित',
+        'feature3_desc': 'मूल टेक्स्ट फॉर्मेटिंग, लेआउट और संरचना Word में रूपांतरण प्रक्रिया के दौरान पूर्ण रूप से संरक्षित रहती है',
+        'faq_title': 'PDF से Word कन्वर्जन के बारे में अक्सर पूछे जाने वाले प्रश्न',
+        'download_button': 'कन्वर्ट की गई Word फाइल डाउनलोड करें',
+        'language_selector': 'भाषा',
+        # Post-conversion messages
+        'conversion_completed': 'कन्वर्जन पूरा हुआ! 🎉',
+        'file_converted_successfully': 'सफलतापूर्वक Word फॉर्मेट में कन्वर्ट हो गई है।',
+        'batch_conversion_completed': 'बैच कन्वर्जन पूरा हुआ! 🎉',
+        'files_converted_successfully': 'फाइलें सफलतापूर्वक Word फॉर्मेट में कन्वर्ट हो गई हैं।',
+        'total_size': 'कुल साइज:',
+        'new_conversion': 'नया कन्वर्जन',
+        'download_zip': 'ZIP फाइल डाउनलोड करें',
+        'converted_files': 'कन्वर्ट की गई फाइलें:',
+        'selected_file': 'चुनी गई फाइल:',
+        'selected_files': 'चुनी गई फाइलें:',
+        'files': 'फाइलें',
+        # Error messages
+        'please_select_file': 'कृपया एक फाइल चुनें',
+        'no_file_selected': 'कोई फाइल चुनी नहीं गई',
+        'only_pdf_accepted': 'केवल PDF फाइलें स्वीकार की जाती हैं',
+        'file_too_large': 'फाइल का साइज बहुत बड़ा है। अधिकतम',
+        'can_upload': 'MB अपलोड की जा सकती है।',
+        'conversion_error': 'कन्वर्जन के दौरान एक त्रुटि हुई:',
+        'batch_conversion_error': 'बैच कन्वर्जन के दौरान एक त्रुटि हुई:',
+        'no_files_converted': 'कोई फाइल कन्वर्ट नहीं हो सकी',
+        'max_files_exceeded': 'अधिकतम',
+        'files_can_be_selected': 'फाइलें चुनी जा सकती हैं',
+        'file_too_large_max': 'फाइल साइज बहुत बड़ा (अधिकतम:',
+        'mb_per_file': 'MB प्रति फाइल)',
+        'conversion_error_for_file': 'कन्वर्जन त्रुटि',
+        # Dynamic content
+        'converting': 'कन्वर्ट कर रहे हैं...',
+        'converting_files': 'फाइलें कन्वर्ट कर रहे हैं...',
+        'per_file': 'प्रति फाइल',
+        # Other Tools section
+        'other_tools_title': 'अन्य उपकरण',
+        'other_tools_subtitle': 'आपकी आवश्यकताओं के लिए और अधिक कन्वर्जन उपकरण',
+        'pdf_tool_title': 'PDF से JPG / PNG',
+        'pdf_tool_desc': 'PDF फाइलों को छवियों में कन्वर्ट करें',
+        'jpg_png_tool_title': 'JPG ⇄ PNG कन्वर्टर',
+        'jpg_png_tool_desc': 'JPG और PNG फॉर्मेट के बीच कन्वर्ट करें',
+        'image_pdf_tool_title': 'छवि से PDF',
+        'image_pdf_tool_desc': 'HEIC, PNG, JPG, WEBP, BMP को PDF में कन्वर्ट करें',
+        'pdf_word_tool_title': 'PDF ⇄ Word',
+        'pdf_word_tool_desc': 'PDF और Word दस्तावेजों के बीच कन्वर्ट करें',
+        'pdf_merge_tool_title': 'PDF फाइलें मर्ज करें',
+        'pdf_merge_tool_desc': 'कई PDF फाइलों को एक में मिलाएं',
+        'pdf_split_tool_title': 'PDF फाइलें विभाजित करें',
+        'pdf_split_tool_desc': 'PDF को कई फाइलों में विभाजित करें',
+        'share_title': 'इस कन्वर्टर को साझा करें',
+        'try_now': 'अब आज़माएं'
     }
 }
 
 # Language names for dropdown
 LANGUAGE_NAMES = {
     'en': 'English',
-    'tr': 'Türkçe'
+    'tr': 'Türkçe',
+    'es': 'Español',
+    'de': 'Deutsch',
+    'fr': 'Français',
+    'ar': 'العربية',
+    'ru': 'Русский',
+    'zh': '中文',
+    'hi': 'हिन्दी'
 }
 
 FAQ_DATA = {
@@ -193,7 +715,7 @@ FAQ_DATA = {
         },
         {
             'question': 'What is the file size limit for PDF to Word conversion?',
-            'answer': 'You can upload PDF files up to 10 MB each for Word conversion. This supports most standard documents and reports. For larger files, we recommend splitting your PDF first or using our batch conversion feature for multiple smaller files.'
+            'answer': 'You can upload PDF files up to 50 MB each for Word conversion. This supports most standard documents and reports. For larger files, we recommend splitting your PDF first or using our batch conversion feature for multiple smaller files.'
         },
         {
             'question': 'Do I need to install software or create an account?',
@@ -219,11 +741,193 @@ FAQ_DATA = {
         },
         {
             'question': 'PDF Word dönüştürme için dosya boyutu sınırı nedir?',
-            'answer': 'Word dönüştürme için her PDF 10 MB\'a kadar olabilir. Bu çoğu standart belge ve raporu destekler. Daha büyük dosyalar için önce PDF\'nizi bölmenizi veya toplu dönüştürme özelliğimizi kullanmanızı öneriyoruz.'
+            'answer': 'Word dönüştürme için her PDF 50 MB\'a kadar olabilir. Bu çoğu standart belge ve raporu destekler. Daha büyük dosyalar için önce PDF\'nizi bölmenizi veya toplu dönüştürme özelliğimizi kullanmanızı öneriyoruz.'
         },
         {
             'question': 'Yazılım yüklemem veya hesap oluşturmam gerekiyor mu?',
             'answer': 'Kurulum veya kayıt gerekmez! PDF Word dönüştürücümüz tamamen web tarayıcınızda çalışır. Web sitemizi ziyaret edin, PDF\'lerinizi yükleyin ve anında Word\'e çevirin. Windows, Mac, Linux, iOS ve Android cihazlarda çalışır.'
+        }
+    ],
+    'es': [
+        {
+            'question': '¿Cómo convertir PDF a documentos Word online gratis?',
+            'answer': 'Convertir PDF a Word es simple: 1) Selecciona tus archivos PDF usando nuestra interfaz de arrastrar y soltar 2) Elige modo de conversión individual o por lotes 3) Haz clic en convertir y descarga tu documento Word instantáneamente. Sin registro requerido, completamente gratis sin marcas de agua.'
+        },
+        {
+            'question': '¿Es seguro este convertidor de PDF a Word?',
+            'answer': 'Sí, nuestro convertidor online de PDF a Word usa encriptación SSL de 256 bits para proteger tus archivos. Todos los PDFs subidos se eliminan automáticamente de nuestros servidores en 1 hora. Nunca almacenamos, compartimos o accedemos a tus archivos. Tu privacidad y seguridad de datos son nuestras principales prioridades.'
+        },
+        {
+            'question': '¿Qué formatos PDF puedo convertir a Word?',
+            'answer': 'Nuestro convertidor soporta todos los archivos PDF estándar incluyendo PDFs basados en texto, documentos escaneados y PDFs basados en imágenes. Puedes convertir PDFs individuales o convertir múltiples archivos a Word de una vez. Todo el formato de texto y diseño se preserva en la salida de Word.'
+        },
+        {
+            'question': '¿Puedo convertir múltiples PDFs a Word a la vez (conversión por lotes)?',
+            'answer': '¡Sí! Nuestro convertidor por lotes de PDF a Word te permite seleccionar y convertir hasta 20 PDFs simultáneamente. Simplemente cambia a "Modo por Lotes", selecciona múltiples archivos y obtén documentos Word individuales comprimidos juntos para fácil descarga.'
+        },
+        {
+            'question': '¿Cuál es el límite de tamaño de archivo para conversión PDF a Word?',
+            'answer': 'Puedes subir archivos PDF de hasta 50 MB cada uno para conversión a Word. Esto soporta la mayoría de documentos estándar y reportes. Para archivos más grandes, recomendamos dividir tu PDF primero o usar nuestra función de conversión por lotes para múltiples archivos más pequeños.'
+        },
+        {
+            'question': '¿Necesito instalar software o crear una cuenta?',
+            'answer': '¡No se requiere instalación o registro! Nuestro convertidor de PDF a Word funciona completamente en tu navegador web. Simplemente visita nuestro sitio web, sube tus PDFs y convierte a Word instantáneamente. Funciona en dispositivos Windows, Mac, Linux, iOS y Android.'
+        }
+    ],
+    'de': [
+        {
+            'question': 'Wie kann ich PDF-Dateien kostenlos online in Word-Dokumente konvertieren?',
+            'answer': 'PDF in Word zu konvertieren ist einfach: 1) Wählen Sie Ihre PDF-Dateien mit unserem Drag-and-Drop-Interface 2) Wählen Sie Einzel- oder Stapel-Konvertierungsmodus 3) Klicken Sie auf Konvertieren und laden Sie Ihr Word-Dokument sofort herunter. Keine Registrierung erforderlich, völlig kostenlos ohne Wasserzeichen.'
+        },
+        {
+            'question': 'Ist dieser PDF zu Word Konverter sicher?',
+            'answer': 'Ja, unser Online-PDF-zu-Word-Konverter verwendet 256-Bit-SSL-Verschlüsselung zum Schutz Ihrer Dateien. Alle hochgeladenen PDFs werden automatisch innerhalb von 1 Stunde von unseren Servern gelöscht. Wir speichern, teilen oder greifen niemals auf Ihre Dateien zu. Ihre Privatsphäre und Datensicherheit haben höchste Priorität.'
+        },
+        {
+            'question': 'Welche PDF-Formate kann ich zu Word konvertieren?',
+            'answer': 'Unser Konverter unterstützt alle Standard-PDF-Dateien einschließlich textbasierter PDFs, gescannter Dokumente und bildbasierter PDFs. Sie können einzelne PDFs konvertieren oder mehrere Dateien auf einmal zu Word konvertieren. Alle Textformatierungen und Layouts bleiben in der Word-Ausgabe erhalten.'
+        },
+        {
+            'question': 'Kann ich mehrere PDFs gleichzeitig zu Word konvertieren (Stapel-Konvertierung)?',
+            'answer': 'Ja! Unser Stapel-PDF-zu-Word-Konverter ermöglicht es Ihnen, bis zu 20 PDFs gleichzeitig auszuwählen und zu konvertieren. Wechseln Sie einfach zum "Stapel-Modus", wählen Sie mehrere Dateien aus und erhalten Sie einzelne Word-Dokumente zusammen komprimiert für einfachen Download.'
+        },
+        {
+            'question': 'Was ist das Dateigrößenlimit für PDF zu Word Konvertierung?',
+            'answer': 'Sie können PDF-Dateien von bis zu 50 MB für Word-Konvertierung hochladen. Dies unterstützt die meisten Standard-Dokumente und Berichte. Für größere Dateien empfehlen wir, Ihr PDF zuerst zu teilen oder unsere Stapel-Konvertierungsfunktion für mehrere kleinere Dateien zu verwenden.'
+        },
+        {
+            'question': 'Muss ich Software installieren oder ein Konto erstellen?',
+            'answer': 'Keine Installation oder Registrierung erforderlich! Unser PDF-zu-Word-Konverter funktioniert vollständig in Ihrem Webbrowser. Besuchen Sie einfach unsere Website, laden Sie Ihre PDFs hoch und konvertieren Sie sofort zu Word. Funktioniert auf Windows-, Mac-, Linux-, iOS- und Android-Geräten.'
+        }
+    ],
+    'fr': [
+        {
+            'question': 'Comment convertir PDF en documents Word en ligne gratuitement?',
+            'answer': 'Convertir PDF en Word est simple: 1) Sélectionnez vos fichiers PDF en utilisant notre interface glisser-déposer 2) Choisissez le mode de conversion unique ou par lots 3) Cliquez sur convertir et téléchargez votre document Word instantanément. Aucune inscription requise, complètement gratuit sans filigrane.'
+        },
+        {
+            'question': 'Ce convertisseur PDF vers Word est-il sûr et sécurisé?',
+            'answer': 'Oui, notre convertisseur en ligne PDF vers Word utilise un cryptage SSL 256 bits pour protéger vos fichiers. Tous les PDFs téléchargés sont automatiquement supprimés de nos serveurs dans 1 heure. Nous ne stockons, partageons ou accédons jamais à vos fichiers. Votre confidentialité et sécurité des données sont nos priorités principales.'
+        },
+        {
+            'question': 'Quels formats PDF puis-je convertir en Word?',
+            'answer': 'Notre convertisseur supporte tous les fichiers PDF standard y compris les PDFs basés sur texte, documents scannés et PDFs basés sur images. Vous pouvez convertir des PDFs uniques ou convertir plusieurs fichiers en Word d\'un coup. Tout le formatage de texte et la mise en page sont préservés dans la sortie Word.'
+        },
+        {
+            'question': 'Puis-je convertir plusieurs PDFs en Word en une fois (conversion par lots)?',
+            'answer': 'Oui! Notre convertisseur par lots PDF vers Word vous permet de sélectionner et convertir jusqu\'à 20 PDFs simultanément. Basculez simplement vers "Mode par Lots", sélectionnez plusieurs fichiers et obtenez des documents Word individuels compressés ensemble pour un téléchargement facile.'
+        },
+        {
+            'question': 'Quelle est la limite de taille de fichier pour la conversion PDF vers Word?',
+            'answer': 'Vous pouvez télécharger des fichiers PDF jusqu\'à 50 MB chacun pour la conversion Word. Ceci supporte la plupart des documents standard et rapports. Pour des fichiers plus grands, nous recommandons de diviser votre PDF d\'abord ou d\'utiliser notre fonction de conversion par lots pour plusieurs fichiers plus petits.'
+        },
+        {
+            'question': 'Dois-je installer un logiciel ou créer un compte?',
+            'answer': 'Aucune installation ou inscription requise! Notre convertisseur PDF vers Word fonctionne entièrement dans votre navigateur web. Visitez simplement notre site web, téléchargez vos PDFs et convertissez en Word instantanément. Fonctionne sur les appareils Windows, Mac, Linux, iOS et Android.'
+        }
+    ],
+    'ar': [
+        {
+            'question': 'كيفية تحويل PDF إلى مستندات Word مجانًا عبر الإنترنت؟',
+            'answer': 'تحويل PDF إلى Word بسيط: 1) اختر ملفات PDF الخاصة بك باستخدام واجهة السحب والإفلات 2) اختر وضع التحويل الفردي أو المجموعي 3) انقر على تحويل وحمل مستند Word الخاص بك فورًا. لا يتطلب تسجيل، مجاني تمامًا بدون علامات مائية.'
+        },
+        {
+            'question': 'هل محول PDF إلى Word هذا آمن ومأمون؟',
+            'answer': 'نعم، محول PDF إلى Word الخاص بنا عبر الإنترنت يستخدم تشفير SSL 256 بت لحماية ملفاتك. جميع ملفات PDF المرفوعة تُحذف تلقائيًا من خوادمنا خلال ساعة واحدة. نحن لا نخزن أو نشارك أو نصل إلى ملفاتك أبدًا. خصوصيتك وأمان بياناتك هما أولوياتنا القصوى.'
+        },
+        {
+            'question': 'ما تنسيقات PDF التي يمكنني تحويلها إلى Word؟',
+            'answer': 'محولنا يدعم جميع ملفات PDF القياسية بما في ذلك ملفات PDF النصية والمستندات الممسوحة ضوئيًا وملفات PDF المبنية على الصور. يمكنك تحويل ملفات PDF فردية أو تحويل ملفات متعددة إلى Word دفعة واحدة. جميع تنسيقات النص والتخطيط محفوظة في مخرجات Word.'
+        },
+        {
+            'question': 'هل يمكنني تحويل عدة ملفات PDF إلى Word مرة واحدة (التحويل المجموعي)؟',
+            'answer': 'نعم! محول PDF إلى Word المجموعي الخاص بنا يسمح لك بتحديد وتحويل حتى 20 ملف PDF في آن واحد. ببساطة انتقل إلى "الوضع المجموعي"، حدد ملفات متعددة، واحصل على مستندات Word فردية مضغوطة معًا للتحميل السهل.'
+        },
+        {
+            'question': 'ما هو حد حجم الملف لتحويل PDF إلى Word؟',
+            'answer': 'يمكنك رفع ملفات PDF تصل إلى 50 ميجابايت لكل ملف للتحويل إلى Word. هذا يدعم معظم المستندات والتقارير القياسية. للملفات الأكبر، نوصي بتقسيم ملف PDF الخاص بك أولاً أو استخدام ميزة التحويل المجموعي لملفات أصغر متعددة.'
+        },
+        {
+            'question': 'هل أحتاج إلى تثبيت برنامج أو إنشاء حساب؟',
+            'answer': 'لا يتطلب تثبيت أو تسجيل! محول PDF إلى Word الخاص بنا يعمل بالكامل في متصفح الويب الخاص بك. ببساطة زر موقعنا، ارفع ملفات PDF الخاصة بك، وحوّل إلى Word فورًا. يعمل على أجهزة Windows وMac وLinux وiOS وAndroid.'
+        }
+    ],
+    'ru': [
+        {
+            'question': 'Как бесплатно конвертировать PDF в документы Word онлайн?',
+            'answer': 'Конвертировать PDF в Word просто: 1) Выберите ваши PDF файлы используя наш интерфейс перетаскивания 2) Выберите режим одиночной или пакетной конвертации 3) Нажмите конвертировать и скачайте ваш Word документ мгновенно. Регистрация не требуется, полностью бесплатно без водяных знаков.'
+        },
+        {
+            'question': 'Безопасен ли этот конвертер PDF в Word?',
+            'answer': 'Да, наш онлайн конвертер PDF в Word использует 256-битное SSL шифрование для защиты ваших файлов. Все загруженные PDF автоматически удаляются с наших серверов в течение 1 часа. Мы никогда не храним, не делимся и не получаем доступ к вашим файлам. Ваша конфиденциальность и безопасность данных - наши главные приоритеты.'
+        },
+        {
+            'question': 'Какие форматы PDF я могу конвертировать в Word?',
+            'answer': 'Наш конвертер поддерживает все стандартные PDF файлы включая текстовые PDF, отсканированные документы и PDF на основе изображений. Вы можете конвертировать отдельные PDF или пакетно конвертировать несколько файлов в Word за один раз. Все форматирование текста и макет сохраняются в выводе Word.'
+        },
+        {
+            'question': 'Могу ли я конвертировать несколько PDF в Word сразу (пакетная конвертация)?',
+            'answer': 'Да! Наш пакетный конвертер PDF в Word позволяет вам выбирать и конвертировать до 20 PDF одновременно. Просто переключитесь в "Пакетный режим", выберите несколько файлов и получите отдельные Word документы сжатые вместе для легкого скачивания.'
+        },
+        {
+            'question': 'Какой лимит размера файла для конвертации PDF в Word?',
+            'answer': 'Вы можете загружать PDF файлы до 50 МБ каждый для конвертации в Word. Это поддерживает большинство стандартных документов и отчетов. Для больших файлов мы рекомендуем сначала разделить ваш PDF или использовать нашу функцию пакетной конвертации для нескольких меньших файлов.'
+        },
+        {
+            'question': 'Нужно ли мне устанавливать программное обеспечение или создавать аккаунт?',
+            'answer': 'Установка или регистрация не требуется! Наш конвертер PDF в Word работает полностью в вашем веб-браузере. Просто посетите наш сайт, загрузите ваши PDF и конвертируйте в Word мгновенно. Работает на устройствах Windows, Mac, Linux, iOS и Android.'
+        }
+    ],
+    'zh': [
+        {
+            'question': '如何免费在线将PDF转换为Word文档？',
+            'answer': '将PDF转换为Word很简单：1）使用我们的拖放界面选择您的PDF文件 2）选择单个或批量转换模式 3）点击转换并立即下载您的Word文档。无需注册，完全免费无水印。'
+        },
+        {
+            'question': '这个PDF转Word转换器安全可靠吗？',
+            'answer': '是的，我们的在线PDF转Word转换器使用256位SSL加密来保护您的文件。所有上传的PDF在1小时内自动从我们的服务器删除。我们从不存储、分享或访问您的文件。您的隐私和数据安全是我们的首要任务。'
+        },
+        {
+            'question': '我可以将哪些PDF格式转换为Word？',
+            'answer': '我们的转换器支持所有标准PDF文件，包括基于文本的PDF、扫描文档和基于图像的PDF。您可以转换单个PDF或一次性批量转换多个文件为Word。所有文本格式和布局在Word输出中得到保留。'
+        },
+        {
+            'question': '我可以一次将多个PDF转换为Word吗（批量转换）？',
+            'answer': '可以！我们的批量PDF转Word转换器允许您同时选择和转换多达20个PDF。只需切换到"批量模式"，选择多个文件，并获得压缩在一起的单独Word文档以便轻松下载。'
+        },
+        {
+            'question': 'PDF转Word转换的文件大小限制是多少？',
+            'answer': '您可以上传每个最大50MB的PDF文件进行Word转换。这支持大多数标准文档和报告。对于更大的文件，我们建议首先拆分您的PDF或使用我们的批量转换功能处理多个较小文件。'
+        },
+        {
+            'question': '我需要安装软件或创建账户吗？',
+            'answer': '无需安装或注册！我们的PDF转Word转换器完全在您的网页浏览器中工作。只需访问我们的网站，上传您的PDF，立即转换为Word。适用于Windows、Mac、Linux、iOS和Android设备。'
+        }
+    ],
+    'hi': [
+        {
+            'question': 'PDF को Word दस्तावेजों में मुफ्त में ऑनलाइन कैसे कन्वर्ट करें?',
+            'answer': 'PDF को Word में कन्वर्ट करना सरल है: 1) हमारे ड्रैग-एंड-ड्रॉप इंटरफेस का उपयोग करके अपनी PDF फाइलें चुनें 2) सिंगल या बैच कन्वर्जन मोड चुनें 3) कन्वर्ट पर क्लिक करें और अपना Word दस्तावेज तुरंत डाउनलोड करें। पंजीकरण की आवश्यकता नहीं, पूरी तरह से मुफ्त बिना वॉटरमार्क के।'
+        },
+        {
+            'question': 'क्या यह PDF से Word कन्वर्टर सुरक्षित है?',
+            'answer': 'हाँ, हमारा ऑनलाइन PDF से Word कन्वर्टर आपकी फाइलों की सुरक्षा के लिए 256-बिट SSL एन्क्रिप्शन का उपयोग करता है। सभी अपलोड की गई PDFs 1 घंटे के भीतर हमारे सर्वर से स्वचालित रूप से हटा दी जाती हैं। हम कभी भी आपकी फाइलों को स्टोर, शेयर या एक्सेस नहीं करते। आपकी गोपनीयता और डेटा सुरक्षा हमारी शीर्ष प्राथमिकताएं हैं।'
+        },
+        {
+            'question': 'मैं कौन से PDF फॉर्मेट को Word में कन्वर्ट कर सकता हूं?',
+            'answer': 'हमारा कन्वर्टर सभी मानक PDF फाइलों का समर्थन करता है जिसमें टेक्स्ट-आधारित PDFs, स्कैन किए गए दस्तावेज और इमेज-आधारित PDFs शामिल हैं। आप सिंगल PDFs कन्वर्ट कर सकते हैं या एक साथ कई फाइलों को Word में बैच कन्वर्ट कर सकते हैं। सभी टेक्स्ट फॉर्मेटिंग और लेआउट Word आउटपुट में संरक्षित रहते हैं।'
+        },
+        {
+            'question': 'क्या मैं एक साथ कई PDFs को Word में कन्वर्ट कर सकता हूं (बैच कन्वर्जन)?',
+            'answer': 'हाँ! हमारा बैच PDF से Word कन्वर्टर आपको एक साथ 20 तक PDFs चुनने और कन्वर्ट करने की अनुमति देता है। बस "बैच मोड" पर स्विच करें, कई फाइलें चुनें, और आसान डाउनलोड के लिए एक साथ ज़िप किए गए अलग Word दस्तावेज प्राप्त करें।'
+        },
+        {
+            'question': 'PDF से Word कन्वर्जन के लिए फाइल साइज़ की सीमा क्या है?',
+            'answer': 'आप Word कन्वर्जन के लिए प्रत्येक 50 MB तक की PDF फाइलें अपलोड कर सकते हैं। यह अधिकांश मानक दस्तावेजों और रिपोर्टों का समर्थन करता है। बड़ी फाइलों के लिए, हम पहले आपकी PDF को विभाजित करने या कई छोटी फाइलों के लिए हमारी बैच कन्वर्जन सुविधा का उपयोग करने की सलाह देते हैं।'
+        },
+        {
+            'question': 'क्या मुझे सॉफ्टवेयर इंस्टॉल करने या खाता बनाने की आवश्यकता है?',
+            'answer': 'कोई इंस्टॉलेशन या पंजीकरण की आवश्यकता नहीं! हमारा PDF से Word कन्वर्टर पूरी तरह से आपके वेब ब्राउज़र में काम करता है। बस हमारी वेबसाइट पर जाएं, अपनी PDFs अपलोड करें, और तुरंत Word में कन्वर्ट करें। Windows, Mac, Linux, iOS और Android डिवाइसेस पर काम करता है।'
         }
     ]
 }
