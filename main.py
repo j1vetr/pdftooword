@@ -632,18 +632,12 @@ def convert_pdf_to_word(pdf_path, output_path):
         # Create a new Word document
         doc = Document()
 
-        # Add title
-        title_text = get_text('title', session.get('language', 'en'))
-        doc.add_heading(title_text, 0)
-
         # Extract text from PDF using pdfplumber
         with pdfplumber.open(pdf_path) as pdf:
             for page_num, page in enumerate(pdf.pages):
-                # Add page header
+                # Add page break for pages after the first one
                 if page_num > 0:
                     doc.add_page_break()
-
-                page_heading = doc.add_heading(f'Page {page_num + 1}', level=1)
 
                 # Extract text from the page
                 text = page.extract_text()
@@ -656,9 +650,6 @@ def convert_pdf_to_word(pdf_path, output_path):
                             # Clean up the paragraph
                             clean_paragraph = paragraph.strip().replace('\n', ' ')
                             doc.add_paragraph(clean_paragraph)
-                else:
-                    # If no text found, add a note
-                    doc.add_paragraph('(No text content found on this page)')
 
                 # Try to extract tables
                 try:
