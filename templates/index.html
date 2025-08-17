@@ -979,7 +979,7 @@
                                             class="mode-btn-compact"
                                         >
                                             <svg class="w-4 h-4 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+                                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7v8a2 2 0 002 2h6M8 7V5a2 2 0 012-2h4.586a1 1 0 01.707.293l4.414 4.414a1 1 0 01.293.707V15a2 2 0 01-2 2M8 7H6a2 2 0 00-2 2v10a2 2 0 002 2h8a2 2 0 002-2v-1"/>
                                             </svg>
                                             <span data-translate="batch_mode" class="text-xs sm:text-sm">{{ texts.batch_mode }}</span>
                                         </button>
@@ -1033,7 +1033,7 @@
                                         <div class="space-y-4">
                                             <div class="w-16 h-16 mx-auto text-cyan-400">
                                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
-                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
+                                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                                 </svg>
                                             </div>
                                             <div>
@@ -1820,15 +1820,15 @@
             const conversionSubtitle = document.getElementById('conversion-subtitle');
 
             const titleTexts = {
-                'en': 'Transform Images to PDF Instantly!',
-                'tr': 'Görsellerinizi Anında PDF\'ye Dönüştürün!',
-                'es': '¡Transforma Imágenes a PDF al Instante!',
-                'de': 'Bilder sofort in PDF umwandeln!',
-                'fr': 'Transformez vos images en PDF instantanément!',
-                'ar': 'حوّل الصور إلى PDF فوراً!',
-                'ru': 'Мгновенно преобразуйте изображения в PDF!',
-                'zh': '立即将图像转换为PDF！',
-                'hi': 'छवियों को तुरंत PDF में बदलें!'
+                'en': 'Transform PDF to Word Instantly!',
+                'tr': 'PDF\'leri Anında Word\'e Dönüştürün!',
+                'es': '¡Transforma PDF a Word al Instante!',
+                'de': 'PDF sofort in Word umwandeln!',
+                'fr': 'Transformez PDF en Word instantanément!',
+                'ar': 'حوّل PDF إلى Word فوراً!',
+                'ru': 'Мгновенно преобразуйте PDF в Word!',
+                'zh': '立即将PDF转换为Word！',
+                'hi': 'PDF को तुरंत Word में बदलें!'
             };
 
             const subtitleTexts = {
@@ -2250,11 +2250,11 @@
                 }
 
                 // Check file extension only if size is valid
-                const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'bmp', 'tiff', 'tif'];
+                const allowedExtensions = ['pdf'];
                 if (!hasError && !allowedExtensions.includes(fileExt)) {
                     hasError = true;
-                    errorMessage = `${getTranslation('only_jpg_jpeg_accepted', currentLanguage).replace('JPG, JPEG', 'JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF')} (.${fileExt.toUpperCase()})`;
-                    errorHint = 'Please select a supported image file format and try again.';
+                    errorMessage = `${getTranslation('only_pdf_accepted', currentLanguage)} (.${fileExt.toUpperCase()})`;
+                    errorHint = 'Please select a valid PDF file and try again.';
                 }
 
                 if (hasError) {
@@ -2275,7 +2275,7 @@
                                     <div class="mt-3 p-2 bg-red-600/20 rounded-lg">
                                         <p class="text-red-100 text-xs">
                                             <strong>Tip:</strong> Maximum file size is {{ config.max_upload_size_mb }} MB. 
-                                            Supported formats: JPG, PNG, HEIC, HEIF, WEBP, BMP, TIFF
+                                            Supported format: PDF
                                         </p>
                                     </div>
                                 </div>
@@ -2550,20 +2550,20 @@
                         }
 
                         // MIME type validation (primary check)
-                        const allowedMimeTypes = ['image/jpeg', 'image/jpg', 'image/png', 'image/webp', 'image/bmp', 'image/tiff', 'image/heic', 'image/heif'];
+                        const allowedMimeTypes = ['application/pdf'];
                         if (file.type && !allowedMimeTypes.includes(file.type)) {
                             hasError = true;
-                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF files are allowed.`;
-                            errorHint = 'Please select a supported image file format.';
+                            errorMessage = `File "${file.name}" has an invalid type (${file.type || 'unknown'}). Only PDF files are allowed.`;
+                            errorHint = 'Please select a valid PDF file.';
                             break;
                         }
 
                         // Fallback file extension check if MIME type is missing or generic
-                        const allowedExtensions = ['jpg', 'jpeg', 'png', 'heic', 'heif', 'webp', 'bmp', 'tiff', 'tif'];
+                        const allowedExtensions = ['pdf'];
                         if ((!file.type || file.type === 'application/octet-stream') && !allowedExtensions.includes(fileExt)) {
                             hasError = true;
-                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only JPG, JPEG, PNG, HEIC, HEIF, WEBP, BMP, TIFF files are allowed.`;
-                            errorHint = 'Please select a supported image file format.';
+                            errorMessage = `File "${file.name}" has an invalid format (.${fileExt.toUpperCase()}). Only PDF files are allowed.`;
+                            errorHint = 'Please select a valid PDF file.';
                             break;
                         }
                     }
@@ -2601,7 +2601,7 @@
                                             <strong>Batch Processing Limits:</strong><br>
                                             • Maximum {{ config.max_upload_size_mb }} MB per file<br>
                                             • Maximum ${maxFiles} files per batch<br>
-                                            • Supported formats: JPG, PNG, HEIC, HEIF, WEBP, BMP, TIFF
+                                            • Supported format: PDF
                                         </p>
                                     </div>
                                 </div>
