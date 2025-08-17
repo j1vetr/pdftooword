@@ -1124,7 +1124,7 @@
                                         <label class="form-label">Favicon (.ico, .png)</label>
                                         <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
                                             <input type="file" name="favicon" accept=".ico,.png,.jpg" 
-                                                   class="hidden" id="favicon-input">
+                                                   class="hidden" id="favicon-input" onchange="previewFavicon(this)">
                                             <label for="favicon-input" class="cursor-pointer block">
                                                 <svg class="w-8 h-8 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
@@ -1132,13 +1132,18 @@
                                                 <p class="text-white text-sm">Favicon Yükle</p>
                                             </label>
                                         </div>
+                                        {% if settings.favicon_url %}
+                                        <div class="mt-4 text-center">
+                                            <img id="favicon-preview" src="{{ settings.favicon_url }}" alt="Favicon Önizlemesi" class="max-w-16 max-h-16 mx-auto object-contain rounded-lg">
+                                        </div>
+                                        {% endif %}
                                     </div>
 
                                     <div class="form-group">
                                         <label class="form-label">Open Graph Resmi</label>
                                         <div class="cyber-input border-2 border-dashed border-dark-border rounded-xl p-6 text-center">
                                             <input type="file" name="og_image" accept=".png,.jpg,.jpeg" 
-                                                   class="hidden" id="og-input">
+                                                   class="hidden" id="og-input" onchange="previewOgImage(this)">
                                             <label for="og-input" class="cursor-pointer block">
                                                 <svg class="w-8 h-8 mx-auto text-gray-400 mb-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"/>
@@ -1146,6 +1151,11 @@
                                                 <p class="text-white text-sm">OG Resmi Yükle (1200x630)</p>
                                             </label>
                                         </div>
+                                        {% if settings.og_image_url %}
+                                        <div class="mt-4 text-center">
+                                            <img id="og-image-preview" src="{{ settings.og_image_url }}" alt="OG Image Preview" class="max-w-32 max-h-20 mx-auto object-contain rounded-lg">
+                                        </div>
+                                        {% endif %}
                                     </div>
                                 </div>
 
@@ -1201,7 +1211,7 @@
                                     <label class="form-label">Özel CSS</label>
                                     <textarea name="custom_css" rows="5" 
                                               class="cyber-input form-input font-mono text-sm"
-                                              placeholder="/* Özel CSS kodları buraya */"></textarea>
+                                              placeholder="/* Özel CSS kodları buraya */">{{ settings.custom_css or '' }}</textarea>
                                 </div>
 
                                 <div class="flex justify-end">
@@ -1490,7 +1500,7 @@
                                 <div class="glass-panel p-6 rounded-lg border border-cyber-orange/20">
                                     <h4 class="text-lg font-bold text-cyber-orange mb-4 flex items-center">
                                         <svg class="w-6 h-6 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
+                                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/>
                                         </svg>
                                         SEO Dosyaları Durumu
                                     </h4>
@@ -1504,7 +1514,7 @@
                                                 </div>
                                                 <div class="flex items-center space-x-2">
                                                     <span class="px-2 py-1 bg-cyber-green/20 text-cyber-green rounded text-xs">Aktif</span>
-                                                    <a href="/robots.txt" target="_blank" class="cyber-btn px-3 py-1 text-xs">Görüntüle</a>
+                                                    <button type="button" onclick="previewRobots()" class="cyber-btn px-3 py-1 text-xs">Görüntüle</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -1517,7 +1527,7 @@
                                                 </div>
                                                 <div class="flex items-center space-x-2">
                                                     <span class="px-2 py-1 bg-cyber-blue/20 text-cyber-blue rounded text-xs">Dinamik</span>
-                                                    <a href="/sitemap.xml" target="_blank" class="cyber-btn px-3 py-1 text-xs">Görüntüle</a>
+                                                    <button type="button" onclick="previewSitemap()" class="cyber-btn px-3 py-1 text-xs">Görüntüle</button>
                                                 </div>
                                             </div>
                                         </div>
@@ -1977,36 +1987,46 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
     {% endwith %}
 
     <script>
-        // Global state
-        let currentTab = 'dashboard';
+        // Global variables
+        window.translations = {
+            main_heading: "{{ get_text('main_heading') }}",
+            subtitle: "{{ get_text('subtitle') }}",
+            upload_button: "{{ get_text('upload_button') }}",
+            supported_formats: "{{ get_text('supported_formats') }}",
+            max_size: "{{ get_text('max_size') }}",
+            converting: "{{ get_text('converting') }}",
+            conversion_completed: "{{ get_text('conversion_completed') }}",
+            download_button: "{{ get_text('download_button') }}",
+            new_conversion: "{{ get_text('new_conversion') }}"
+        };
 
-        // Tab switching function
+        // Tab switching functionality
         function showTab(tabName) {
-            // Hide all tabs
-            document.querySelectorAll('.tab-content').forEach(tab => {
-                tab.classList.add('hidden');
-            });
+            // Hide all tab contents
+            const tabContents = document.querySelectorAll('.tab-content');
+            tabContents.forEach(content => content.classList.add('hidden'));
 
-            // Show selected tab
+            // Remove active class from all nav items
+            const navItems = document.querySelectorAll('.sidebar-item');
+            navItems.forEach(item => item.classList.remove('active'));
+
+            // Show selected tab content
             const selectedTab = document.getElementById(`tab-${tabName}`);
             if (selectedTab) {
                 selectedTab.classList.remove('hidden');
             }
 
             // Update navigation for desktop
-            document.querySelectorAll('#desktop-sidebar .sidebar-item').forEach(item => {
-                item.classList.remove('active');
-            });
             const desktopNavItem = document.getElementById(`nav-${tabName}`);
             if (desktopNavItem) {
                 desktopNavItem.classList.add('active');
             }
 
             // Update navigation for mobile
-            document.querySelectorAll('#mobile-sidebar .mobile-nav-item').forEach(item => {
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
                 item.classList.remove('active');
             });
-            const mobileNavItem = document.querySelector(`#mobile-sidebar .mobile-nav-item[data-tab="${tabName}"]`);
+            const mobileNavItem = document.querySelector(`.mobile-nav-item[data-tab="${tabName}"]`);
             if (mobileNavItem) {
                 mobileNavItem.classList.add('active');
             }
@@ -2033,8 +2053,6 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
 
             // Close mobile menu if open
             closeMobileMenu();
-
-            currentTab = tabName;
 
             // Initialize analytics if switching to dashboard
             if (tabName === 'dashboard') {
@@ -2309,6 +2327,37 @@ Disk kullanımı: {{ total_disk_usage if total_disk_usage else 0 }} MB
                 reader.readAsDataURL(input.files[0]);
             }
         }
+        
+        // Favicon preview function
+        function previewFavicon(input) {
+            const preview = document.getElementById('favicon-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (preview) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
+        // OG Image preview function
+        function previewOgImage(input) {
+            const preview = document.getElementById('og-image-preview');
+            if (input.files && input.files[0]) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    if (preview) {
+                        preview.src = e.target.result;
+                        preview.style.display = 'block';
+                    }
+                };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+
 
         // Reset logo settings
         function resetLogoSettings() {
