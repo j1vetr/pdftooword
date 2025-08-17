@@ -2102,7 +2102,9 @@ def save_multilingual_seo():
 
 @app.route('/admin/save-config', methods=['POST'])
 @login_required
-def save_config():
+@app.route('/admin/save-config', methods=['POST'])
+@login_required
+def save_config_route():
     """Save general configuration"""
     try:
         config = load_config()
