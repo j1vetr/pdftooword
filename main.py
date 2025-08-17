@@ -1930,6 +1930,12 @@ def admin_panel():
 
         all_users = users_data.get('users', [])
 
+        # Get daily stats for the last 7 days
+        daily_stats = get_daily_stats_for_chart()
+
+        # Get IP logs for admin view
+        ip_logs = get_recent_ip_logs()
+
         return render_template('admin.html',
                              current_user=session.get('username'),
                              stats=enhanced_stats,
@@ -1938,7 +1944,9 @@ def admin_panel():
                              config=config,
                              all_users=all_users,
                              languages=LANGUAGES,
-                             language_names=LANGUAGE_NAMES)
+                             language_names=LANGUAGE_NAMES,
+                             daily_stats=daily_stats,
+                             ip_logs=ip_logs)
 
     except Exception as e:
         flash(f'Admin panel yüklenirken hata oluştu: {str(e)}', 'error')
@@ -1956,6 +1964,69 @@ def get_folder_size(folder_path):
         return total_size / (1024 * 1024)  # Convert to MB
     except Exception:
         return 0
+
+def get_daily_stats_for_chart():
+    """Get daily statistics for the last 7 days"""
+    try:
+        stats = load_stats()
+        conversions = stats.get('conversions', [])
+        
+        # Get last 7 days
+        today = datetime.now().date()
+        daily_data = []
+        
+        for i in range(6, -1, -1):  # Last 7 days (6 days ago to today)
+            target_date = today - timedelta(days=i)
+            daily_count = 0
+            
+            for conversion in conversions:
+                try:
+                    conversion_date = datetime.fromisoformat(conversion['timestamp']).date()
+                    if conversion_date == target_date:
+                        daily_count += 1
+                except (ValueError, KeyError):
+                    continue
+            
+            daily_data.append({
+                'date': target_date.isoformat(),
+                'count': daily_count
+            })
+        
+        return daily_data
+    except Exception:
+        # Return empty data if there's an error
+        today = datetime.now().date()
+        return [{'date': (today - timedelta(days=i)).isoformat(), 'count': 0} for i in range(6, -1, -1)]
+
+def get_recent_ip_logs(limit=50):
+    """Get recent IP logs with formatted time"""
+    try:
+        if not os.path.exists(VISITOR_LOG_FILE):
+            return []
+        
+        with open(VISITOR_LOG_FILE, 'r', encoding='utf-8') as f:
+            visitor_log = json.load(f)
+        
+        # Get last N entries and format them
+        recent_logs = visitor_log[-limit:] if len(visitor_log) > limit else visitor_log
+        
+        formatted_logs = []
+        for log in reversed(recent_logs):  # Most recent first
+            try:
+                timestamp = datetime.fromisoformat(log['timestamp'])
+                formatted_time = timestamp.strftime('%Y-%m-%d %H:%M:%S')
+                
+                formatted_logs.append({
+                    'ip_address': log.get('ip_address', 'Unknown'),
+                    'country': log.get('country', 'Unknown'),
+                    'formatted_time': formatted_time
+                })
+            except (ValueError, KeyError):
+                continue
+        
+        return formatted_logs
+    except Exception:
+        return []
 
 # Error handlers
 @app.errorhandler(404)
