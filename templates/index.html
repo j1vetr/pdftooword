@@ -1736,6 +1736,9 @@
             // Update Other Tools section
             updateOtherToolsTexts(lang);
 
+            // Update success state other tools texts
+            updateSuccessOtherToolsTexts(lang);
+
             // Save language preference
             localStorage.setItem('preferredLanguage', lang);
 
@@ -1767,26 +1770,6 @@
 
         // Update Other Tools section texts
         function updateOtherToolsTexts(lang) {
-            const otherToolsSuccessTitle = document.getElementById('other-tools-success-title');
-            if (otherToolsSuccessTitle) {
-                otherToolsSuccessTitle.textContent = getTranslation('other_tools_title', lang);
-            }
-
-            const otherToolsLinkTextSuccess = document.getElementById('other-tools-link-text-success');
-            if (otherToolsLinkTextSuccess) {
-                otherToolsLinkTextSuccess.textContent = getTranslation('pdf_tool_title', lang);
-            }
-
-            const otherToolsBatchTitle = document.getElementById('other-tools-batch-title');
-            if (otherToolsBatchTitle) {
-                otherToolsBatchTitle.textContent = getTranslation('other_tools_title', lang);
-            }
-
-            const otherToolsLinkTextBatch = document.getElementById('other-tools-link-text-batch');
-            if (otherToolsLinkTextBatch) {
-                otherToolsLinkTextBatch.textContent = getTranslation('pdf_tool_title', lang);
-            }
-
             const otherToolsTitle = document.getElementById('other-tools-title');
             if (otherToolsTitle) {
                 otherToolsTitle.textContent = getTranslation('other_tools_title', lang);
@@ -1797,14 +1780,95 @@
                 otherToolsSubtitle.textContent = getTranslation('other_tools_subtitle', lang);
             }
 
+            const jpgPngToolTitle = document.getElementById('jpg-png-tool-title');
+            if (jpgPngToolTitle) {
+                jpgPngToolTitle.textContent = getTranslation('jpg_png_tool_title', lang);
+            }
+            const jpgPngToolDesc = document.getElementById('jpg-png-tool-desc');
+            if (jpgPngToolDesc) {
+                jpgPngToolDesc.textContent = getTranslation('jpg_png_tool_desc', lang);
+            }
+            const jpgPngToolTryNow = document.querySelector('#jpg-png-tool-title + p + div > span');
+            if (jpgPngToolTryNow) {
+                jpgPngToolTryNow.textContent = getTranslation('try_now', lang);
+            }
+
             const pdfToolTitle = document.getElementById('pdf-tool-title');
             if (pdfToolTitle) {
                 pdfToolTitle.textContent = getTranslation('pdf_tool_title', lang);
             }
-
             const pdfToolDesc = document.getElementById('pdf-tool-desc');
             if (pdfToolDesc) {
                 pdfToolDesc.textContent = getTranslation('pdf_tool_desc', lang);
+            }
+            const pdfToolTryNow = document.querySelector('#pdf-tool-title + p + div > span');
+            if (pdfToolTryNow) {
+                pdfToolTryNow.textContent = getTranslation('try_now', lang);
+            }
+
+            const imagePdfToolTitle = document.getElementById('image-pdf-tool-title');
+            if (imagePdfToolTitle) {
+                imagePdfToolTitle.textContent = getTranslation('image_pdf_tool_title', lang);
+            }
+            const imagePdfToolDesc = document.getElementById('image-pdf-tool-desc');
+            if (imagePdfToolDesc) {
+                imagePdfToolDesc.textContent = getTranslation('image_pdf_tool_desc', lang);
+            }
+            const imagePdfToolTryNow = document.querySelector('#image-pdf-tool-title + p + div > span');
+            if (imagePdfToolTryNow) {
+                imagePdfToolTryNow.textContent = getTranslation('try_now', lang);
+            }
+
+            const pdfWordToolTitle = document.getElementById('pdf-word-tool-title');
+            if (pdfWordToolTitle) {
+                pdfWordToolTitle.textContent = getTranslation('pdf_word_tool_title', lang);
+            }
+            const pdfWordToolDesc = document.getElementById('pdf-word-tool-desc');
+            if (pdfWordToolDesc) {
+                pdfWordToolDesc.textContent = getTranslation('pdf_word_tool_desc', lang);
+            }
+            const pdfWordToolTryNow = document.querySelector('#pdf-word-tool-title + p + div > span');
+            if (pdfWordToolTryNow) {
+                pdfWordToolTryNow.textContent = getTranslation('try_now', lang);
+            }
+
+            const pdfMergeToolTitle = document.getElementById('pdf-merge-tool-title');
+            if (pdfMergeToolTitle) {
+                pdfMergeToolTitle.textContent = getTranslation('pdf_merge_tool_title', lang);
+            }
+            const pdfMergeToolDesc = document.getElementById('pdf-merge-tool-desc');
+            if (pdfMergeToolDesc) {
+                pdfMergeToolDesc.textContent = getTranslation('pdf_merge_tool_desc', lang);
+            }
+            const pdfMergeToolTryNow = document.querySelector('#pdf-merge-tool-title + p + div > span');
+            if (pdfMergeToolTryNow) {
+                pdfMergeToolTryNow.textContent = getTranslation('try_now', lang);
+            }
+
+            const pdfSplitToolTitle = document.getElementById('pdf-split-tool-title');
+            if (pdfSplitToolTitle) {
+                pdfSplitToolTitle.textContent = getTranslation('pdf_split_tool_title', lang);
+            }
+            const pdfSplitToolDesc = document.getElementById('pdf-split-tool-desc');
+            if (pdfSplitToolDesc) {
+                pdfSplitToolDesc.textContent = getTranslation('pdf_split_tool_desc', lang);
+            }
+            const pdfSplitToolTryNow = document.querySelector('#pdf-split-tool-title + p + div > span');
+            if (pdfSplitToolTryNow) {
+                pdfSplitToolTryNow.textContent = getTranslation('try_now', lang);
+            }
+        }
+
+        // Update success state other tools texts
+        function updateSuccessOtherToolsTexts(lang) {
+            const otherToolsSuccessTitle = document.getElementById('other-tools-success-title');
+            if (otherToolsSuccessTitle) {
+                otherToolsSuccessTitle.textContent = getTranslation('other_tools_title', lang);
+            }
+
+            const otherToolsLinkTextSuccess = document.getElementById('other-tools-link-text-success');
+            if (otherToolsLinkTextSuccess) {
+                otherToolsLinkTextSuccess.textContent = getTranslation('pdf_tool_title', lang);
             }
         }
 
@@ -2161,7 +2225,7 @@
                     // Configuration from backend
                     const maxBatchFiles = {{ settings.max_batch_files or 20 }}; // Maximum number of files for batch upload from admin settings
                     if (files.length > maxBatchFiles) {
-                        alert(`Maksimum ${maxBatchFiles} dosya seçebilirsiniz`);
+                        alert('Maksimum ' + maxBatchFiles + ' dosya seçebilirsiniz');
                         return;
                     }
                     const filesInput = document.getElementById('filesInput');
@@ -2567,7 +2631,7 @@
                                     <div class="mt-3 p-3 bg-red-600/20 rounded-lg">
                                         <p class="text-red-100 text-xs leading-relaxed">
                                             <strong>Batch Processing Limits:</strong><br>
-                                            • Maximum {{ config.max_upload_size_mb }} MB per file<br>
+                                            • Maximum {{ config.max_max_upload_size_mb }} MB per file<br>
                                             • Maximum ${maxFiles} files per batch<br>
                                             • Supported format: PDF
                                         </p>
