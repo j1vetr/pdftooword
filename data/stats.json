@@ -1,6 +1,6 @@
 {
-  "total_conversions": 36,
-  "total_data_mb": 226.71,
+  "total_conversions": 37,
+  "total_data_mb": 226.94,
   "conversions": [
     {
       "timestamp": "2025-08-05T03:24:44.490281",
@@ -217,7 +217,13 @@
       "original_filename": "EMIR_GECICI_V.pdf",
       "converted_filename": "converted-36.docx",
       "file_size_mb": 0.04
+    },
+    {
+      "timestamp": "2025-08-17T15:13:30.087226",
+      "original_filename": "converted-28.pdf",
+      "converted_filename": "converted-37.docx",
+      "file_size_mb": 0.23
     }
   ],
-  "last_updated": "2025-08-17T15:07:59.943924"
+  "last_updated": "2025-08-17T15:13:30.087245"
 }
