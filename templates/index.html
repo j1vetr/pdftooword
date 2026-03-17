@@ -1476,12 +1476,30 @@
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
             <div class="glass-card rounded-xl p-5">
-
-
-                <p class="text-gray-400 compact-text" id="footer-text">
-                    {{ settings.footer_text if settings and settings.footer_text else '© 2025 JPG to PNG Converter. All rights reserved. | Powered by Dijita' }}
-                </p>
-                <div id="footer-stats" class="text-gray-500 text-sm mt-2"></div>
+                <!-- Footer Navigation -->
+                <div class="flex flex-wrap justify-center gap-5 mb-4">
+                    <a href="/" class="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm font-medium">
+                        🏠 Home
+                    </a>
+                    <a href="/about" class="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm font-medium">
+                        ℹ️ About Us
+                    </a>
+                    <a href="/contact" class="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm font-medium">
+                        ✉️ Contact
+                    </a>
+                    <a href="/privacy" class="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm font-medium">
+                        🔒 Privacy Policy
+                    </a>
+                    <a href="/sitemap.xml" target="_blank" class="text-gray-400 hover:text-cyan-400 transition-colors duration-200 text-sm font-medium">
+                        🗺️ Sitemap
+                    </a>
+                </div>
+                <div class="border-t border-gray-700/50 pt-4">
+                    <p class="text-gray-400 compact-text" id="footer-text">
+                        {{ settings.footer_text if settings and settings.footer_text else '© 2026 PDFtooWord. All rights reserved.' }}
+                    </p>
+                    <div id="footer-stats" class="text-gray-500 text-xs mt-1"></div>
+                </div>
             </div>
         </footer>
     </div>
@@ -2613,6 +2631,48 @@
             const summary = encodeURIComponent(getTranslation('subtitle'));
             window.open(`https://www.linkedin.com/sharing/share-offsite/?url=${url}&title=${title}&summary=${summary}`, '_blank');
         }
+    </script>
+
+    <!-- Cookie Consent Banner -->
+    <div id="cookie-banner" style="display:none; position:fixed; bottom:0; left:0; right:0; z-index:9999; padding:1rem;">
+        <div style="max-width:900px; margin:0 auto; background:rgba(15,23,42,0.97); backdrop-filter:blur(20px); border:1px solid rgba(34,211,238,0.3); border-radius:1rem; padding:1rem 1.25rem; box-shadow:0 -4px 30px rgba(0,0,0,0.5);">
+            <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0.75rem;">
+                <div style="flex:1; min-width:200px;">
+                    <p style="margin:0; font-size:0.8rem; color:#94a3b8; font-family:'Montserrat',sans-serif; line-height:1.5;">
+                        🍪 We use cookies to improve your experience and analyze site traffic. By continuing, you agree to our 
+                        <a href="/privacy" style="color:#22d3ee; text-decoration:underline;">Privacy Policy</a>.
+                    </p>
+                </div>
+                <div style="display:flex; gap:0.5rem; flex-shrink:0;">
+                    <button id="cookie-reject" onclick="setCookieConsent('rejected')" style="padding:0.5rem 1rem; font-size:0.75rem; border-radius:0.5rem; border:1px solid rgba(71,85,105,0.5); background:transparent; color:#94a3b8; cursor:pointer; font-family:'Montserrat',sans-serif; font-weight:500;">
+                        Reject
+                    </button>
+                    <button id="cookie-accept" onclick="setCookieConsent('accepted')" style="padding:0.5rem 1rem; font-size:0.75rem; border-radius:0.5rem; border:none; background:linear-gradient(135deg,#00ffff,#0080ff); color:#000; cursor:pointer; font-family:'Montserrat',sans-serif; font-weight:600;">
+                        Accept All
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function setCookieConsent(value) {
+            var d = new Date();
+            d.setTime(d.getTime() + (365*24*60*60*1000));
+            document.cookie = "cookie_consent=" + value + ";expires=" + d.toUTCString() + ";path=/;SameSite=Lax";
+            document.getElementById('cookie-banner').style.display = 'none';
+        }
+        function getCookie(name) {
+            var match = document.cookie.match(new RegExp('(^| )' + name + '=([^;]+)'));
+            return match ? match[2] : null;
+        }
+        (function() {
+            if (!getCookie('cookie_consent')) {
+                setTimeout(function() {
+                    document.getElementById('cookie-banner').style.display = 'block';
+                }, 1500);
+            }
+        })();
     </script>
 </body>
 </html>

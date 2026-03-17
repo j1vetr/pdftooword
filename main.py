@@ -1750,6 +1750,48 @@ def download_file(filename):
         flash(f'İndirme hatası: {str(e)}', 'error')
         return redirect(url_for('index'))
 
+# STATIC INFO PAGES
+@app.route('/privacy')
+def privacy():
+    return render_template('privacy.html')
+
+@app.route('/about')
+def about():
+    return render_template('about.html')
+
+@app.route('/contact', methods=['GET', 'POST'])
+def contact():
+    success = False
+    if request.method == 'POST':
+        name = request.form.get('name', '').strip()
+        email = request.form.get('email', '').strip()
+        subject = request.form.get('subject', '').strip()
+        message = request.form.get('message', '').strip()
+        if name and email and message:
+            contact_file = os.path.join('data', 'contact_messages.json')
+            messages = []
+            if os.path.exists(contact_file):
+                try:
+                    with open(contact_file, 'r', encoding='utf-8') as f:
+                        messages = json.load(f)
+                except Exception:
+                    messages = []
+            messages.append({
+                'name': name,
+                'email': email,
+                'subject': subject,
+                'message': message,
+                'date': datetime.now().isoformat(),
+                'ip': request.environ.get('HTTP_X_FORWARDED_FOR', request.remote_addr)
+            })
+            try:
+                with open(contact_file, 'w', encoding='utf-8') as f:
+                    json.dump(messages, f, ensure_ascii=False, indent=2)
+            except Exception:
+                pass
+            success = True
+    return render_template('contact.html', success=success)
+
 # SITEMAP AND ROBOTS.TXT GENERATION
 @app.route('/sitemap.xml')
 def sitemap():
@@ -1779,6 +1821,9 @@ def sitemap():
     # Define all routes with their priorities and change frequencies
     routes = [
         {'url': '', 'priority': homepage_priority, 'changefreq': changefreq},  # Homepage
+        {'url': 'about', 'priority': '0.7', 'changefreq': 'monthly'},
+        {'url': 'contact', 'priority': '0.7', 'changefreq': 'monthly'},
+        {'url': 'privacy', 'priority': '0.5', 'changefreq': 'yearly'},
     ]
 
     # Add extra pages from settings
