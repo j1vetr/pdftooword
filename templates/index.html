@@ -857,47 +857,6 @@
         </p>
             </div>
 
-            <!-- Digital Counter Widget -->
-            <div class="mt-4 mb-3 flex justify-center">
-                <div class="digital-counter-widget glass-card rounded-xl p-4 border-2 border-cyan-400/30 bg-gradient-to-br from-gray-900/80 to-black/90 backdrop-blur-md shadow-2xl">
-                    <div class="flex items-center justify-center space-x-4">
-                        <div class="digital-icon">
-                            <svg class="w-10 h-10 text-cyan-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
-                            </svg>
-                        </div>
-                        <div class="digital-display text-center">
-                            <div class="counter-label text-cyan-400 text-sm font-bold mb-1 tracking-wider uppercase" id="counter-label">
-                                {{ 'Files Converted' if lang == 'en' else
-                                   'Dönüştürülen Dosya' if lang == 'tr' else
-                                   'Archivos Convertidos' if lang == 'es' else
-                                   'Konvertierte Dateien' if lang == 'de' else
-                                   'Fichiers Convertis' if lang == 'fr' else
-                                   'الملفات المحولة' if lang == 'ar' else
-                                   'Файлов Преобразовано' if lang == 'ru' else
-                                   '已转换文件' if lang == 'zh' else
-                                   'रूपांतरित फाइलें' }}
-                            </div>
-                            <div class="counter-display">
-                                <span class="digital-number text-4xl md:text-5xl font-bold text-white font-mono tracking-wider block" id="fileCounter">
-                                    {{ (stats.total_conversions if stats else 0) }}
-                                </span>
-                            </div>
-                            <div class="counter-subtitle text-gray-400 text-xs mt-1 font-medium" id="counter-subtitle">
-                                {{ 'Total conversions completed' if lang == 'en' else
-                                   'Toplam tamamlanan dönüştürme' if lang == 'tr' else
-                                   'Total de conversiones completadas' if lang == 'es' else
-                                   'Insgesamt abgeschlossene Konvertierungen' if lang == 'de' else
-                                   'Total des conversions terminées' if lang == 'fr' else
-                                   'إجمالي التحويلات المكتملة' if lang == 'ar' else
-                                   'Всего завершенных конверсий' if lang == 'ru' else
-                                   '完成的转换总数' if lang == 'zh' else
-                                   'कुल पूर्ण रूपांतरण' }}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
         </header>
 
         <!-- Main Converter -->
@@ -1471,6 +1430,48 @@
         {% endif %}
 
 
+
+        <!-- Digital Counter Widget -->
+        <div class="mb-4 flex justify-center animate-slideUp">
+            <div class="digital-counter-widget glass-card rounded-xl p-4 border-2 border-cyan-400/30 bg-gradient-to-br from-gray-900/80 to-black/90 backdrop-blur-md shadow-2xl">
+                <div class="flex items-center justify-center space-x-4">
+                    <div class="digital-icon">
+                        <svg class="w-10 h-10 text-cyan-400 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
+                        </svg>
+                    </div>
+                    <div class="digital-display text-center">
+                        <div class="counter-label text-cyan-400 text-sm font-bold mb-1 tracking-wider uppercase" id="counter-label">
+                            {{ 'Files Converted' if lang == 'en' else
+                               'Dönüştürülen Dosya' if lang == 'tr' else
+                               'Archivos Convertidos' if lang == 'es' else
+                               'Konvertierte Dateien' if lang == 'de' else
+                               'Fichiers Convertis' if lang == 'fr' else
+                               'الملفات المحولة' if lang == 'ar' else
+                               'Файлов Преобразовано' if lang == 'ru' else
+                               '已转换文件' if lang == 'zh' else
+                               'रूपांतरित फाइलें' }}
+                        </div>
+                        <div class="counter-display">
+                            <span class="digital-number text-4xl md:text-5xl font-bold text-white font-mono tracking-wider block" id="fileCounter">
+                                {{ (stats.total_conversions if stats else 0) }}
+                            </span>
+                        </div>
+                        <div class="counter-subtitle text-gray-400 text-xs mt-1 font-medium" id="counter-subtitle">
+                            {{ 'Total conversions completed' if lang == 'en' else
+                               'Toplam tamamlanan dönüştürme' if lang == 'tr' else
+                               'Total de conversiones completadas' if lang == 'es' else
+                               'Insgesamt abgeschlossene Konvertierungen' if lang == 'de' else
+                               'Total des conversions terminées' if lang == 'fr' else
+                               'إجمالي التحويلات المكتملة' if lang == 'ar' else
+                               'Всего завершенных конверсий' if lang == 'ru' else
+                               '完成的转换总数' if lang == 'zh' else
+                               'कुल पूर्ण रूपांतरण' }}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
 
         <!-- Footer -->
         <footer class="text-center compact-section animate-slideUp" style="animation-delay: 0.5s;">
