@@ -1759,6 +1759,10 @@ def privacy():
 def about():
     return render_template('about.html')
 
+@app.route('/cookies')
+def cookies():
+    return render_template('cookies.html')
+
 @app.route('/contact', methods=['GET', 'POST'])
 def contact():
     success = False
@@ -1824,6 +1828,7 @@ def sitemap():
         {'url': 'about', 'priority': '0.7', 'changefreq': 'monthly'},
         {'url': 'contact', 'priority': '0.7', 'changefreq': 'monthly'},
         {'url': 'privacy', 'priority': '0.5', 'changefreq': 'yearly'},
+        {'url': 'cookies', 'priority': '0.5', 'changefreq': 'yearly'},
     ]
 
     # Add extra pages from settings
