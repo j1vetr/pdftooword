@@ -698,12 +698,108 @@
         /* Responsive Logo Styles */
         .responsive-logo {
             transition: all 0.3s ease;
+            max-width: calc(100vw - 160px);
         }
 
         /* Mobile-first approach */
         @media (min-width: 768px) {
             .responsive-logo {
                 max-height: none !important;
+                max-width: none;
+            }
+        }
+
+        /* ===== MOBILE FIXES ===== */
+        @media (max-width: 640px) {
+            /* Prevent any horizontal scroll */
+            html, body {
+                overflow-x: hidden;
+                max-width: 100vw;
+            }
+
+            /* Compact container tighter padding on very small screens */
+            .compact-container {
+                padding: 0.75rem;
+            }
+
+            /* Nav logo area: prevent overflow */
+            .responsive-logo {
+                max-width: calc(100vw - 150px) !important;
+                height: auto !important;
+                max-height: 56px !important;
+            }
+
+            /* Converter form widget */
+            .conversion-title-widget {
+                padding: 0.875rem !important;
+            }
+
+            /* Mode toggle: allow wrap on very narrow screens */
+            .mode-toggle-compact {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .mode-btn-compact {
+                padding: 6px 12px;
+                font-size: 0.75rem;
+            }
+
+            /* Counter widget: stack vertically on mobile */
+            .digital-counter-widget .flex {
+                flex-direction: column;
+                gap: 0.5rem;
+                text-align: center;
+            }
+
+            .digital-counter-widget .digital-icon {
+                margin: 0 auto;
+            }
+
+            .digital-number {
+                font-size: 2.25rem !important;
+            }
+
+            /* FAQ buttons: ensure text wraps instead of overflowing */
+            .faq-question {
+                word-break: break-word;
+            }
+
+            /* Share buttons: wrap if needed */
+            .flex.justify-center.space-x-4 {
+                flex-wrap: wrap;
+                gap: 0.5rem;
+            }
+
+            /* Compact form padding */
+            .compact-form {
+                padding: 1rem;
+            }
+
+            /* Hero card tighter */
+            .glass-card.rounded-2xl.p-5 {
+                padding: 1rem;
+            }
+
+            /* Other tools section: ensure full width cards */
+            .tool-card {
+                text-align: left;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .responsive-logo {
+                max-width: calc(100vw - 130px) !important;
+                max-height: 44px !important;
+            }
+
+            .mode-btn-compact {
+                padding: 5px 8px;
+                font-size: 0.7rem;
+            }
+
+            .digital-number {
+                font-size: 1.875rem !important;
             }
         }
     </style>
@@ -733,6 +829,7 @@
                                 width: {{ settings.logo_mobile_width or '280' }}px;
                                 height: {{ settings.logo_mobile_height or 'auto' }};
                                 max-height: 80px;
+                                max-width: 100%;
                              "
                              data-desktop-width="{{ settings.logo_desktop_width or '400' }}"
                              data-desktop-height="{{ settings.logo_desktop_height or 'auto' }}"
