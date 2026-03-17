@@ -2568,5 +2568,15 @@
     "timestamp": "2026-03-17T13:30:10.798100",
     "ip_address": "78.186.181.196",
     "country": "Türkiye"
+  },
+  {
+    "timestamp": "2026-03-17T13:30:58.205392",
+    "ip_address": "127.0.0.1",
+    "country": "Local"
+  },
+  {
+    "timestamp": "2026-03-17T13:31:15.558482",
+    "ip_address": "78.186.181.196",
+    "country": "Türkiye"
   }
 ]
