@@ -355,11 +355,11 @@
         }
 
         .compact-header {
-            margin-bottom: 2rem;
+            margin-bottom: 1rem;
         }
 
         .compact-section {
-            margin-bottom: 2rem;
+            margin-bottom: 1.5rem;
         }
 
         .compact-form {
@@ -503,7 +503,7 @@
             border: 2px dashed rgba(0, 255, 255, 0.4);
             background: rgba(10, 10, 25, 0.6);
             transition: all 0.3s ease;
-            padding: 2rem !important;
+            padding: 1.25rem !important;
             border-radius: 1rem;
         }
 
@@ -933,8 +933,8 @@
             <div class="glass-card rounded-2xl compact-form compact-section hover-lift transition-all duration-300 animate-slideUp">
                 {% if not converted_file and not converted_zip %}
                     <!-- Attention-Grabbing Conversion Title -->
-                    <div class="flex justify-center mb-8">
-                        <div class="conversion-title-widget glass-card rounded-2xl p-6 border-2 border-gradient-animated bg-gradient-to-br from-gray-900/90 to-black/95 backdrop-blur-md shadow-2xl max-w-2xl w-full">
+                    <div class="flex justify-center mb-4">
+                        <div class="conversion-title-widget glass-card rounded-2xl p-4 border-2 border-gradient-animated bg-gradient-to-br from-gray-900/90 to-black/95 backdrop-blur-md shadow-2xl max-w-2xl w-full">
                             <div class="text-center">
                                 <div class="flex items-center justify-center space-x-3 mb-3">
                                     <div class="conversion-icon animate-pulse">
@@ -949,7 +949,7 @@
                                         </svg>
                                     </div>
                                 </div>
-                                <h2 class="conversion-main-title text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 mb-2 animate-text-gradient">
+                                <h2 class="conversion-main-title text-lg md:text-xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-purple-500 to-pink-500 mb-1 animate-text-gradient">
                                     <span data-translate="conversion_title" id="conversion-title">
                                         PDF to Word Converter
                                     </span>
@@ -1030,15 +1030,15 @@
                                         class="cursor-pointer block w-full drag-zone transition-all duration-300"
                                         id="dropZone"
                                     >
-                                        <div class="space-y-4">
-                                            <div class="w-16 h-16 mx-auto text-cyan-400">
+                                        <div class="space-y-3">
+                                            <div class="w-12 h-12 mx-auto text-cyan-400">
                                                 <svg fill="none" stroke="currentColor" viewBox="0 0 24 24" class="w-full h-full">
                                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"/>
                                                 </svg>
                                             </div>
                                             <div>
-                                                <p class="text-xl font-semibold text-white mb-2" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
-                                                <p class="text-gray-400 compact-text" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
+                                                <p class="text-base font-semibold text-white mb-1" id="dropZoneText" data-translate="drag_drop">{{ texts.drag_drop }}</p>
+                                                <p class="text-gray-400 text-sm" id="limitText"><span data-translate="max_size">{{ texts.max_size }}</span> {{ config.max_upload_size_mb }} MB</p>
                                             </div>
                                         </div>
                                     </label>
@@ -1184,27 +1184,27 @@
                     </div>
                 {% else %}
                     <!-- Batch Conversion Success State -->
-                    <div class="text-center space-y-8">
-                        <div class="w-24 h-24 mx-auto bg-gradient-to-r from-green-400 to-cyan-500 rounded-full flex items-center justify-center neon-green">
-                            <svg class="w-12 h-12 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <div class="text-center space-y-5">
+                        <div class="w-16 h-16 mx-auto bg-gradient-to-r from-green-400 to-cyan-500 rounded-full flex items-center justify-center neon-green">
+                            <svg class="w-8 h-8 text-black" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                 <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/>
                             </svg>
                         </div>
 
                         <div>
-                            <h3 class="text-3xl font-bold text-white mb-4 orbitron" id="batch-success-title">{{ texts.batch_conversion_completed }}</h3>
-                            <p class="text-gray-300 text-lg" id="batch-success-message">
+                            <h3 class="text-xl font-bold text-white mb-2 orbitron" id="batch-success-title">{{ texts.batch_conversion_completed }}</h3>
+                            <p class="text-gray-300 text-sm" id="batch-success-message">
                                 <strong class="text-cyan-400">{{ batch_info.file_count }}</strong> {{ texts.files_converted_successfully }}
                                 <br><span id="total-size-label">{{ texts.total_size }}</span> <strong class="text-cyan-400">{{ batch_info.total_size_mb }} MB</strong>
                             </p>
                         </div>
 
-                        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                        <div class="flex flex-col sm:flex-row gap-3 justify-center">
                             <a 
                                 href="/download/{{ converted_zip }}" 
-                                class="inline-flex items-center justify-center btn-primary py-4 px-8 rounded-2xl text-lg font-semibold"
+                                class="inline-flex items-center justify-center btn-primary compact-button rounded-xl font-semibold"
                             >
-                                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 10v6m0 0l-4-4m4 4l4-4m-4 4V4"/>
                                 </svg>
                                 ZIP Dosyasını İndir
@@ -1212,9 +1212,9 @@
 
                             <a 
                                 href="/" 
-                                class="inline-flex items-center justify-center btn-secondary py-4 px-8 rounded-2xl text-lg font-medium"
+                                class="inline-flex items-center justify-center btn-secondary compact-button rounded-xl font-medium"
                             >
-                                <svg class="w-6 h-6 mr-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"/>
                                 </svg>
                                 Yeni Dönüştürme
@@ -1276,23 +1276,23 @@
 
             <!-- Features Grid - Only show on initial landing page -->
             {% if not converted_file and not converted_zip %}
-            <div class="compact-section grid grid-cols-1 md:grid-cols-3 gap-4">
-                <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-cyan-400">
-                    <div class="text-4xl mb-4">⚡</div>
-                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature1-title-main">{{ texts.feature1_title }}</h3>
-                    <p class="text-gray-400 compact-text" id="feature1-desc-main">{{ texts.feature1_desc }}</p>
+            <div class="compact-section grid grid-cols-1 md:grid-cols-3 gap-3">
+                <div class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-cyan-400">
+                    <div class="text-2xl mb-2">⚡</div>
+                    <h3 class="text-sm font-bold text-white mb-1 orbitron" id="feature1-title-main">{{ texts.feature1_title }}</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed" id="feature1-desc-main">{{ texts.feature1_desc }}</p>
                 </div>
 
-                <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-green-400" style="animation-delay: 0.1s;">
-                    <div class="text-4xl mb-4">🔒</div>
-                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature2-title-main">{{ texts.feature2_title }}</h3>
-                    <p class="text-gray-400 compact-text" id="feature2-desc-main">{{ texts.feature2_desc }}</p>
+                <div class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-green-400" style="animation-delay: 0.1s;">
+                    <div class="text-2xl mb-2">🔒</div>
+                    <h3 class="text-sm font-bold text-white mb-1 orbitron" id="feature2-title-main">{{ texts.feature2_title }}</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed" id="feature2-desc-main">{{ texts.feature2_desc }}</p>
                 </div>
 
-                <div class="glass-card rounded-xl p-5 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-purple-400" style="animation-delay: 0.2s;">
-                    <div class="text-4xl mb-4">💎</div>
-                    <h3 class="text-lg font-bold text-white mb-3 orbitron" id="feature3-title-main">{{ texts.feature3_title }}</h3>
-                    <p class="text-gray-400 compact-text" id="feature3-desc-main">{{ texts.feature3_desc }}</p>
+                <div class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-300 animate-slideUp border-l-4 border-purple-400" style="animation-delay: 0.2s;">
+                    <div class="text-2xl mb-2">💎</div>
+                    <h3 class="text-sm font-bold text-white mb-1 orbitron" id="feature3-title-main">{{ texts.feature3_title }}</h3>
+                    <p class="text-gray-400 text-xs leading-relaxed" id="feature3-desc-main">{{ texts.feature3_desc }}</p>
                 </div>
             </div>
             {% endif %}
@@ -1300,19 +1300,19 @@
 
         <!-- Other Tools Section -->
         <section class="max-w-6xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.3s;">
-            <div class="text-center mb-8">
-                <h2 class="text-2xl md:text-3xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-4 orbitron animate-fadeIn" id="other-tools-title" data-translate="other_tools_title">
+            <div class="text-center mb-5">
+                <h2 class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-purple-400 to-pink-500 mb-2 orbitron animate-fadeIn" id="other-tools-title" data-translate="other_tools_title">
                     Other Tools
                 </h2>
-                <p class="text-gray-400 compact-text animate-fadeIn" id="other-tools-subtitle" data-translate="other_tools_subtitle" style="animation-delay: 0.1s;">
+                <p class="text-gray-400 text-sm animate-fadeIn" id="other-tools-subtitle" data-translate="other_tools_subtitle" style="animation-delay: 0.1s;">
                     More conversion tools for your needs
                 </p>
             </div>
 
-            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                 <!-- JPG ⇄ PNG Converter -->
-                <a href="https://jpgtoopng.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-cyan-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.1s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">🔄</div>
+                <a href="https://jpgtoopng.com" target="_blank" class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-500 border-l-4 border-cyan-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.1s;">
+                    <div class="text-2xl mb-2 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">🔄</div>
                     <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-cyan-300 transition-colors duration-300" id="jpg-png-tool-title" data-translate="jpg_png_tool_title">
                         JPG ⇄ PNG Converter
                     </h3>
@@ -1329,8 +1329,8 @@
                 </a>
 
                 <!-- PDF to Images -->
-                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-pink-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.2s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📄</div>
+                <a href="https://pdftooimage.com" target="_blank" class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-500 border-l-4 border-pink-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.2s;">
+                    <div class="text-2xl mb-2 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📄</div>
                     <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-pink-300 transition-colors duration-300" id="pdf-tool-title" data-translate="pdf_tool_title">
                         PDF to JPG / PNG
                     </h3>
@@ -1347,8 +1347,8 @@
                 </a>
 
                 <!-- Image to PDF -->
-                <a href="https://imagetoopdf.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-green-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.3s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">🖼️</div>
+                <a href="https://imagetoopdf.com" target="_blank" class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-500 border-l-4 border-green-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.3s;">
+                    <div class="text-2xl mb-2 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">🖼️</div>
                     <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-green-300 transition-colors duration-300" id="image-pdf-tool-title" data-translate="image_pdf_tool_title">
                         Image to PDF
                     </h3>
@@ -1365,8 +1365,8 @@
                 </a>
 
                 <!-- PDF ⇄ Word -->
-                <a href="https://pdftooword.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-orange-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.4s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📝</div>
+                <a href="https://pdftooword.com" target="_blank" class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-500 border-l-4 border-orange-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.4s;">
+                    <div class="text-2xl mb-2 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">📝</div>
                     <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-orange-300 transition-colors duration-300" id="pdf-word-tool-title" data-translate="pdf_word_tool_title">
                         PDF ⇄ Word
                     </h3>
@@ -1383,8 +1383,8 @@
                 </a>
 
                 <!-- Merge PDF -->
-                <a href="https://pdftoomerge.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-purple-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.5s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">🔗</div>
+                <a href="https://pdftoomerge.com" target="_blank" class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-500 border-l-4 border-purple-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.5s;">
+                    <div class="text-2xl mb-2 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">🔗</div>
                     <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-purple-300 transition-colors duration-300" id="pdf-merge-tool-title" data-translate="pdf_merge_tool_title">
                         Merge PDF Files
                     </h3>
@@ -1401,8 +1401,8 @@
                 </a>
 
                 <!-- Split PDF -->
-                <a href="https://pdftoosplit.com" target="_blank" class="glass-card rounded-xl p-6 text-center hover-lift transition-all duration-500 border-l-4 border-red-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.6s;">
-                    <div class="text-4xl mb-4 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">✂️</div>
+                <a href="https://pdftoosplit.com" target="_blank" class="glass-card rounded-xl p-4 text-center hover-lift transition-all duration-500 border-l-4 border-red-400 group tool-card animate-slideUp relative overflow-hidden" style="animation-delay: 0.6s;">
+                    <div class="text-2xl mb-2 group-hover:scale-125 group-hover:rotate-6 transition-all duration-500 tool-icon">✂️</div>
                     <h3 class="text-lg font-bold text-white mb-2 orbitron group-hover:text-red-300 transition-colors duration-300" id="pdf-split-tool-title" data-translate="pdf_split_tool_title">
                         Split PDF Files
                     </h3>
@@ -1423,8 +1423,8 @@
         <!-- FAQ Section - Only show on initial landing page -->
         {% if not converted_file and not converted_zip %}
         <section class="max-w-3xl mx-auto compact-section animate-slideUp" style="animation-delay: 0.4s;">
-            <div class="text-center mb-8">
-                <h2 class="text-3xl md:text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-4 orbitron" data-translate="faq_title">{{ texts.faq_title }}</h2>
+            <div class="text-center mb-5">
+                <h2 class="text-xl md:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500 mb-2 orbitron" data-translate="faq_title">{{ texts.faq_title }}</h2>
                 <p class="text-gray-400 compact-text" id="faq-subtitle">
                     {{ 'Frequently asked questions about JPG PNG conversion' if lang == 'en' else
                        'JPG PNG dönüştürme hakkında merak ettiğiniz sorular' if lang == 'tr' else
